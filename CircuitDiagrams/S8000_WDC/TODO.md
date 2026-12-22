@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–10, 20–22 und 32, Listen bis 25 eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–10, 20–22 und 29–32, Listen bis 28 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1713 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1753 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 265 |
-| Ohne jede Information | 262 |
+| Hinweise aus Altplan und/oder Bild | 239 |
+| Ohne jede Information | 248 |
 
 ## Spielregeln
 
@@ -90,16 +90,20 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 21, alle Rückfragen geklärt
   - [x] Gruppe 20 und 20b, alle Rückfragen geklärt
   - [x] Gruppe 32, alle Rückfragen geklärt; U104-9 und U115-5 frei (Liste 25, ohne RN gemessen)
-  - [ ] Gruppen 23–31 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
+  - [x] Gruppe 31, alle Rückfragen geklärt
+  - [x] Gruppe 30, keine Rückfragen nötig; U116-3 frei
+  - [x] Gruppe 29, alle Rückfragen geklärt (U49-8 und U49-9 einzeln, wegen RN7 an GND)
+  - [ ] Gruppen 23–28 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
   - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–22 und 32 mitgemessen, für die Gruppen 1 und 2 nachholen
+  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–22 und 29–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
   - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
-- [ ] (O) Fehlende BOM-Werte: RN5, RN7, R1 (56 Ohm prüfen), Typ der Taktreiber
+- [ ] (O) Fehlende BOM-Werte: R1 (56 Ohm prüfen), Typ der Taktreiber
+      (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
 - [ ] (C) Pinbelegung 75107 und 9401 am Datenblatt prüfen
 - [ ] **Fertig, wenn** jeder Pin einem Netz zugeordnet oder als frei bestätigt ist
       und `netdb.py` keine Auffälligkeiten meldet
