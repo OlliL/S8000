@@ -19232,6 +19232,28 @@
 		(layer "Edge.Cuts")
 		(uuid "a50e36a7-90b1-4ff2-b1c1-d3469ea230cf")
 	)
+	(gr_text "BLUE WIRE U14-10 TO U15-10 NO LONGER REQUIRED"
+		(at 35.46 83.72 90)
+		(layer "F.SilkS")
+		(uuid "3e054495-13c6-4cd1-b563-6f25690fcf59")
+		(effects
+			(font
+				(size 1.5 1.4)
+				(thickness 0.22)
+			)
+		)
+	)
+	(gr_text "CONNECTION IS NOW INTEGRATED IN THIS PCB"
+		(at 38.26 83.72 90)
+		(layer "F.SilkS")
+		(uuid "4be9a3e2-e4a6-48b1-888e-0d911892638b")
+		(effects
+			(font
+				(size 1.5 1.4)
+				(thickness 0.22)
+			)
+		)
+	)
 	(gr_text "REV A"
 		(at 46.36 59.62 90)
 		(layer "B.Cu")
