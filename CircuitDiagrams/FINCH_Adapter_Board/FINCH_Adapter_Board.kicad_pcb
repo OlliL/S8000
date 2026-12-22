@@ -8816,7 +8816,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+			(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 			(uuid "a0914357-a02b-40ec-bbcf-f4b6c7da8bba")
 		)
 		(pad "3" thru_hole circle
@@ -8834,7 +8834,7 @@
 			(drill 0.8)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+			(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 			(uuid "4b230a0c-c344-443d-911f-367fd19f6619")
 		)
 		(pad "5" thru_hole circle
@@ -12661,7 +12661,7 @@
 			(drill 1.016)
 			(layers "*.Cu" "*.Mask" "F.SilkS")
 			(remove_unused_layers no)
-			(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+			(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 			(uuid "e789dc94-c994-4f75-8b99-0c3a2693e2d8")
 		)
 		(pad "35" thru_hole oval
@@ -12679,7 +12679,7 @@
 			(drill 1.016)
 			(layers "*.Cu" "*.Mask" "F.SilkS")
 			(remove_unused_layers no)
-			(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+			(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 			(uuid "26414a00-f884-4533-9fdd-d8eab45ffb9b")
 		)
 		(pad "37" thru_hole oval
@@ -21337,7 +21337,7 @@
 		(end 173.99 110.49)
 		(width 0.33)
 		(layer "F.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "7529caaf-3b05-4183-974a-6780c964eab4")
 	)
 	(segment
@@ -21345,7 +21345,7 @@
 		(end 172.72 111.76)
 		(width 0.33)
 		(layer "F.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "e3455f4d-4299-42c5-89a2-a8d59d31a1bb")
 	)
 	(via
@@ -21353,7 +21353,7 @@
 		(size 1.27)
 		(drill 0.7)
 		(layers "F.Cu" "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "953b73b2-233b-4523-8fcc-e127ca125539")
 	)
 	(via
@@ -21361,7 +21361,7 @@
 		(size 1.27)
 		(drill 0.7)
 		(layers "F.Cu" "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "ff4d4280-7b5d-45ba-bce4-834969908389")
 	)
 	(segment
@@ -21369,7 +21369,7 @@
 		(end 163.83 124.1425)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "0c475dcf-c738-43c8-bafb-0c9388179bf0")
 	)
 	(segment
@@ -21377,7 +21377,7 @@
 		(end 175.5775 110.49)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "1791417b-d461-4aa1-b832-753dd4777d7d")
 	)
 	(segment
@@ -21385,7 +21385,7 @@
 		(end 163.83 124.1425)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "482a01a2-d2d4-4324-9dd5-589bba878e2c")
 	)
 	(segment
@@ -21393,7 +21393,7 @@
 		(end 176.53 109.5375)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "5270eafa-fff0-41e6-9c0c-c5410792fe86")
 	)
 	(segment
@@ -21401,7 +21401,7 @@
 		(end 177.8 104.775)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "7481acb0-d052-4b4c-a7eb-9592d364b9f8")
 	)
 	(segment
@@ -21409,7 +21409,7 @@
 		(end 165.1 120.015)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "7aaa28ec-db39-4990-bcf1-5e910a10a111")
 	)
 	(segment
@@ -21417,7 +21417,7 @@
 		(end 165.1 120.015)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "91241314-648a-4729-9614-1e7667f64810")
 	)
 	(segment
@@ -21425,7 +21425,7 @@
 		(end 177.8 104.775)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "9d4df1d9-7063-4da7-8b65-6514e274be7a")
 	)
 	(segment
@@ -21433,7 +21433,7 @@
 		(end 176.53 109.5375)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
 		(uuid "d365c352-3a26-4347-b655-bc0f85514e69")
 	)
 	(segment
@@ -21905,7 +21905,7 @@
 		(end 171.45 121.92)
 		(width 0.33)
 		(layer "F.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "8356bd80-70a8-4f27-a392-6fcd0707afbe")
 	)
 	(via
@@ -21913,7 +21913,7 @@
 		(size 1.27)
 		(drill 0.7)
 		(layers "F.Cu" "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "0b22a4a0-d747-48ed-8af7-e70fdbb9e34d")
 	)
 	(via
@@ -21921,7 +21921,7 @@
 		(size 1.27)
 		(drill 0.7)
 		(layers "F.Cu" "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "479b67ca-eb56-40b1-b51b-4dfd98b64917")
 	)
 	(segment
@@ -21929,7 +21929,7 @@
 		(end 173.99 107.95)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "17dd56a4-c056-4d56-aeda-0897c2f34972")
 	)
 	(segment
@@ -21937,7 +21937,7 @@
 		(end 166.0525 124.46)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "386761cd-760e-4f5d-b7bc-8058350c6021")
 	)
 	(segment
@@ -21945,7 +21945,7 @@
 		(end 166.0525 122.2375)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "45a85e70-6410-4bf7-903d-5eca4e7b8b83")
 	)
 	(segment
@@ -21953,7 +21953,7 @@
 		(end 173.99 107.95)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "761da7a4-24e9-479e-b2c5-068054ae0613")
 	)
 	(segment
@@ -21961,7 +21961,7 @@
 		(end 173.99 99.06)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "c5e4b080-e67d-4387-8aa5-4c9cef819e01")
 	)
 	(segment
@@ -21969,7 +21969,7 @@
 		(end 171.45 121.92)
 		(width 0.33)
 		(layer "B.Cu")
-		(net "/FINCH_Adapter_Board_02/DRV_CMD_STEP")
+		(net "/FINCH_Adapter_Board_02/DRV_CMD_DIRECTION")
 		(uuid "e809958a-798b-490b-86f6-3012b7d2b32b")
 	)
 	(segment

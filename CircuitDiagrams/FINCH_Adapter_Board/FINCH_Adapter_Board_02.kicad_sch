@@ -13620,7 +13620,7 @@
 		)
 		(uuid "435aaa24-2e6e-5652-a363-e5a417ec664b")
 	)
-	(label "DRV_CMD_STEP"
+	(label "DRV_CMD_DIRECTION"
 		(at 364.49 99.06 0)
 		(effects
 			(font
@@ -13660,7 +13660,7 @@
 		)
 		(uuid "47543b31-4d4a-57d1-beac-cdc9cb0ddf2f")
 	)
-	(label "DRV_CMD_STEP"
+	(label "DRV_CMD_DIRECTION"
 		(at 233.68 54.61 0)
 		(effects
 			(font
@@ -13780,7 +13780,7 @@
 		)
 		(uuid "60eab5b0-b4ea-5717-bffc-10af2ed85735")
 	)
-	(label "DRV_CMD_DIRECTION"
+	(label "DRV_CMD_STEP"
 		(at 233.68 63.5 0)
 		(effects
 			(font
@@ -14460,7 +14460,7 @@
 		)
 		(uuid "dde45251-6693-53c3-af45-e0a39f9f14f9")
 	)
-	(label "DRV_CMD_DIRECTION"
+	(label "DRV_CMD_STEP"
 		(at 364.49 101.6 0)
 		(effects
 			(font
