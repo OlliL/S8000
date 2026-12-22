@@ -663,13 +663,36 @@ in 2016 in an old KiCad format; the photos show the component sides only.
 | motor speed signal | light barrier on the motor board, 4 pulses per revolution |
 | hand wires | several white wires on both boards, one of them at the card edge contact that counts as J2-40, `WRITE ENABLE` on the adapter |
 
+**Firmware of the drive** [S21]. 2 KB, MCS-48 code of the 8749 at U30. The image is good:
+the checksum that the program itself forms over each of its 8 pages is right for all of
+them. Read from the code; the names of the port pins follow from their use.
+
+| Function | Finding |
+|---|---|
+| step pulses | counted in hardware by the timer/counter (input T1), so 50 kHz is no problem. This is the commanded position |
+| track crossings | counted by the external interrupt. This is the real position |
+| seek | starts when both counters differ; speed from a table at `300h`-`380h` by the remaining distance, output on P1 (to the DAC U35) |
+| limits | tracks 0 to 604 (`25Ch`). A step beyond a limit does not just stop there: **the drive returns to track 0** |
+| inputs on the data bus | bit 7 direction (1 = higher), bit 6 return to zero, bit 5 test mode, bit 4 motor speed signal, bits 1-3 servo status |
+| P2 bit 0 | 0 = idle on track, 1 = seek or error; probably the source of `READY` (assumed) |
+| P2 bit 1 | 1 = on track 0 |
+| spindle speed | measured over one revolution, 8 edges; good from about 3520 to 3690 r/min. Before the heads move it waits without a time limit |
+| errors | up to 5 attempts, then the program stays in an endless loop with the outputs off. No command leads out of it, only power-off |
+| test mode | while bus bit 5 is low, the drive seeks between tracks 0 and 604 all the time |
+
+- Outside a seek the program polls the step counter about every 57 us, with short gaps
+  between two rounds. P2 bit 0 therefore changes only up to nearly 100 us after a step pulse,
+  which agrees with the specification.
+- If a drive never becomes ready, the endless loop after repeated errors is a possible
+  reason. A restore or a new start of the WDC does not help then.
+
 ### 9.4 Cross-checks of adapter, firmware and drive
 
 | Check | Result |
 |---|---|
 | sector length | counter strapping gives 560 bytes, 24 per revolution without a remainder; the firmware uses 24 sectors with 522 bytes |
 | number of pulses | 23 sector pulses + 1 index = 24 counts at the CTC |
-| cylinders | 605 in the drive and in the firmware |
+| cylinders | 605 in the specification, the drive firmware and the WDC firmware |
 | drive type | `TWO DISKS` low and reserved line high give type 1 = 3 heads, correct for 24 MB |
 | `CYACK-` at GND | needed by the WDC: together with PA2 it enables the bus drivers U15 and U6 |
 | step rate | the loop in `step_heads` takes 78 clocks = 19.5 us at 4 MHz (51 kHz), inside 16-25 us |
@@ -888,7 +911,9 @@ from the bus at the same time.
 - `state_table` has 4 entries, the limit check allows 5.
 - After a short seek `wait_ready` can sample the ready line about 60 us after the step
   pulse (counted at 4 MHz). The drive may take up to 100 us to drop it. The firmware could
-  then continue too early; the header check would find the wrong cylinder.
+  then continue too early; the header check would find the wrong cylinder. The drive
+  firmware really needs up to nearly 100 us (section 9.3), unless hardware in the drive
+  drops `READY` earlier.
 - The start-up delay is fixed: 60 periods, about 45 s. The drive may need up to 60 s.
 - A Finch with one disk (`TWO DISKS` high) would be type 3 = 5 heads, unless its reserved
   line differs. The 8 MB model has 1 head, which the firmware expects as type 0.
@@ -921,7 +946,8 @@ Other open points:
 
 - Which interface version do the drives have? The type label (9410-24-...) would show it.
   The specification at hand covers only the 9410-1F.
-- The program of the 8749 in the drive (U30) has not been read.
+- Does P2 bit 0 of the drive processor alone make `READY`, or does a step pulse also drop
+  it directly in hardware?
 - What do the reserved lines J2-2 (CB4) and J2-12 (type, low bit) do in the drive?
 - Purpose of the 10-byte copy in `cmd_format_read` and of `bump_request_cylinder`.
 - Do other firmware revisions exist? SADIE also supports a controller that keeps a map
@@ -949,6 +975,7 @@ Other open points:
 | S18 | `CircuitDiagrams/FINCH_Adapter_Board`, KiCad schematic and layout, traced from the original Zilog board |
 | S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980 (PDF, not in this repository) |
 | S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
+| S21 | Firmware of the drive, `FINCH_9410_77667595.rom` and `.lst`, `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names
