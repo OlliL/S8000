@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–4 eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–10 und Listen bis 17 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1536 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1654 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 385 |
-| Ohne jede Information | 319 |
+| Hinweise aus Altplan und/oder Bild | 282 |
+| Ohne jede Information | 304 |
 
 ## Spielregeln
 
@@ -22,6 +22,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - Ein Pin mit eigener Zeile gilt als vollständig gemessen: Was dort fehlt, ist
   nicht verbunden. Ausnahmen, weil noch nicht (sauber) gemessen: die 28 RAMs
   2114, P1 und die beiden Z80-Taktreiber.
+- Signalnamen der Stecker: P2 aus `connections.csv` (von Oliver mit dem Handbuch
+  abgeglichen), P1 aus dem Symbol `Connector_P1_ZBI` in `../S8000.kicad_sym`, weil P1
+  in `connections.csv` keine Zeilen hat. Beide gehen vor Altplan-Namen.
 - Altplan und Bildauswertung liefern nur Hinweise. Bei Widerspruch gilt die Messung.
 - Gezielte Nachmessungen kommen als `ja`/`nein` in `netlist/messungen.csv`.
   Auch „nein“ ist wertvoll.
@@ -70,16 +73,22 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 2, alle Rückfragen geklärt
   - [x] Gruppe 3, alle Rückfragen geklärt
   - [x] Gruppe 4, alle Rückfragen geklärt
-  - [ ] Gruppen 5–10
+  - [x] Gruppe 5, alle Rückfragen geklärt
+  - [x] Gruppe 6, alle Rückfragen geklärt
+  - [x] Gruppe 7, alle Rückfragen geklärt
+  - [x] Gruppe 8, keine Rückfragen nötig
+  - [x] Gruppe 9, alle Rückfragen geklärt
+  - [x] Gruppe 10, keine Rückfragen nötig
 - [x] (C) Zeilen der Widerstandsnetze (RN) gelten nicht mehr als vollständig: Bei RN3-3
       fehlten U93-1 und 16 weitere Pins
       `messliste_2_gruppen.csv` (abzufahrende Pins: `messliste_2_abfahren.csv`).
       `messliste_2_netze.csv` ist die Variante mit einzelnen Startpins
-- [ ] (C) Ergebnisse übernehmen, nächste Runde berechnen
+- [x] (O) Lücken in der CSV gegen den Altplan geprüft (Liste 17): U124-9 und U47-9 fehlten
+- [ ] (C) Runde 1 übernommen, Runde 2 berechnen
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
   - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI)
+  - [ ] P1 (ZBI). In den Gruppen 3–10 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
   - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
