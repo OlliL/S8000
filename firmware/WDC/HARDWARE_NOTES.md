@@ -420,8 +420,8 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 
 | Bit | Dir | Function | Evidence |
 |---|---|---|---|
-| 0 | out | step direction, 1 = towards higher cylinders | proven by code; adapter: `CWD1-`, `DIRECTION` |
-| 1 | out | step pulse, one per cylinder | proven by code; adapter: `CWD0-`, `STEP` |
+| 0 | out | step direction, 1 = towards higher cylinders | proven by code; `CWD0-` on P2-A7, see 9.4 |
+| 1 | out | step pulse, one per cylinder | proven by code; `CWD1-` on P2-B8, see 9.4 |
 | 2 | out | 1 = drive the control bus CB0-CB7. Always 1 after the start, 0 only during reset and RAM test. Path: E32, U59, U46, output enables of U15 and U6 | proven by nets; needs `CYACK-` or `ATTN-` low, and the adapter ties `CYACK-` to GND |
 | 3 | out | restore pulse | proven by code; adapter: `ATTN-`, `RETURN TO ZERO` |
 | 4 | out | start reading; stays high until the DMA has finished | proven: data input of U78-1, clear input of the error flip-flop U66 |
@@ -500,8 +500,8 @@ All pins with a known net on both boards agree. "Drive" names the signal at the 
 | A5 | 10 | `CB6` | port `90h` bit 6 | `LATE DATA STROBE` |
 | B6 | 11 | `CB7` | port `90h` bit 7 | open |
 | A6 | 12 | `DIRECTION-` | - | open |
-| A7 | 14 | `CWD0-` | PIO PA1 (net open) | `STEP` |
-| B8 | 15 | `CWD1-` | PIO PA0 (net open) | `DIRECTION` |
+| A7 | 14 | `CWD0-` | PIO PA0 (net open) | `DIRECTION` (measured, 9.4) |
+| B8 | 15 | `CWD1-` | PIO PA1 (net open) | `STEP` (measured, 9.4) |
 | B9 | 17 | `ATTN-` | PIO PA3 (net open), driver U59-12 | `RETURN TO ZERO` |
 | A9 | 18 | `CYACK-` | PIO PA6 | tied to GND |
 | A10 | 20 | `INDEX-` | CTC channel 1 | index pulse from U7 |
@@ -578,8 +578,8 @@ write gate). In the redrawn board it is a track.
 |---|---|---|---|
 | 2 | reserved 1 (CB4) | 24 | `BYTE CLOCK`, not used |
 | 4 | `READ ENABLE` | 26, 28, 30, 32 | `DRIVE SELECT 1-4` |
-| 6 | `FAULT RESET` | 34 | `STEP` |
-| 8 | `HEAD SELECT 2^1` | 36 | `DIRECTION` |
+| 6 | `FAULT RESET` | 34 | `DIRECTION` (9.4) |
+| 8 | `HEAD SELECT 2^1` | 36 | `STEP` (9.4) |
 | 10 | `TWO DISKS` | 40 | `WRITE ENABLE` |
 | 12 | reserved 2 | 48 | `WRITE FAULT` |
 | 14 | `HEAD SELECT 2^0` | 16, 38, 42, 44, 46, 50 | open |
@@ -641,7 +641,7 @@ From the product specification of the model 9410-1F [S19]:
 **The specification describes a different command connector.** Its "Dash 1" interface
 has, for example, `RETURN TO ZERO` on pin 4, `STEP` on 12, `DIRECTION` on 14, `DRIVE
 SELECT` on 20-26, `READ ENABLE` on 38 and the byte clock on 48. The adapter has them on
-18, 34, 36, 26-32, 4 and 24. The data connector is the same in both. **The drives used here therefore
+18, 36, 34, 26-32, 4 and 24. The data connector is the same in both. **The drives used here therefore
 have another interface version than the 9410-1F** (assumed, supported by the partial
 drive schematic [S20]): it has the command index as an output of a 74LS38, named like
 J2-20 of the adapter, where Dash 1 has the input `UNIT SELECT 1`. Function and timing of
@@ -661,7 +661,7 @@ in 2016 in an old KiCad format; the photos show the component sides only.
 | unit selection | 2 x 5 pin jumper block for `DRIVE SELECT 1-4` |
 | index | from a hybrid module (77666001) through an MC10125 (ECL to TTL). `INDEX` in the data cable is always active, `INDEX` in the command cable only while the drive is selected, as in the specification |
 | motor speed signal | light barrier on the motor board, 4 pulses per revolution |
-| hand wires | several white wires on both boards, one of them at the card edge contact that counts as J2-40, `WRITE ENABLE` on the adapter |
+| hand wires | several white wires on both boards, one of them at the 21st card edge contact, J2-42, which is open on the adapter |
 
 **Firmware of the drive** [S21]. 2 KB, MCS-48 code of the 8749 at U30. The commented source
 is [../FINCH/firmware.asm](../FINCH/firmware.asm). The image is good:
@@ -675,13 +675,38 @@ them. Read from the code; the names of the port pins follow from their use.
 | seek | starts when both counters differ; speed from a table at `300h`-`380h` by the remaining distance, output on P1 (to the DAC U35) |
 | limits | tracks 0 to 604 (`25Ch`). A step beyond a limit does not just stop there: **the drive returns to track 0** |
 | inputs on the data bus | bit 7 direction (1 = higher), bit 6 return to zero, bit 5 test mode, bit 4 motor speed signal, bits 1-3 servo status |
-| P2 bit 0 | 0 = idle on track, 1 = seek or error; probably the source of `READY` (assumed) |
+| P2 bit 0 | 0 = idle on track, 1 = seek or error; one of the conditions for `READY` (measured, see below) |
 | P2 bit 1 | 1 = on track 0 |
 | spindle speed | measured over one revolution, 8 edges; good from about 3520 to 3690 r/min. Before the heads move it waits without a time limit |
 | power-up | self test, spindle speed, search for track 0, then a calibration of the seek speed over the whole disk in both directions |
 | errors | the drive looks for track 0, calibrates again and returns to the old track. If that fails, the program restarts with the self test |
 | fatal error | after 256 errors in a row during power-up the program stays in an endless loop with the outputs off, until power-off |
 | test mode | bus bit 5 is read at the end of each power-up or error recovery. While it is low, the drive seeks between tracks 0 and 604 all the time |
+
+**How the drive makes `READY`.** Continuity measured on 2026-12-22; the gate functions follow
+from the IC types read on the photo (U24 74LS04, U44 74LS00, U43 74LS08, U59 7438):
+
+```
+idle  = U30-21 (P2 bit 0) low, inverted by U24-11/10 -> U44-12
+A     = U44-12 AND U44-13 (from U32-11)              -> U44-11, U44-9+10, U44-8
+B     = A AND U43-9 (from U46-8)                     -> U43-10, U43-8
+READY = B (U59-4) AND U59-5                          -> U59-6 -> J2-22, active low
+```
+
+- `READY` needs the idle processor **and** high levels at U44-13 and U43-9.
+- U44-13 comes from U32-11 (74LS03): low when U32-12 and U32-13 are both high. Their
+  sources are not known.
+- U43-9 comes from U46-8, the inverted output of a flip-flop (74LS74). Its clock U46-11
+  comes from U49-13 (type of U49 not readable). On the photo the data input seems to be tied
+  to +5 V and the clear input U46-13 to come from U43-3. It is probably the memory for the
+  write fault (assumed). U43-1 and U43-2 have no direct connection to J2.
+- U59-5 is probably the drive selection. It is connected to U59-10 (seen on the photo) and
+  U53-2.
+- U43-8 also goes to U59-1 and U59-2, a second driver without the selection. The
+  destination of its output U59-3 is unknown.
+- Step gate: U56-11 = U53-1 (74LS02), also connected to U56-6. A high level at U53-2 or U53-3
+  releases the step pulses. If U53-2 is the selection, a selected drive accepts step
+  pulses even while it is not ready.
 
 - Outside a seek the program polls the step counter about every 57 us, with short gaps
   between two rounds. P2 bit 0 therefore changes only up to nearly 100 us after a step pulse,
@@ -710,13 +735,20 @@ them. Read from the code; the names of the port pins follow from their use.
 KiCad 10 finds no ERC error in the adapter schematic and no unconnected pad on the board.
 The netlist and the layout agree except for J4-5, the missing key pin.
 
-No contradiction was found inside the adapter schematic. One point deserves a look at the
-original: `STEP` on J2-34 and `DIRECTION` on J2-36. Only the function names could be
-swapped here. Measuring PA0 and PA1 of the WDC to P2-B8 and P2-A7 settles it.
+**`STEP` and `DIRECTION` were swapped in the adapter schematic.** Only the two names were
+wrong and are corrected now. The wiring was right, so the board needs no change. Continuity measured on
+2026-12-22, on the adapter with a P2 breakout and on the solder side of the drive board:
 
-Measured on the adapter with a P2 breakout (continuity, 2026-12-22): P2-A7 to J1-14 and
-U2-1, U2-2 to J2-34, P2-B8 to J1-15 and U2-3, U2-4 to J2-36. All as drawn, so the wiring of
-both lines from P2 to the drive connector is confirmed. Only the function names are open.
+| P2 | Adapter | Drive | Function |
+|---|---|---|---|
+| A7 | J1-14, U2-1, U2-2, J2-34 | terminator U60-10, U56-2 and U56-3, U56-1, U48-12 (D) | `DIRECTION` |
+| B8 | J1-15, U2-3, U2-4, J2-36 | terminator U60-9, U56-12, U56-13, U48-11 (clock) | `STEP` |
+
+U56 is a 74LS02, U48 a 74LS74 (type hard to read on the photo). Its output U48-9 goes to
+U30-19, bit 7 of the data bus, and the drive firmware uses this bit as the step direction.
+The drive therefore stores the direction with every step pulse. The other input of the
+step gate, U56-11, can block the step pulses (9.3). The polarity fits
+too: low on J2-34 gives 1 on bit 7 = towards higher tracks.
 
 ### 9.5 WDC side of the data path
 
@@ -935,8 +967,8 @@ Each row names a pin that has no known net yet and what the firmware predicts.
 
 | Measure | Expected | Settles |
 |---|---|---|
-| U142-15 (PA0) | input of U59 whose output goes to P2-B8 (`CWD1-`) | direction line |
-| U142-14 (PA1) | input of U59 whose output goes to P2-A7 (`CWD0-`) | step line; if PA0 and PA1 are the other way round, `STEP` and `DIRECTION` are swapped in the adapter schematic |
+| U142-15 (PA0) | input of U59 whose output goes to P2-A7 (`CWD0-`) | direction line; the drive side is proven (9.4) |
+| U142-14 (PA1) | input of U59 whose output goes to P2-B8 (`CWD1-`) | step line; the drive side is proven (9.4) |
 | U142-12 (PA3) | U59-8 (output U59-12 is P2-B9) | restore line |
 | U142-27 (PB0) | input of an inverter whose output goes to P2-A19 (`MASTER_RESET-`) | fault reset |
 | P2-A6 | driver or open; not used by the adapter | `DIRECTION-` |
@@ -955,8 +987,9 @@ Other open points:
 
 - Which interface version do the drives have? The type label (9410-24-...) would show it.
   The specification at hand covers only the 9410-1F.
-- Does P2 bit 0 of the drive processor alone make `READY`, or does a step pulse also drop
-  it directly in hardware?
+- What do U46 and U32 in the drive add to `READY` (9.3)? If one of them reacts to the step
+  pulse, `READY` drops at once and not only when the drive processor sees the step. This only
+  matters if seeks fail; a scope on J2-36 and J2-22 answers it faster than more tracing.
 - What do the reserved lines J2-2 (CB4) and J2-12 (type, low bit) do in the drive?
 - Purpose of the 10-byte copy in `cmd_format_read` and of `bump_request_cylinder`.
 - Do other firmware revisions exist? SADIE also supports a controller that keeps a map

@@ -44,7 +44,8 @@ BUS_SERVO_OK:       equ 08h     ; servo signal is present
 BUS_SPEED:          equ 10h     ; motor speed signal, 4 pulses per revolution
 BUS_NO_TEST:        equ 20h     ; 0 = test mode, seek all the time
 BUS_RETURN_TO_ZERO: equ 40h     ; command from the controller
-BUS_INWARD:         equ 80h     ; step direction, 1 = towards higher tracks
+BUS_INWARD:         equ 80h     ; step direction, 1 = towards higher tracks;
+                                ; stored in U48 with every step pulse
 
 ;------------------------------------------------------------------------------
 ; P1, outputs. Seek and creep: speed value for the DAC. Track following: track / 8,
