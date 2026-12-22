@@ -641,11 +641,27 @@ From the product specification of the model 9410-1F [S19]:
 **The specification describes a different command connector.** Its "Dash 1" interface
 has, for example, `RETURN TO ZERO` on pin 4, `STEP` on 12, `DIRECTION` on 14, `DRIVE
 SELECT` on 20-26, `READ ENABLE` on 38 and the byte clock on 48. The adapter has them on
-18, 34, 36, 26-32, 4 and 24. The data connector is the same in both. So either the drives
-used here have another interface version than the 9410-1F, or J2 is numbered wrongly;
-since nearly all signals differ and the 24 MB type line works out, the first is more
-likely (assumed). Function and timing of the signals can be taken from the
-specification, the pin numbers of the command connector cannot.
+18, 34, 36, 26-32, 4 and 24. The data connector is the same in both. **The drives used here therefore
+have another interface version than the 9410-1F** (assumed, supported by the partial
+drive schematic [S20]): it has the command index as an output of a 74LS38, named like
+J2-20 of the adapter, where Dash 1 has the input `UNIT SELECT 1`. Function and timing of
+the signals can be taken from the specification, the pin numbers of the command connector
+cannot.
+
+**What is known of the drive electronics** [S20]. The schematic is only a beginning, made
+in 2016 in an old KiCad format; the photos show the component sides only.
+
+| Item | Finding |
+|---|---|
+| main board | marked about `77733951 F` by hand, chip date codes up to 1983 |
+| motor board | marked `77652301 E`, date codes up to 1983 |
+| command connector | gold-plated card edge with 50 contacts, marked `02` and `50` at the ends of the component side: this side has the even pins, the signals |
+| data connector | 20-pin header |
+| processor | U30, 8749 microcontroller with internal EPROM, 10 MHz crystal; receives the motor speed signal |
+| unit selection | 2 x 5 pin jumper block for `DRIVE SELECT 1-4` |
+| index | from a hybrid module (77666001) through an MC10125 (ECL to TTL). `INDEX` in the data cable is always active, `INDEX` in the command cable only while the drive is selected, as in the specification |
+| motor speed signal | light barrier on the motor board, 4 pulses per revolution |
+| hand wires | several white wires on both boards, one of them at the card edge contact that counts as J2-40, `WRITE ENABLE` on the adapter |
 
 ### 9.4 Cross-checks of adapter, firmware and drive
 
@@ -662,6 +678,9 @@ specification, the pin numbers of the command connector cannot.
 | reset pulse | 15 clocks = 3.75 us; covers at least two byte clocks, as the synchronous clear of U19 and U20 needs |
 | polarity of the commands | drivers U59 (inverting) and U2, U1 (not inverting) turn a 1 of the PIO into an active low signal, if PA0, PA1, PA3 and PB0 use U59 |
 | polarity of the pairs | the A/B inputs and Y/Z outputs of all 75107 and 75110 fit the drive specification |
+
+KiCad 10 finds no ERC error in the adapter schematic and no unconnected pad on the board.
+The netlist and the layout agree except for J4-5, the missing key pin.
 
 No contradiction was found inside the adapter schematic. One point deserves a look at the
 original: `STEP` on J2-34 and `DIRECTION` on J2-36. Only the function names could be
@@ -900,8 +919,9 @@ Each row names a pin that has no known net yet and what the firmware predicts.
 
 Other open points:
 
-- Which interface version do the drives have? The label (9410-24-...) and the pins of the
-  50-pin connector would show it. The specification at hand covers only the 9410-1F.
+- Which interface version do the drives have? The type label (9410-24-...) would show it.
+  The specification at hand covers only the 9410-1F.
+- The program of the 8749 in the drive (U30) has not been read.
 - What do the reserved lines J2-2 (CB4) and J2-12 (type, low bit) do in the drive?
 - Purpose of the 10-byte copy in `cmd_format_read` and of `bump_request_cylinder`.
 - Do other firmware revisions exist? SADIE also supports a controller that keeps a map
@@ -928,6 +948,7 @@ Other open points:
 | S17 | SADIE 3.5 tape, standalone programs WDCFMT, WDCMEDIA, WDCTEST, WDCMON, WDCCRC (tests 12-16); disassembled with load address `9000h` |
 | S18 | `CircuitDiagrams/FINCH_Adapter_Board`, KiCad schematic and layout, traced from the original Zilog board |
 | S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980 (PDF, not in this repository) |
+| S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names
