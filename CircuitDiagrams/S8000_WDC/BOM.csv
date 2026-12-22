@@ -1,5 +1,5 @@
 U1,AM25LS2521PC (AMD) - IC 8-BIT IDENTITY COMPARATOR TTL 20-DIP TH,,,,,,,,,74xx:74LS688
-U2,16-pin DIP shunt,E10/E18 (pin 1/9): open,E11/E19 (pin 2/10): closed,E12/E20 (pin 3/11): closed,E13/E21 (pin 4/12): closed,E14/E22 (pin 5/13): closed,E15/E23 (pin 6/14): closed,E16/E24 (pin 7/15): closed,E17/E25 (pin 8/16): closed,Switch:SW_DIP_x08
+U2,16-pin DIP shunt,E10/E18 (pin 1/16): open,E11/E19 (pin 2/15): closed,E12/E20 (pin 3/14): closed,E13/E21 (pin 4/13): closed,E14/E22 (pin 5/12): closed,E15/E23 (pin 6/11): closed,E16/E24 (pin 7/10): closed,E17/E25 (pin 8/9): closed,Switch:SW_DIP_x08
 U3,SN74LS138N,,,,,,,,,74xx:74LS138
 U4,74LS32PC,,,,,,,,,74xx:74LS32
 U5,74LS32PC,,,,,,,,,74xx:74LS32
