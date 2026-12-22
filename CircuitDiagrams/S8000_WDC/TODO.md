@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–10 und Listen bis 17 eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–10 und 21–22, Listen bis 19 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1654 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1678 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 282 |
-| Ohne jede Information | 304 |
+| Hinweise aus Altplan und/oder Bild | 272 |
+| Ohne jede Information | 290 |
 
 ## Spielregeln
 
@@ -84,11 +84,15 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
       `messliste_2_gruppen.csv` (abzufahrende Pins: `messliste_2_abfahren.csv`).
       `messliste_2_netze.csv` ist die Variante mit einzelnen Startpins
 - [x] (O) Lücken in der CSV gegen den Altplan geprüft (Liste 17): U124-9 und U47-9 fehlten
-- [ ] (C) Runde 1 übernommen, Runde 2 berechnen
+- [x] (C) Runde 1 übernommen, Runde 2 berechnet (in `messliste_2_gruppen.csv` angehängt)
+- [ ] (O) Runde 2, Sammelmessung wie Runde 1:
+  - [x] Gruppe 22, alle Rückfragen geklärt
+  - [x] Gruppe 21, alle Rückfragen geklärt
+  - [ ] Gruppen 11–20 (rückwärts, von 20 nach 11)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
   - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI). In den Gruppen 3–10 mitgemessen, für die Gruppen 1 und 2 nachholen
+  - [ ] P1 (ZBI). In den Gruppen 3–10 und 21–22 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
   - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
