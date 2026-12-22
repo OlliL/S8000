@@ -13,7 +13,7 @@ for r in R[1:]:
         if weg: print('Gruppe',r[0],['','Klemmen','Erwartet'][i],'erledigt:',weg); r[i]=' '.join(p for p in r[i].split() if p in off)
 csv.writer(open(F,'w',newline=''),lineterminator='\n').writerows(R)
 n=[sum(r['Status'].startswith(k) for r in P.values()) for k in('gemessen','Hinweis','offen')]; print('gemessen/Hinweis/offen',n,'abzufahren',len(off)); s=open('../TODO.md').read()
-for l,v in zip(('Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins)','Hinweise aus Altplan und/oder Bild','Ohne jede Information'),n):
+for l,v in zip(('Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins)','Hinweise aus Altplan und/oder Bild','Ohne jede Information'),n):
     s,c=re.subn(re.escape('| '+l+' | ')+r'\d+',f'| {l} | {v}',s); assert c==1
 open('../TODO.md','w').write(s)
 for r in R[1:]: print(r[0],len(r[1].split()),'Klemmen','(ausgefuellt)' if any(x.strip() for x in r[3:]) else r[1])

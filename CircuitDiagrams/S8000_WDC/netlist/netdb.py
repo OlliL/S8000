@@ -5,6 +5,7 @@ Quellen (von Hand gepflegt bzw. einmalig importiert):
   ../connections.csv  eigene Messungen, maßgeblich
   messungen.csv       gezielte Nachmessungen (Ergebnis: ja/verbunden oder nein/getrennt)
   abgefahren.csv      Pins, deren Netz per Sammelmessung vollständig gesucht wurde
+                      (Notiz endet auf 'kein Partner gefunden': Pin gilt als frei)
   altplan.csv         Import aus dem Schaltplan S8000_WDC_neu (2016), nur Hinweise
   bild.csv            Leiterbahnen aus den Scans, nur Hinweise (falls vorhanden)
   pinout.csv          Pinbelegung je IC-Typ, ../BOM.csv ordnet Typen zu
@@ -76,6 +77,7 @@ rows, neg, bad = {}, [], []
 for r in read('../connections.csv')[1:]:
     if r and r[0].strip():
         rows[r[0].strip()] = {c.strip() for c in r[2:] if c.strip()} - {r[0].strip()}
+frei = {r[0].strip() for r in read('abgefahren.csv')[1:] if r and r[2].endswith('kein Partner gefunden')}
 komplett = {p for p in rows if not p.startswith('RN')} | {r[0].strip() for r in read('abgefahren.csv')[1:] if r}
 parent = {}
 
@@ -174,6 +176,8 @@ for x in sorted(info, key=key):
         s = 'gemessen' if rows[x] else 'gemessen, frei'
     elif x in nid:
         s = 'gemessen ueber Netz'
+    elif x in frei:
+        s = 'gemessen, frei'
     elif art == 'pwr':
         s = 'Versorgung laut Datenblatt'
     elif art == 'nc':

@@ -1,15 +1,21 @@
 """Sammelmessung: mehrere Startpins werden zusammengeklemmt, dann einmal abgefahren.
 Schreibt messliste_2_gruppen.csv und messliste_2_abfahren.csv, fasst Liste 1 nicht an."""
 import sys
-K=int(sys.argv[1]) if len(sys.argv)>1 else 8; ANZ=int(sys.argv[2]) if len(sys.argv)>2 else 10; RAD=2600     # Pixel, 800 dpi: etwa 8 cm
+K=int(sys.argv[1]) if len(sys.argv)>1 else 8; ANZ=int(sys.argv[2]) if len(sys.argv)>2 else 10; RAD=3500; MIN=300     # Pixel, 800 dpi: Klemmen hoechstens 11 cm auseinander, ICs mit Klemmen mindestens 1 cm Luecke
 q_=open('planung/liste.py').read(); q_=q_[:q_.index('def lohnt(p)')].replace('N=60;',f'N={K*ANZ+60};'); exec(q_)
 pos=lambda i:np.array(XY[start(cl[i])],float); val=dict(wahl); frei=[i for i,_ in wahl]
 nah=defaultdict(dict)
 for i in part:
     for q,j in part[i]: nah[i][j]=max(nah[i].get(j,0),q)
+_c=defaultdict(list)
+for _p in XY: _c[U(_p)].append(XY[_p])
+_b={u:(np.array(v).min(0),np.array(v).max(0)) for u,v in _c.items()}
+def luecke(a,b):
+    (l,h),(m,n)=_b[a],_b[b]; return np.hypot(*np.maximum(0,np.maximum(m-h,l-n)))
 def passt(i,g):
     for j in g:
-        if U(start(cl[i]))==U(start(cl[j])): return False                      # hoechstens 1 Klemme je IC
+        if U(start(cl[i]))==U(start(cl[j])): return False
+        if luecke(U(start(cl[i])),U(start(cl[j])))<MIN: return False   # Nachbar-ICs sonst schwer messbar                      # hoechstens 1 Klemme je IC
         if nah[i].get(j,0)>.03: return False                                         # vermutlich selbes Netz
         if any(min(nah[i][k],nah[j].get(k,0))>.1 for k in nah[i]): return False      # gleicher vermuteter Partner
         if {U(p) for p in cl[i] if U(p) in ram}&{U(p) for p in cl[j]}: return False
