@@ -1,8 +1,8 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheet 12 is drawn as trial sheet and waits for
+Status: sheet division approved 2026-12-23; sheet 12 reviewed 2026-12-23, sheet 2 drawn and waiting for
 review. The sheet assignment was made from the measured
-nets of 2026-12-22 (`netlist/netze.csv`), the blocks in `TODO.md` and
+nets of 2026-12-23 (`netlist/netze.csv`), the blocks in `TODO.md` and
 `firmware/WDC/HARDWARE_NOTES.md`. It may change where nets are still open.
 
 ## 1. Style, taken from `../S8000_CPU`
@@ -44,18 +44,18 @@ have pins on another sheet, without the supply. It will grow with the measuremen
 |---|---|---|---|---|
 | root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
 | 01 | Supply, clock drivers, decoupling | A3 | 65 | - |
-| 02 | Z80 CPU, EPROMs, I/O decoder | A2 | 14 | 49 |
-| 03 | Z80 DMA, CTC, PIO | A2 | 5 | 44 |
+| 02 | Z80 CPU, EPROMs, I/O decoder | A2 | 14 | 54 |
+| 03 | Z80 DMA, CTC, PIO | A2 | 5 | 51 |
 | 04 | Buffer RAM array | A2 | 28 | 37 |
 | 05 | RAM control and data path | A2 | 39 | 55 |
-| 06 | ZBI address and data path | A2 | 15 | 74 |
-| 07 | ZBI control and bus master logic | A2 | 57 | 42 |
+| 06 | ZBI address and data path | A2 | 15 | 75 |
+| 07 | ZBI control and bus master logic | A2 | 55 | 45 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
 | 09 | Interrupt logic | A3 | 22 | 35 |
-| 10 | Disk sequencer | A2 | 33 | 26 |
-| 11 | Disk data path | A2 | 25 | 36 |
-| 12 | Drive interface | A2 | 36 | 24 |
-| 13 | ZBI connector P1 | A3 | 2 | 19 |
+| 10 | Disk sequencer | A2 | 33 | 27 |
+| 11 | Disk data path | A2 | 25 | 37 |
+| 12 | Drive interface | A2 | 38 | 27 |
+| 13 | ZBI connector P1 | A3 | 2 | 20 |
 
 ## 3. Assignment
 
@@ -119,7 +119,7 @@ Address latches and drivers, data transceivers between the bus, the internal wor
 Status decoder U79, control drivers U69, clock receiver U59, bus request, synchronizers and transfer timing. Largest sheet, but nearly all symbols are gates and flip-flops.
 
 - ICs: U58?, U69, U79, U106
-- Gates: U59 A?/B?/E/F/G?/H, U68 D?, U75 A?, U76 C?/D?, U93 A/B, U94 A/C, U95 B, U96 A/B?/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B/C, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B/E?, U137 A/B
+- Gates: U59 E/F/G?/H, U68 D?, U75 A?, U76 C?/D?, U93 A/B, U94 A/C, U95 B, U96 A/B?/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B/C, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B/E?, U137 A/B
 - Other: RN3?
 
 ### 08 Host registers and address selection
@@ -157,7 +157,7 @@ Shift registers, sync comparator U52, read latches U50/U51, write latches U60/U6
 P2 with line drivers, line receivers, terminators, control bus latches and drive jumpers. **Trial sheet.**
 
 - ICs: U8, U15, U24, U33, U40, U48, U49
-- Gates: U6 A/B, U7 A/B/C/D, U45 C/D, U46 C, U59 C/D, U133 C
+- Gates: U6 A/B, U7 A/B/C/D, U45 C/D, U46 C, U59 A/B/C/D, U133 C
 - Other: E26-E34, E38-E40, P2, R1, RN5, RN6, RN7
 
 ### 13 ZBI connector P1
@@ -175,10 +175,10 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 | RN3 | pull-ups for sheets 2, 3, 7, 8 and 10-12; drawn once, connected by labels |
 | U96B, U136E | output of U96B open; U136E only inverts the reset for it |
 | U75A | output clocks U93B, input 2 open (old plan: P1-B1 `WAIT-`) |
-| U59A, U59B, U59G | inputs or outputs not measured |
+| U59G | input or output not measured |
 | U55, U45A, U45B, U54C, U37A | RAM access timing, some outputs not measured |
 | U97F | output confirmed unconnected; spare gate with its input tied to a signal |
-| U116D, U133D | drives the reset net / decodes a port strobe; partners not measured |
+| U116D, U133D | drives the reset net, input 12 open / write strobe of port 30h |
 | U13 | empty 16-pin socket; only the supply is connected. Probably the third PROM position (`u23.bin` in the firmware notes) |
 | U66A, U85A | partners partly not measured |
 | U86D, U94D | gated by the write and read flip-flops; outputs not measured; could belong to sheet 12 |
@@ -188,20 +188,29 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 1. Sheet order: computer core first (2-5), then the host side (6-9), then the disk side
    (10-12). Approved 2026-12-23.
 2. **U59 (74S240) is split** into its gates (`74xx:74LS240_Split`), because they belong to
-   different sheets: C and D (pins 6/14 and 8/12) to the drive interface on sheet 12, the
+   different sheets: A-D (pins 2/18, 4/16, 6/14, 8/12) to the drive interface on sheet 12, the
    others to the bus clocks on sheet 7. `BOM.csv` has the symbol. Approved 2026-12-23.
 3. The parked units stay on the root sheet until they are measured.
 4. Open pins are marked as described in section 1.
 
-## 6. Trial sheet 12: what is still open
+## 6. Drawn sheets: what is still open
 
-- P2-A6, A7, A16, A19, B8, B13, B17: named in the handbook, no measured partner.
+Sheet 2 (Z80):
+
+- U140-3/4/5 (A13-A15) and U65-1/2/3: known only from the old plan, marked `OPEN (hint)`.
+- U44-11 and U44-13 to U44-17, U65-10/11/14, U116-12 and U140-18 (`HALT-`): open.
+- U27/U28 pins 20 and 21 have the net names `CA12` and `CA11`, because the jumpers E8-E9 and
+  E5-E6 (sheet 5) are set.
+
+Sheet 12 (drive interface):
+
+- P2-A16, A19, B13, B17: named in the handbook, no measured partner.
 - P2 supply pins (A28-A32, B28-B32, C28-C32, C4, C7, C11, C15, C19, C23) and all pins without
   a name: not measured.
 - RN7: no pin measured. E33, E34, E38: no net known.
-- U49-13 and U59-8: open.
+- U49-13: open.
 
-The root sheet holds only the symbol of sheet 12 so far. ERC therefore still reports missing
+The root sheet holds only the symbols of the drawn sheets so far. ERC therefore still reports missing
 power units (planned on the root sheet), undriven supplies (PWR_FLAGs on sheet 13) and global
 labels and inputs whose partners are on sheets that are not drawn.
 `P2_~{CYACK}` and `P2_~{INDEX}` have the same name as bus line and as global label; they are

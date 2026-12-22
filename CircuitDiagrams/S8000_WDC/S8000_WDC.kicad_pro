@@ -416,7 +416,10 @@
         "P2_WRITE_ENABLE",
         "P2_~{WRITE_ENABLE}",
         "P2_~{CYACK}",
-        "P2_~{INDEX}"
+        "P2_~{INDEX}",
+        "P2_~{DIRECTION}",
+        "P2_~{CWD0}",
+        "P2_~{CWD1}"
       ]
     },
     "connection_grid_size": 50.0,
@@ -474,6 +477,10 @@
     [
       "84743098-b125-59af-bec3-9f85abba02ad",
       "S8000_WDC"
+    ],
+    [
+      "29dcdf42-aba2-59ed-b336-25c10ca13615",
+      "S8000 WDC 02"
     ],
     [
       "49fd8b23-12b8-5183-b0e0-7c8e36ffe274",
