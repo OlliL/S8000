@@ -663,7 +663,8 @@ in 2016 in an old KiCad format; the photos show the component sides only.
 | motor speed signal | light barrier on the motor board, 4 pulses per revolution |
 | hand wires | several white wires on both boards, one of them at the card edge contact that counts as J2-40, `WRITE ENABLE` on the adapter |
 
-**Firmware of the drive** [S21]. 2 KB, MCS-48 code of the 8749 at U30. The image is good:
+**Firmware of the drive** [S21]. 2 KB, MCS-48 code of the 8749 at U30. The commented source
+is [../FINCH/firmware.asm](../FINCH/firmware.asm). The image is good:
 the checksum that the program itself forms over each of its 8 pages is right for all of
 them. Read from the code; the names of the port pins follow from their use.
 
@@ -677,14 +678,18 @@ them. Read from the code; the names of the port pins follow from their use.
 | P2 bit 0 | 0 = idle on track, 1 = seek or error; probably the source of `READY` (assumed) |
 | P2 bit 1 | 1 = on track 0 |
 | spindle speed | measured over one revolution, 8 edges; good from about 3520 to 3690 r/min. Before the heads move it waits without a time limit |
-| errors | up to 5 attempts, then the program stays in an endless loop with the outputs off. No command leads out of it, only power-off |
-| test mode | while bus bit 5 is low, the drive seeks between tracks 0 and 604 all the time |
+| power-up | self test, spindle speed, search for track 0, then a calibration of the seek speed over the whole disk in both directions |
+| errors | the drive looks for track 0, calibrates again and returns to the old track. If that fails, the program restarts with the self test |
+| fatal error | after 256 errors in a row during power-up the program stays in an endless loop with the outputs off, until power-off |
+| test mode | bus bit 5 is read at the end of each power-up or error recovery. While it is low, the drive seeks between tracks 0 and 604 all the time |
 
 - Outside a seek the program polls the step counter about every 57 us, with short gaps
   between two rounds. P2 bit 0 therefore changes only up to nearly 100 us after a step pulse,
   which agrees with the specification.
-- If a drive never becomes ready, the endless loop after repeated errors is a possible
-  reason. A restore or a new start of the WDC does not help then.
+- If a drive never becomes ready, the program is usually still in its self test, waits for
+  the right spindle speed or repeats the power-up sequence. A restore or a new start of the
+  WDC does not help then, because the drive reads commands only when idle.
+- Step pulses that arrive during a return to zero are lost.
 
 ### 9.4 Cross-checks of adapter, firmware and drive
 
@@ -975,7 +980,7 @@ Other open points:
 | S18 | `CircuitDiagrams/FINCH_Adapter_Board`, KiCad schematic and layout, traced from the original Zilog board |
 | S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980 (PDF, not in this repository) |
 | S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
-| S21 | Firmware of the drive, `FINCH_9410_77667595.rom` and `.lst`, `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
+| S21 | `firmware/FINCH/firmware.bin` and `firmware.asm`, firmware of the drive; original file `FINCH_9410_77667595.rom` from `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names
