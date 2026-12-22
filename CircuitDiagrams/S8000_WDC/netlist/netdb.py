@@ -4,6 +4,7 @@
 Quellen (von Hand gepflegt bzw. einmalig importiert):
   ../connections.csv  eigene Messungen, maßgeblich
   messungen.csv       gezielte Nachmessungen (Ergebnis: ja/verbunden oder nein/getrennt)
+  abgefahren.csv      Pins, deren Netz per Sammelmessung vollständig gesucht wurde
   altplan.csv         Import aus dem Schaltplan S8000_WDC_neu (2016), nur Hinweise
   bild.csv            Leiterbahnen aus den Scans, nur Hinweise (falls vorhanden)
   pinout.csv          Pinbelegung je IC-Typ, ../BOM.csv ordnet Typen zu
@@ -15,6 +16,8 @@ Erzeugt (nicht von Hand ändern):
 Regel: Ein Pin mit eigener Zeile in connections.csv gilt als vollständig gemessen.
 Was dort fehlt, ist NICHT verbunden. Ausnahmen sind die RAMs (noch nicht
 systematisch gemessen) sowie P1 und die Taktreiber (noch gar nicht gemessen).
+Dasselbe gilt für Pins in abgefahren.csv. Zeilen der Widerstandsnetze (RN) machen
+ein Netz nicht vollständig: Bei RN3-3 fehlte nachweislich ein Pin.
 """
 import csv, os, re, sys
 from collections import Counter, defaultdict
@@ -50,7 +53,7 @@ def comp(p):
 
 
 def exempt(p):
-    return comp(p) in RAMS or comp(p) == 'P1' or comp(p).startswith('CLKDRV')
+    return comp(p) in RAMS or comp(p) == 'P1' or comp(p).startswith(('CLKDRV', 'RN'))
 
 
 # --- Bauteile und Pinbelegung
@@ -73,6 +76,7 @@ rows, neg, bad = {}, [], []
 for r in read('../connections.csv')[1:]:
     if r and r[0].strip():
         rows[r[0].strip()] = {c.strip() for c in r[2:] if c.strip()} - {r[0].strip()}
+komplett = {p for p in rows if not p.startswith('RN')} | {r[0].strip() for r in read('abgefahren.csv')[1:] if r}
 parent = {}
 
 
@@ -153,7 +157,7 @@ for src, file in (('Altplan', 'altplan.csv'), ('Bild', 'bild.csv')):
                 hints.append([src, name, 'Widerspruch', ' '.join(wrong), '', 'laut Messung nicht an ' + name])
             continue
         nets = sorted({nid[p] for p in pins if p in nid})
-        full = [n for n in nets if any(p in rows for p in netpins[n])]
+        full = [n for n in nets if any(p in komplett for p in netpins[n])]
         loose = [p for p in pins if p not in nid]
         # neue Partner eines vollständig gemessenen Netzes dürfen nur RAM/P1/Taktreiber sein
         clash = len(full) > 1 or (full and any(not exempt(p) for p in loose)) or \
@@ -189,7 +193,7 @@ for n, g in netpins.items():
     if out and netrail[n]:
         bad.append(f'{n}: Ausgang {out} an {sorted(netrail[n])}')
     ext = any(re.match(r'(P\d|RN|E)', p) for p in g)
-    ganz = any(p in rows for p in g)      # nur paarweise gemessene Netze sind noch unvollständig
+    ganz = any(p in komplett for p in g)      # nur paarweise gemessene Netze sind noch unvollständig
     if ganz and len(g) > 1 and not act and not netrail[n] and not ext:
         bad.append(f'{n}: kein Treiber: {sorted(g, key=key)}')
 

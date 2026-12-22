@@ -1,0 +1,9 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+U140-22,U139-8 U93-2 U133-1,U139-8 U93-2 U133-1,/WR der CPU
+U140-20,U139-10 U44-19 U133-2 U136-3 U142-36,U139-10 U44-19 U133-2 U136-3 U142-36,/IORQ der CPU
+U136-4,U65-5 U113-1 U93-2 U123-9 U140-20 U44-19,U65-5 U113-1 ,"Ausgang, noch keiner Klemme zugeordnet"
+U113-1,U95-2 U103-9 U114-3 U115-3 U123-9 U125-9,U95-2 ,Treiber fehlt
+U75-9,U93-2 U103-9 U113-1 U114-3 U115-3 U123-9 U125-9 U140-20,U93-2,noch keiner Klemme zugeordnet
+U103-9,U68-4 U77-11 U124-2,U68-4 U77-11 U124-2,"U124-2 erwartet, nicht gefunden"
+U123-9,U124-5,U124-5,"erwartet, nicht gefunden"
+U115-3,U125-1,U125-1,Zuordnung bisher nur laut Altplan

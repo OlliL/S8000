@@ -19,3 +19,265 @@ U103-1,U123-10,nein,2026-12-22,unter IC vermutet
 U103-8,U114-13,ja,2026-12-22,unter IC vermutet
 U107-8,U127-12,ja,2026-12-22,unter IC vermutet
 U134-1,U140-27,ja,2026-12-22,unter IC vermutet
+U56-3,GND,ja,2026-12-22,Liste 1
+U56-5,GND,ja,2026-12-22,Liste 1
+U56-8,GND,ja,2026-12-22,Liste 1
+U58-1,5V+,ja,2026-12-22,Liste 1
+U58-2,5V+,ja,2026-12-22,Liste 1
+U59-1,GND,ja,2026-12-22,Liste 1
+U59-19,GND,ja,2026-12-22,Liste 1
+U60-1,GND,ja,2026-12-22,Liste 1
+U61-1,GND,ja,2026-12-22,Liste 1
+U62-1,GND,ja,2026-12-22,Liste 1
+U62-2,GND,nein,2026-12-22,Liste 1
+U62-2,5V+,nein,2026-12-22,Liste 1
+U62-3,GND,nein,2026-12-22,Liste 1
+U62-3,5V+,nein,2026-12-22,Liste 1
+U62-4,GND,nein,2026-12-22,Liste 1
+U62-4,5V+,nein,2026-12-22,Liste 1
+U62-5,GND,nein,2026-12-22,Liste 1
+U62-5,5V+,nein,2026-12-22,Liste 1
+U62-6,GND,ja,2026-12-22,Liste 1
+U62-10,GND,nein,2026-12-22,Liste 1
+U62-10,5V+,nein,2026-12-22,Liste 1
+U62-11,GND,nein,2026-12-22,Liste 1
+U62-11,5V+,nein,2026-12-22,Liste 1
+U62-12,GND,nein,2026-12-22,Liste 1
+U62-12,5V+,nein,2026-12-22,Liste 1
+U62-14,GND,nein,2026-12-22,Liste 1
+U62-14,5V+,nein,2026-12-22,Liste 1
+U62-15,GND,nein,2026-12-22,Liste 1
+U62-15,5V+,nein,2026-12-22,Liste 1
+U63-2,GND,nein,2026-12-22,Liste 1
+U63-2,5V+,nein,2026-12-22,Liste 1
+U63-3,GND,nein,2026-12-22,Liste 1
+U63-3,5V+,nein,2026-12-22,Liste 1
+U63-4,GND,nein,2026-12-22,Liste 1
+U63-4,5V+,nein,2026-12-22,Liste 1
+U63-5,GND,nein,2026-12-22,Liste 1
+U63-5,5V+,nein,2026-12-22,Liste 1
+U63-6,GND,ja,2026-12-22,Liste 1
+U63-10,GND,nein,2026-12-22,Liste 1
+U63-10,5V+,nein,2026-12-22,Liste 1
+U63-11,GND,nein,2026-12-22,Liste 1
+U63-11,5V+,nein,2026-12-22,Liste 1
+U63-12,GND,nein,2026-12-22,Liste 1
+U63-12,5V+,nein,2026-12-22,Liste 1
+U63-14,GND,nein,2026-12-22,Liste 1
+U63-14,5V+,nein,2026-12-22,Liste 1
+U66-2,5V+,ja,2026-12-22,Liste 1
+U66-4,5V+,ja,2026-12-22,Liste 1
+U66-10,5V+,ja,2026-12-22,Liste 1
+U74-4,GND,ja,2026-12-22,Liste 1
+U74-5,GND,nein,2026-12-22,Liste 1
+U74-5,5V+,nein,2026-12-22,Liste 1
+U77-2,GND,ja,2026-12-22,Liste 1
+U77-4,GND,nein,2026-12-22,Liste 1
+U77-4,5V+,nein,2026-12-22,Liste 1
+U84-4,GND,ja,2026-12-22,Liste 1
+U87-2,GND,ja,2026-12-22,Liste 1
+U87-4,GND,nein,2026-12-22,Liste 1
+U87-4,5V+,nein,2026-12-22,Liste 1
+U87-12,GND,ja,2026-12-22,Liste 1
+U103-2,GND,nein,2026-12-22,Liste 1
+U103-2,5V+,nein,2026-12-22,Liste 1
+U105-1,GND,nein,2026-12-22,Liste 1
+U105-1,5V+,nein,2026-12-22,Liste 1
+U105-4,5V+,ja,2026-12-22,Liste 1
+U105-11,GND,ja,2026-12-22,Liste 1
+U105-12,GND,ja,2026-12-22,Liste 1
+U106-1,GND,nein,2026-12-22,Liste 1
+U106-1,5V+,nein,2026-12-22,Liste 1
+U106-4,5V+,ja,2026-12-22,Liste 1
+U113-10,GND,nein,2026-12-22,Liste 1
+U113-10,5V+,nein,2026-12-22,Liste 1
+U123-1,GND,nein,2026-12-22,Liste 1
+U123-1,5V+,nein,2026-12-22,Liste 1
+U123-12,GND,nein,2026-12-22,Liste 1
+U123-12,5V+,nein,2026-12-22,Liste 1
+U125-2,GND,nein,2026-12-22,Liste 1
+U125-2,5V+,nein,2026-12-22,Liste 1
+U125-4,5V+,ja,2026-12-22,Liste 1
+U125-12,GND,ja,2026-12-22,Liste 1
+U128-19,GND,ja,2026-12-22,Liste 1
+U137-10,GND,nein,2026-12-22,Liste 1
+U137-10,5V+,nein,2026-12-22,Liste 1
+U137-13,GND,nein,2026-12-22,Liste 1
+U137-13,5V+,nein,2026-12-22,Liste 1
+U138-1,GND,nein,2026-12-22,Liste 1
+U138-1,5V+,nein,2026-12-22,Liste 1
+U138-19,GND,ja,2026-12-22,Liste 1
+U140-16,GND,nein,2026-12-22,Liste 1
+U140-16,5V+,nein,2026-12-22,Liste 1
+U140-17,GND,nein,2026-12-22,Liste 1
+U140-17,5V+,nein,2026-12-22,Liste 1
+U141-13,GND,nein,2026-12-22,Liste 1
+U141-13,5V+,nein,2026-12-22,Liste 1
+U142-24,GND,nein,2026-12-22,Liste 1
+U142-24,5V+,nein,2026-12-22,Liste 1
+U52-1,GND,ja,2026-12-22,Liste 1
+U52-5,GND,ja,2026-12-22,Liste 1
+U52-7,GND,ja,2026-12-22,Liste 1
+U52-14,GND,ja,2026-12-22,Liste 1
+U52-16,GND,ja,2026-12-22,Liste 1
+U52-18,GND,ja,2026-12-22,Liste 1
+U52-11,GND,nein,2026-12-22,Liste 1
+U52-11,5V+,nein,2026-12-22,Liste 1
+U52-13,GND,nein,2026-12-22,Liste 1
+U52-13,5V+,nein,2026-12-22,Liste 1
+U52-15,GND,nein,2026-12-22,Liste 1
+U52-15,5V+,nein,2026-12-22,Liste 1
+U52-17,GND,nein,2026-12-22,Liste 1
+U52-17,5V+,nein,2026-12-22,Liste 1
+U83-1,U82-1,ja,2026-12-22,
+U83-2,U82-2,ja,2026-12-22,
+U83-3,U82-3,ja,2026-12-22,
+U83-4,U82-4,ja,2026-12-22,
+U83-5,U82-5,ja,2026-12-22,
+U83-6,U82-6,ja,2026-12-22,
+U83-7,U82-7,ja,2026-12-22,
+U105-9,U107-9,ja,2026-12-22,Gruppe 1; Zuordnung laut Bild
+U105-9,U127-1,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U105-9,U127-2,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U116-10,U116-13,ja,2026-12-22,Gruppe 1
+U116-10,U68-8,ja,2026-12-22,Gruppe 1
+U68-8,U96-11,ja,2026-12-22,Gruppe 1
+U68-8,U140-25,ja,2026-12-22,Gruppe 1
+U68-8,U96-2,ja,2026-12-22,Gruppe 1
+U123-10,U123-13,ja,2026-12-22,Gruppe 1
+U123-10,U93-4,ja,2026-12-22,Gruppe 1
+U123-10,U93-13,ja,2026-12-22,Gruppe 1
+U123-10,U103-4,ja,2026-12-22,Gruppe 1
+U123-10,U103-10,ja,2026-12-22,Gruppe 1
+U123-10,U103-13,ja,2026-12-22,Gruppe 1
+U123-10,U113-4,ja,2026-12-22,Gruppe 1
+U123-10,U113-10,ja,2026-12-22,Gruppe 1
+U123-10,U113-13,ja,2026-12-22,Gruppe 1
+U123-10,U123-1,ja,2026-12-22,Gruppe 1
+U123-10,U137-1,ja,2026-12-22,Gruppe 1
+U123-10,U137-4,ja,2026-12-22,Gruppe 1
+U123-10,U137-10,ja,2026-12-22,Gruppe 1
+U123-10,U137-13,ja,2026-12-22,Gruppe 1
+U123-10,U140-17,ja,2026-12-22,Gruppe 1
+U123-10,U141-13,ja,2026-12-22,Gruppe 1
+U123-10,RN3-3,ja,2026-12-22,Gruppe 1
+U126-2,U136-13,ja,2026-12-22,Gruppe 1
+U126-2,U79-12,ja,2026-12-22,Gruppe 1
+U134-3,U134-4,ja,2026-12-22,Gruppe 1
+U134-3,U141-14,ja,2026-12-22,Gruppe 1
+U134-3,U139-26,ja,2026-12-22,Gruppe 1
+U134-3,U142-37,ja,2026-12-22,Gruppe 1
+U142-32,U126-6,ja,2026-12-22,Gruppe 1
+U142-32,U136-5,ja,2026-12-22,Gruppe 1
+U135-6,U135-1,ja,2026-12-22,Gruppe 1; Zuordnung laut Bild
+U135-6,U136-1,ja,2026-12-22,Gruppe 1; Zuordnung laut Bild
+U135-6,U69-1,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U135-6,U69-19,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U135-6,U88-1,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U135-6,U98-1,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U135-6,U135-12,ja,2026-12-22,Gruppe 1; einzeln bestätigt
+U95-2,U103-1,ja,2026-12-22,Gruppe 1
+U95-2,U27-2,nein,2026-12-22,Gruppe 1
+U68-8,U126-2,nein,2026-12-22,Gruppe 1
+U68-8,U79-12,nein,2026-12-22,Gruppe 1
+U79-12,U116-10,nein,2026-12-22,Gruppe 1
+U79-12,U96-2,nein,2026-12-22,Gruppe 1
+U123-10,RN3-4,nein,2026-12-22,Gruppe 1
+U123-10,RN3-5,nein,2026-12-22,Gruppe 1
+U123-10,RN1-2,nein,2026-12-22,Gruppe 1
+U123-10,RN4-2,nein,2026-12-22,Gruppe 1
+U135-6,U79-5,nein,2026-12-22,Gruppe 1
+U95-2,U104-1,ja,2026-12-22,
+U95-2,U103-2,nein,2026-12-22,
+U93-2,U94-2,ja,2026-12-22,Gruppe 2
+U93-2,U140-22,ja,2026-12-22,Gruppe 2
+U93-2,U75-9,ja,2026-12-22,Gruppe 2
+U140-22,U139-8,ja,2026-12-22,Gruppe 2
+U140-22,U133-1,ja,2026-12-22,Gruppe 2
+U140-20,U139-10,ja,2026-12-22,Gruppe 2
+U140-20,U44-19,ja,2026-12-22,Gruppe 2
+U140-20,U133-2,ja,2026-12-22,Gruppe 2
+U140-20,U133-4,ja,2026-12-22,Gruppe 2
+U140-20,U136-3,ja,2026-12-22,Gruppe 2
+U140-20,U141-10,ja,2026-12-22,Gruppe 2
+U140-20,U142-36,ja,2026-12-22,Gruppe 2
+U136-4,U65-5,ja,2026-12-22,Gruppe 2
+U136-4,U113-1,ja,2026-12-22,Gruppe 2
+U113-1,U113-2,ja,2026-12-22,Gruppe 2
+U113-1,U95-2,ja,2026-12-22,Gruppe 2
+U103-9,U68-4,ja,2026-12-22,Gruppe 2
+U103-9,U77-11,ja,2026-12-22,Gruppe 2
+U103-9,U124-2,ja,2026-12-22,Gruppe 2
+U114-3,U114-4,ja,2026-12-22,Gruppe 2
+U115-3,U125-1,ja,2026-12-22,Gruppe 2
+U123-9,U124-5,ja,2026-12-22,Gruppe 2
+U125-9,U117-4,ja,2026-12-22,Gruppe 2
+U125-9,U126-5,ja,2026-12-22,Gruppe 2
+U136-4,U93-2,nein,2026-12-22,Gruppe 2
+U136-4,U123-9,nein,2026-12-22,Gruppe 2
+U136-4,U140-20,nein,2026-12-22,Gruppe 2
+U136-4,U44-19,nein,2026-12-22,Gruppe 2
+U113-1,U103-9,nein,2026-12-22,Gruppe 2
+U113-1,U114-3,nein,2026-12-22,Gruppe 2
+U113-1,U115-3,nein,2026-12-22,Gruppe 2
+U113-1,U123-9,nein,2026-12-22,Gruppe 2
+U113-1,U125-9,nein,2026-12-22,Gruppe 2
+U75-9,U103-9,nein,2026-12-22,Gruppe 2
+U75-9,U113-1,nein,2026-12-22,Gruppe 2
+U75-9,U114-3,nein,2026-12-22,Gruppe 2
+U75-9,U115-3,nein,2026-12-22,Gruppe 2
+U75-9,U123-9,nein,2026-12-22,Gruppe 2
+U75-9,U125-9,nein,2026-12-22,Gruppe 2
+U75-9,U140-20,nein,2026-12-22,Gruppe 2
+U58-4,U58-3,nein,2026-12-22,
+U58-4,U58-5,nein,2026-12-22,
+U58-4,U58-6,nein,2026-12-22,
+U58-4,U58-8,nein,2026-12-22,
+U58-4,U58-9,nein,2026-12-22,
+U58-4,U58-10,nein,2026-12-22,
+U58-4,U58-11,nein,2026-12-22,
+U58-4,U58-12,nein,2026-12-22,
+U58-4,U58-13,nein,2026-12-22,
+U58-4,U68-13,ja,2026-12-22,Gruppe 3
+U58-5,U68-12,ja,2026-12-22,Gruppe 3
+U67-8,U50-11,ja,2026-12-22,Gruppe 3
+U67-8,U51-11,ja,2026-12-22,Gruppe 3
+U77-6,U57-10,ja,2026-12-22,Gruppe 3
+U77-6,U95-10,ja,2026-12-22,Gruppe 3
+U86-8,U78-1,ja,2026-12-22,Gruppe 3
+U86-8,U115-10,ja,2026-12-22,Gruppe 3
+U95-4,U107-10,ja,2026-12-22,Gruppe 3
+U95-4,U107-12,ja,2026-12-22,Gruppe 3
+U95-4,P1-A3,ja,2026-12-22,Gruppe 3
+U96-1,U95-3,ja,2026-12-22,Gruppe 3
+U96-1,U105-13,ja,2026-12-22,Gruppe 3
+U108-1,U108-19,ja,2026-12-22,Gruppe 3
+U108-1,U118-1,ja,2026-12-22,Gruppe 3
+U108-1,U118-19,ja,2026-12-22,Gruppe 3
+U108-1,U135-11,ja,2026-12-22,Gruppe 3
+U78-12,U85-12,ja,2026-12-22,Gruppe 3
+U86-8,U66-13,nein,2026-12-22,Gruppe 3
+U135-11,U78-12,nein,2026-12-22,Gruppe 3
+U135-11,U95-4,nein,2026-12-22,Gruppe 3
+P1-A3,U108-1,nein,2026-12-22,Gruppe 3
+P1-A3,U78-12,nein,2026-12-22,Gruppe 3
+U78-12,U77-8,nein,2026-12-22,Gruppe 3
+U78-12,U77-9,nein,2026-12-22,Gruppe 3
+U115-10,U58-4,nein,2026-12-22,Gruppe 3
+U115-10,U67-8,nein,2026-12-22,Gruppe 3
+U115-10,U77-6,nein,2026-12-22,Gruppe 3
+U115-10,U78-12,nein,2026-12-22,Gruppe 3
+U115-10,U95-4,nein,2026-12-22,Gruppe 3
+U115-10,U96-1,nein,2026-12-22,Gruppe 3
+U115-10,U108-1,nein,2026-12-22,Gruppe 3
+U85-9,U58-4,nein,2026-12-22,Gruppe 3
+U85-9,U77-6,nein,2026-12-22,Gruppe 3
+U85-9,U78-12,nein,2026-12-22,Gruppe 3
+U85-9,U86-8,nein,2026-12-22,Gruppe 3
+U85-9,U95-4,nein,2026-12-22,Gruppe 3
+U85-9,U96-1,nein,2026-12-22,Gruppe 3
+U85-9,U108-1,nein,2026-12-22,Gruppe 3
+U85-9,U67-8,ja,2026-12-22,Gruppe 3
+U78-12,U142-9,ja,2026-12-22,Gruppe 3
+U78-12,U67-6,nein,2026-12-22,Gruppe 3
+U78-12,U124-10,nein,2026-12-22,Gruppe 3

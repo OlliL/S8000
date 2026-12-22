@@ -1,0 +1,9 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+U95-2,U103-1 U104-1 U27-2,U103-1 U103-2,Klemme vermutlich verrutscht
+U135-6,U79-5 U79-12,nicht bearbeitet,"U79-5 erwartet, U79-12 gefunden (gegenueberliegender Pin)"
+U134-3,U134-4 U141-14,U134-4 U141-14,U134-4 am Bild sichtbar verbunden
+U68-8,U96-11 U140-25 U116-10 U126-2 U96-2 U79-12,U96-11 U140-25 U116-10 U96-2,vermutlich /BUSREQ der CPU
+U79-12,U116-10 U126-2 U96-2,U126-2,nur falls bis hier kein Partner
+U142-32,U126-6,U126-6,
+U108-18,U27-2,,oder war U108-8 gemeint?
+U123-10,U93-4 U93-13 U103-4 U103-10 U103-13 U113-4 U113-10 U113-13 U123-1 U137-1 U137-4 U137-10 U137-13 U140-17 U141-13 RN3-3 RN3-4 RN3-5 RN1-2 RN4-2,U93-4 U93-13 U103-4 U103-10 U103-13 U113-4 U113-10 U113-13 U123-1 U137-1 U137-4 U137-10 U137-13 U140-17 U141-13 RN3-3,vermutlich gemeinsamer Pull-up an einem Widerstandsnetz

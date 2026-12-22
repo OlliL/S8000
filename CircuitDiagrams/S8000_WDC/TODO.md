@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (beide Seiten ausgewertet, 1. Messliste eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–3 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1366 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1510 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 504 |
-| Ohne jede Information | 370 |
+| Hinweise aus Altplan und/oder Bild | 407 |
+| Ohne jede Information | 323 |
 
 ## Spielregeln
 
@@ -61,7 +61,20 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] U93-1 ↔ U93-4: verbunden (fehlte bei RN3-3)
   - [x] U43-9 ↔ U53-9: verbunden (fehlte bei U40-5)
   - [x] 16 Paare „unter IC vermutet“: 10 verbunden, 6 getrennt
-- [ ] (C) Hinweise abgleichen, priorisierte Messlisten erstellen
+- [x] (C) Hinweise abgeglichen, Messliste Runde 1 erstellt (Verfahren: `netlist/planung/`)
+- [x] (O) Messliste 1 (Versorgung): 72 Pins, davon 34 fest auf GND oder +5 V
+- [x] (O) U83-1 bis U83-7 mit U82-1 bis U82-7 verbunden (fehlten in der CSV)
+- [ ] (O) Messliste 2 als Sammelmessung (ohne Widerstandsnetze RN, diese separat prüfen).
+      Vollständig abgesuchte Netze stehen in `netlist/abgefahren.csv`.
+  - [x] Gruppe 1, alle Rückfragen geklärt
+  - [x] Gruppe 2, alle Rückfragen geklärt
+  - [x] Gruppe 3, alle Rückfragen geklärt
+  - [ ] Gruppen 4–10
+- [x] (C) Zeilen der Widerstandsnetze (RN) gelten nicht mehr als vollständig: Bei RN3-3
+      fehlten U93-1 und 16 weitere Pins
+      `messliste_2_gruppen.csv` (abzufahrende Pins: `messliste_2_abfahren.csv`).
+      `messliste_2_netze.csv` ist die Variante mit einzelnen Startpins
+- [ ] (C) Ergebnisse übernehmen, nächste Runde berechnen
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
   - [ ] Z80-Bausteine U139–U142
@@ -126,6 +139,23 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   alle Signale außer /CS (Pin 8) durchverbunden. Spalte 4 (U73 … U132) ist auf der
   Vorderseite anders verdrahtet.
 - **Interrupt-Kette:** U142-22 (PIO IEO) geht an U139-38 (DMA IEI), laut Bild.
+- **Pins ohne sichtbare Bahn:** Von 169 gemessenen Eingängen mit Bahn liegt keiner auf
+  GND/+5 V, von 163 ohne Bahn sind es 29. Ausgänge ohne Bahn sind zu gut der Hälfte
+  unbenutzt (20 von 36), mit Bahn nie (0 von 39).
+- **Sync-Byte 19h:** U52 (2521) vergleicht mit fest verdrahtetem 19h: B0, B3, B4 über
+  RN3 auf High, die übrigen B-Eingänge auf GND (gemessen). Die Firmware schreibt 19h
+  als erstes Byte des Sektorkopfs und prüft es beim Lesen (`firmware.asm`, `ld a,19h`).
+- **CRC:** Die Wahleingänge S0–S2 des 9401 (U56) liegen alle auf GND. Vermutlich
+  CRC-16, am Datenblatt zu bestätigen.
+- **CPU-/BUSREQ:** U140-25 wird von U68-8 (74LS00) getrieben, nicht direkt vom DMA
+  (U139-15). Die Anforderung läuft also über Logik (gemessen).
+- **I/O- und Speicherdecoder:** /IORQ der CPU (U140-20) gibt den I/O-Decoder U44 (Pin 19)
+  frei. Das invertierte Signal (U136-4) sperrt bei I/O-Zugriffen den Decoder U65 (Pin 5).
+  Es gibt außerdem die Flipflops U103A und U113A nur während I/O-Zugriffen frei
+  (/CLR), vermutlich Wait-Logik (Netze gemessen, Funktion abgeleitet).
+- **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).
+- **Gemeinsamer Pull-up RN3-3:** Preset- und Clear-Eingänge an U93, U103, U113, U123 und
+  U137, dazu /NMI der CPU und IEI des CTC. /NMI ist damit unbenutzt (gemessen).
 - **RAM-Größe:** 28× 2114 ergeben 14 KB, das Firmware-Listing nennt 16 KB
   (4000h–7FFFh). Zu klären, welcher Bereich unbestückt ist.
 - **Host-Register (Hypothese):** U18/U19 bilden 16×8 Bit Dual-Port-RAM, passend zu
