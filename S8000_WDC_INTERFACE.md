@@ -35,6 +35,7 @@ as a structured technical reference distilled from the current project notes and
     * [10.1 Logical versus physical geometry](#101-logical-versus-physical-geometry)
     * [10.2 Track extent versus host-visible sector payload](#102-track-extent-versus-host-visible-sector-payload)
   * [11. Emulator implications](#11-emulator-implications)
+    * [11.1 Minimal hardware build](#111-minimal-hardware-build)
   * [12. Open questions](#12-open-questions)
   * [13. References](#13-references)
 <!-- TOC -->
@@ -633,6 +634,62 @@ explain the 13,440-byte track extent.
 - The CPU boot polling loop has no timeout [S1]; an emulator that never reaches
   the expected status condition can hang the host.
 
+### 11.1 Minimal hardware build
+
+This is a prototype bill of materials, not a finished production design. The
+design requirement here is that no S8000/WDC signal is connected directly to
+an STM32 pin: every signal crossing between the 5 V interface and the MCU side
+must pass through a suitable level translator, including inputs that the MCU
+datasheet might permit at 5 V. Exact channel counts depend on the connector
+pinout and the signals actually used; unused connector pins need not be routed
+to the MCU.
+
+| Qty. | Component | Purpose / selection notes |
+|---:|---|---|
+| 1 | STM32F407ZG board with microSD socket | Main controller, SDIO host, command/status firmware, and sector buffer. The pictured board has an STM32F407ZGT6 and a TF socket [S18]. Verify from its schematic or continuity measurements that the socket's CLK, CMD, and DAT0-DAT3 connect to SDIO-capable pins (PC12, PD2, PC8-PC11); the picture alone does not establish this. Use 4-bit SDIO mode, not SPI, if those connections are present. |
+| 1 | WDC/S8000 mating connector and short cable | Connect the card to the appropriate WDC interface connector, with the ground references connected. Confirm connector orientation and pin numbering before applying power. |
+| 3 minimum, plus control-signal channels | Dual-supply 8-bit bus transceivers, e.g. SN74LVC8T245 | Three 8-bit devices cover the 24-bit `BUS_AD[23:0]` bus. Add enough translated channels for every other S8000 signal used (address/control/status/handshake). Use devices with documented operation at 3.3 V and 5 V and partial-power-down/Ioff protection; verify the exact part's datasheet and supply sequencing. Set direction per bus phase and disable outputs whenever the card does not own the bus. Signals that have different directions must not share a direction control. |
+| One channel for each open-drain/open-collector line | Open-drain level-translation stage, e.g. suitable 5 V open-drain buffer such as SN74LV07A, plus pull-up | These lines must also have a translated, protected path; do not connect them directly to the MCU. Use only a topology compatible with the source/sink behavior and required direction of that particular line. Pull up to the interface's specified voltage; choose resistance against bus capacitance, rise time, and sink-current limits. A BSS138 I²C module is not a general-purpose fast-bus transceiver. |
+| 2 per dual-supply transceiver | 100 nF ceramic X7R bypass capacitors | One capacitor from each supply pin/rail (3.3 V and 5 V) to ground, placed close to the IC. These are local high-frequency bypass capacitors for each added transceiver, not replacements for the STM32 board's existing regulator or SD-socket capacitors. Add local bypassing for each additional IC according to its datasheet. |
+| Optional footprints: 1 each | 10-47 µF bulk capacitor on 3.3 V and 5 V interface rails | Not automatically required if the board already supplies clean, adequately decoupled rails and the transceiver bank is close to those supplies. Consider/populate near the interface connector or transceiver bank if supply leads are long, rail impedance is high, or measurements show transients. Confirm the WDC connector's 5 V supply capacity before drawing current from it. Avoid paralleling USB and external 5 V sources unless the board explicitly supports it. |
+| One 10 kΩ pull-up per active-low transceiver `OE` control (or shared safe-default network where appropriate) | Pull-ups | Keep bus drivers disabled during reset, MCU startup, or when the MCU/one supply is off. Choose the safe default from the selected transceiver's pin behavior and ensure the pull-up voltage does not exceed that pin's allowed voltage. |
+| As needed | 22-47 Ω series resistors, preferably resistor arrays | Optional footprints on fast/long bus lines to reduce ringing. Populate only if measurements show signal-integrity problems; they are not substitutes for correct termination or bus timing. |
+
+The pictured STM32 board is understood to include a microSD socket and a
+5 V-to-board-voltage regulator [S18]; do not add a second SD socket or MCU
+regulator to this BOM. The image does not identify which signals reach the
+socket or confirm the regulator's rail/current rating, so confirm those
+details against the board documentation. SDIO itself is a 3.3 V interface and
+must not be connected to the S8000's 5 V bus. The F407's SDIO DMA moves card
+data to/from STM32 SRAM; WDC DMA is a separate bus-master operation performed
+by firmware after requesting the S8000 bus. No dual-port RAM or CPLD is
+required for this first build. No extra capacitors are needed just to duplicate
+the board's existing SD-socket or regulator capacitors; the 100 nF capacitors
+above are specifically for the additional level-translator ICs.
+
+The existing CPU-side captures [S12-S14] are useful for timing the observed
+diagnostic register and status exchanges: they are sampled every 8 ns and show
+byte accesses and changes in `/AS`, `/DS`, and data. They do not capture a
+successful disk transfer: the address pins are absent from the CSV exports,
+`/BUSACK` is not recorded, and the WDC had no attached disk [S17]. A fresh
+capture from the original WDC can still characterize its status/handshake
+behavior without a disk. It cannot reveal a successful DMA data phase. The
+Z8001 technical reference [S16] and CPU-card schematic/netlist can establish
+bus-signal meaning and likely phase relationships; the captures and firmware
+then provide system-specific evidence. Treat remaining uncertainty as a
+prototype test item rather than assuming an undocumented timing detail.
+
+For minimum-part bring-up, first implement register presence and status
+polling, then exercise the WDC boot command `0x16` and sector-read command
+`0x01` against a known image. Capture `/BUSREQ`, `/BUSACK`, address/data,
+`/AS`, `/DS`, `/R/W`, `/B/W`, and `/WAIT` while doing so. The original
+no-disk WDC can help establish idle/status behavior and bus ownership
+transitions; only the emulator (or a controller with working media) can
+exercise a successful sector-data DMA transfer. If the F407 cannot meet
+observed setup/hold windows with firmware-driven GPIO, add only the measured
+missing hardware, such as an address latch or a small programmable-logic
+device.
+
 ## 12. Open questions
 
 - What is the official published name of command `0x16`?
@@ -683,3 +740,6 @@ explain the 13,440-byte track extent.
   (Table 2-1, p. 23)
 - **[S17] Supplied project/owner context:**
   User-provided statements outside the repository sources.
+- **[S18] STM32F407ZG breakout-board photo:**
+  User-provided image in the discussion; board pin routing and SDIO wiring are
+  not established by the image.
