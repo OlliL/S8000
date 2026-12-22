@@ -714,6 +714,10 @@ No contradiction was found inside the adapter schematic. One point deserves a lo
 original: `STEP` on J2-34 and `DIRECTION` on J2-36. Only the function names could be
 swapped here. Measuring PA0 and PA1 of the WDC to P2-B8 and P2-A7 settles it.
 
+Measured on the adapter with a P2 breakout (continuity, 2026-12-22): P2-A7 to J1-14 and
+U2-1, U2-2 to J2-34, P2-B8 to J1-15 and U2-3, U2-4 to J2-36. All as drawn, so the wiring of
+both lines from P2 to the drive connector is confirmed. Only the function names are open.
+
 ### 9.5 WDC side of the data path
 
 Read path as far as it is known: differential receiver U48, shift registers U43 and
