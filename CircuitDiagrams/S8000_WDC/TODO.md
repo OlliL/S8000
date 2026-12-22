@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–3 eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–4 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1510 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1536 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 407 |
-| Ohne jede Information | 323 |
+| Hinweise aus Altplan und/oder Bild | 385 |
+| Ohne jede Information | 319 |
 
 ## Spielregeln
 
@@ -69,7 +69,8 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 1, alle Rückfragen geklärt
   - [x] Gruppe 2, alle Rückfragen geklärt
   - [x] Gruppe 3, alle Rückfragen geklärt
-  - [ ] Gruppen 4–10
+  - [x] Gruppe 4, alle Rückfragen geklärt
+  - [ ] Gruppen 5–10
 - [x] (C) Zeilen der Widerstandsnetze (RN) gelten nicht mehr als vollständig: Bei RN3-3
       fehlten U93-1 und 16 weitere Pins
       `messliste_2_gruppen.csv` (abzufahrende Pins: `messliste_2_abfahren.csv`).
