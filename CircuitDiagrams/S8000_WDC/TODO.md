@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–10, 20–22 und 29–32, Listen bis 28 eingearbeitet) | IC-Pins |
+| Stand 22.12.2026 (Liste 1, Gruppen 1–10, 20–22 und 26–32, Listen bis 31 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1753 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1809 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 239 |
-| Ohne jede Information | 248 |
+| Hinweise aus Altplan und/oder Bild | 198 |
+| Ohne jede Information | 233 |
 
 ## Spielregeln
 
@@ -93,18 +93,23 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 31, alle Rückfragen geklärt
   - [x] Gruppe 30, keine Rückfragen nötig; U116-3 frei
   - [x] Gruppe 29, alle Rückfragen geklärt (U49-8 und U49-9 einzeln, wegen RN7 an GND)
-  - [ ] Gruppen 23–28 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
+  - [x] Gruppe 28, alle Rückfragen geklärt
+  - [x] Gruppe 27, alle Rückfragen geklärt
+  - [x] Gruppe 26, alle Rückfragen geklärt
+  - [ ] Gruppen 23–25 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
   - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–22 und 29–32 mitgemessen, für die Gruppen 1 und 2 nachholen
+  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–22 und 26–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
   - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
 - [ ] (O) Fehlende BOM-Werte: R1 (56 Ohm prüfen), Typ der Taktreiber
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
-- [ ] (C) Pinbelegung 75107 und 9401 am Datenblatt prüfen
+- [x] (C) Pinbelegung 75107: Pin 11 = 2B, 12 = 2A korrigiert (Hinweis aus der Symbol-Sitzung, passt zu U49)
+- [x] (C) Pinbelegung 9401 am Fairchild-Datenblatt von 1975 geprüft (Symbol-Sitzung), stimmt
+- [x] (O) Shunt U2: E18 liegt am Board gegenüber E10, also E18 = Pin 16 … E25 = Pin 9 (korrigiert)
 - [ ] **Fertig, wenn** jeder Pin einem Netz zugeordnet oder als frei bestätigt ist
       und `netdb.py` keine Auffälligkeiten meldet
 
@@ -128,8 +133,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
 ## Schritt 3: Schaltplan in KiCad 10
 
-- [ ] (O) FINCH-Sitzung fertig, `S8000.kicad_sym` ist committet
-- [ ] Fehlende Symbole ergänzen (Z80 DMA, Am29705, 9401, P2 …)
+- [x] (O) FINCH-Sitzung fertig, `S8000.kicad_sym` ist committet (neue WDC-Symbole siehe nächster Punkt)
+- [ ] Fehlende Symbole prüfen und committen: gezeichnet sind AM29705, 6306, 9401, MDP1405, Z80 DMA und
+      Connector_P2_WDC; Zuordnung aller Bauteile in `BOM.csv`, Spalte 11
 - [ ] Blattaufteilung festlegen (etwa 10–13 Blätter)
 - [ ] Blätter zeichnen, Stil wie `S8000_CPU` (A2/A3, globale Labels, „(Sh. n)“)
 - [ ] ERC ohne Fehler und Warnungen
@@ -153,7 +159,8 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - **Fädeldraht-Umbau:** /BUSACK der CPU (U140-23) geht über den Inverter U54 (9→8)
   an den Freigabeeingang des I/O-Decoders U44 (Pin 18). Deutung: Der Decoder wird
   gesperrt, solange die DMA den Bus hat. Die Originalbahn an U44-18 ist auf der
-  Rückseite sichtbar durchtrennt.
+  Rückseite sichtbar durchtrennt. Sie kam vom Inverter U97 (13→12), dessen Eingang am
+  Netz von U116-6 hängt. U97-12 ist seit dem Umbau ohne Verbraucher.
 - **RAM-Feld:** In den Spalten 1–3 laufen die Bahnen der Vorderseite von RAM zu RAM
   und springen unter jedem RAM um einen halben Pinabstand. Dadurch sind je Spalte
   alle Signale außer /CS (Pin 8) durchverbunden. Spalte 4 (U73 … U132) ist auf der
@@ -165,8 +172,8 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - **Sync-Byte 19h:** U52 (2521) vergleicht mit fest verdrahtetem 19h: B0, B3, B4 über
   RN3 auf High, die übrigen B-Eingänge auf GND (gemessen). Die Firmware schreibt 19h
   als erstes Byte des Sektorkopfs und prüft es beim Lesen (`firmware.asm`, `ld a,19h`).
-- **CRC:** Die Wahleingänge S0–S2 des 9401 (U56) liegen alle auf GND. Vermutlich
-  CRC-16, am Datenblatt zu bestätigen.
+- **CRC:** Die Wahleingänge S0–S2 des 9401 (U56) liegen alle auf GND. Das wählt laut
+  Fairchild-Datenblatt CRC-16 (X¹⁶+X¹⁵+X²+1).
 - **CPU-/BUSREQ:** U140-25 wird von U68-8 (74LS00) getrieben, nicht direkt vom DMA
   (U139-15). Die Anforderung läuft also über Logik (gemessen).
 - **I/O- und Speicherdecoder:** /IORQ der CPU (U140-20) gibt den I/O-Decoder U44 (Pin 19)
