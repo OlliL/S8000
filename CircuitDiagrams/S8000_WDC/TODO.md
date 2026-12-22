@@ -1,0 +1,135 @@
+# S8000 WDC: Plan und Stand
+
+Ziele: das Board vollständig verstehen (Beschreibung von oben nach unten), ein
+mehrseitiger KiCad-10-Schaltplan im Stil von `S8000_CPU` mit sauberem ERC und
+eine vollständig kommentierte Firmware (`firmware/WDC`).
+
+`[ ]` offen · `[x]` erledigt · **(O)** Oliver · **(C)** Claude
+
+Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
+
+| Stand 22.12.2026 (beide Seiten ausgewertet, 1. Messliste eingearbeitet) | IC-Pins |
+|---|---:|
+| Gesamt | 2450 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. 44 freie Pins) | 1366 |
+| Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
+| Hinweise aus Altplan und/oder Bild | 504 |
+| Ohne jede Information | 370 |
+
+## Spielregeln
+
+- `connections.csv` ist die maßgebliche Quelle. Dort steht nur Gemessenes.
+- Ein Pin mit eigener Zeile gilt als vollständig gemessen: Was dort fehlt, ist
+  nicht verbunden. Ausnahmen, weil noch nicht (sauber) gemessen: die 28 RAMs
+  2114, P1 und die beiden Z80-Taktreiber.
+- Altplan und Bildauswertung liefern nur Hinweise. Bei Widerspruch gilt die Messung.
+- Gezielte Nachmessungen kommen als `ja`/`nein` in `netlist/messungen.csv`.
+  Auch „nein“ ist wertvoll.
+- Maßgeblich ist Olivers Platine (Scans `wdc_front/back.jpg`). Die Fotos
+  `Zilog_…JPG` zeigen ein anderes Exemplar mit anderen EPROMs und Drähten.
+
+## Schritt 0: Basis
+
+- [x] (C) Altplan `S8000_WDC_neu` als Hinweisquelle importieren (`netlist/altplan.csv`)
+- [x] (C) Pinbelegung aller IC-Typen erfassen (`netlist/pinout.csv`)
+- [x] (C) Werkzeug `netlist/netdb.py`: führt Quellen zusammen, prüft auf Widersprüche
+- [x] (O) Herkunft der CSV geklärt: alles frisch gemessen, unabhängig vom Altplan
+- [x] (O) Fädeldrähte: unverändert vorhanden
+- [x] (C) Beschriftungen korrigiert: `BOM.csv` U65 (SN74S138N) und E17,E25;
+      `connections.csv` U3-7 (`O7`), U18-6 und U19-6 (`B2`)
+- [x] Bisherigen Stand committet (Sicherungspunkt)
+
+## Schritt 1: Netzliste vervollständigen
+
+- [x] (O) Scans der Rückseite: `~/Bilder/Bottom_0001.jpeg`, `Bottom_0002.jpeg` (800 dpi).
+      Geprüft: scharf, vollständig, rund 10 cm Überlappung. 0002 um 180° drehen.
+      Restverzug bis etwa 0,7 mm, muss beim Zusammensetzen lokal korrigiert werden
+- [x] (O) Scans der Vorderseite: `~/Bilder/Top_0001` bis `Top_0006.jpeg` (800 dpi, vier
+      Lichtrichtungen), Qualität geprüft: sehr gut
+- [x] (C) Rückseite: Scans zusammengesetzt, Pads und Vias zugeordnet, Leiterbahnen
+      verfolgt → `netlist/bild.csv`, Verfahren in `netlist/bild/`
+- [x] (C) Rückseite: offene Bahnen am Scan geklärt (`netlist/bild/handkorrekturen.json`)
+- [ ] (C) Nicht-IC-Pads der Rückseite zuordnen (P1, P2, RN, E, C, TP)
+- [x] (C) Vorderseite: auf die Rückseite ausgerichtet, sichtbare Leiterbahnen verfolgt,
+      über Vias mit der Rückseite verbunden
+- [ ] (C) Vorderseite: Bahnen, die unter ICs verschwinden. Nur vermutet, siehe
+      `netlist/bild_unsicher.csv` (16 Paare, alle nachgemessen)
+- [x] **Kontrollpunkt bestanden:** Alle 371 prüfbaren Pin-Paare aus `bild.csv` stimmen mit
+      den Messungen überein. 214 davon entstehen erst durch die RAM-Regel (siehe
+      Erkenntnisse) und prüfen vor allem diese Regel
+- [ ] (O) Nachmessen, Ergebnis in `netlist/messungen.csv` oder `connections.csv`:
+  - [x] U93-1 ↔ U93-4: verbunden (fehlte bei RN3-3)
+  - [x] U43-9 ↔ U53-9: verbunden (fehlte bei U40-5)
+  - [x] 16 Paare „unter IC vermutet“: 10 verbunden, 6 getrennt
+- [ ] (C) Hinweise abgleichen, priorisierte Messlisten erstellen
+- [ ] (O) Messlisten abarbeiten:
+  - [ ] Logik U41–U138 (ohne RAMs)
+  - [ ] Z80-Bausteine U139–U142
+  - [ ] P1 (ZBI)
+  - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
+        U129–U132, gesammelt am Ende
+  - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
+  - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
+- [ ] (O) Fehlende BOM-Werte: RN5, RN7, R1 (56 Ohm prüfen), Typ der Taktreiber
+- [ ] (C) Pinbelegung 75107 und 9401 am Datenblatt prüfen
+- [ ] **Fertig, wenn** jeder Pin einem Netz zugeordnet oder als frei bestätigt ist
+      und `netdb.py` keine Auffälligkeiten meldet
+
+## Schritt 2: Board verstehen → `THEORY_OF_OPERATION.md`
+
+- [ ] Gesamtbild und Blockschaltbild
+- [ ] Blöcke festlegen, jedes Bauteil genau einem Block zuordnen. Arbeitshypothese:
+  - [ ] ZBI-Interface (P1, U59, U69, U79, U88, U98, U128, U138)
+  - [ ] Host-Register und Status (U1, U2, U18, U19, U20)
+  - [ ] Z80-Kern (U140, U27, U28, U141, U142, U44, Wait-Logik)
+  - [ ] Pufferspeicher (28× 2114, U74, U84, U25, U26, U34, U35)
+  - [ ] DMA und Busarbitrierung (U139)
+  - [ ] Disk-Datenpfad (Schieberegister, U52, CRC U56)
+  - [ ] Disk-Sequencer (PROMs U22/U31, Zähler U14, U23, U32, U39)
+  - [ ] Laufwerksinterface (P2, U8, U15, U24, U33, U40, U48, U49)
+  - [ ] Takt, Reset, Versorgung
+- [ ] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
+- [ ] Inhalt der PROMs U22/U31 auswerten
+- [ ] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware
+- [ ] Netze sinnvoll benennen
+
+## Schritt 3: Schaltplan in KiCad 10
+
+- [ ] (O) FINCH-Sitzung fertig, `S8000.kicad_sym` ist committet
+- [ ] Fehlende Symbole ergänzen (Z80 DMA, Am29705, 9401, P2 …)
+- [ ] Blattaufteilung festlegen (etwa 10–13 Blätter)
+- [ ] Blätter zeichnen, Stil wie `S8000_CPU` (A2/A3, globale Labels, „(Sh. n)“)
+- [ ] ERC ohne Fehler und Warnungen
+- [ ] Exportierte Netzliste stimmt exakt mit `netlist/netze.csv` überein
+- [ ] (O) Review der Blätter
+
+## Schritt 4: Firmware kommentieren
+
+- [ ] I/O-Ports benennen (Konstanten statt Zahlen)
+- [ ] Interruptvektoren und Handler
+- [ ] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
+- [ ] Routinen einzeln kommentieren, geratene Labels prüfen
+- [ ] Rebuild bleibt bitidentisch (`make` in `firmware/WDC`)
+- [ ] `S8000_WDC_INTERFACE.md` aktualisieren und offene Fragen dort schließen
+
+## Erkenntnisse
+
+- **DMA adressiert Wörter:** Die 12 bisher bekannten Adresspins des Z80 DMA (U139)
+  liegen um eins versetzt am Bus (DMA A0 an Bus A1 usw.). Das passt zum 16 Bit
+  breiten Pufferspeicher.
+- **Fädeldraht-Umbau:** /BUSACK der CPU (U140-23) geht über den Inverter U54 (9→8)
+  an den Freigabeeingang des I/O-Decoders U44 (Pin 18). Deutung: Der Decoder wird
+  gesperrt, solange die DMA den Bus hat. Die Originalbahn an U44-18 ist auf der
+  Rückseite sichtbar durchtrennt.
+- **RAM-Feld:** In den Spalten 1–3 laufen die Bahnen der Vorderseite von RAM zu RAM
+  und springen unter jedem RAM um einen halben Pinabstand. Dadurch sind je Spalte
+  alle Signale außer /CS (Pin 8) durchverbunden. Spalte 4 (U73 … U132) ist auf der
+  Vorderseite anders verdrahtet.
+- **Interrupt-Kette:** U142-22 (PIO IEO) geht an U139-38 (DMA IEI), laut Bild.
+- **RAM-Größe:** 28× 2114 ergeben 14 KB, das Firmware-Listing nennt 16 KB
+  (4000h–7FFFh). Zu klären, welcher Bereich unbestückt ist.
+- **Host-Register (Hypothese):** U18/U19 bilden 16×8 Bit Dual-Port-RAM, passend zu
+  den 16 Kommandoregistern xx00–xx0F.
+- **Altplan:** 168 Netze durch Messung bestätigt, 26 widersprechen ihr, 146 neu,
+  8 ergänzen gemessene Netze. Im Altplan ist U86 als 74S38 eingetragen, laut BOM
+  ist es ein 74S08. Details in `netlist/hinweise.csv`.
