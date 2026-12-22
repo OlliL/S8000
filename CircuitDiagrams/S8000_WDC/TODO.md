@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 22.12.2026 (Liste 1, Gruppen 1–10, 20–22 und 26–32, Listen bis 31 eingearbeitet) | IC-Pins |
+| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 32 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1809 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1847 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 198 |
-| Ohne jede Information | 233 |
+| Hinweise aus Altplan und/oder Bild | 164 |
+| Ohne jede Information | 229 |
 
 ## Spielregeln
 
@@ -96,16 +96,23 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 28, alle Rückfragen geklärt
   - [x] Gruppe 27, alle Rückfragen geklärt
   - [x] Gruppe 26, alle Rückfragen geklärt
-  - [ ] Gruppen 23–25 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
+  - [x] Gruppe 25, alle Rückfragen geklärt
+  - [x] Gruppe 24, ohne Rückfragen
+  - [x] Gruppe 23 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
+  - [ ] Liste 33 (U47-5 erledigt): gezielte Messungen aus `firmware/WDC/HARDWARE_NOTES.md`, Abschnitt 16
+    - Erwartung (Firmware und Laufwerksseite, am WDC noch nicht gemessen): U142-15 (PA0) →
+      U59 → P2-A7 (`CWD0-`, Richtung); U142-14 (PA1) → U59 → P2-B8 (`CWD1-`, Step).
+      Frei am U59: Eingang 2 → Ausgang 18, Eingang 4 → Ausgang 16. Weicht die Messung ab,
+      beides nochmals prüfen.
   - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–22 und 26–32 mitgemessen, für die Gruppen 1 und 2 nachholen
+  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
-  - [ ] Jumper E32–E34 und E38–E40, RN7, R1, Taktreiber, Testpunkte
+  - [ ] Jumper E32–E34 und E38–E40, RN7, Taktreiber, Testpunkte
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
-- [ ] (O) Fehlende BOM-Werte: R1 (56 Ohm prüfen), Typ der Taktreiber
+- [ ] (O) Fehlende BOM-Werte: Typ der Taktreiber
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
 - [x] (C) Pinbelegung 75107: Pin 11 = 2B, 12 = 2A korrigiert (Hinweis aus der Symbol-Sitzung, passt zu U49)
 - [x] (C) Pinbelegung 9401 am Fairchild-Datenblatt von 1975 geprüft (Symbol-Sitzung), stimmt
@@ -127,7 +134,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [ ] Laufwerksinterface (P2, U8, U15, U24, U33, U40, U48, U49)
   - [ ] Takt, Reset, Versorgung
 - [ ] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
-- [ ] Inhalt der PROMs U22/U31 auswerten
+- [x] Inhalt der PROMs U22/U31 auswerten
 - [ ] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware
 - [ ] Netze sinnvoll benennen
 
@@ -144,12 +151,12 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
 ## Schritt 4: Firmware kommentieren
 
-- [ ] I/O-Ports benennen (Konstanten statt Zahlen)
-- [ ] Interruptvektoren und Handler
-- [ ] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
-- [ ] Routinen einzeln kommentieren, geratene Labels prüfen
-- [ ] Rebuild bleibt bitidentisch (`make` in `firmware/WDC`)
-- [ ] `S8000_WDC_INTERFACE.md` aktualisieren und offene Fragen dort schließen
+- [x] I/O-Ports benennen (Konstanten statt Zahlen)
+- [x] Interruptvektoren und Handler
+- [x] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
+- [x] Routinen einzeln kommentieren, geratene Labels prüfen
+- [x] Rebuild bleibt bitidentisch (`make` in `firmware/WDC`)
+- [ ] `firmware/WDC/HARDWARE_NOTES.md` aktualisieren und offene Fragen dort schließen
 
 ## Erkenntnisse
 
@@ -180,6 +187,11 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   frei. Das invertierte Signal (U136-4) sperrt bei I/O-Zugriffen den Decoder U65 (Pin 5).
   Es gibt außerdem die Flipflops U103A und U113A nur während I/O-Zugriffen frei
   (/CLR), vermutlich Wait-Logik (Netze gemessen, Funktion abgeleitet).
+- **R1 = 56 Ω (grün, blau, schwarz):** Abschluss von `SYSTEMCLK` (P2-A14, U48-1) nach GND.
+  Die Gegenleitung `SYSTEMCLK-` (P2-B15, U48-2) hat ihren Abschluss in RN5-4. (GND und
+  P2-A14–U48-1 gemessen, Anschluss von R1 an P2-A14 auf der Rückseite sichtbar.)
+- **PIO PA2 ist ein Ausgang:** U142-13 schaltet über E32, U59 und U46 die Bustreiber für
+  CB0–CB7 frei (Firmware), er liest also nicht die Laufwerksauswahl.
 - **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).
 - **Gemeinsamer Pull-up RN3-3:** Preset- und Clear-Eingänge an U93, U103, U113, U123 und
   U137, dazu /NMI der CPU und IEI des CTC. /NMI ist damit unbenutzt (gemessen).
