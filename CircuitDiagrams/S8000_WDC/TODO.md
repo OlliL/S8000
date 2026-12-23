@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 38 eingearbeitet) | IC-Pins |
+| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 42 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1990 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2012 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
 | Hinweise aus Altplan und/oder Bild | 112 |
-| Ohne jede Information | 138 |
+| Ohne jede Information | 116 |
 
 ## Spielregeln
 
@@ -107,13 +107,19 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Liste 37: Takteingang des DMA-Treibers (CLKDRV1-3)
   - [x] Liste 35: offene Eingänge gegen GND und +5 V, nur U125-11, U142-16 und U142-17 an GND
   - [x] Liste 38: Datenweg der Schieberegister (U43, U53, U60–U63)
-  - [ ] Liste 39: 12 Gatterausgänge mit beschalteten Eingängen gegen die offenen Eingänge
-  - [ ] Danach: restliche offene Eingänge nur gegen die offenen Pins suchen
+  - [x] Liste 39: 12 Gatterausgänge mit beschalteten Eingängen gegen die offenen Eingänge
+  - [x] Liste 41: Zuordnung der acht Funde aus Liste 39
+  - [x] Liste 42: Quellen für U50-1/U51-1 und U60-11/U61-11, Adresstreiber U118
+  - [ ] Liste 43: die letzten 16 Eingänge gegen die offenen Ausgänge (43a gemessen, 43b und 43c offen).
+        Bei 43a meist nur die Pins der genannten ICs abgesucht, die Klemmen gelten nicht als abgefahren
+  - [ ] Liste 44: Zuordnung der Funde aus 43a
   - [ ] Z80-Bausteine U139–U142
   - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, gesammelt am Ende
-  - [ ] Jumper E32–E34 und E38–E40, RN7, Taktreiber, Testpunkte
+  - [x] Liste 40: E33, E34 und E38 bei gezogenen Brücken; Netz U59-14/U46-9 war nur über
+        die Brücke E33–E34 verbunden und ist getrennt. Alle anderen Brücken geprüft
+  - [ ] RN7, Testpunkte
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
 - [ ] (O) Fehlende BOM-Werte: Typ der Taktreiber
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
@@ -195,21 +201,27 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   P2-A14–U48-1 gemessen, Anschluss von R1 an P2-A14 auf der Rückseite sichtbar.)
 - **PIO-Ausgänge zum Laufwerk (gemessen, alle über U59 invertiert):** PA0 → P2-A7 (`CWD0-`,
   Richtung), PA1 → P2-B8 (`CWD1-`, Step), PA2 → P2-A6 (`DIRECTION-`), PA3 → P2-B9 (`ATTN-`).
-- **`DIRECTION-` (P2-A6) ist die Richtung des Bus CB0–CB7:** Dasselbe Netz (U59-14) gibt über
-  U46 die eigenen Bustreiber U6 und U15 frei. Mit der Kopfbewegung hat es nichts zu tun
-  (Netz gemessen, Bedeutung abgeleitet).
+- **`DIRECTION-` (P2-A6) ist die Richtung des Bus CB0–CB7:** PA2 geht direkt an E32 und
+  invertiert (U59-14) an E33 und P2-A6. E34 führt über U46-9 zur Freigabe der eigenen
+  Bustreiber U6 und U15. Der Jumper wählt also die Polarität: E33–E34 (BASF) invertiert,
+  E32–E34 (IMI) direkt. Mit der Kopfbewegung hat das Signal nichts zu tun (Netze gemessen,
+  Bedeutung abgeleitet). Vorsicht: Bei gesteckter Brücke waren die Netze fälschlich eins.
 - **PB0 (Fault Reset)** geht an das NOR U96-6, der andere Eingang U96-5 hängt am Reset
   (über U136). Der Ausgang U96-4 geht
   direkt an P2-A19 (`MASTER_RESET-`, gemessen). Reset und PB0 = 1 ziehen die Leitung auf Low.
 - **Ports (gemessen):** 10h → CTC, 20h → PIO, 30h → Takt U98-11 (Hostadresse 23–16),
   50h → U135 → Takt U105-3 (DMA-Weg).
 - **Taktreiber:** CLKDRV1 sitzt neben U141 und treibt den DMA-Takt (U139-7). Sein
-  Eingang (Pin 3) kommt vom Flipflop U103-8 (gemessen),
+  Eingang (Pin 3) kommt vom Flipflop U103-8, dessen D-Eingang U103-12 von U114-11
+  (UND aus U103-8 und U93-9, gemessen),
   CLKDRV2 sitzt neben U142 und treibt den Takt von CPU, CTC und PIO; sein Eingang
   (Pin 3) hängt an U59-7 und U137-2 (gemessen). Im Altplan waren die Nummern vertauscht, in
   `netlist/altplan.csv` angepasst.
 - **PIO PB7** liest über U97 das Bussignal P1-A12 (`ME-`).
-- **PIO PA2 ist ein Ausgang:** U142-13 schaltet über E32, U59 und U46 die Bustreiber für
+- **Jumper E38–E40 (Schreibdaten zu U49-5/6):** E38 kommt von U47-10 (Q2), E39 vom Eingang
+  desselben Flipflops (U47-12, U57-3). BASF (E38–E40) nimmt die Daten einen Takt später als
+  IMI (E39–E40) (Netze gemessen, Bedeutung abgeleitet).
+- **PIO PA2 ist ein Ausgang:** U142-13 schaltet über U59, E33–E34 und U46 die Bustreiber für
   CB0–CB7 frei (Firmware), er liest also nicht die Laufwerksauswahl.
 - **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).
 - **Gemeinsamer Pull-up RN3-3:** Preset- und Clear-Eingänge an U93, U103, U113, U123 und

@@ -1,0 +1,6 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+U50-1,U54-6 U64-8 U75-6 U104-6,u75-6,"Ausgabefreigabe der Leseregister U50/U51, Quelle fehlt"
+U60-11,U54-6 U64-8 U75-6 U104-6,u54-6,"Takt der Schreibregister U60/U61, Quelle fehlt"
+U118-8,U65-1 U65-2 U65-3 U139-17,U65-2,"Adresstreiber, vermutlich A13 bis A15"
+U118-11,U65-1 U65-2 U65-3 U139-17,U65-3,"Adresstreiber, vermutlich A13 bis A15"
+U118-13,U65-1 U65-2 U65-3 U139-17,u65-1,"Adresstreiber, vermutlich A13 bis A15"

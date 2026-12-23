@@ -734,7 +734,6 @@ U88-9,P1-B10,ja,2026-12-22,Gruppe 28
 U106-7,U106-12,ja,2026-12-22,Gruppe 28
 U117-8,U107-5,ja,2026-12-22,Gruppe 28
 U66-3,U76-3,ja,2026-12-22,Gruppe 28
-U46-9,U59-14,ja,2026-12-22,Gruppe 28
 U57-6,U62-15,ja,2026-12-22,Gruppe 28
 U57-6,U87-4,ja,2026-12-22,Gruppe 28
 U74-15,U70-8,ja,2026-12-22,Gruppe 27
@@ -824,7 +823,6 @@ P2-B8,U59-18,nein,2026-12-23,Liste 33
 P2-B8,U59-5,nein,2026-12-23,Liste 33
 P2-B8,U59-9,nein,2026-12-23,Liste 33
 P2-A6,U59-14,ja,2026-12-23,Liste 33
-P2-A6,U46-9,ja,2026-12-23,Liste 33
 P2-A6,U59-18,nein,2026-12-23,Liste 33
 P2-A6,U59-16,nein,2026-12-23,Liste 33
 P2-A6,U59-5,nein,2026-12-23,Liste 33
@@ -1063,3 +1061,29 @@ U61-15,U63-12,ja,2026-12-23,Liste 38
 U61-16,U63-11,ja,2026-12-23,Liste 38
 U61-19,U63-10,ja,2026-12-23,Liste 38
 U62-13,U63-1,ja,2026-12-23,Liste 38
+U69-2,U124-11,ja,2026-12-23,Liste 41
+U75-12,U45-3,ja,2026-12-23,Liste 41
+U106-9,U116-8,ja,2026-12-23,Liste 41
+U139-25,U76-11,ja,2026-12-23,Liste 41
+U57-12,U86-11,ja,2026-12-23,Liste 41
+U103-12,U114-11,ja,2026-12-23,Liste 41
+U125-2,U107-3,ja,2026-12-23,Liste 41
+U126-12,U136-12,ja,2026-12-23,Liste 41
+E33,U59-14,ja,2026-12-23,Liste 40; Bruecke gezogen
+E33,P2-A6,ja,2026-12-23,Liste 40; Bruecke gezogen
+E34,U46-9,ja,2026-12-23,Liste 40; Bruecke gezogen
+U46-9,U59-14,nein,2026-12-23,"Liste 40; frueheres ja kam ueber Bruecke E33-E34"
+P2-A6,U46-9,nein,2026-12-23,"Liste 40; frueheres ja kam ueber Bruecke E33-E34"
+E38,U47-10,ja,2026-12-23,Liste 40; Bruecke gezogen
+E38,U54-6,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U64-8,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U75-6,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U104-6,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U46-1,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U57-13,nein,2026-12-23,Liste 40; Bruecke gezogen
+E38,U86-4,nein,2026-12-23,Liste 40; Bruecke gezogen
+U50-1,U75-6,ja,2026-12-23,Liste 42
+U60-11,U54-6,ja,2026-12-23,Liste 42
+U118-8,U65-2,ja,2026-12-23,Liste 42
+U118-11,U65-3,ja,2026-12-23,Liste 42
+U118-13,U65-1,ja,2026-12-23,Liste 42
