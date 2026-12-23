@@ -178,6 +178,16 @@ handshake work:
    returns to 1.
 4. At the end it writes `99h`, `9Dh` or `9Ah`.
 
+![States of the C/S register](theory/cs_register.svg)
+
+- **Bit 7 answers "has the Z80 taken my command?", bit 3 answers "is it finished?".** The host must look at them in this order. As
+  long as bit 7 is 0, the other bits still belong to the previous command.
+- `F1h` alone does not say that the board works on something: it reads the same after the start. During the first 32 s, while
+  the drives spin up, a command simply stays in the state "waiting".
+- There is one C/S register for four drives. The host may send a command for another drive while the first one is working. Then
+  the register shows the latest change, and only the identifier of the interrupt (2.3) tells which drive has finished.
+- The command Self Test leads back to the state "self test", like a reset.
+
 Because the *hardware* clears bit 7, the host can never read an old "done" status after it has
 written a command. There is no lock: a host that writes the registers while bit 7 is 0 changes a
 command that the Z80 may just be reading.

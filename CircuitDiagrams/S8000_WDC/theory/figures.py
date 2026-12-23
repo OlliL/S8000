@@ -551,6 +551,14 @@ def sequencer():
     g.save('sequencer.svg')
 
 
+def state(g, x, y, w, h, name, lines, fill=DISK):
+    g.rect(x, y, w, h, fill, r=16)
+    y += (h - 18 * len(lines)) / 2 + 2
+    g.text(x + w / 2, y, name, 14, INK, 'middle', bold=True)
+    for k, a in enumerate(lines):
+        g.text(x + w / 2, y + 20 + 16 * k, a, 11.5, INK, 'middle')
+
+
 def sequencer_states():
     g = Svg(1520, 660, 'Disk sequencer: state diagram for one sector')
     lane = '#f6f9fb'
@@ -558,13 +566,6 @@ def sequencer_states():
     def label(x, y, *s, color=INK, size=11):
         for k, a in enumerate(s):
             g.text(x, y + 14 * k, a, size, color, 'middle')
-
-    def state(x, y, w, h, name, lines):
-        g.rect(x, y, w, h, DISK, r=16)
-        y += (h - 18 * len(lines)) / 2 + 2
-        g.text(x + w / 2, y, name, 14, INK, 'middle', bold=True)
-        for k, a in enumerate(lines):
-            g.text(x + w / 2, y + 20 + 16 * k, a, 11.5, INK, 'middle')
 
     for y, s, n in ((50, 'Reading', 'word 0 = first word of the header, it begins with the mark'), (330, 'Writing', 'word 0 begins with the sector pulse')):
         g.rect(370, y, 1130, 250, lane, SOFT, 1, r=6)
@@ -593,16 +594,16 @@ def sequencer_states():
     g.line([(1395, 520), (1395, 555), (135, 555), (135, 520)])
     label(920, 547, 'word 268: end of the sector')
     # states
-    state(60, 130, 150, 390, 'Wait', ['for the next pulse', '', 'nothing enabled,', 'counters held at 0'])
-    state(390, 130, 170, 110, 'Search the mark', ['read enable on', 'compare after every bit'])
-    state(690, 130, 170, 110, 'Header', ['words 0 to 3', 'DMA takes 4 words,', 'the last one is the CRC'])
-    state(980, 130, 190, 110, 'Data', ['words 4 to 259', 'DMA takes 256 words', 'word 4: header CRC good?'])
-    state(1290, 130, 190, 110, 'Data CRC', ['word 260: DMA takes', 'the CRC word', 'word 261: is the CRC good?'])
-    state(390, 410, 155, 110, 'Zeros', ['words 0 to 5', 'write enable on', 'word 5: DMA begins'])
-    state(630, 410, 150, 110, 'Header', ['words 6 to 8', 'send 3 words,', 'the first has the mark'])
-    state(860, 410, 130, 110, 'Header CRC', ['word 9', 'send the CRC'])
-    state(1075, 410, 150, 110, 'Data', ['words 10 to 265', 'send 256 words'])
-    state(1310, 410, 170, 110, 'Data CRC', ['words 266 and 267', 'send the CRC,', 'then zeros'])
+    state(g, 60, 130, 150, 390, 'Wait', ['for the next pulse', '', 'nothing enabled,', 'counters held at 0'])
+    state(g, 390, 130, 170, 110, 'Search the mark', ['read enable on', 'compare after every bit'])
+    state(g, 690, 130, 170, 110, 'Header', ['words 0 to 3', 'DMA takes 4 words,', 'the last one is the CRC'])
+    state(g, 980, 130, 190, 110, 'Data', ['words 4 to 259', 'DMA takes 256 words', 'word 4: header CRC good?'])
+    state(g, 1290, 130, 190, 110, 'Data CRC', ['word 260: DMA takes', 'the CRC word', 'word 261: is the CRC good?'])
+    state(g, 390, 410, 155, 110, 'Zeros', ['words 0 to 5', 'write enable on', 'word 5: DMA begins'])
+    state(g, 630, 410, 150, 110, 'Header', ['words 6 to 8', 'send 3 words,', 'the first has the mark'])
+    state(g, 860, 410, 130, 110, 'Header CRC', ['word 9', 'send the CRC'])
+    state(g, 1075, 410, 150, 110, 'Data', ['words 10 to 265', 'send 256 words'])
+    state(g, 1310, 410, 170, 110, 'Data CRC', ['words 266 and 267', 'send the CRC,', 'then zeros'])
     y = 625
     g.rect(60, y - 11, 40, 22, DISK, r=8)
     g.text(110, y + 4, 'state', 11)
@@ -611,6 +612,59 @@ def sequencer_states():
     g.text(450, y + 4, '1 word = 16 bits = 2.48 µs', 11)
     g.text(650, y + 4, 'pulses per revolution: 1 index pulse (starts sector 0) and 23 sector pulses (sectors 1 to 23)', 11)
     g.save('sequencer_states.svg')
+
+
+def cs_register():
+    g = Svg(1420, 700, 'C/S register (8010h): state diagram as the host sees it')
+
+    def label(x, y, *s, anchor='middle'):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, 11, INK, anchor)
+
+    g.rect(1150, 60, 250, 480, '#f6f9fb', SOFT, 1, r=6)
+    g.text(1162, 81, 'Finished', 13, bold=True)
+    g.text(1228, 81, 'bit 3 = 1', 11, SOFT)
+    # start
+    g.o.append(f'<circle cx="26" cy="150" r="7" fill="{INK}"/>')
+    g.line([(33, 150), (60, 150)])
+    g.line([(250, 150), (460, 150)])
+    label(355, 142, '**Z80:** test failed (0Bh)')
+    g.line([(155, 200), (155, 270)])
+    label(165, 232, '**Z80:** test', 'passed (91h)', anchor='start')
+    # command
+    g.line([(250, 325), (460, 325)])
+    label(355, 317, '**Host:** writes a command')
+    g.line([(660, 325), (830, 325)])
+    label(745, 317, '**Z80:** accepted (91h)')
+    g.line([(930, 270), (930, 235), (560, 235), (560, 270)])
+    label(745, 227, '**Host:** writes a command for another drive')
+    # end
+    for y in (150, 290, 430):
+        g.line([(1030, 325), (1090, 325), (1090, y), (1170, y)])
+    label(1100, 142, '**Z80:** 99h', anchor='start')
+    label(1100, 282, '**Z80:** 9Dh', anchor='start')
+    label(1100, 422, '**Z80:** 9Ah', anchor='start')
+    g.line([(610, 380), (610, 480), (1170, 480)])
+    label(850, 472, '**Z80:** not accepted: drive busy or does not exist (9Ah)')
+    g.line([(1275, 540), (1275, 590), (510, 590), (510, 380)])
+    label(850, 582, '**Host:** writes the next command')
+    # states
+    state(g, 60, 100, 190, 100, 'Self test', ['bit 7 = 0', 'after a reset'], HOST)
+    state(g, 460, 100, 200, 100, 'Self test error', ['host reads 7Bh', 'only a reset helps'], HOST)
+    state(g, 60, 270, 190, 110, 'After the start', ['host reads F1h', 'bit 7 = 1', 'drives may still start'], HOST)
+    state(g, 460, 270, 200, 110, 'Command waiting', ['bit 7 = 0', 'rest: still the old value', '(71h, 79h, 7Dh, 7Ah)'], HOST)
+    state(g, 830, 270, 200, 110, 'Working', ['host reads F1h', 'bit 7 = 1, bit 3 = 0'], HOST)
+    state(g, 1170, 100, 210, 100, 'Good', ['host reads F9h'], HOST)
+    state(g, 1170, 240, 210, 100, 'Error or retry', ['host reads FDh, bit 2 = 1', 'ask for the details'], HOST)
+    state(g, 1170, 380, 210, 130, 'Rejected', ['host reads FAh, bit 1 = 1', 'nothing was done'], HOST)
+    y = 655
+    g.o.append(f'<circle cx="67" cy="{y}" r="7" fill="{INK}"/>')
+    g.text(84, y + 4, 'after a reset', 11)
+    g.rect(190, y - 11, 40, 22, HOST, r=8)
+    g.text(240, y + 4, 'state', 11)
+    g.line([(300, y), (350, y)])
+    g.text(360, y + 4, 'change of state: who causes it, and in brackets the value that the Z80 writes to port 70h', 11)
+    g.save('cs_register.svg')
 
 
 def sector():
@@ -686,3 +740,4 @@ if __name__ == '__main__':
     board()
     read_command()
     host_transfer()
+    cs_register()

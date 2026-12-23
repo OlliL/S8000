@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="700" viewBox="0 0 1420 700" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1420" height="700" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">C/S register (8010h): state diagram as the host sees it</text>
+<rect x="1150" y="60" width="250" height="480" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="1162" y="81" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Finished</text>
+<text x="1228" y="81" font-size="11" fill="#5f6b78" text-anchor="start">bit 3 = 1</text>
+<circle cx="26" cy="150" r="7" fill="#1f2933"/>
+<path d="M33 150L52 150" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M60 150L52 146L52 154Z" fill="#1f2933"/>
+<path d="M250 150L452 150" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 150L452 146L452 154Z" fill="#1f2933"/>
+<text x="355" y="142" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> test failed (0Bh)</text>
+<path d="M155 200L155 262" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M155 270L151 262L159 262Z" fill="#1f2933"/>
+<text x="165" y="232" font-size="11" fill="#1f2933" text-anchor="start"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> test</text>
+<text x="165" y="246" font-size="11" fill="#1f2933" text-anchor="start">passed (91h)</text>
+<path d="M250 325L452 325" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 325L452 321L452 329Z" fill="#1f2933"/>
+<text x="355" y="317" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Host:</tspan> writes a command</text>
+<path d="M660 325L822 325" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M830 325L822 321L822 329Z" fill="#1f2933"/>
+<text x="745" y="317" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> accepted (91h)</text>
+<path d="M930 270L930 235L560 235L560 262" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M560 270L556 262L564 262Z" fill="#1f2933"/>
+<text x="745" y="227" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Host:</tspan> writes a command for another drive</text>
+<path d="M1030 325L1090 325L1090 150L1162 150" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1170 150L1162 146L1162 154Z" fill="#1f2933"/>
+<path d="M1030 325L1090 325L1090 290L1162 290" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1170 290L1162 286L1162 294Z" fill="#1f2933"/>
+<path d="M1030 325L1090 325L1090 430L1162 430" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1170 430L1162 426L1162 434Z" fill="#1f2933"/>
+<text x="1100" y="142" font-size="11" fill="#1f2933" text-anchor="start"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> 99h</text>
+<text x="1100" y="282" font-size="11" fill="#1f2933" text-anchor="start"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> 9Dh</text>
+<text x="1100" y="422" font-size="11" fill="#1f2933" text-anchor="start"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> 9Ah</text>
+<path d="M610 380L610 480L1162 480" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1170 480L1162 476L1162 484Z" fill="#1f2933"/>
+<text x="850" y="472" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Z80:</tspan> not accepted: drive busy or does not exist (9Ah)</text>
+<path d="M1275 540L1275 590L510 590L510 388" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M510 380L506 388L514 388Z" fill="#1f2933"/>
+<text x="850" y="582" font-size="11" fill="#1f2933" text-anchor="middle"><tspan font-weight="bold" fill="#1f2933">Host:</tspan> writes the next command</text>
+<rect x="60" y="100" width="190" height="100" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="155.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Self test</text>
+<text x="155.0" y="154.0" font-size="11.5" fill="#1f2933" text-anchor="middle">bit 7 = 0</text>
+<text x="155.0" y="170.0" font-size="11.5" fill="#1f2933" text-anchor="middle">after a reset</text>
+<rect x="460" y="100" width="200" height="100" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="560.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Self test error</text>
+<text x="560.0" y="154.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads 7Bh</text>
+<text x="560.0" y="170.0" font-size="11.5" fill="#1f2933" text-anchor="middle">only a reset helps</text>
+<rect x="60" y="270" width="190" height="110" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="155.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">After the start</text>
+<text x="155.0" y="320.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads F1h</text>
+<text x="155.0" y="336.0" font-size="11.5" fill="#1f2933" text-anchor="middle">bit 7 = 1</text>
+<text x="155.0" y="352.0" font-size="11.5" fill="#1f2933" text-anchor="middle">drives may still start</text>
+<rect x="460" y="270" width="200" height="110" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="560.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Command waiting</text>
+<text x="560.0" y="320.0" font-size="11.5" fill="#1f2933" text-anchor="middle">bit 7 = 0</text>
+<text x="560.0" y="336.0" font-size="11.5" fill="#1f2933" text-anchor="middle">rest: still the old value</text>
+<text x="560.0" y="352.0" font-size="11.5" fill="#1f2933" text-anchor="middle">(71h, 79h, 7Dh, 7Ah)</text>
+<rect x="830" y="270" width="200" height="110" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="930.0" y="309.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Working</text>
+<text x="930.0" y="329.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads F1h</text>
+<text x="930.0" y="345.0" font-size="11.5" fill="#1f2933" text-anchor="middle">bit 7 = 1, bit 3 = 0</text>
+<rect x="1170" y="100" width="210" height="100" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1275.0" y="143.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Good</text>
+<text x="1275.0" y="163.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads F9h</text>
+<rect x="1170" y="240" width="210" height="100" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1275.0" y="274.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Error or retry</text>
+<text x="1275.0" y="294.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads FDh, bit 2 = 1</text>
+<text x="1275.0" y="310.0" font-size="11.5" fill="#1f2933" text-anchor="middle">ask for the details</text>
+<rect x="1170" y="380" width="210" height="130" rx="16" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1275.0" y="429.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Rejected</text>
+<text x="1275.0" y="449.0" font-size="11.5" fill="#1f2933" text-anchor="middle">host reads FAh, bit 1 = 1</text>
+<text x="1275.0" y="465.0" font-size="11.5" fill="#1f2933" text-anchor="middle">nothing was done</text>
+<circle cx="67" cy="655" r="7" fill="#1f2933"/>
+<text x="84" y="659" font-size="11" fill="#1f2933" text-anchor="start">after a reset</text>
+<rect x="190" y="644" width="40" height="22" rx="8" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="240" y="659" font-size="11" fill="#1f2933" text-anchor="start">state</text>
+<path d="M300 655L342 655" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M350 655L342 651L342 659Z" fill="#1f2933"/>
+<text x="360" y="659" font-size="11" fill="#1f2933" text-anchor="start">change of state: who causes it, and in brackets the value that the Z80 writes to port 70h</text>
+</svg>

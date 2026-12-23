@@ -158,8 +158,8 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
       (Timing-Diagramme aus der Simulation der gemessenen Netzliste, `simulation/scenarios.py`)
 - [x] Bilder nach SysML-Art (`theory/figures.py`): Platine (1.2) und Lesebefehl (1.4), mit Oliver durchgesehen;
-      Sektorformat (6), Serial/parallel converter (6.2), Disk sequencer (6.3, Blockbild und Zustände), Host-Transfer (5), mit Oliver durchgesehen
-- [ ] weitere Bilder: System-Übersicht, Zustände (C/S-Register, Interrupt), Hauptschleife der Firmware
+      Sektorformat (6), Serial/parallel converter (6.2), Disk sequencer (6.3, Blockbild und Zustände), Host-Transfer (5), C/S-Register (2.2), mit Oliver durchgesehen
+- [ ] weitere Bilder: System-Übersicht, Zustände (Interrupt), Hauptschleife der Firmware
 - [x] Timing-Diagramme auf die schmalere Schrift der neuen Bilder umgestellt
 - [ ] (O) `THEORY_OF_OPERATION.md` durchsehen
 - [ ] (O) Mit dem Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber
