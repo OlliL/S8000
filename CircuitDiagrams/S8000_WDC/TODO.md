@@ -160,6 +160,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] Bilder nach SysML-Art (`theory/figures.py`): Platine (1.2) und Lesebefehl (1.4), mit Oliver durchgesehen;
       Sektorformat (6), Serial/parallel converter (6.2), Disk sequencer (6.3, Blockbild und Zustände), Host-Transfer (5), C/S-Register (2.2), Interrupt (2.3), Hauptschleife der Firmware (3.3), mit Oliver durchgesehen
 - [x] alle geplanten Bilder fertig, zuletzt die System-Übersicht (1.1)
+- [x] zusätzliche Bilder RAM-Karte (3.4) und Weg eines Wortes (4.2), mit Oliver durchgesehen
 - [x] Timing-Diagramme auf die schmalere Schrift der neuen Bilder umgestellt
 - [ ] (O) `THEORY_OF_OPERATION.md` durchsehen
 - [ ] (O) Mit dem Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber

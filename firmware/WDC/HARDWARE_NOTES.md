@@ -437,7 +437,7 @@ gives about 90 minutes for it.
 | `4200h`-`423Fh` | variables, DMA programs |
 | `4240h`-`732Fh` | track buffer, 24 x 522 bytes |
 | `7330h`-`766Ch` | header buffer, defect lists, drive records |
-| `C000h` | address that the DMA uses for the disk serializer |
+| `C000h`-`FFFFh` | disk serializer, the same word at every address (U65 outputs 6 and 7, U64B). The DMA starts at `C000h` and counts up, to `F0EFh` for a complete track |
 
 The RAM test covers `4000h`-`76AFh`, slightly less than the RAM.
 

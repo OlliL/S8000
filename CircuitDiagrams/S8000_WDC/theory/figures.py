@@ -858,6 +858,137 @@ def system():
     g.save('system.svg')
 
 
+def ram_map():
+    g = Svg(1420, 790, 'What is in the RAM: three steps closer')
+    FREE, ANSWER = '#e9ecef', '#ece6f6'
+
+    def cell(x, y, w, h, fill, a, b='', size=11.5):
+        g.rect(x, y, w, h, fill, sw=1.1)
+        g.text(x + w / 2, y + h / 2 + (-3 if b else 4), a, size, INK, 'middle', bold=bool(b))
+        if b:
+            g.text(x + w / 2, y + h / 2 + 12, b, 10.5, SOFT, 'middle')
+
+    def zoom(*p):
+        g.o.append(f'<path d="M{"L".join(f"{x} {y}" for x, y in p)}Z" fill="#f4f7fa" stroke="{SOFT}" stroke-width="0.8" stroke-dasharray="4 3"/>')
+
+    # 1: memory of the Z80
+    g.text(90, 66, 'Memory of the Z80', 13, bold=True)
+    y = 80
+    left = {}
+    for a, h, c, n, s in (('0000h', 90, OUT, 'EPROM', '8 KB, the firmware'), ('2000h', 50, FREE, 'nothing', ''), ('4000h', 150, CORE, 'RAM', '14 KB'),
+                          ('7800h', 70, FREE, 'nothing', ''), ('C000h', 90, DISK, 'Converter', '16 KB window to the disk')):
+        cell(90, y, 160, h, c, n, s)
+        g.text(82, y + 12, a, 10.5, SOFT, 'end')
+        left[n] = (y, y + h)
+        y += h
+    # 2: the RAM
+    rows = (('4000h', 48, CORE, 'Stack', '512 bytes'), ('4200h', 48, CORE, 'Variables, DMA programs', '64 bytes'),
+            ('4240h', 200, HOST, 'Track buffer', '12,528 bytes = one track'), ('7330h', 48, CORE, 'Last header read, variables', '29 bytes'),
+            ('734Dh', 70, DISK, 'Defect lists', '612 bytes'), ('75B1h', 48, CORE, 'Variables', '19 bytes'),
+            ('75C4h', 90, CORE, 'Areas of the drives', '168 bytes'), ('766Ch', 48, FREE, 'End mark, then free', '404 bytes'))
+    a, b = left['RAM']
+    zoom((250, a), (338, 80), (338, 80 + sum(r[1] for r in rows)), (250, b))
+    g.text(390, 66, 'The RAM', 13, bold=True)
+    y = 80
+    ram = {}
+    for a, h, c, n, s in rows:
+        cell(390, y, 230, h, c, n, s)
+        g.text(382, y + 12, a, 10.5, SOFT, 'end')
+        ram[n] = (y, y + h)
+        y += h
+    # 3: details
+    X, W = 780, 608
+    a, b = ram['Track buffer']
+    zoom((620, a), (X, 98), (X, 132), (620, b))
+    g.text(X, 88, '**Track buffer:** 24 sectors of 522 bytes', 12)
+    w = W / 24
+    zoom((X, 132), (X, 180), (X + W, 180), (X + w, 132))
+    for k in range(24):
+        cell(X + k * w, 98, w, 34, HOST, str(k), size=10.5)
+    cell(X, 180, 110, 44, HOST, 'header', '8 bytes')
+    cell(X + 110, 180, 408, 44, HOST, 'data', '512 bytes, only these go to the host')
+    cell(X + 518, 180, 90, 44, HOST, 'CRC', '2 bytes')
+    a, b = ram['Defect lists']
+    zoom((620, a), (X, 292), (X, 336), (620, b))
+    g.text(X, 282, '**Defect lists:** which sectors are bad and replaced', 12)
+    for k in range(4):
+        cell(X + k * W / 4, 292, W / 4, 44, DISK, f'drive {k}', 'up to 51 entries, 3 bytes')
+    a, b = ram['Areas of the drives']
+    zoom((620, a), (X, 404), (X, 438), (620, b))
+    g.text(X, 394, '**Areas of the drives:** what the firmware knows about each drive, 42 bytes each', 12)
+    zoom((X, 438), (X, 510), (X + W, 510), (X + W / 4, 438))
+    for k in range(4):
+        cell(X + k * W / 4, 404, W / 4, 34, CORE, f'drive {k}')
+    g.text(X, 500, '**One area, byte by byte**', 12)
+    c = W / 16
+    grid = (((1, CORE, 'state'), (1, HOST, 'code'), (1, HOST, 'unit'), (1, HOST, 'head'), (2, HOST, 'cylinder'), (1, HOST, 'sect.'), (2, FREE, ''),
+             (2, HOST, 'words left'), (3, HOST, 'host address'), (2, FREE, '')),
+            ((1, FREE, ''), (1, FREE, ''), (2, CORE, 'strobe/offset'), (1, CORE, 'tries'), (2, DISK, 'heads are at'), (1, CORE, 'error'),
+             (2, CORE, 'words now'), (1, CORE, 'saved'), (1, FREE, ''), (4, ANSWER, 'status for the host')),
+            ((2, ANSWER, 'last errors'), (8, DISK, 'size of the drive')))
+    for r, line in enumerate(grid):
+        x = X
+        g.text(X - 8, 510 + 46 * r + 27, f'+{r}0h', 10.5, SOFT, 'end')
+        for n, f, s in line:
+            cell(x, 510 + 46 * r, n * c, 40, f, s, size=10.5)
+            x += n * c
+    for k, (f, s) in enumerate(((HOST, 'the command: copy of the registers written by the host; it moves on with the work'),
+                                (CORE, 'how far it is: state, attempts left ("tries"), settings and size of this attempt'), (DISK, 'the drive itself: cylinder of its heads, number of cylinders, heads, sectors'),
+                                (ANSWER, 'ready for the host: answer to the command Read Detailed Status'))):
+        g.rect(X, 657 + 20 * k, 16, 12, f, sw=1)
+        g.text(X + 24, 667 + 20 * k, s, 11)
+    g.text(90, 767, 'Heights are not to scale: the track buffer takes 87 % of the RAM.  Grey: not used.', 11, SOFT, italic=True)
+    g.save('ram_map.svg')
+
+
+def word_latch():
+    g = Svg(1300, 520, 'How one word gets from the disk into the track buffer')
+
+    def label(x, y, *s, color=INK, anchor='middle'):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, 11, color, anchor, bold=color != INK)
+
+    def number(x, y, n):
+        g.o.append(f'<circle cx="{x}" cy="{y}" r="10" fill="{INK}"/>')
+        g.text(x, y + 4, str(n), 12, '#ffffff', 'middle', bold=True)
+
+    def bracket(a, b, n, head, *s):
+        g.o.append(f'<path d="M{a} 372V384H{b}V372" fill="none" stroke="{INK}" stroke-width="1.3"/>')
+        number((a + b) / 2, 384, n)
+        g.text((a + b) / 2, 412, head, 13, anchor='middle', bold=True)
+        for k, q in enumerate(s):
+            g.text((a + b) / 2, 430 + 15 * k, q, 11, anchor='middle')
+
+    # who gives the orders
+    g.block(500, 60, 370, 90, CORE, 'Z80 DMA', ['calls first the converter, then the track buffer;', 'the word itself does not go through the DMA'], '')
+    g.line([(500, 105), (355, 105), (355, 250)], True, color=ADDR)
+    g.line([(870, 105), (1080, 105), (1080, 250)], True, color=ADDR)
+    label(343, 180, '"give your word"', 'address C000h', '(address counter 1)', color=ADDR, anchor='end')
+    label(1092, 180, '"store the word"', 'address 4240h', '(address counter 2)', color=ADDR, anchor='start')
+    # the way of the word
+    g.line([(160, 300), (260, 300)], serial=True)
+    label(210, 288, 'bits', color=DATA)
+    g.line([(450, 300), (600, 300)], True)
+    label(525, 284, 'word', color=DATA)
+    g.line([(770, 300), (980, 300)], True)
+    label(875, 284, 'the same word', color=DATA)
+    g.block(40, 250, 120, 100, OUT, 'Disk', ['never stops'], '')
+    g.block(260, 250, 190, 100, DISK, 'Converter', ['collects 16 bits and', 'holds the finished word', 'for 2.48 µs'], '')
+    g.block(600, 250, 170, 100, CORE, 'Word latch', ['keeps the word', 'between the two halves', 'U41, U42'], '')
+    g.block(980, 250, 200, 100, HOST, 'Track buffer', ['RAM: keeps the word until', 'the whole part is read'], '')
+    bracket(270, 680, 1, 'First half: read cycle of the DMA', 'the converter puts its word on the memory bus,', 'at the end the latch stores it')
+    bracket(690, 1170, 2, 'Second half: write cycle of the DMA', 'the latch puts the word on the memory bus,', 'the RAM stores it')
+    g.text(650, 482, 'Then the same again with the next word and the next addresses: C002h and 4242h, C004h and 4244h ...', 11.5, anchor='middle')
+    y = 507
+    g.line([(330, y), (380, y)], True)
+    g.text(390, y + 4, 'data, 16 bit', 11)
+    g.line([(500, y), (550, y)], serial=True)
+    g.text(560, y + 4, 'data, bit by bit', 11)
+    g.line([(690, y), (740, y)], True, color=ADDR)
+    g.text(750, y + 4, 'address and strobes', 11)
+    g.save('word_latch.svg')
+
+
 def sector():
     g = Svg(1240, 575, 'Track and sector format')
     GAP, MARK = '#e9ecef', '#f7d9a8'
@@ -935,3 +1066,5 @@ if __name__ == '__main__':
     interrupt_states()
     main_loop()
     system()
+    ram_map()
+    word_latch()

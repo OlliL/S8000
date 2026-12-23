@@ -259,7 +259,7 @@ Sheets 2 and 3, wait states on sheet 5. **Task:** run the firmware and give it a
 ### 3.1 Address decoding
 
 U65 divides the memory space into 8 KB blocks: EPROM at `0000h`, RAM at `4000h` and
-`6000h`, and the *disk window* at `C000h`. U44 decodes the upper half of the port address. While the
+`6000h`, and the *disk window* from `C000h` to `FFFFh`. U44 decodes the upper half of the port address. While the
 Z80 has given up its bus, U44 is disabled (hand wire from `BUSACK-` through U54D): the I/O cycles of
 the DMA go to the host and must not hit a port of the board. Maps: notes 7 and 8.
 
@@ -301,6 +301,24 @@ Interrupts of the Z80 have small tasks only: counting sector and index pulses, t
 The firmware knows sectors and retries; it never sees single words or bits, which are the job of chapters 4 to 6.
 Structure and states: notes 5.
 
+### 3.4 What is in the RAM
+
+![What is in the RAM](theory/ram_map.svg)
+
+The picture zooms in from left to right: the memory of the Z80, the RAM in it, and three parts of the RAM. Almost the whole RAM
+is the **track buffer**. It holds one complete track, including the headers and the CRC words. The firmware uses
+another 1.4 KB for itself, and 0.4 KB stay free:
+
+- **Areas of the drives:** 42 bytes for each drive, see 3.3. The first 16 bytes are the state and a copy of the command registers. The
+  firmware changes the copy during the work: after each part it holds what is still to be done. "Words left" is the
+  number of words that still have to be moved until the command is finished, "words now" the number in the current part (at most the
+  rest of a track). After each part the firmware subtracts "words now" from "words left"; at 0 the command is done. A command that is repeated
+  after an error therefore goes on where it stopped and does not start again from the beginning.
+- **Defect lists:** the firmware reads them from cylinder 0 of each drive after the start. With them it finds out where a sector really is,
+  because bad sectors are replaced (notes 6).
+- **DMA programs:** the command bytes for the DMA. The firmware fills in address and length and sends them to the DMA before each transfer.
+- **Last header read:** used while the firmware looks for a sector on the track (6.5).
+
 ## 4. Track buffer and DMA
 
 Sheets 3, 4 and 5. **Task:** store one track, and move 16-bit words with an 8-bit DMA.
@@ -327,6 +345,46 @@ a write cycle. The DMA stores 8 bits internally, but here nobody uses them:
 1. In the read cycle the source puts 16 bits on the memory bus. The end of the read strobe
    clocks them into U41 and U42 (U30A).
 2. In the write cycle the latch drives the memory bus (U46A) and the target takes them.
+
+![One DMA transfer](theory/word_latch.svg)
+
+The picture follows one word on its way from the disk into the buffer. The converter does not write it anywhere by itself: it only
+collects the bits and holds the finished word ready. The DMA fetches it in the first half and stores it in the second. Between
+the two halves the word needs a place to stay, because converter and RAM share the same memory bus and only one of them can use it at a
+time. This place is the word latch.
+
+**The disk window.** The converter has only one word to offer, so one address would be enough. But the DMA counts both addresses up, one word
+after each transfer. Therefore the converter answers in the whole range from `C000h` to `FFFFh`, and it is always the same latch that
+answers. A complete track needs 12,528 bytes and goes up to `F0EFh`. This is why the gate U64B combines two outputs of
+the decoder U65, the one for `C000h` and the one for `E000h`.
+
+**Writing to the disk** is the same picture read from right to left: in the read cycle the track buffer gives the word to the latch, in the
+write cycle the converter takes it from there (into U60 and U61) and then sends it to the disk bit by bit. The addresses stay the
+same, only their roles change: `4240h` is now used first and `C000h` second.
+
+All four ways work like this, only source and target change:
+
+| Transfer | Source, read cycle | Target, write cycle |
+|---|---|---|
+| read, step 1 | converter | track buffer |
+| read, step 2 | track buffer | host memory |
+| write, step 1 | host memory | track buffer |
+| write, step 2 | track buffer | converter |
+
+**Where do the addresses come from?** The DMA chip has two independent address counters, one for each side of the transfer. The
+firmware loads the start values and the number of words before each transfer. After that the DMA uses the two in turn, one in the read
+cycle and one in the write cycle, and counts both up:
+
+| Side | Start value from the firmware | Kind of cycle |
+|---|---|---|
+| converter | always `C000h` | memory (`MREQ-`) |
+| track buffer, disk transfer | `4240h`, the start of the buffer | memory (`MREQ-`) |
+| track buffer, host transfer | `4248h`, behind the first header; for each further sector 522 bytes more | memory (`MREQ-`) |
+| host memory | the address that the host has written into the command registers | I/O (`IORQ-`) |
+
+The kind of cycle and the address decide who answers. In a memory cycle U65 looks at the upper address bits: `4000h` to `7FFFh` is the RAM,
+from `C000h` on the converter. An I/O cycle of the DMA goes to the ZBI, whatever its address is. So the host may use any
+address without a conflict with the RAM of the WDC.
 
 ### 4.3 Two kinds of transfer
 
@@ -480,7 +538,7 @@ The converter has a write path and a read path, and a CRC part that serves both.
 block when to work; to keep the picture simple, only its input "mark found" is drawn.
 
 - **Reading:** U43 and U53 are a 16-bit window over the bit stream. When a word is complete, U50 and
-  U51 store it, and the DMA has a full word time to fetch it at address `C000h`.
+  U51 store it, and the DMA has a full word time to fetch it from the disk window (`C000h` and up, 4.2).
 - **In time?** The shift registers never stop, but the latches change only once per word, every 16 clocks = 2.48 µs.
   The DMA needs 1.44 µs to move a word to the track buffer. It also starts without delay, because it already
   has the bus before the sector begins (6.1) and only waits for the word request (6.3).
