@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 32 eingearbeitet) | IC-Pins |
+| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 38 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1847 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 1990 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 164 |
-| Ohne jede Information | 229 |
+| Hinweise aus Altplan und/oder Bild | 112 |
+| Ohne jede Information | 138 |
 
 ## Spielregeln
 
@@ -101,11 +101,14 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 23 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
-  - [ ] Liste 33 (U47-5 erledigt): gezielte Messungen aus `firmware/WDC/HARDWARE_NOTES.md`, Abschnitt 16
-    - Erwartung (Firmware und Laufwerksseite, am WDC noch nicht gemessen): U142-15 (PA0) →
-      U59 → P2-A7 (`CWD0-`, Richtung); U142-14 (PA1) → U59 → P2-B8 (`CWD1-`, Step).
-      Frei am U59: Eingang 2 → Ausgang 18, Eingang 4 → Ausgang 16. Weicht die Messung ab,
-      beides nochmals prüfen.
+  - [x] Liste 33: gezielte Messungen aus `firmware/WDC/HARDWARE_NOTES.md`, Abschnitt 16
+  - [x] Liste 34: Hinweise aus Altplan und Bild bestätigt
+  - [x] Liste 36: P2-A19 (`MASTER_RESET-`) und Taktreiber
+  - [x] Liste 37: Takteingang des DMA-Treibers (CLKDRV1-3)
+  - [x] Liste 35: offene Eingänge gegen GND und +5 V, nur U125-11, U142-16 und U142-17 an GND
+  - [x] Liste 38: Datenweg der Schieberegister (U43, U53, U60–U63)
+  - [ ] Liste 39: 12 Gatterausgänge mit beschalteten Eingängen gegen die offenen Eingänge
+  - [ ] Danach: restliche offene Eingänge nur gegen die offenen Pins suchen
   - [ ] Z80-Bausteine U139–U142
   - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
@@ -190,6 +193,22 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - **R1 = 56 Ω (grün, blau, schwarz):** Abschluss von `SYSTEMCLK` (P2-A14, U48-1) nach GND.
   Die Gegenleitung `SYSTEMCLK-` (P2-B15, U48-2) hat ihren Abschluss in RN5-4. (GND und
   P2-A14–U48-1 gemessen, Anschluss von R1 an P2-A14 auf der Rückseite sichtbar.)
+- **PIO-Ausgänge zum Laufwerk (gemessen, alle über U59 invertiert):** PA0 → P2-A7 (`CWD0-`,
+  Richtung), PA1 → P2-B8 (`CWD1-`, Step), PA2 → P2-A6 (`DIRECTION-`), PA3 → P2-B9 (`ATTN-`).
+- **`DIRECTION-` (P2-A6) ist die Richtung des Bus CB0–CB7:** Dasselbe Netz (U59-14) gibt über
+  U46 die eigenen Bustreiber U6 und U15 frei. Mit der Kopfbewegung hat es nichts zu tun
+  (Netz gemessen, Bedeutung abgeleitet).
+- **PB0 (Fault Reset)** geht an das NOR U96-6, der andere Eingang U96-5 hängt am Reset
+  (über U136). Der Ausgang U96-4 geht
+  direkt an P2-A19 (`MASTER_RESET-`, gemessen). Reset und PB0 = 1 ziehen die Leitung auf Low.
+- **Ports (gemessen):** 10h → CTC, 20h → PIO, 30h → Takt U98-11 (Hostadresse 23–16),
+  50h → U135 → Takt U105-3 (DMA-Weg).
+- **Taktreiber:** CLKDRV1 sitzt neben U141 und treibt den DMA-Takt (U139-7). Sein
+  Eingang (Pin 3) kommt vom Flipflop U103-8 (gemessen),
+  CLKDRV2 sitzt neben U142 und treibt den Takt von CPU, CTC und PIO; sein Eingang
+  (Pin 3) hängt an U59-7 und U137-2 (gemessen). Im Altplan waren die Nummern vertauscht, in
+  `netlist/altplan.csv` angepasst.
+- **PIO PB7** liest über U97 das Bussignal P1-A12 (`ME-`).
 - **PIO PA2 ist ein Ausgang:** U142-13 schaltet über E32, U59 und U46 die Bustreiber für
   CB0–CB7 frei (Firmware), er liest also nicht die Laufwerksauswahl.
 - **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).

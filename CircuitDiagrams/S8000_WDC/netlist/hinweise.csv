@@ -1,637 +1,637 @@
 Quelle,Netzname,Einordnung,Pins,Beruehrte Netze,Notiz
-Altplan,IOREQ,bestaetigt,U133-2 U133-4 U136-3 U140-20,N491,
-Altplan,MREQ,bestaetigt,U134-5 U140-19,N002,
-Altplan,PROM_SEL,bestaetigt,U27-18 U28-18 U65-15,N001,
-Altplan,RD,bestaetigt,U133-5 U140-21,N374,
-Altplan,RFSH,bestaetigt,U65-6 U140-28,N150,
-Altplan,RST,bestaetigt,U134-2 U140-26,N427,
-Altplan,WR,bestaetigt,U133-1 U140-22,N577,
-Altplan,CA0,bestaetigt,U27-8 U28-8 U140-30,N336,
-Altplan,CA1,bestaetigt,U27-7 U28-7 U140-31,N335,
-Altplan,CA2,bestaetigt,U27-6 U28-6 U140-32,N334,
-Altplan,CA3,bestaetigt,U27-5 U28-5 U140-33,N333,
-Altplan,CA4,bestaetigt,U27-4 U28-4 U140-34,N400,
-Altplan,CA5,bestaetigt,U27-3 U28-3 U140-35,N399,
-Altplan,CA6,bestaetigt,U27-2 U28-2 U140-36,N398,
-Altplan,CA7,bestaetigt,U27-1 U28-1 U140-37,N397,
-Altplan,CA8,bestaetigt,U27-23 U28-23 U140-38,N404,
-Altplan,CA9,bestaetigt,U27-22 U28-22 U140-39,N403,
-Altplan,CA10,bestaetigt,U27-19 U28-19 U140-40,N402,
-Altplan,CA12,Widerspruch,U27-20 U54-1 U140-2,N007 N008 N514,
-Altplan,CA13,neu,U65-1 U140-3,,
-Altplan,CA14,neu,U65-2 U140-4,,
-Altplan,CA15,neu,U65-3 U140-5,,
-Altplan,CD0,bestaetigt,U27-9 U28-9 U140-14,N239,
-Altplan,CD1,bestaetigt,U27-10 U28-10 U140-15,N240,
-Altplan,CD2,bestaetigt,U27-11 U28-11 U140-12,N241,
-Altplan,CD3,bestaetigt,U27-13 U28-13 U140-8,N242,
-Altplan,CD4,bestaetigt,U27-14 U28-14 U140-7,N244,
-Altplan,CD5,bestaetigt,U27-15 U28-15 U140-9,N245,
-Altplan,CD6,bestaetigt,U27-16 U28-16 U140-10,N246,
-Altplan,CD7,bestaetigt,U27-17 U28-17 U140-13,N247,
-Altplan,IOREQ,bestaetigt,U65-5 U136-4,N550,
-Altplan,M1,bestaetigt,U134-3 U134-4,N659,
-Altplan,CS0,bestaetigt,U70-8 U71-8 U74-15,N567,
-Altplan,CS1,bestaetigt,U74-14 U80-8 U81-8,N575,
-Altplan,CS2,bestaetigt,U74-13 U89-8 U90-8,N574,
-Altplan,CS3,bestaetigt,U74-12 U99-8 U100-8,N573,
-Altplan,CS4,bestaetigt,U74-11 U109-8 U110-8,N572,
-Altplan,CS5,bestaetigt,U74-10 U119-8 U120-8,N571,
-Altplan,CS6,bestaetigt,U74-9 U129-8 U130-8,N570,
-Altplan,CS7,bestaetigt,U72-8 U73-8 U84-15,N568,
-Altplan,CS8,bestaetigt,U82-8 U83-8 U84-14,N588,
-Altplan,CS9,bestaetigt,U84-13 U91-8 U92-8,N594,
-Altplan,CS10,bestaetigt,U84-12 U101-8 U102-8,N593,
-Altplan,CS11,bestaetigt,U84-11 U111-8 U112-8,N592,
-Altplan,CS12,bestaetigt,U84-10 U121-8 U122-8,N591,
-Altplan,CS13,bestaetigt,U131-8 U132-8,N590,
-Altplan,MEM_WR,Ergaenzung,U70-10 U71-10 U72-10 U73-10 U80-10 U81-10 U82-10 U83-10 U89-10 U90-10 U91-10 U92-10 U94-3 U99-10 U100-10 U101-10 U102-10 U109-10 U110-10 U111-10 U112-10 U119-10 U120-10 U121-10 U122-10 U129-10 U130-10 U131-10 U132-10,N441,
-Altplan,NMI,bestaetigt,U93-1 U93-4,N157,
-Altplan,RD,bestaetigt,U25-1 U26-1,N374,
-Altplan,SRAM_SEL_2,bestaetigt,U29-13 U74-3 U84-3,N416,
-Altplan,WR,bestaetigt,U93-2 U94-2,N577,
-Altplan,A0,bestaetigt,U54-3 U64-12,N336,
-Altplan,A1,bestaetigt,U70-5 U71-5 U72-5 U73-5 U80-5 U81-5 U82-5 U83-5 U89-5 U90-5 U91-5 U92-5 U99-5 U100-5 U101-5 U102-5 U109-5 U110-5 U111-5 U112-5 U119-5 U120-5 U121-5 U122-5 U129-5 U130-5 U131-5 U132-5,N335,
-Altplan,A2,bestaetigt,U70-6 U71-6 U72-6 U73-6 U80-6 U81-6 U82-6 U83-6 U89-6 U90-6 U91-6 U92-6 U99-6 U100-6 U101-6 U102-6 U109-6 U110-6 U111-6 U112-6 U119-6 U120-6 U121-6 U122-6 U129-6 U130-6 U131-6 U132-6,N334,
-Altplan,A3,bestaetigt,U70-7 U71-7 U72-7 U73-7 U80-7 U81-7 U82-7 U83-7 U89-7 U90-7 U91-7 U92-7 U99-7 U100-7 U101-7 U102-7 U109-7 U110-7 U111-7 U112-7 U119-7 U120-7 U121-7 U122-7 U129-7 U130-7 U131-7 U132-7,N333,
-Altplan,A4,bestaetigt,U70-4 U71-4 U72-4 U73-4 U80-4 U81-4 U82-4 U83-4 U89-4 U90-4 U91-4 U92-4 U99-4 U100-4 U101-4 U102-4 U109-4 U110-4 U111-4 U112-4 U119-4 U120-4 U121-4 U122-4 U129-4 U130-4 U131-4 U132-4,N400,
-Altplan,A5,bestaetigt,U70-3 U71-3 U72-3 U73-3 U80-3 U81-3 U82-3 U83-3 U89-3 U90-3 U91-3 U92-3 U99-3 U100-3 U101-3 U102-3 U109-3 U110-3 U111-3 U112-3 U119-3 U120-3 U121-3 U122-3 U129-3 U130-3 U131-3 U132-3,N399,
-Altplan,A6,bestaetigt,U70-2 U71-2 U72-2 U73-2 U80-2 U81-2 U82-2 U83-2 U89-2 U90-2 U91-2 U92-2 U99-2 U100-2 U101-2 U102-2 U109-2 U110-2 U111-2 U112-2 U119-2 U120-2 U121-2 U122-2 U129-2 U130-2 U131-2 U132-2,N398,
-Altplan,A7,bestaetigt,U70-1 U71-1 U72-1 U73-1 U80-1 U81-1 U82-1 U83-1 U89-1 U90-1 U91-1 U92-1 U99-1 U100-1 U101-1 U102-1 U109-1 U110-1 U111-1 U112-1 U119-1 U120-1 U121-1 U122-1 U129-1 U130-1 U131-1 U132-1,N397,
+Altplan,IOREQ,bestaetigt,U133-2 U133-4 U136-3 U140-20,N531,
+Altplan,MREQ,bestaetigt,U134-5 U140-19,N006,
+Altplan,PROM_SEL,bestaetigt,U27-18 U28-18 U65-15,N005,
+Altplan,RD,bestaetigt,U133-5 U140-21,N404,
+Altplan,RFSH,bestaetigt,U65-6 U140-28,N180,
+Altplan,RST,bestaetigt,U134-2 U140-26,N457,
+Altplan,WR,bestaetigt,U133-1 U140-22,N649,
+Altplan,CA0,bestaetigt,U27-8 U28-8 U140-30,N366,
+Altplan,CA1,bestaetigt,U27-7 U28-7 U140-31,N365,
+Altplan,CA2,bestaetigt,U27-6 U28-6 U140-32,N364,
+Altplan,CA3,bestaetigt,U27-5 U28-5 U140-33,N363,
+Altplan,CA4,bestaetigt,U27-4 U28-4 U140-34,N430,
+Altplan,CA5,bestaetigt,U27-3 U28-3 U140-35,N429,
+Altplan,CA6,bestaetigt,U27-2 U28-2 U140-36,N428,
+Altplan,CA7,bestaetigt,U27-1 U28-1 U140-37,N427,
+Altplan,CA8,bestaetigt,U27-23 U28-23 U140-38,N434,
+Altplan,CA9,bestaetigt,U27-22 U28-22 U140-39,N433,
+Altplan,CA10,bestaetigt,U27-19 U28-19 U140-40,N432,
+Altplan,CA12,Widerspruch,U27-20 U54-1 U140-2,N011 N012 N559,
+Altplan,CA13,bestaetigt,U65-1 U140-3,N618,
+Altplan,CA14,bestaetigt,U65-2 U140-4,N619,
+Altplan,CA15,bestaetigt,U65-3 U140-5,N620,
+Altplan,CD0,bestaetigt,U27-9 U28-9 U140-14,N269,
+Altplan,CD1,bestaetigt,U27-10 U28-10 U140-15,N270,
+Altplan,CD2,bestaetigt,U27-11 U28-11 U140-12,N271,
+Altplan,CD3,bestaetigt,U27-13 U28-13 U140-8,N272,
+Altplan,CD4,bestaetigt,U27-14 U28-14 U140-7,N274,
+Altplan,CD5,bestaetigt,U27-15 U28-15 U140-9,N275,
+Altplan,CD6,bestaetigt,U27-16 U28-16 U140-10,N276,
+Altplan,CD7,bestaetigt,U27-17 U28-17 U140-13,N277,
+Altplan,IOREQ,bestaetigt,U65-5 U136-4,N622,
+Altplan,M1,bestaetigt,U134-3 U134-4,N734,
+Altplan,CS0,bestaetigt,U70-8 U71-8 U74-15,N639,
+Altplan,CS1,bestaetigt,U74-14 U80-8 U81-8,N647,
+Altplan,CS2,bestaetigt,U74-13 U89-8 U90-8,N646,
+Altplan,CS3,bestaetigt,U74-12 U99-8 U100-8,N645,
+Altplan,CS4,bestaetigt,U74-11 U109-8 U110-8,N644,
+Altplan,CS5,bestaetigt,U74-10 U119-8 U120-8,N643,
+Altplan,CS6,bestaetigt,U74-9 U129-8 U130-8,N642,
+Altplan,CS7,bestaetigt,U72-8 U73-8 U84-15,N640,
+Altplan,CS8,bestaetigt,U82-8 U83-8 U84-14,N660,
+Altplan,CS9,bestaetigt,U84-13 U91-8 U92-8,N666,
+Altplan,CS10,bestaetigt,U84-12 U101-8 U102-8,N665,
+Altplan,CS11,bestaetigt,U84-11 U111-8 U112-8,N664,
+Altplan,CS12,bestaetigt,U84-10 U121-8 U122-8,N663,
+Altplan,CS13,bestaetigt,U131-8 U132-8,N662,
+Altplan,MEM_WR,Ergaenzung,U70-10 U71-10 U72-10 U73-10 U80-10 U81-10 U82-10 U83-10 U89-10 U90-10 U91-10 U92-10 U94-3 U99-10 U100-10 U101-10 U102-10 U109-10 U110-10 U111-10 U112-10 U119-10 U120-10 U121-10 U122-10 U129-10 U130-10 U131-10 U132-10,N471,
+Altplan,NMI,bestaetigt,U93-1 U93-4,N187,
+Altplan,RD,bestaetigt,U25-1 U26-1,N404,
+Altplan,SRAM_SEL_2,bestaetigt,U29-13 U74-3 U84-3,N446,
+Altplan,WR,bestaetigt,U93-2 U94-2,N649,
+Altplan,A0,bestaetigt,U54-3 U64-12,N366,
+Altplan,A1,bestaetigt,U70-5 U71-5 U72-5 U73-5 U80-5 U81-5 U82-5 U83-5 U89-5 U90-5 U91-5 U92-5 U99-5 U100-5 U101-5 U102-5 U109-5 U110-5 U111-5 U112-5 U119-5 U120-5 U121-5 U122-5 U129-5 U130-5 U131-5 U132-5,N365,
+Altplan,A2,bestaetigt,U70-6 U71-6 U72-6 U73-6 U80-6 U81-6 U82-6 U83-6 U89-6 U90-6 U91-6 U92-6 U99-6 U100-6 U101-6 U102-6 U109-6 U110-6 U111-6 U112-6 U119-6 U120-6 U121-6 U122-6 U129-6 U130-6 U131-6 U132-6,N364,
+Altplan,A3,bestaetigt,U70-7 U71-7 U72-7 U73-7 U80-7 U81-7 U82-7 U83-7 U89-7 U90-7 U91-7 U92-7 U99-7 U100-7 U101-7 U102-7 U109-7 U110-7 U111-7 U112-7 U119-7 U120-7 U121-7 U122-7 U129-7 U130-7 U131-7 U132-7,N363,
+Altplan,A4,bestaetigt,U70-4 U71-4 U72-4 U73-4 U80-4 U81-4 U82-4 U83-4 U89-4 U90-4 U91-4 U92-4 U99-4 U100-4 U101-4 U102-4 U109-4 U110-4 U111-4 U112-4 U119-4 U120-4 U121-4 U122-4 U129-4 U130-4 U131-4 U132-4,N430,
+Altplan,A5,bestaetigt,U70-3 U71-3 U72-3 U73-3 U80-3 U81-3 U82-3 U83-3 U89-3 U90-3 U91-3 U92-3 U99-3 U100-3 U101-3 U102-3 U109-3 U110-3 U111-3 U112-3 U119-3 U120-3 U121-3 U122-3 U129-3 U130-3 U131-3 U132-3,N429,
+Altplan,A6,bestaetigt,U70-2 U71-2 U72-2 U73-2 U80-2 U81-2 U82-2 U83-2 U89-2 U90-2 U91-2 U92-2 U99-2 U100-2 U101-2 U102-2 U109-2 U110-2 U111-2 U112-2 U119-2 U120-2 U121-2 U122-2 U129-2 U130-2 U131-2 U132-2,N428,
+Altplan,A7,bestaetigt,U70-1 U71-1 U72-1 U73-1 U80-1 U81-1 U82-1 U83-1 U89-1 U90-1 U91-1 U92-1 U99-1 U100-1 U101-1 U102-1 U109-1 U110-1 U111-1 U112-1 U119-1 U120-1 U121-1 U122-1 U129-1 U130-1 U131-1 U132-1,N427,
 Altplan,A8,neu,U70-17 U71-17 U72-17 U73-17 U80-17 U81-17 U82-17 U83-17 U89-17 U90-17 U91-17 U92-17 U99-17 U100-17 U101-17 U102-17 U109-17 U110-17 U111-17 U112-17 U119-17 U120-17 U121-17 U122-17 U129-17 U130-17 U131-17 U132-17,,
 Altplan,A9,neu,U70-16 U71-16 U72-16 U73-16 U80-16 U81-16 U82-16 U83-16 U89-16 U90-16 U91-16 U92-16 U99-16 U100-16 U101-16 U102-16 U109-16 U110-16 U111-16 U112-16 U119-16 U120-16 U121-16 U122-16 U129-16 U130-16 U131-16 U132-16,,
 Altplan,A10,neu,U70-15 U71-15 U72-15 U73-15 U80-15 U81-15 U82-15 U83-15 U89-15 U90-15 U91-15 U92-15 U99-15 U100-15 U101-15 U102-15 U109-15 U110-15 U111-15 U112-15 U119-15 U120-15 U121-15 U122-15 U129-15 U130-15 U131-15 U132-15,,
-Altplan,A11,bestaetigt,U74-1 U84-1,N005,
-Altplan,A12,bestaetigt,U74-2 U84-2,N007,
-Altplan,D0,bestaetigt,U25-3 U26-3,N239,
-Altplan,D1,bestaetigt,U25-5 U26-5,N240,
-Altplan,D2,bestaetigt,U25-7 U26-7,N241,
-Altplan,D3,bestaetigt,U25-9 U26-9,N242,
-Altplan,D4,bestaetigt,U25-2 U26-2,N244,
-Altplan,D5,bestaetigt,U25-4 U26-4,N245,
-Altplan,D6,bestaetigt,U25-6 U26-6,N246,
-Altplan,D7,bestaetigt,U25-8 U26-8,N247,
-Altplan,DM0,bestaetigt,U25-17 U70-14 U80-14 U89-14 U99-14 U109-14 U119-14 U129-14,N382,
-Altplan,DM1,bestaetigt,U25-15 U70-13 U80-13 U89-13 U99-13 U109-13 U119-13 U129-13,N380,
-Altplan,DM2,bestaetigt,U25-13 U70-12 U80-12 U89-12 U99-12 U109-12 U119-12 U129-12,N378,
-Altplan,DM3,bestaetigt,U25-11 U70-11 U80-11 U89-11 U99-11 U109-11 U119-11 U129-11,N376,
-Altplan,DM4,bestaetigt,U25-18 U71-14 U81-14 U90-14 U100-14 U110-14 U120-14 U130-14,N383,
-Altplan,DM5,bestaetigt,U25-16 U71-13 U81-13 U90-13 U100-13 U110-13 U120-13 U130-13,N381,
-Altplan,DM6,bestaetigt,U25-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N379,
-Altplan,DM7,bestaetigt,U25-12 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N377,
-Altplan,DM8,bestaetigt,U26-17 U72-14 U82-14 U91-14 U101-14 U111-14 U121-14 U131-14,N393,
-Altplan,DM9,bestaetigt,U26-15 U72-13 U82-13 U91-13 U101-13 U111-13 U121-13 U131-13,N391,
-Altplan,DM10,bestaetigt,U26-13 U72-12 U82-12 U91-12 U101-12 U111-12 U121-12 U131-12,N389,
-Altplan,DM11,bestaetigt,U26-11 U72-11 U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N387,
-Altplan,DM12,bestaetigt,U26-18 U73-14 U83-14 U92-14 U102-14 U112-14 U122-14 U132-14,N394,
-Altplan,DM13,bestaetigt,U26-16 U73-13 U83-13 U92-13 U102-13 U112-13 U122-13 U132-13,N392,
-Altplan,DM14,bestaetigt,U26-14 U73-12 U83-12 U92-12 U102-12 U112-12 U122-12 U132-12,N390,
-Altplan,DM15,bestaetigt,U26-12 U73-11 U83-11 U92-11 U102-11 U112-11 U122-11 U132-11,N388,
-Altplan,DMA_BAO,bestaetigt,U64-1 U64-13,N496,
-Altplan,BUSREQ,bestaetigt,U68-8 U96-11,N564,
-Altplan,EXTBAI,bestaetigt,U95-4 U107-10 U107-12,N023,
-Altplan,EXTBAO,bestaetigt,U107-8 U127-12,N033,
-Altplan,EXTBUSREQ,bestaetigt,U97-3 U127-3 U127-11,N039,
-Altplan,OEa,bestaetigt,U135-6 U136-1,N566,
-Altplan,CD7,bestaetigt,U105-2 U139-27,N247,
-Altplan,DMA_BAO,bestaetigt,U97-13 U116-6 U135-4,N496,
-Altplan,DMA_CLOCK,neu,CLKDRV2-6 U139-7,,auch (Pin-Nr. unsicher): TP2-1
-Altplan,U68D_11,Widerspruch,U68-11 U85-13,N558 N565,
-Altplan,LAS,bestaetigt,U9-11 U10-11,N259,
-Altplan,S,bestaetigt,U4-5 U5-12 U18-3 U19-3 U37-10,N208,
-Altplan,W,bestaetigt,U4-9 U5-1 U38-1,N212,
-Altplan,A0,bestaetigt,U9-3 U18-2 U18-10,N251,
-Altplan,A1,bestaetigt,U9-4 U18-1 U18-12,N252,
-Altplan,A2,bestaetigt,U9-7 U18-15 U18-27,N255,
-Altplan,A3,bestaetigt,U9-8 U18-17 U18-26,N256,
-Altplan,A4,bestaetigt,U9-18 U19-2 U19-10,N262,
-Altplan,A5,bestaetigt,U9-17 U19-1 U19-12,N261,
-Altplan,A6,bestaetigt,U9-14 U19-15 U19-27,N260,
-Altplan,A7,bestaetigt,U9-13 U19-17 U19-26,N229,
-Altplan,CA0,bestaetigt,U18-24 U19-24,N336,
-Altplan,CA1,bestaetigt,U18-23 U19-23,N335,
-Altplan,CA2,bestaetigt,U18-22 U19-22,N334,
-Altplan,CA3,bestaetigt,U18-21 U19-21,N333,
-Altplan,DRB0,bestaetigt,U9-2 U11-2 U18-4 U19-4,N250,
-Altplan,DRB1,bestaetigt,U9-5 U11-1 U18-5 U19-5,N253,
-Altplan,DRB2,bestaetigt,U9-6 U11-4 U18-6 U19-6,N254,
-Altplan,DRB3,bestaetigt,U9-9 U11-5 U18-7 U19-7,N257,
-Altplan,YA5,Widerspruch,U19-13 U19-16,N245 N246,
-Altplan,DMA_CLK,bestaetigt,U103-8 U104-13,N619,
-Altplan,PA0,bestaetigt,U22-5 U31-5 U32-14,N356,
-Altplan,PA1,bestaetigt,U22-6 U31-6 U32-13,N357,
-Altplan,PA2,bestaetigt,U22-7 U31-7 U32-12,N358,
-Altplan,PA3,bestaetigt,U22-4 U31-4 U32-11,N016,
-Altplan,PA4,bestaetigt,U22-3 U23-14 U31-3,N015,
-Altplan,PA5,Widerspruch,U22-2 U23-13 U31-2 U78-12,N355 N584,
-Altplan,PA6,bestaetigt,U22-1 U23-12 U31-1,N354,
-Altplan,PA7,Widerspruch,U14-14 U22-15 U23-11 U31-15 U66-9,N318 N361 N555,
-Altplan,PA8,bestaetigt,U22-14 U31-14,N318,
-Altplan,U68D_11,bestaetigt,U78-2 U86-9,N558,
-Altplan,EXTBAI,Widerspruch,P1-A3 P1-A27 P1-B3 P1-C3,N023 N032 N033 N039,
-Altplan,IORD,bestaetigt,U45-12 U133-9 U134-13,N452,
-Altplan,S,bestaetigt,U69-7 U126-1,N208,
-Altplan,OEa,Widerspruch,U69-1 U69-19 U79-5 U88-1 U98-1 U135-1 U135-12,N566 N585,
-Altplan,RST,bestaetigt,U115-2 U115-12 U136-11,N427,
-Altplan,A0,bestaetigt,U16-2 U20-5 U34-3 U108-18 U138-18,N251,
-Altplan,A1,bestaetigt,U16-5 U20-6 U34-5 U108-3 U138-17,N252,
-Altplan,A2,bestaetigt,U16-6 U20-3 U34-7 U108-16 U138-16,N255,
-Altplan,A3,bestaetigt,U16-9 U20-4 U34-9 U108-5 U138-15,N256,
-Altplan,A4,bestaetigt,U16-19 U34-2 U108-14 U138-14,N262,
-Altplan,A5,bestaetigt,U16-16 U34-4 U85-5 U108-7 U138-13,N261,
-Altplan,A6,bestaetigt,U16-15 U21-12 U34-6 U108-12 U138-12,N260,
-Altplan,A7,bestaetigt,U6-11 U16-12 U34-8 U108-9 U138-11,N229,
-Altplan,A8,bestaetigt,U17-2 U35-3 U118-18 U128-18,N265,
-Altplan,A9,bestaetigt,U17-5 U35-5 U118-3 U128-17,N266,
-Altplan,A10,bestaetigt,U17-6 U35-7 U118-16 U128-16,N267,
-Altplan,A11,bestaetigt,U17-9 U35-9 U118-5 U128-15,N268,
-Altplan,A12,bestaetigt,U17-19 U35-2 U118-14 U128-14,N273,
-Altplan,A13,bestaetigt,U17-16 U35-4 U118-7 U128-13,N272,
-Altplan,A14,bestaetigt,U17-15 U35-6 U118-12 U128-12,N271,
-Altplan,A15,bestaetigt,U17-12 U35-8 U118-9 U128-11,N270,
-Altplan,AD0,neu,P1-A26 U138-2,,
-Altplan,AD1,neu,P1-B26 U138-3,,
-Altplan,AD2,neu,P1-C26 U138-4,,
-Altplan,AD3,neu,P1-A25 U138-5,,
-Altplan,AD4,neu,P1-B25 U138-6,,
-Altplan,AD5,neu,P1-C25 U138-7,,
-Altplan,AD6,neu,P1-A24 U138-8,,
-Altplan,AD7,neu,P1-B24 U138-9,,
-Altplan,AD8,neu,P1-C24 U128-2,,
-Altplan,AD9,neu,P1-A23 U128-3,,
-Altplan,AD10,neu,P1-B23 U128-4,,
-Altplan,AD11,bestaetigt,P1-A22 U128-5,N031,
-Altplan,AD12,neu,P1-B22 U128-6,,
-Altplan,AD13,neu,P1-C22 U128-7,,
-Altplan,AD14,bestaetigt,P1-A21 U128-8,N030,
-Altplan,AD15,neu,P1-B21 U128-9,,
-Altplan,AD16,neu,P1-C21 U98-2,,
-Altplan,AD17,bestaetigt,P1-A20 U98-5,N029,
-Altplan,AD18,neu,P1-B20 U98-6,,
-Altplan,AD19,neu,P1-C20 U98-9,,
-Altplan,AD20,neu,P1-A19 U98-12,,
-Altplan,AD21,neu,P1-B19 U98-15,,
-Altplan,AD22,bestaetigt,P1-A18 U98-16,N028,
-Altplan,AD23,bestaetigt,P1-B18 U98-19,N038,
-Altplan,CD0,bestaetigt,U16-3 U17-3 U20-12 U142-19,N239,
-Altplan,CD1,bestaetigt,U16-4 U17-4 U20-11 U142-20,N240,
-Altplan,CD2,bestaetigt,U16-7 U17-7 U20-14 U142-1,N241,
-Altplan,CD3,bestaetigt,U16-8 U17-8 U20-13 U142-40,N242,
-Altplan,CD4,Widerspruch,U12-2 U16-13 U17-13 U142-39,N244 N247,
-Altplan,CD5,Widerspruch,U16-14 U17-14 U142-38,N245 N246,
-Altplan,CD6,Widerspruch,U16-17 U17-17 U142-3,N245 N246,
-Altplan,CD7,Widerspruch,U12-12 U16-18 U17-18 U142-2,N244 N247,
-Altplan,DMA_C5_WAIT,bestaetigt,U29-2 U44-1 U75-13,N409,
-Altplan,LEXTBCLK,Ergaenzung,CLKDRV1-3 U59-7 U93-11 U114-10 U137-2,N538,
-Altplan,OEa,bestaetigt,U93-10 U95-13,N585,
-Altplan,U5_3,bestaetigt,U21-11 U85-4,N217,
-Altplan,U5_6,bestaetigt,U6-13 U20-1 U20-2 U30-5,N218,
-Altplan,U30_11,bestaetigt,U12-1 U12-13,N281,
-Altplan,YA0,bestaetigt,U88-3 U98-3,N239,
-Altplan,YA1,bestaetigt,U88-4 U98-4,N240,
-Altplan,YA2,bestaetigt,U88-7 U98-7,N241,
-Altplan,YA3,bestaetigt,U88-8 U98-8,N242,
-Altplan,YA4,bestaetigt,U88-13 U98-13,N244,
-Altplan,YA5,Widerspruch,U88-14 U88-17 U98-14 U98-17,N245 N246,
-Altplan,YA6,bestaetigt,U88-18 U98-18,N247,
-Altplan,Net-(P1-/AS),bestaetigt,P1-B12 U69-11,N037,
-Altplan,Net-(P1-/B/W),neu,P1-B9 U88-15,,
-Altplan,Net-(P1-/CAI),bestaetigt,P1-A2 P1-B2,N022,
-Altplan,Net-(P1-/DS),bestaetigt,P1-C12 U69-13,N041,
-Altplan,Net-(P1-/INT2),bestaetigt,P1-B8 U127-8,N034,
-Altplan,Net-(P1-/ME),neu,P1-A12 U97-1,,
+Altplan,A11,bestaetigt,U74-1 U84-1,N009,
+Altplan,A12,bestaetigt,U74-2 U84-2,N011,
+Altplan,D0,bestaetigt,U25-3 U26-3,N269,
+Altplan,D1,bestaetigt,U25-5 U26-5,N270,
+Altplan,D2,bestaetigt,U25-7 U26-7,N271,
+Altplan,D3,bestaetigt,U25-9 U26-9,N272,
+Altplan,D4,bestaetigt,U25-2 U26-2,N274,
+Altplan,D5,bestaetigt,U25-4 U26-4,N275,
+Altplan,D6,bestaetigt,U25-6 U26-6,N276,
+Altplan,D7,bestaetigt,U25-8 U26-8,N277,
+Altplan,DM0,bestaetigt,U25-17 U70-14 U80-14 U89-14 U99-14 U109-14 U119-14 U129-14,N412,
+Altplan,DM1,bestaetigt,U25-15 U70-13 U80-13 U89-13 U99-13 U109-13 U119-13 U129-13,N410,
+Altplan,DM2,bestaetigt,U25-13 U70-12 U80-12 U89-12 U99-12 U109-12 U119-12 U129-12,N408,
+Altplan,DM3,bestaetigt,U25-11 U70-11 U80-11 U89-11 U99-11 U109-11 U119-11 U129-11,N406,
+Altplan,DM4,bestaetigt,U25-18 U71-14 U81-14 U90-14 U100-14 U110-14 U120-14 U130-14,N413,
+Altplan,DM5,bestaetigt,U25-16 U71-13 U81-13 U90-13 U100-13 U110-13 U120-13 U130-13,N411,
+Altplan,DM6,bestaetigt,U25-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N409,
+Altplan,DM7,bestaetigt,U25-12 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N407,
+Altplan,DM8,bestaetigt,U26-17 U72-14 U82-14 U91-14 U101-14 U111-14 U121-14 U131-14,N423,
+Altplan,DM9,bestaetigt,U26-15 U72-13 U82-13 U91-13 U101-13 U111-13 U121-13 U131-13,N421,
+Altplan,DM10,bestaetigt,U26-13 U72-12 U82-12 U91-12 U101-12 U111-12 U121-12 U131-12,N419,
+Altplan,DM11,bestaetigt,U26-11 U72-11 U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N417,
+Altplan,DM12,bestaetigt,U26-18 U73-14 U83-14 U92-14 U102-14 U112-14 U122-14 U132-14,N424,
+Altplan,DM13,bestaetigt,U26-16 U73-13 U83-13 U92-13 U102-13 U112-13 U122-13 U132-13,N422,
+Altplan,DM14,bestaetigt,U26-14 U73-12 U83-12 U92-12 U102-12 U112-12 U122-12 U132-12,N420,
+Altplan,DM15,bestaetigt,U26-12 U73-11 U83-11 U92-11 U102-11 U112-11 U122-11 U132-11,N418,
+Altplan,DMA_BAO,bestaetigt,U64-1 U64-13,N536,
+Altplan,BUSREQ,bestaetigt,U68-8 U96-11,N636,
+Altplan,EXTBAI,bestaetigt,U95-4 U107-10 U107-12,N028,
+Altplan,EXTBAO,bestaetigt,U107-8 U127-12,N045,
+Altplan,EXTBUSREQ,bestaetigt,U97-3 U127-3 U127-11,N062,
+Altplan,OEa,bestaetigt,U135-6 U136-1,N638,
+Altplan,CD7,bestaetigt,U105-2 U139-27,N277,
+Altplan,DMA_BAO,bestaetigt,U97-13 U116-6 U135-4,N536,
+Altplan,DMA_CLOCK,bestaetigt,CLKDRV1-6 U139-7,N002,auch (Pin-Nr. unsicher): TP2-1
+Altplan,U68D_11,Widerspruch,U68-11 U85-13,N630 N637,
+Altplan,LAS,bestaetigt,U9-11 U10-11,N289,
+Altplan,S,bestaetigt,U4-5 U5-12 U18-3 U19-3 U37-10,N238,
+Altplan,W,bestaetigt,U4-9 U5-1 U38-1,N242,
+Altplan,A0,bestaetigt,U9-3 U18-2 U18-10,N281,
+Altplan,A1,bestaetigt,U9-4 U18-1 U18-12,N282,
+Altplan,A2,bestaetigt,U9-7 U18-15 U18-27,N285,
+Altplan,A3,bestaetigt,U9-8 U18-17 U18-26,N286,
+Altplan,A4,bestaetigt,U9-18 U19-2 U19-10,N292,
+Altplan,A5,bestaetigt,U9-17 U19-1 U19-12,N291,
+Altplan,A6,bestaetigt,U9-14 U19-15 U19-27,N290,
+Altplan,A7,bestaetigt,U9-13 U19-17 U19-26,N259,
+Altplan,CA0,bestaetigt,U18-24 U19-24,N366,
+Altplan,CA1,bestaetigt,U18-23 U19-23,N365,
+Altplan,CA2,bestaetigt,U18-22 U19-22,N364,
+Altplan,CA3,bestaetigt,U18-21 U19-21,N363,
+Altplan,DRB0,bestaetigt,U9-2 U11-2 U18-4 U19-4,N280,
+Altplan,DRB1,bestaetigt,U9-5 U11-1 U18-5 U19-5,N283,
+Altplan,DRB2,bestaetigt,U9-6 U11-4 U18-6 U19-6,N284,
+Altplan,DRB3,bestaetigt,U9-9 U11-5 U18-7 U19-7,N287,
+Altplan,YA5,Widerspruch,U19-13 U19-16,N275 N276,
+Altplan,DMA_CLK,bestaetigt,U103-8 U104-13,N001,
+Altplan,PA0,bestaetigt,U22-5 U31-5 U32-14,N386,
+Altplan,PA1,bestaetigt,U22-6 U31-6 U32-13,N387,
+Altplan,PA2,bestaetigt,U22-7 U31-7 U32-12,N388,
+Altplan,PA3,bestaetigt,U22-4 U31-4 U32-11,N020,
+Altplan,PA4,bestaetigt,U22-3 U23-14 U31-3,N019,
+Altplan,PA5,Widerspruch,U22-2 U23-13 U31-2 U78-12,N385 N656,
+Altplan,PA6,bestaetigt,U22-1 U23-12 U31-1,N384,
+Altplan,PA7,Widerspruch,U14-14 U22-15 U23-11 U31-15 U66-9,N348 N391 N627,
+Altplan,PA8,bestaetigt,U22-14 U31-14,N348,
+Altplan,U68D_11,bestaetigt,U78-2 U86-9,N630,
+Altplan,EXTBAI,Widerspruch,P1-A3 P1-A27 P1-B3 P1-C3,N028 N043 N045 N062,
+Altplan,IORD,bestaetigt,U45-12 U133-9 U134-13,N482,
+Altplan,S,bestaetigt,U69-7 U126-1,N238,
+Altplan,OEa,Widerspruch,U69-1 U69-19 U79-5 U88-1 U98-1 U135-1 U135-12,N638 N657,
+Altplan,RST,bestaetigt,U115-2 U115-12 U136-11,N457,
+Altplan,A0,bestaetigt,U16-2 U20-5 U34-3 U108-18 U138-18,N281,
+Altplan,A1,bestaetigt,U16-5 U20-6 U34-5 U108-3 U138-17,N282,
+Altplan,A2,bestaetigt,U16-6 U20-3 U34-7 U108-16 U138-16,N285,
+Altplan,A3,bestaetigt,U16-9 U20-4 U34-9 U108-5 U138-15,N286,
+Altplan,A4,bestaetigt,U16-19 U34-2 U108-14 U138-14,N292,
+Altplan,A5,bestaetigt,U16-16 U34-4 U85-5 U108-7 U138-13,N291,
+Altplan,A6,bestaetigt,U16-15 U21-12 U34-6 U108-12 U138-12,N290,
+Altplan,A7,bestaetigt,U6-11 U16-12 U34-8 U108-9 U138-11,N259,
+Altplan,A8,bestaetigt,U17-2 U35-3 U118-18 U128-18,N295,
+Altplan,A9,bestaetigt,U17-5 U35-5 U118-3 U128-17,N296,
+Altplan,A10,bestaetigt,U17-6 U35-7 U118-16 U128-16,N297,
+Altplan,A11,bestaetigt,U17-9 U35-9 U118-5 U128-15,N298,
+Altplan,A12,bestaetigt,U17-19 U35-2 U118-14 U128-14,N303,
+Altplan,A13,bestaetigt,U17-16 U35-4 U118-7 U128-13,N302,
+Altplan,A14,bestaetigt,U17-15 U35-6 U118-12 U128-12,N301,
+Altplan,A15,bestaetigt,U17-12 U35-8 U118-9 U128-11,N300,
+Altplan,AD0,bestaetigt,P1-A26 U138-2,N042,
+Altplan,AD1,bestaetigt,P1-B26 U138-3,N060,
+Altplan,AD2,bestaetigt,P1-C26 U138-4,N070,
+Altplan,AD3,bestaetigt,P1-A25 U138-5,N041,
+Altplan,AD4,bestaetigt,P1-B25 U138-6,N059,
+Altplan,AD5,bestaetigt,P1-C25 U138-7,N069,
+Altplan,AD6,bestaetigt,P1-A24 U138-8,N040,
+Altplan,AD7,bestaetigt,P1-B24 U138-9,N058,
+Altplan,AD8,bestaetigt,P1-C24 U128-2,N068,
+Altplan,AD9,bestaetigt,P1-A23 U128-3,N039,
+Altplan,AD10,bestaetigt,P1-B23 U128-4,N057,
+Altplan,AD11,bestaetigt,P1-A22 U128-5,N038,
+Altplan,AD12,bestaetigt,P1-B22 U128-6,N056,
+Altplan,AD13,bestaetigt,P1-C22 U128-7,N067,
+Altplan,AD14,bestaetigt,P1-A21 U128-8,N037,
+Altplan,AD15,bestaetigt,P1-B21 U128-9,N055,
+Altplan,AD16,bestaetigt,P1-C21 U98-2,N066,
+Altplan,AD17,bestaetigt,P1-A20 U98-5,N036,
+Altplan,AD18,bestaetigt,P1-B20 U98-6,N054,
+Altplan,AD19,bestaetigt,P1-C20 U98-9,N065,
+Altplan,AD20,bestaetigt,P1-A19 U98-12,N035,
+Altplan,AD21,bestaetigt,P1-B19 U98-15,N053,
+Altplan,AD22,bestaetigt,P1-A18 U98-16,N034,
+Altplan,AD23,bestaetigt,P1-B18 U98-19,N052,
+Altplan,CD0,bestaetigt,U16-3 U17-3 U20-12 U142-19,N269,
+Altplan,CD1,bestaetigt,U16-4 U17-4 U20-11 U142-20,N270,
+Altplan,CD2,bestaetigt,U16-7 U17-7 U20-14 U142-1,N271,
+Altplan,CD3,bestaetigt,U16-8 U17-8 U20-13 U142-40,N272,
+Altplan,CD4,Widerspruch,U12-2 U16-13 U17-13 U142-39,N274 N277,
+Altplan,CD5,Widerspruch,U16-14 U17-14 U142-38,N275 N276,
+Altplan,CD6,Widerspruch,U16-17 U17-17 U142-3,N275 N276,
+Altplan,CD7,Widerspruch,U12-12 U16-18 U17-18 U142-2,N274 N277,
+Altplan,DMA_C5_WAIT,bestaetigt,U29-2 U44-1 U75-13,N439,
+Altplan,LEXTBCLK,bestaetigt,CLKDRV2-3 U59-7 U93-11 U114-10 U137-2,N003,
+Altplan,OEa,bestaetigt,U93-10 U95-13,N657,
+Altplan,U5_3,bestaetigt,U21-11 U85-4,N247,
+Altplan,U5_6,bestaetigt,U6-13 U20-1 U20-2 U30-5,N248,
+Altplan,U30_11,bestaetigt,U12-1 U12-13,N311,
+Altplan,YA0,bestaetigt,U88-3 U98-3,N269,
+Altplan,YA1,bestaetigt,U88-4 U98-4,N270,
+Altplan,YA2,bestaetigt,U88-7 U98-7,N271,
+Altplan,YA3,bestaetigt,U88-8 U98-8,N272,
+Altplan,YA4,bestaetigt,U88-13 U98-13,N274,
+Altplan,YA5,Widerspruch,U88-14 U88-17 U98-14 U98-17,N275 N276,
+Altplan,YA6,bestaetigt,U88-18 U98-18,N277,
+Altplan,Net-(P1-/AS),bestaetigt,P1-B12 U69-11,N051,
+Altplan,Net-(P1-/B/W),bestaetigt,P1-B9 U88-15,N048,
+Altplan,Net-(P1-/CAI),bestaetigt,P1-A2 P1-B2,N027,
+Altplan,Net-(P1-/DS),bestaetigt,P1-C12 U69-13,N064,
+Altplan,Net-(P1-/INT2),bestaetigt,P1-B8 U127-8,N047,
+Altplan,Net-(P1-/ME),bestaetigt,P1-A12 U97-1,N033,
 Altplan,Net-(P1-/MMAI),neu,P1-A4 P1-B4,,
-Altplan,Net-(P1-/R/W),bestaetigt,P1-A9 U69-14 U69-15,N025,
-Altplan,Net-(P1-/RESET),neu,P1-A1 U106-1,,
-Altplan,Net-(P1-/WAIT),neu,P1-B1 U75-2,,
-Altplan,Net-(P1-BCLK),neu,P1-C27 U59-13,,
+Altplan,Net-(P1-/R/W),bestaetigt,P1-A9 U69-14 U69-15,N030,
+Altplan,Net-(P1-/RESET),bestaetigt,P1-A1 U106-1,N026,
+Altplan,Net-(P1-/WAIT),bestaetigt,P1-B1 U75-2,N044,
+Altplan,Net-(P1-BCLK),bestaetigt,P1-C27 U59-13,N071,
 Altplan,Net-(P1-IEI1),neu,P1-A7 P1-B7,,
-Altplan,Net-(P1-IEI2),bestaetigt,P1-A6 U117-2 U117-5,N024,
+Altplan,Net-(P1-IEI2),bestaetigt,P1-A6 U117-2 U117-5,N029,
 Altplan,Net-(P1-IEI3),neu,P1-A5 P1-B5,,
-Altplan,Net-(P1-IEO2),neu,P1-B6 U117-3,,
-Altplan,Net-(P1-MCLK),neu,P1-B27 U59-11,,
-Altplan,Net-(P1-ST0),bestaetigt,P1-A11 U79-1 U88-2,N027,
-Altplan,Net-(P1-ST1),bestaetigt,P1-B11 U79-6 U88-5,N036,
-Altplan,Net-(P1-ST2),bestaetigt,P1-A10 U79-2 U88-6,N026,
-Altplan,Net-(P1-ST3),bestaetigt,P1-B10 U79-3 U88-9,N035,
-Altplan,Net-(P1-ST4),bestaetigt,P1-C10 U79-4 U88-12,N040,
-Altplan,Net-(U1-/Eout),bestaetigt,U1-19 U3-5,N181,
-Altplan,Net-(U1-A0),bestaetigt,U1-2 U10-12,N172,
-Altplan,Net-(U1-A1),bestaetigt,U1-4 U10-15,N173,
-Altplan,Net-(U1-A2),bestaetigt,U1-6 U10-16,N174,
-Altplan,Net-(U1-A3),bestaetigt,U1-8 U10-19,N175,
-Altplan,Net-(U1-A4),bestaetigt,U1-11 U10-9,N177,
-Altplan,Net-(U1-A5),bestaetigt,U1-13 U10-6,N178,
-Altplan,Net-(U1-A6),bestaetigt,U1-15 U10-5,N179,
-Altplan,Net-(U1-A7),bestaetigt,U1-17 U10-2,N180,
-Altplan,Net-(U1-B0),bestaetigt,U1-3 U2-1,N148,auch (Pin-Nr. unsicher): RN1-10
-Altplan,Net-(U1-B1),bestaetigt,U1-5 U2-2,N147,auch (Pin-Nr. unsicher): RN1-9
-Altplan,Net-(U1-B2),bestaetigt,U1-7 U2-3,N146,auch (Pin-Nr. unsicher): RN1-8
-Altplan,Net-(U1-B3),bestaetigt,U1-9 U2-4,N145,auch (Pin-Nr. unsicher): RN1-7
-Altplan,Net-(U1-B4),bestaetigt,U1-12 U2-5,N144,auch (Pin-Nr. unsicher): RN1-6
-Altplan,Net-(U1-B5),bestaetigt,U1-14 U2-6,N143,auch (Pin-Nr. unsicher): RN1-5
-Altplan,Net-(U1-B6),bestaetigt,U1-16 U2-7,N142,auch (Pin-Nr. unsicher): RN1-4
-Altplan,Net-(U1-B7),bestaetigt,U1-18 U2-8,N141,auch (Pin-Nr. unsicher): RN1-3
-Altplan,Net-(U3-A0),bestaetigt,U3-1 U9-19,N191,
-Altplan,Net-(U3-A1),bestaetigt,U3-2 U9-16,N192,
-Altplan,Net-(U3-A2),bestaetigt,U3-3 U9-15,N193,
-Altplan,Net-(U3-E1),bestaetigt,U3-4 U9-12,N194,
-Altplan,Net-(U3-E3),bestaetigt,U3-6 U97-8,N195,
-Altplan,Net-(U3-O0),bestaetigt,U3-15 U4-2 U4-10,N204,
-Altplan,Net-(U3-O1),bestaetigt,U3-14 U4-13,N203,
-Altplan,Net-(U4A-~-Pad3),bestaetigt,U4-3 U4-4,N207,
-Altplan,Net-(U4D-~-Pad11),bestaetigt,U4-11 U5-13,N213,
-Altplan,Net-(U5A-~-Pad2),Widerspruch,U5-2 U5-4 U5-11,N206 N216,
-Altplan,Net-(U11A-~-Pad3),bestaetigt,U11-3 U11-13,N275,
-Altplan,Net-(U11B-~-Pad6),bestaetigt,U11-6 U11-12,N276,
-Altplan,Net-(U11D-~-Pad11),bestaetigt,U4-12 U5-10 U11-11,N214,
-Altplan,Net-(U12A-Cp),bestaetigt,U12-3 U12-11 U20-7,N279,
-Altplan,Net-(U12A-Q),bestaetigt,U12-5 U142-31,N283,
-Altplan,Net-(U12B-Q),bestaetigt,U6-12 U12-9,N230,
-Altplan,Net-(U14-Cep),bestaetigt,U14-7 U23-7 U32-7 U32-10 U38-3 U39-15,N311,
-Altplan,Net-(U14-Cet),bestaetigt,U14-10 U23-15,N314,
-Altplan,Net-(U14-Cp),bestaetigt,U14-2 U23-2 U32-2 U38-5 U39-2 U48-4 U49-1 U49-2 U63-7,N306,
-Altplan,Net-(U14-~{MR}),bestaetigt,U14-1 U23-1 U32-1 U39-1 U95-8,N305,
-Altplan,Net-(U14-~{Pe}),Widerspruch,U14-9 U23-9 U32-9 U38-9 U39-9 U86-6,N313 N595,
-Altplan,Net-(U15-O0),bestaetigt,U7-4 U15-2,N233,
-Altplan,Net-(U18-/OE_A),bestaetigt,U18-20 U19-20 U36-11,N332,
-Altplan,Net-(U18-/OE_B),bestaetigt,U4-6 U18-19 U19-19,N209,
-Altplan,Net-(U18-/WE2),bestaetigt,U4-8 U5-9 U18-25 U19-25,N211,
-Altplan,Net-(U18-LE),bestaetigt,U18-8 U18-9 U19-8 U19-9,N156,auch (Pin-Nr. unsicher): R2-2
-Altplan,Net-(U21A-Q),bestaetigt,U21-5 U67-2 U124-9,N347,
-Altplan,Net-(U22-/G),bestaetigt,U22-13 U78-6,N012,
-Altplan,Net-(U22-Q0),bestaetigt,U22-12 U86-10,N162,
-Altplan,Net-(U22-Q1),Widerspruch,U22-11 U96-8,N163 N499,
-Altplan,Net-(U23-Cet),bestaetigt,U23-10 U32-15,N368,
-Altplan,Net-(U25-CE),bestaetigt,U25-19 U29-6,N384,
-Altplan,Net-(U26-CE),bestaetigt,U26-19 U29-8,N395,
-Altplan,Net-(U28-~{G}),Widerspruch,U28-20 U54-2,N407 N515,
-Altplan,Net-(U30D-~-Pad13),Widerspruch,U30-13 U37-8,N426 N427,
-Altplan,Net-(U31-/G),Widerspruch,U31-13 U47-4 U57-4 U78-8,N010 N459,
-Altplan,Net-(U37C-~-Pad9),bestaetigt,U5-8 U37-9,N220,
-Altplan,Net-(U38A-~-Pad2),Widerspruch,U4-1 U5-5 U38-2,N206 N216,
-Altplan,Net-(U38F-~-Pad12),bestaetigt,U38-12 U68-9,N465,
-Altplan,Net-(U40-INH_A),Widerspruch,U7-5 U40-3 U40-4 U40-5 U40-6 U40-10 U47-1 U48-5 U48-6 U48-8 U56-2 U77-1 U77-10 U78-4 U78-10 U87-13 U95-11,N009 N011 N480,
-Altplan,Net-(U40-IN_A1),Widerspruch,U40-1 U40-2 U49-3 U49-4 U49-10 U78-1 U78-9 U86-12,N479 N583,
-Altplan,Net-(U43-/CLR),Widerspruch,U43-9 U53-9 U76-2 U76-4,N479 N480,
-Altplan,Net-(U43-B),bestaetigt,U43-2 U48-9,N485,
-Altplan,Net-(U47-Cp),bestaetigt,U38-6 U47-9 U56-1,N460,
-Altplan,Net-(U47-D1),bestaetigt,U47-2 U47-5 U67-10,N498,
-Altplan,Net-(U47-D2),bestaetigt,U47-12 U57-3,N018,auch (Pin-Nr. unsicher): JP?-1
-Altplan,Net-(U47-D3),bestaetigt,U47-13 U67-5 U77-5,N500,
-Altplan,Net-(U47-Q1),Widerspruch,U47-7 U57-5 U96-9,N163 N499,
-Altplan,Net-(U47-Q3),neu,U47-15 U95-9,,
-Altplan,Net-(U48-2A),bestaetigt,U48-12 U49-8,N502,auch (Pin-Nr. unsicher): RN7-6
-Altplan,Net-(U48-2B),bestaetigt,U48-11 U49-9,N501,auch (Pin-Nr. unsicher): RN7-5
-Altplan,Net-(U49-IN_B1),bestaetigt,U49-5 U49-6,N019,auch (Pin-Nr. unsicher): JP?-2
-Altplan,Net-(U50-Cp),bestaetigt,U50-11 U51-11 U67-8,N503,
-Altplan,Net-(U54B-~-Pad4),bestaetigt,U54-4 U64-2,N516,
-Altplan,Net-(U56-ER),neu,U56-13 U66-12,,
-Altplan,Net-(U56-Q),neu,U56-12 U67-1,,
-Altplan,Net-(U57A-~-Pad1),bestaetigt,U57-1 U86-13,N527,
-Altplan,Net-(U57A-~-Pad2),bestaetigt,U57-2 U67-3,N528,
-Altplan,Net-(U57C-~-Pad8),neu,U57-8 U67-9,,
-Altplan,Net-(U58-/CLR),bestaetigt,U58-9 U76-8,N536,
-Altplan,Net-(U58-Q1),Ergaenzung,U58-4 U68-12,N534 N535,
-Altplan,Net-(U58-Q2),Ergaenzung,U58-5 U68-13,N534 N535,
-Altplan,Net-(U58-Q4),neu,U58-10 U68-10,,
-Altplan,Net-(U63-PE),bestaetigt,U57-6 U63-15,N529,
-Altplan,Net-(U65-E1),bestaetigt,U65-4 U134-6,N549,
-Altplan,Net-(U65-O6),bestaetigt,U64-4 U65-9,N545,
-Altplan,Net-(U65-O7),bestaetigt,U64-5 U65-7,N546,
-Altplan,Net-(U66A-~{Q}),bestaetigt,U66-6 U67-4,N554,
-Altplan,Net-(U66B-Cd),Widerspruch,U66-13 U78-1 U86-8,N558 N583,
-Altplan,Net-(U66B-Cp),bestaetigt,U66-11 U96-10,N557,
-Altplan,Net-(U74-E2),bestaetigt,U29-9 U64-3 U74-5,N414,
-Altplan,Net-(U74-E3),bestaetigt,U29-5 U29-10 U29-11 U74-6 U84-6,N412,
-Altplan,Net-(U76C-~-Pad10),bestaetigt,U76-10 U85-11,N579,
-Altplan,Net-(U77A-~{Q}),bestaetigt,U57-10 U77-6 U95-10,N531,
-Altplan,Net-(U77B-Q),bestaetigt,U68-5 U76-12 U77-9,N562,
-Altplan,Net-(U78A-Q),bestaetigt,U76-5 U78-5,N480,
-Altplan,Net-(U78B-Cp),bestaetigt,U68-3 U78-11,N560,
-Altplan,Net-(U84-E2),bestaetigt,U29-4 U64-11 U84-5,N411,
-Altplan,Net-(U87B-Q),bestaetigt,U86-5 U87-9,N600,
-Altplan,Net-(U87B-Sd),bestaetigt,U85-8 U87-10,N598,
-Altplan,Net-(U93A-Q),bestaetigt,U93-5 U94-1,N603,
-Altplan,Net-(U93B-D),bestaetigt,U75-3 U93-12,N576,
-Altplan,Net-(U93B-Q),bestaetigt,U93-9 U94-10 U114-12,N604,
-Altplan,Net-(U95B-~-Pad5),bestaetigt,U95-5 U97-6,N609,
-Altplan,Net-(U103B-Q),bestaetigt,U68-4 U77-11 U103-9 U124-2,N561,
-Altplan,Net-(U104A-~-Pad1),bestaetigt,U95-2 U104-1,N550,
-Altplan,Net-(U105A-Cp),bestaetigt,U105-3 U135-8,N623,
-Altplan,Net-(U105A-Q),bestaetigt,U76-9 U105-5 U117-9,N578,
-Altplan,Net-(U105A-~{Q}),bestaetigt,U105-6 U135-5,N611,
-Altplan,Net-(U105B-Cd),bestaetigt,U95-3 U105-13,N608,
-Altplan,Net-(U105B-Q),bestaetigt,U105-9 U107-9 U127-1 U127-2,N626,
-Altplan,Net-(U105B-Sd),bestaetigt,U95-6 U105-10,N610,
-Altplan,Net-(U105B-~{Q}),bestaetigt,U105-8 U107-13,N625,
-Altplan,Net-(U106-D1),bestaetigt,U106-2 U106-5,N629,
-Altplan,Net-(U106-D2),bestaetigt,U106-7 U106-12,N631,
-Altplan,Net-(U106-D3),bestaetigt,U106-10 U106-13,N632,
-Altplan,Net-(U107B-~-Pad5),bestaetigt,U107-5 U117-8,N635,
-Altplan,Net-(U107D-~-Pad11),bestaetigt,U107-11 U117-10,N636,
-Altplan,Net-(U108-OEa),bestaetigt,U108-1 U108-19 U118-1 U118-19,N637,
-Altplan,Net-(U115A-~-Pad1),bestaetigt,U85-6 U115-1,N597,
-Altplan,Net-(U115C-~-Pad9),bestaetigt,U115-9 U116-11,N427,
-Altplan,Net-(U116B-~-Pad5),bestaetigt,U96-13 U116-5,N614,
-Altplan,Net-(U123A-~{Q}),bestaetigt,U123-6 U124-4,N649,
-Altplan,Net-(U123B-Q),bestaetigt,U123-9 U124-5,N650,
-Altplan,Net-(U124B-~-Pad6),bestaetigt,U75-1 U124-6,N455,
-Altplan,Net-(U124C-~-Pad10),bestaetigt,U67-6 U124-10,N559,
-Altplan,Net-(U125A-Cd),bestaetigt,U115-3 U125-1,N643,
-Altplan,Net-(U127D-~-Pad13),bestaetigt,U97-4 U97-5 U127-13,N616,
-Altplan,Net-(U134D-~-Pad12),bestaetigt,U36-9 U37-5 U45-9 U134-12,N450,
-Altplan,Net-(U139-/BAI),bestaetigt,U96-12 U107-6 U139-14,N613,
-Altplan,Net-(U139-/BAO),neu,U116-4 U139-13,,
-Altplan,Net-(U139-/BUSREQ),bestaetigt,U38-13 U139-15,N152,
-Altplan,Net-(U140-/M1),bestaetigt,U134-1 U140-27,N658,
-Altplan,Net-(U141-CLK/TRG2),bestaetigt,U66-1 U68-1 U141-21,N235,
-Altplan,Net-(U142-PB6),Widerspruch,U21-8 U142-33,N350 N351,
-Bild,B001,bestaetigt,U1-3 U2-1,N148,Rueckseite
-Bild,B002,bestaetigt,U1-5 U2-2,N147,Rueckseite
-Bild,B003,bestaetigt,U1-7 U2-3,N146,Rueckseite
-Bild,B004,bestaetigt,U1-9 U2-4,N145,Rueckseite
-Bild,B005,bestaetigt,U1-19 U3-5,N181,Rueckseite
-Bild,B006,bestaetigt,U3-14 U4-13,N203,Rueckseite
-Bild,B007,bestaetigt,U3-15 U4-2,N204,Rueckseite
-Bild,B008,bestaetigt,U4-1 U5-4,N206,Rueckseite
-Bild,B009,bestaetigt,U4-3 U4-4,N207,Rueckseite
-Bild,B010,bestaetigt,U4-8 U5-9 U19-25,N211,Rueckseite+Vorderseite
-Bild,B011,bestaetigt,U4-11 U5-13,N213,Rueckseite
-Bild,B012,bestaetigt,U4-12 U5-10,N214,Rueckseite
-Bild,B013,bestaetigt,U5-2 U5-5,N216,Rueckseite
-Bild,B014,bestaetigt,U5-6 U6-13,N218,Rueckseite
-Bild,B015,bestaetigt,U6-2 U7-3,N223,Rueckseite
-Bild,B016,bestaetigt,U6-3 U8-4,N075,Rueckseite
-Bild,B017,bestaetigt,U6-5 U7-6,N224,Rueckseite
-Bild,B018,bestaetigt,U6-6 U8-3,N042,Rueckseite
-Bild,B019,bestaetigt,U6-12 U12-9,N230,Rueckseite
-Bild,B020,bestaetigt,U7-12 U8-11,N082,Rueckseite
-Bild,B021,bestaetigt,U8-15 U15-14,N245,Rueckseite
-Bild,B022,bestaetigt,U8-16 U15-17,N246,Rueckseite
-Bild,B023,bestaetigt,U9-2 U18-4,N250,Rueckseite
-Bild,B024,bestaetigt,U9-5 U18-5,N253,Rueckseite
-Bild,B025,bestaetigt,U9-6 U18-6,N254,Rueckseite
-Bild,B026,bestaetigt,U9-9 U18-7,N257,Rueckseite
-Bild,B027,bestaetigt,U9-11 U10-11,N259,Rueckseite
-Bild,B028,bestaetigt,U9-14 U19-15 U19-27,N260,Rueckseite
-Bild,B029,bestaetigt,U9-17 U19-1,N261,Rueckseite
-Bild,B030,bestaetigt,U9-18 U19-2,N262,Rueckseite
-Bild,B031,bestaetigt,U11-1 U19-5,N253,Rueckseite
-Bild,B032,bestaetigt,U11-2 U19-4,N250,Rueckseite
-Bild,B033,bestaetigt,U11-4 U19-6,N254,Rueckseite
-Bild,B034,bestaetigt,U11-5 U19-7,N257,Rueckseite
-Bild,B035,bestaetigt,U11-10 U19-16,N246,Rueckseite
-Bild,B036,bestaetigt,U12-2 U19-11,N244,Rueckseite
-Bild,B037,bestaetigt,U12-12 U19-18,N247,Rueckseite
-Bild,B038,bestaetigt,U16-1 U17-1,N324,Rueckseite
-Bild,B039,bestaetigt,U18-1 U18-12,N252,Rueckseite
-Bild,B040,bestaetigt,U18-2 U18-10,N251,Rueckseite
-Bild,B041,bestaetigt,U18-8 U18-9,N156,Rueckseite
-Bild,B042,bestaetigt,U18-15 U18-27,N255,Rueckseite
-Bild,B043,bestaetigt,U18-17 U18-26,N256,Rueckseite
-Bild,B044,bestaetigt,U19-8 U19-9,N156,Rueckseite
-Bild,B045,bestaetigt,U19-17 U19-26,N229,Rueckseite
-Bild,B046,bestaetigt,U20-1 U20-2,N218,Rueckseite
-Bild,B047,bestaetigt,U20-13 U28-13,N242,Rueckseite
-Bild,B048,bestaetigt,U21-2 U31-10,N166,Rueckseite
-Bild,B049,bestaetigt,U21-3 U23-2,N306,Rueckseite
-Bild,B050,bestaetigt,U22-1 U23-12,N354,Rueckseite
-Bild,B051,bestaetigt,U22-2 U23-13,N355,Rueckseite
-Bild,B052,bestaetigt,U22-3 U23-14,N015,Rueckseite
-Bild,B053,bestaetigt,U22-15 U23-11,N361,Rueckseite
-Bild,B054,bestaetigt,U23-7 U32-10,N311,Vorderseite
-Bild,B055,bestaetigt,U25-1 U26-1 U37-13,N374,Rueckseite
-Bild,B056,bestaetigt,U25-19 U29-6,N384,Rueckseite
-Bild,B057,bestaetigt,U26-19 U29-8,N395,Rueckseite
-Bild,B058,bestaetigt,U27-1 U28-1,N397,Rueckseite
-Bild,B059,bestaetigt,U27-2 U28-2,N398,Rueckseite
-Bild,B060,bestaetigt,U27-3 U28-3,N399,Rueckseite
-Bild,B061,bestaetigt,U27-4 U28-4,N400,Rueckseite
-Bild,B062,bestaetigt,U27-5 U28-5,N333,Rueckseite
-Bild,B063,bestaetigt,U27-6 U28-6,N334,Rueckseite
-Bild,B064,bestaetigt,U27-7 U28-7,N335,Rueckseite
-Bild,B065,bestaetigt,U27-18 U28-18,N001,Rueckseite
-Bild,B066,bestaetigt,U27-19 U28-19,N402,Rueckseite
-Bild,B067,bestaetigt,U27-21 U28-21,N006,Rueckseite
-Bild,B068,bestaetigt,U27-22 U28-22,N403,Rueckseite
-Bild,B069,bestaetigt,U27-23 U28-23,N404,Rueckseite
-Bild,B070,bestaetigt,U28-8 U36-1,N336,Rueckseite+Vorderseite+Handkorrektur unsicher
-Bild,B071,bestaetigt,U29-10 U29-11,N412,Rueckseite
-Bild,B072,bestaetigt,U31-4 U32-11,N016,Rueckseite
-Bild,B073,bestaetigt,U31-5 U32-14,N356,Rueckseite
-Bild,B074,bestaetigt,U31-6 U32-13,N357,Rueckseite
-Bild,B075,bestaetigt,U31-7 U32-12,N358,Rueckseite
-Bild,B076,bestaetigt,U32-7 U39-15,N311,Rueckseite
-Bild,B077,bestaetigt,U34-1 U35-1,N441,Rueckseite
-Bild,B078,bestaetigt,U34-19 U35-19,N443,Rueckseite
-Bild,B079,bestaetigt,U36-2 U36-5 U37-6,N447,Rueckseite
-Bild,B080,bestaetigt,U37-4 U44-5,N456,Rueckseite
-Bild,B081,bestaetigt,U37-5 U45-9,N450,Rueckseite
-Bild,B082,bestaetigt,U38-5 U39-2,N306,Rueckseite
-Bild,B083,bestaetigt,U38-9 U39-9,N313,Rueckseite
-Bild,B084,bestaetigt,U40-1 U40-2 U49-10,N479,Rueckseite
-Bild,B085,bestaetigt,U40-3 U40-4 U48-8,N009,Rueckseite
-Bild,B086,bestaetigt,U40-5 U40-6,N480,Rueckseite
-Bild,B087,bestaetigt,U41-1 U42-1 U46-3,N484,Rueckseite
-Bild,B088,bestaetigt,U41-2 U41-3,N382,Rueckseite
-Bild,B089,bestaetigt,U41-4 U41-5,N380,Rueckseite
-Bild,B090,bestaetigt,U41-6 U41-7,N378,Rueckseite
-Bild,B091,bestaetigt,U41-8 U41-9,N376,Rueckseite
-Bild,B092,bestaetigt,U41-11 U42-11,N420,Rueckseite
-Bild,B093,bestaetigt,U41-12 U41-13,N377,Rueckseite
-Bild,B094,bestaetigt,U41-14 U41-15,N379,Rueckseite
-Bild,B095,bestaetigt,U41-16 U41-17,N381,Rueckseite
-Bild,B096,bestaetigt,U41-18 U41-19,N383,Rueckseite
-Bild,B097,bestaetigt,U42-2 U42-3,N393,Rueckseite
-Bild,B098,bestaetigt,U42-4 U42-5,N391,Rueckseite
-Bild,B099,bestaetigt,U42-6 U42-7,N389,Rueckseite
-Bild,B100,bestaetigt,U42-8 U42-9,N387,Rueckseite
-Bild,B101,bestaetigt,U42-12 U42-13,N388,Rueckseite
-Bild,B102,bestaetigt,U42-14 U42-15,N390,Rueckseite
-Bild,B103,bestaetigt,U42-16 U42-17,N392,Rueckseite
-Bild,B104,bestaetigt,U42-18 U42-19,N394,Rueckseite
-Bild,B105,bestaetigt,U43-1 U43-2,N485,Rueckseite
-Bild,B106,bestaetigt,U43-8 U53-8,N306,Rueckseite
-Bild,B107,bestaetigt,U43-9 U53-9,N480,Rueckseite
-Bild,B108,bestaetigt,U43-13 U53-1 U53-2,N486,Rueckseite+Vorderseite
-Bild,B109,bestaetigt,U45-1 U55-15,N492,Vorderseite
-Bild,B110,bestaetigt,U45-10 U45-13,N489,Rueckseite
-Bild,B111,bestaetigt,U47-1 U48-5 U48-6 U77-10,N009,Rueckseite+Vorderseite
-Bild,B112,bestaetigt,U47-2 U47-5,N498,Rueckseite
-Bild,B113,bestaetigt,U48-4 U49-1 U49-2,N306,Rueckseite
-Bild,B114,bestaetigt,U48-11 U49-9,N501,Rueckseite
-Bild,B115,bestaetigt,U48-12 U49-8,N502,Rueckseite
-Bild,B116,bestaetigt,U49-3 U49-4,N479,Rueckseite
-Bild,B117,bestaetigt,U49-5 U49-6,N019,Rueckseite
-Bild,B118,neu,U50-1 U51-1,,Rueckseite
-Bild,B119,bestaetigt,U50-11 U51-11,N503,Rueckseite
-Bild,B120,bestaetigt,U51-3 U52-2 U53-3,N504,Rueckseite
-Bild,B121,bestaetigt,U51-4 U52-4 U53-4,N505,Rueckseite
-Bild,B122,bestaetigt,U51-7 U52-6 U53-5,N506,Rueckseite
-Bild,B123,bestaetigt,U51-8 U52-8 U53-6,N507,Rueckseite
-Bild,B124,bestaetigt,U52-19 U54-1,N514,Rueckseite
-Bild,B125,bestaetigt,U54-3 U64-12,N336,Vorderseite
-Bild,B126,bestaetigt,U55-1 U55-4,N410,Rueckseite
-Bild,B127,bestaetigt,U55-2 U55-5,N519,Rueckseite
-Bild,B128,bestaetigt,U55-9 U58-8,N520,Rueckseite
-Bild,B129,bestaetigt,U55-10 U55-13,N521,Rueckseite
-Bild,B130,bestaetigt,U56-11 U57-11,N526,Rueckseite
-Bild,B131,bestaetigt,U57-6 U63-15,N529,Rueckseite
-Bild,B132,bestaetigt,U57-10 U77-6,N531,Rueckseite+Vorderseite
-Bild,B133,bestaetigt,U58-4 U68-13,N534,Vorderseite
-Bild,B134,bestaetigt,U60-7 U70-12,N378,Vorderseite
-Bild,B135,bestaetigt,U60-8 U70-11 U80-11 U89-11,N376,Vorderseite+RAM-Regel
-Bild,B136,neu,U60-11 U61-11,,Rueckseite
-Bild,B137,bestaetigt,U60-13 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N377,Rueckseite+RAM-Regel
-Bild,B138,bestaetigt,U60-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N379,Rueckseite+RAM-Regel
-Bild,B139,bestaetigt,U60-17 U71-13,N381,Rueckseite
-Bild,B140,bestaetigt,U60-18 U71-14,N383,Rueckseite
-Bild,B141,bestaetigt,U61-3 U72-14,N393,Rueckseite
-Bild,B142,bestaetigt,U61-4 U72-13,N391,Rueckseite
-Bild,B143,bestaetigt,U61-7 U72-12 U82-12 U91-12,N389,Rueckseite+RAM-Regel
-Bild,B144,bestaetigt,U61-8 U72-11,N387,Rueckseite
-Bild,B145,bestaetigt,U61-13 U73-11,N388,Rueckseite
-Bild,B146,bestaetigt,U61-14 U73-12,N390,Rueckseite
-Bild,B147,bestaetigt,U61-17 U73-13,N392,Rueckseite
-Bild,B148,bestaetigt,U61-18 U73-14,N394,Rueckseite
-Bild,B149,bestaetigt,U64-4 U65-9,N545,Rueckseite
-Bild,B150,bestaetigt,U64-5 U65-7,N546,Rueckseite
-Bild,B151,bestaetigt,U66-1 U68-1,N235,Rueckseite
-Bild,B152,bestaetigt,U68-4 U124-2,N561,Rueckseite+Vorderseite
-Bild,B153,bestaetigt,U69-11 U69-18,N037,Rueckseite
-Bild,B154,bestaetigt,U69-13 U69-16,N041,Rueckseite
-Bild,B155,bestaetigt,U69-14 U69-15,N025,Rueckseite
-Bild,B156,bestaetigt,U70-1 U80-1,N397,RAM-Regel
-Bild,B157,bestaetigt,U70-3 U80-3 U89-3 U99-3 U109-3,N399,RAM-Regel
-Bild,B158,bestaetigt,U70-4 U80-4,N400,RAM-Regel
-Bild,B159,bestaetigt,U70-7 U80-7 U89-7 U99-7 U109-7,N333,RAM-Regel
-Bild,B160,bestaetigt,U70-8 U71-8 U74-15,N567,Rueckseite
+Altplan,Net-(P1-IEO2),bestaetigt,P1-B6 U117-3,N046,
+Altplan,Net-(P1-MCLK),bestaetigt,P1-B27 U59-11,N061,
+Altplan,Net-(P1-ST0),bestaetigt,P1-A11 U79-1 U88-2,N032,
+Altplan,Net-(P1-ST1),bestaetigt,P1-B11 U79-6 U88-5,N050,
+Altplan,Net-(P1-ST2),bestaetigt,P1-A10 U79-2 U88-6,N031,
+Altplan,Net-(P1-ST3),bestaetigt,P1-B10 U79-3 U88-9,N049,
+Altplan,Net-(P1-ST4),bestaetigt,P1-C10 U79-4 U88-12,N063,
+Altplan,Net-(U1-/Eout),bestaetigt,U1-19 U3-5,N211,
+Altplan,Net-(U1-A0),bestaetigt,U1-2 U10-12,N202,
+Altplan,Net-(U1-A1),bestaetigt,U1-4 U10-15,N203,
+Altplan,Net-(U1-A2),bestaetigt,U1-6 U10-16,N204,
+Altplan,Net-(U1-A3),bestaetigt,U1-8 U10-19,N205,
+Altplan,Net-(U1-A4),bestaetigt,U1-11 U10-9,N207,
+Altplan,Net-(U1-A5),bestaetigt,U1-13 U10-6,N208,
+Altplan,Net-(U1-A6),bestaetigt,U1-15 U10-5,N209,
+Altplan,Net-(U1-A7),bestaetigt,U1-17 U10-2,N210,
+Altplan,Net-(U1-B0),bestaetigt,U1-3 U2-1,N178,auch (Pin-Nr. unsicher): RN1-10
+Altplan,Net-(U1-B1),bestaetigt,U1-5 U2-2,N177,auch (Pin-Nr. unsicher): RN1-9
+Altplan,Net-(U1-B2),bestaetigt,U1-7 U2-3,N176,auch (Pin-Nr. unsicher): RN1-8
+Altplan,Net-(U1-B3),bestaetigt,U1-9 U2-4,N175,auch (Pin-Nr. unsicher): RN1-7
+Altplan,Net-(U1-B4),bestaetigt,U1-12 U2-5,N174,auch (Pin-Nr. unsicher): RN1-6
+Altplan,Net-(U1-B5),bestaetigt,U1-14 U2-6,N173,auch (Pin-Nr. unsicher): RN1-5
+Altplan,Net-(U1-B6),bestaetigt,U1-16 U2-7,N172,auch (Pin-Nr. unsicher): RN1-4
+Altplan,Net-(U1-B7),bestaetigt,U1-18 U2-8,N171,auch (Pin-Nr. unsicher): RN1-3
+Altplan,Net-(U3-A0),bestaetigt,U3-1 U9-19,N221,
+Altplan,Net-(U3-A1),bestaetigt,U3-2 U9-16,N222,
+Altplan,Net-(U3-A2),bestaetigt,U3-3 U9-15,N223,
+Altplan,Net-(U3-E1),bestaetigt,U3-4 U9-12,N224,
+Altplan,Net-(U3-E3),bestaetigt,U3-6 U97-8,N225,
+Altplan,Net-(U3-O0),bestaetigt,U3-15 U4-2 U4-10,N234,
+Altplan,Net-(U3-O1),bestaetigt,U3-14 U4-13,N233,
+Altplan,Net-(U4A-~-Pad3),bestaetigt,U4-3 U4-4,N237,
+Altplan,Net-(U4D-~-Pad11),bestaetigt,U4-11 U5-13,N243,
+Altplan,Net-(U5A-~-Pad2),Widerspruch,U5-2 U5-4 U5-11,N236 N246,
+Altplan,Net-(U11A-~-Pad3),bestaetigt,U11-3 U11-13,N305,
+Altplan,Net-(U11B-~-Pad6),bestaetigt,U11-6 U11-12,N306,
+Altplan,Net-(U11D-~-Pad11),bestaetigt,U4-12 U5-10 U11-11,N244,
+Altplan,Net-(U12A-Cp),bestaetigt,U12-3 U12-11 U20-7,N309,
+Altplan,Net-(U12A-Q),bestaetigt,U12-5 U142-31,N313,
+Altplan,Net-(U12B-Q),bestaetigt,U6-12 U12-9,N260,
+Altplan,Net-(U14-Cep),bestaetigt,U14-7 U23-7 U32-7 U32-10 U38-3 U39-15,N341,
+Altplan,Net-(U14-Cet),bestaetigt,U14-10 U23-15,N344,
+Altplan,Net-(U14-Cp),bestaetigt,U14-2 U23-2 U32-2 U38-5 U39-2 U48-4 U49-1 U49-2 U63-7,N336,
+Altplan,Net-(U14-~{MR}),bestaetigt,U14-1 U23-1 U32-1 U39-1 U95-8,N335,
+Altplan,Net-(U14-~{Pe}),Widerspruch,U14-9 U23-9 U32-9 U38-9 U39-9 U86-6,N343 N667,
+Altplan,Net-(U15-O0),bestaetigt,U7-4 U15-2,N263,
+Altplan,Net-(U18-/OE_A),bestaetigt,U18-20 U19-20 U36-11,N362,
+Altplan,Net-(U18-/OE_B),bestaetigt,U4-6 U18-19 U19-19,N239,
+Altplan,Net-(U18-/WE2),bestaetigt,U4-8 U5-9 U18-25 U19-25,N241,
+Altplan,Net-(U18-LE),bestaetigt,U18-8 U18-9 U19-8 U19-9,N186,auch (Pin-Nr. unsicher): R2-2
+Altplan,Net-(U21A-Q),bestaetigt,U21-5 U67-2 U124-9,N377,
+Altplan,Net-(U22-/G),bestaetigt,U22-13 U78-6,N016,
+Altplan,Net-(U22-Q0),bestaetigt,U22-12 U86-10,N192,
+Altplan,Net-(U22-Q1),Widerspruch,U22-11 U96-8,N193 N538,
+Altplan,Net-(U23-Cet),bestaetigt,U23-10 U32-15,N398,
+Altplan,Net-(U25-CE),bestaetigt,U25-19 U29-6,N414,
+Altplan,Net-(U26-CE),bestaetigt,U26-19 U29-8,N425,
+Altplan,Net-(U28-~{G}),Widerspruch,U28-20 U54-2,N437 N560,
+Altplan,Net-(U30D-~-Pad13),Widerspruch,U30-13 U37-8,N456 N457,
+Altplan,Net-(U31-/G),Widerspruch,U31-13 U47-4 U57-4 U78-8,N014 N489,
+Altplan,Net-(U37C-~-Pad9),bestaetigt,U5-8 U37-9,N250,
+Altplan,Net-(U38A-~-Pad2),Widerspruch,U4-1 U5-5 U38-2,N236 N246,
+Altplan,Net-(U38F-~-Pad12),bestaetigt,U38-12 U68-9,N495,
+Altplan,Net-(U40-INH_A),Widerspruch,U7-5 U40-3 U40-4 U40-5 U40-6 U40-10 U47-1 U48-5 U48-6 U48-8 U56-2 U77-1 U77-10 U78-4 U78-10 U87-13 U95-11,N013 N015 N510,
+Altplan,Net-(U40-IN_A1),Widerspruch,U40-1 U40-2 U49-3 U49-4 U49-10 U78-1 U78-9 U86-12,N509 N655,
+Altplan,Net-(U43-/CLR),Widerspruch,U43-9 U53-9 U76-2 U76-4,N509 N510,
+Altplan,Net-(U43-B),bestaetigt,U43-2 U48-9,N515,
+Altplan,Net-(U47-Cp),bestaetigt,U38-6 U47-9 U56-1,N490,
+Altplan,Net-(U47-D1),bestaetigt,U47-2 U47-5 U67-10,N537,
+Altplan,Net-(U47-D2),bestaetigt,U47-12 U57-3,N022,auch (Pin-Nr. unsicher): JP?-1
+Altplan,Net-(U47-D3),bestaetigt,U47-13 U67-5 U77-5,N539,
+Altplan,Net-(U47-Q1),Widerspruch,U47-7 U57-5 U96-9,N193 N538,
+Altplan,Net-(U47-Q3),bestaetigt,U47-15 U95-9,N540,
+Altplan,Net-(U48-2A),bestaetigt,U48-12 U49-8,N542,auch (Pin-Nr. unsicher): RN7-6
+Altplan,Net-(U48-2B),bestaetigt,U48-11 U49-9,N541,auch (Pin-Nr. unsicher): RN7-5
+Altplan,Net-(U49-IN_B1),bestaetigt,U49-5 U49-6,N023,auch (Pin-Nr. unsicher): JP?-2
+Altplan,Net-(U50-Cp),bestaetigt,U50-11 U51-11 U67-8,N544,
+Altplan,Net-(U54B-~-Pad4),bestaetigt,U54-4 U64-2,N561,
+Altplan,Net-(U56-ER),bestaetigt,U56-13 U66-12,N573,
+Altplan,Net-(U56-Q),bestaetigt,U56-12 U67-1,N572,
+Altplan,Net-(U57A-~-Pad1),bestaetigt,U57-1 U86-13,N574,
+Altplan,Net-(U57A-~-Pad2),bestaetigt,U57-2 U67-3,N575,
+Altplan,Net-(U57C-~-Pad8),bestaetigt,U57-8 U67-9,N577,
+Altplan,Net-(U58-/CLR),bestaetigt,U58-9 U76-8,N584,
+Altplan,Net-(U58-Q1),Ergaenzung,U58-4 U68-12,N582 N583,
+Altplan,Net-(U58-Q2),Ergaenzung,U58-5 U68-13,N582 N583,
+Altplan,Net-(U58-Q4),bestaetigt,U58-10 U68-10,N585,
+Altplan,Net-(U63-PE),bestaetigt,U57-6 U63-15,N576,
+Altplan,Net-(U65-E1),bestaetigt,U65-4 U134-6,N621,
+Altplan,Net-(U65-O6),bestaetigt,U64-4 U65-9,N614,
+Altplan,Net-(U65-O7),bestaetigt,U64-5 U65-7,N615,
+Altplan,Net-(U66A-~{Q}),bestaetigt,U66-6 U67-4,N626,
+Altplan,Net-(U66B-Cd),Widerspruch,U66-13 U78-1 U86-8,N630 N655,
+Altplan,Net-(U66B-Cp),bestaetigt,U66-11 U96-10,N629,
+Altplan,Net-(U74-E2),bestaetigt,U29-9 U64-3 U74-5,N444,
+Altplan,Net-(U74-E3),bestaetigt,U29-5 U29-10 U29-11 U74-6 U84-6,N442,
+Altplan,Net-(U76C-~-Pad10),bestaetigt,U76-10 U85-11,N651,
+Altplan,Net-(U77A-~{Q}),bestaetigt,U57-10 U77-6 U95-10,N579,
+Altplan,Net-(U77B-Q),bestaetigt,U68-5 U76-12 U77-9,N634,
+Altplan,Net-(U78A-Q),bestaetigt,U76-5 U78-5,N510,
+Altplan,Net-(U78B-Cp),bestaetigt,U68-3 U78-11,N632,
+Altplan,Net-(U84-E2),bestaetigt,U29-4 U64-11 U84-5,N441,
+Altplan,Net-(U87B-Q),bestaetigt,U86-5 U87-9,N672,
+Altplan,Net-(U87B-Sd),bestaetigt,U85-8 U87-10,N670,
+Altplan,Net-(U93A-Q),bestaetigt,U93-5 U94-1,N675,
+Altplan,Net-(U93B-D),bestaetigt,U75-3 U93-12,N648,
+Altplan,Net-(U93B-Q),bestaetigt,U93-9 U94-10 U114-12,N676,
+Altplan,Net-(U95B-~-Pad5),bestaetigt,U95-5 U97-6,N681,
+Altplan,Net-(U103B-Q),bestaetigt,U68-4 U77-11 U103-9 U124-2,N633,
+Altplan,Net-(U104A-~-Pad1),bestaetigt,U95-2 U104-1,N622,
+Altplan,Net-(U105A-Cp),bestaetigt,U105-3 U135-8,N696,
+Altplan,Net-(U105A-Q),bestaetigt,U76-9 U105-5 U117-9,N650,
+Altplan,Net-(U105A-~{Q}),bestaetigt,U105-6 U135-5,N683,
+Altplan,Net-(U105B-Cd),bestaetigt,U95-3 U105-13,N680,
+Altplan,Net-(U105B-Q),bestaetigt,U105-9 U107-9 U127-1 U127-2,N699,
+Altplan,Net-(U105B-Sd),bestaetigt,U95-6 U105-10,N682,
+Altplan,Net-(U105B-~{Q}),bestaetigt,U105-8 U107-13,N698,
+Altplan,Net-(U106-D1),bestaetigt,U106-2 U106-5,N702,
+Altplan,Net-(U106-D2),bestaetigt,U106-7 U106-12,N704,
+Altplan,Net-(U106-D3),bestaetigt,U106-10 U106-13,N705,
+Altplan,Net-(U107B-~-Pad5),bestaetigt,U107-5 U117-8,N708,
+Altplan,Net-(U107D-~-Pad11),bestaetigt,U107-11 U117-10,N709,
+Altplan,Net-(U108-OEa),bestaetigt,U108-1 U108-19 U118-1 U118-19,N710,
+Altplan,Net-(U115A-~-Pad1),bestaetigt,U85-6 U115-1,N669,
+Altplan,Net-(U115C-~-Pad9),bestaetigt,U115-9 U116-11,N457,
+Altplan,Net-(U116B-~-Pad5),bestaetigt,U96-13 U116-5,N687,
+Altplan,Net-(U123A-~{Q}),bestaetigt,U123-6 U124-4,N723,
+Altplan,Net-(U123B-Q),bestaetigt,U123-9 U124-5,N724,
+Altplan,Net-(U124B-~-Pad6),bestaetigt,U75-1 U124-6,N485,
+Altplan,Net-(U124C-~-Pad10),bestaetigt,U67-6 U124-10,N631,
+Altplan,Net-(U125A-Cd),bestaetigt,U115-3 U125-1,N716,
+Altplan,Net-(U127D-~-Pad13),bestaetigt,U97-4 U97-5 U127-13,N689,
+Altplan,Net-(U134D-~-Pad12),bestaetigt,U36-9 U37-5 U45-9 U134-12,N480,
+Altplan,Net-(U139-/BAI),bestaetigt,U96-12 U107-6 U139-14,N686,
+Altplan,Net-(U139-/BAO),bestaetigt,U116-4 U139-13,N718,
+Altplan,Net-(U139-/BUSREQ),bestaetigt,U38-13 U139-15,N182,
+Altplan,Net-(U140-/M1),bestaetigt,U134-1 U140-27,N733,
+Altplan,Net-(U141-CLK/TRG2),bestaetigt,U66-1 U68-1 U141-21,N265,
+Altplan,Net-(U142-PB6),Widerspruch,U21-8 U142-33,N380 N381,
+Bild,B001,bestaetigt,U1-3 U2-1,N178,Rueckseite
+Bild,B002,bestaetigt,U1-5 U2-2,N177,Rueckseite
+Bild,B003,bestaetigt,U1-7 U2-3,N176,Rueckseite
+Bild,B004,bestaetigt,U1-9 U2-4,N175,Rueckseite
+Bild,B005,bestaetigt,U1-19 U3-5,N211,Rueckseite
+Bild,B006,bestaetigt,U3-14 U4-13,N233,Rueckseite
+Bild,B007,bestaetigt,U3-15 U4-2,N234,Rueckseite
+Bild,B008,bestaetigt,U4-1 U5-4,N236,Rueckseite
+Bild,B009,bestaetigt,U4-3 U4-4,N237,Rueckseite
+Bild,B010,bestaetigt,U4-8 U5-9 U19-25,N241,Rueckseite+Vorderseite
+Bild,B011,bestaetigt,U4-11 U5-13,N243,Rueckseite
+Bild,B012,bestaetigt,U4-12 U5-10,N244,Rueckseite
+Bild,B013,bestaetigt,U5-2 U5-5,N246,Rueckseite
+Bild,B014,bestaetigt,U5-6 U6-13,N248,Rueckseite
+Bild,B015,bestaetigt,U6-2 U7-3,N253,Rueckseite
+Bild,B016,bestaetigt,U6-3 U8-4,N105,Rueckseite
+Bild,B017,bestaetigt,U6-5 U7-6,N254,Rueckseite
+Bild,B018,bestaetigt,U6-6 U8-3,N072,Rueckseite
+Bild,B019,bestaetigt,U6-12 U12-9,N260,Rueckseite
+Bild,B020,bestaetigt,U7-12 U8-11,N112,Rueckseite
+Bild,B021,bestaetigt,U8-15 U15-14,N275,Rueckseite
+Bild,B022,bestaetigt,U8-16 U15-17,N276,Rueckseite
+Bild,B023,bestaetigt,U9-2 U18-4,N280,Rueckseite
+Bild,B024,bestaetigt,U9-5 U18-5,N283,Rueckseite
+Bild,B025,bestaetigt,U9-6 U18-6,N284,Rueckseite
+Bild,B026,bestaetigt,U9-9 U18-7,N287,Rueckseite
+Bild,B027,bestaetigt,U9-11 U10-11,N289,Rueckseite
+Bild,B028,bestaetigt,U9-14 U19-15 U19-27,N290,Rueckseite
+Bild,B029,bestaetigt,U9-17 U19-1,N291,Rueckseite
+Bild,B030,bestaetigt,U9-18 U19-2,N292,Rueckseite
+Bild,B031,bestaetigt,U11-1 U19-5,N283,Rueckseite
+Bild,B032,bestaetigt,U11-2 U19-4,N280,Rueckseite
+Bild,B033,bestaetigt,U11-4 U19-6,N284,Rueckseite
+Bild,B034,bestaetigt,U11-5 U19-7,N287,Rueckseite
+Bild,B035,bestaetigt,U11-10 U19-16,N276,Rueckseite
+Bild,B036,bestaetigt,U12-2 U19-11,N274,Rueckseite
+Bild,B037,bestaetigt,U12-12 U19-18,N277,Rueckseite
+Bild,B038,bestaetigt,U16-1 U17-1,N354,Rueckseite
+Bild,B039,bestaetigt,U18-1 U18-12,N282,Rueckseite
+Bild,B040,bestaetigt,U18-2 U18-10,N281,Rueckseite
+Bild,B041,bestaetigt,U18-8 U18-9,N186,Rueckseite
+Bild,B042,bestaetigt,U18-15 U18-27,N285,Rueckseite
+Bild,B043,bestaetigt,U18-17 U18-26,N286,Rueckseite
+Bild,B044,bestaetigt,U19-8 U19-9,N186,Rueckseite
+Bild,B045,bestaetigt,U19-17 U19-26,N259,Rueckseite
+Bild,B046,bestaetigt,U20-1 U20-2,N248,Rueckseite
+Bild,B047,bestaetigt,U20-13 U28-13,N272,Rueckseite
+Bild,B048,bestaetigt,U21-2 U31-10,N196,Rueckseite
+Bild,B049,bestaetigt,U21-3 U23-2,N336,Rueckseite
+Bild,B050,bestaetigt,U22-1 U23-12,N384,Rueckseite
+Bild,B051,bestaetigt,U22-2 U23-13,N385,Rueckseite
+Bild,B052,bestaetigt,U22-3 U23-14,N019,Rueckseite
+Bild,B053,bestaetigt,U22-15 U23-11,N391,Rueckseite
+Bild,B054,bestaetigt,U23-7 U32-10,N341,Vorderseite
+Bild,B055,bestaetigt,U25-1 U26-1 U37-13,N404,Rueckseite
+Bild,B056,bestaetigt,U25-19 U29-6,N414,Rueckseite
+Bild,B057,bestaetigt,U26-19 U29-8,N425,Rueckseite
+Bild,B058,bestaetigt,U27-1 U28-1,N427,Rueckseite
+Bild,B059,bestaetigt,U27-2 U28-2,N428,Rueckseite
+Bild,B060,bestaetigt,U27-3 U28-3,N429,Rueckseite
+Bild,B061,bestaetigt,U27-4 U28-4,N430,Rueckseite
+Bild,B062,bestaetigt,U27-5 U28-5,N363,Rueckseite
+Bild,B063,bestaetigt,U27-6 U28-6,N364,Rueckseite
+Bild,B064,bestaetigt,U27-7 U28-7,N365,Rueckseite
+Bild,B065,bestaetigt,U27-18 U28-18,N005,Rueckseite
+Bild,B066,bestaetigt,U27-19 U28-19,N432,Rueckseite
+Bild,B067,bestaetigt,U27-21 U28-21,N010,Rueckseite
+Bild,B068,bestaetigt,U27-22 U28-22,N433,Rueckseite
+Bild,B069,bestaetigt,U27-23 U28-23,N434,Rueckseite
+Bild,B070,bestaetigt,U28-8 U36-1,N366,Rueckseite+Vorderseite+Handkorrektur unsicher
+Bild,B071,bestaetigt,U29-10 U29-11,N442,Rueckseite
+Bild,B072,bestaetigt,U31-4 U32-11,N020,Rueckseite
+Bild,B073,bestaetigt,U31-5 U32-14,N386,Rueckseite
+Bild,B074,bestaetigt,U31-6 U32-13,N387,Rueckseite
+Bild,B075,bestaetigt,U31-7 U32-12,N388,Rueckseite
+Bild,B076,bestaetigt,U32-7 U39-15,N341,Rueckseite
+Bild,B077,bestaetigt,U34-1 U35-1,N471,Rueckseite
+Bild,B078,bestaetigt,U34-19 U35-19,N473,Rueckseite
+Bild,B079,bestaetigt,U36-2 U36-5 U37-6,N477,Rueckseite
+Bild,B080,bestaetigt,U37-4 U44-5,N486,Rueckseite
+Bild,B081,bestaetigt,U37-5 U45-9,N480,Rueckseite
+Bild,B082,bestaetigt,U38-5 U39-2,N336,Rueckseite
+Bild,B083,bestaetigt,U38-9 U39-9,N343,Rueckseite
+Bild,B084,bestaetigt,U40-1 U40-2 U49-10,N509,Rueckseite
+Bild,B085,bestaetigt,U40-3 U40-4 U48-8,N013,Rueckseite
+Bild,B086,bestaetigt,U40-5 U40-6,N510,Rueckseite
+Bild,B087,bestaetigt,U41-1 U42-1 U46-3,N514,Rueckseite
+Bild,B088,bestaetigt,U41-2 U41-3,N412,Rueckseite
+Bild,B089,bestaetigt,U41-4 U41-5,N410,Rueckseite
+Bild,B090,bestaetigt,U41-6 U41-7,N408,Rueckseite
+Bild,B091,bestaetigt,U41-8 U41-9,N406,Rueckseite
+Bild,B092,bestaetigt,U41-11 U42-11,N450,Rueckseite
+Bild,B093,bestaetigt,U41-12 U41-13,N407,Rueckseite
+Bild,B094,bestaetigt,U41-14 U41-15,N409,Rueckseite
+Bild,B095,bestaetigt,U41-16 U41-17,N411,Rueckseite
+Bild,B096,bestaetigt,U41-18 U41-19,N413,Rueckseite
+Bild,B097,bestaetigt,U42-2 U42-3,N423,Rueckseite
+Bild,B098,bestaetigt,U42-4 U42-5,N421,Rueckseite
+Bild,B099,bestaetigt,U42-6 U42-7,N419,Rueckseite
+Bild,B100,bestaetigt,U42-8 U42-9,N417,Rueckseite
+Bild,B101,bestaetigt,U42-12 U42-13,N418,Rueckseite
+Bild,B102,bestaetigt,U42-14 U42-15,N420,Rueckseite
+Bild,B103,bestaetigt,U42-16 U42-17,N422,Rueckseite
+Bild,B104,bestaetigt,U42-18 U42-19,N424,Rueckseite
+Bild,B105,bestaetigt,U43-1 U43-2,N515,Rueckseite
+Bild,B106,bestaetigt,U43-8 U53-8,N336,Rueckseite
+Bild,B107,bestaetigt,U43-9 U53-9,N510,Rueckseite
+Bild,B108,bestaetigt,U43-13 U53-1 U53-2,N523,Rueckseite+Vorderseite
+Bild,B109,bestaetigt,U45-1 U55-15,N532,Vorderseite
+Bild,B110,bestaetigt,U45-10 U45-13,N529,Rueckseite
+Bild,B111,bestaetigt,U47-1 U48-5 U48-6 U77-10,N013,Rueckseite+Vorderseite
+Bild,B112,bestaetigt,U47-2 U47-5,N537,Rueckseite
+Bild,B113,bestaetigt,U48-4 U49-1 U49-2,N336,Rueckseite
+Bild,B114,bestaetigt,U48-11 U49-9,N541,Rueckseite
+Bild,B115,bestaetigt,U48-12 U49-8,N542,Rueckseite
+Bild,B116,bestaetigt,U49-3 U49-4,N509,Rueckseite
+Bild,B117,bestaetigt,U49-5 U49-6,N023,Rueckseite
+Bild,B118,bestaetigt,U50-1 U51-1,N543,Rueckseite
+Bild,B119,bestaetigt,U50-11 U51-11,N544,Rueckseite
+Bild,B120,bestaetigt,U51-3 U52-2 U53-3,N545,Rueckseite
+Bild,B121,bestaetigt,U51-4 U52-4 U53-4,N546,Rueckseite
+Bild,B122,bestaetigt,U51-7 U52-6 U53-5,N547,Rueckseite
+Bild,B123,bestaetigt,U51-8 U52-8 U53-6,N548,Rueckseite
+Bild,B124,bestaetigt,U52-19 U54-1,N559,Rueckseite
+Bild,B125,bestaetigt,U54-3 U64-12,N366,Vorderseite
+Bild,B126,bestaetigt,U55-1 U55-4,N440,Rueckseite
+Bild,B127,bestaetigt,U55-2 U55-5,N564,Rueckseite
+Bild,B128,bestaetigt,U55-9 U58-8,N565,Rueckseite
+Bild,B129,bestaetigt,U55-10 U55-13,N566,Rueckseite
+Bild,B130,bestaetigt,U56-11 U57-11,N571,Rueckseite
+Bild,B131,bestaetigt,U57-6 U63-15,N576,Rueckseite
+Bild,B132,bestaetigt,U57-10 U77-6,N579,Rueckseite+Vorderseite
+Bild,B133,bestaetigt,U58-4 U68-13,N582,Vorderseite
+Bild,B134,bestaetigt,U60-7 U70-12,N408,Vorderseite
+Bild,B135,bestaetigt,U60-8 U70-11 U80-11 U89-11,N406,Vorderseite+RAM-Regel
+Bild,B136,bestaetigt,U60-11 U61-11,N596,Rueckseite
+Bild,B137,bestaetigt,U60-13 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N407,Rueckseite+RAM-Regel
+Bild,B138,bestaetigt,U60-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N409,Rueckseite+RAM-Regel
+Bild,B139,bestaetigt,U60-17 U71-13,N411,Rueckseite
+Bild,B140,bestaetigt,U60-18 U71-14,N413,Rueckseite
+Bild,B141,bestaetigt,U61-3 U72-14,N423,Rueckseite
+Bild,B142,bestaetigt,U61-4 U72-13,N421,Rueckseite
+Bild,B143,bestaetigt,U61-7 U72-12 U82-12 U91-12,N419,Rueckseite+RAM-Regel
+Bild,B144,bestaetigt,U61-8 U72-11,N417,Rueckseite
+Bild,B145,bestaetigt,U61-13 U73-11,N418,Rueckseite
+Bild,B146,bestaetigt,U61-14 U73-12,N420,Rueckseite
+Bild,B147,bestaetigt,U61-17 U73-13,N422,Rueckseite
+Bild,B148,bestaetigt,U61-18 U73-14,N424,Rueckseite
+Bild,B149,bestaetigt,U64-4 U65-9,N614,Rueckseite
+Bild,B150,bestaetigt,U64-5 U65-7,N615,Rueckseite
+Bild,B151,bestaetigt,U66-1 U68-1,N265,Rueckseite
+Bild,B152,bestaetigt,U68-4 U124-2,N633,Rueckseite+Vorderseite
+Bild,B153,bestaetigt,U69-11 U69-18,N051,Rueckseite
+Bild,B154,bestaetigt,U69-13 U69-16,N064,Rueckseite
+Bild,B155,bestaetigt,U69-14 U69-15,N030,Rueckseite
+Bild,B156,bestaetigt,U70-1 U80-1,N427,RAM-Regel
+Bild,B157,bestaetigt,U70-3 U80-3 U89-3 U99-3 U109-3,N429,RAM-Regel
+Bild,B158,bestaetigt,U70-4 U80-4,N430,RAM-Regel
+Bild,B159,bestaetigt,U70-7 U80-7 U89-7 U99-7 U109-7,N363,RAM-Regel
+Bild,B160,bestaetigt,U70-8 U71-8 U74-15,N639,Rueckseite
 Bild,B161,neu,U70-10 U80-10 U89-10 U99-10 U109-10,,RAM-Regel
 Bild,B162,neu,U70-15 U80-15 U89-15 U99-15,,RAM-Regel
 Bild,B163,neu,U70-16 U80-16 U89-16 U99-16 U109-16,,RAM-Regel
 Bild,B164,neu,U70-17 U80-17 U89-17,,RAM-Regel
-Bild,B165,bestaetigt,U71-1 U81-1 U90-1 U100-1,N397,RAM-Regel
-Bild,B166,bestaetigt,U71-2 U81-2 U90-2,N398,RAM-Regel
-Bild,B167,bestaetigt,U71-3 U81-3 U90-3 U100-3,N399,RAM-Regel
-Bild,B168,bestaetigt,U71-5 U81-5,N335,RAM-Regel
-Bild,B169,bestaetigt,U71-6 U81-6 U90-6,N334,RAM-Regel
-Bild,B170,bestaetigt,U71-7 U81-7 U90-7 U100-7 U110-7 U120-7 U130-7,N333,RAM-Regel
+Bild,B165,bestaetigt,U71-1 U81-1 U90-1 U100-1,N427,RAM-Regel
+Bild,B166,bestaetigt,U71-2 U81-2 U90-2,N428,RAM-Regel
+Bild,B167,bestaetigt,U71-3 U81-3 U90-3 U100-3,N429,RAM-Regel
+Bild,B168,bestaetigt,U71-5 U81-5,N365,RAM-Regel
+Bild,B169,bestaetigt,U71-6 U81-6 U90-6,N364,RAM-Regel
+Bild,B170,bestaetigt,U71-7 U81-7 U90-7 U100-7 U110-7 U120-7 U130-7,N363,RAM-Regel
 Bild,B171,neu,U71-10 U81-10 U90-10 U100-10 U110-10 U120-10 U130-10,,RAM-Regel
 Bild,B172,neu,U71-16 U81-16 U90-16 U100-16 U110-16 U120-16,,RAM-Regel
 Bild,B173,neu,U71-17 U81-17,,RAM-Regel
-Bild,B174,bestaetigt,U72-1 U82-1 U91-1,N397,RAM-Regel
-Bild,B175,bestaetigt,U72-2 U82-2 U91-2,N398,RAM-Regel
-Bild,B176,bestaetigt,U72-3 U82-3 U91-3 U101-3,N399,RAM-Regel
-Bild,B177,bestaetigt,U72-6 U82-6,N334,RAM-Regel
+Bild,B174,bestaetigt,U72-1 U82-1 U91-1,N427,RAM-Regel
+Bild,B175,bestaetigt,U72-2 U82-2 U91-2,N428,RAM-Regel
+Bild,B176,bestaetigt,U72-3 U82-3 U91-3 U101-3,N429,RAM-Regel
+Bild,B177,bestaetigt,U72-6 U82-6,N364,RAM-Regel
 Bild,B178,neu,U72-10 U82-10 U91-10 U101-10 U111-10 U121-10,,RAM-Regel
 Bild,B179,neu,U72-15 U82-15 U91-15 U101-15,,RAM-Regel
 Bild,B180,neu,U72-16 U82-16 U91-16 U101-16 U111-16,,RAM-Regel
 Bild,B181,neu,U72-17 U82-17 U91-17 U101-17 U111-17 U121-17 U131-17,,RAM-Regel
-Bild,B182,bestaetigt,U73-8 U84-15,N568,Rueckseite+Vorderseite
-Bild,B183,bestaetigt,U74-9 U129-8 U130-8,N570,Rueckseite
-Bild,B184,bestaetigt,U74-10 U119-8 U120-8,N571,Rueckseite
-Bild,B185,bestaetigt,U74-11 U109-8 U110-8,N572,Rueckseite
-Bild,B186,bestaetigt,U74-12 U99-8 U100-8,N573,Rueckseite
-Bild,B187,bestaetigt,U74-13 U89-8 U90-8,N574,Rueckseite
-Bild,B188,bestaetigt,U74-14 U80-8 U81-8,N575,Rueckseite
-Bild,B189,bestaetigt,U76-2 U76-4 U78-9,N479,Rueckseite
-Bild,B190,bestaetigt,U76-5 U78-5,N480,Rueckseite
-Bild,B191,bestaetigt,U76-12 U77-9,N562,Rueckseite
-Bild,B192,bestaetigt,U78-1 U86-8,N583,Rueckseite
-Bild,B193,bestaetigt,U78-2 U86-9,N558,Rueckseite
-Bild,B194,bestaetigt,U79-4 U88-12,N040,Rueckseite
-Bild,B195,bestaetigt,U80-2 U89-2 U99-2,N398,RAM-Regel
-Bild,B196,bestaetigt,U80-12 U89-12 U99-12 U109-12,N378,RAM-Regel
-Bild,B197,bestaetigt,U80-13 U89-13,N380,RAM-Regel
-Bild,B198,bestaetigt,U81-13 U90-13,N381,RAM-Regel
-Bild,B199,bestaetigt,U82-4 U91-4,N400,RAM-Regel
-Bild,B200,bestaetigt,U82-7 U91-7 U101-7 U111-7 U121-7 U131-7,N333,RAM-Regel
-Bild,B201,bestaetigt,U82-8 U84-14,N588,Rueckseite
-Bild,B202,bestaetigt,U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N387,RAM-Regel
-Bild,B203,bestaetigt,U82-14 U91-14,N393,RAM-Regel
-Bild,B204,bestaetigt,U84-10 U121-8 U122-8,N591,Rueckseite
-Bild,B205,bestaetigt,U84-11 U111-8,N592,Rueckseite
-Bild,B206,bestaetigt,U84-12 U101-8,N593,Rueckseite
-Bild,B207,bestaetigt,U84-13 U91-8,N594,Rueckseite
-Bild,B208,bestaetigt,U85-1 U86-6,N595,Rueckseite
-Bild,B209,bestaetigt,U85-2 U86-3,N596,Rueckseite
-Bild,B210,bestaetigt,U86-2 U87-5,N599,Rueckseite
-Bild,B211,bestaetigt,U86-5 U87-9,N600,Rueckseite
+Bild,B182,bestaetigt,U73-8 U84-15,N640,Rueckseite+Vorderseite
+Bild,B183,bestaetigt,U74-9 U129-8 U130-8,N642,Rueckseite
+Bild,B184,bestaetigt,U74-10 U119-8 U120-8,N643,Rueckseite
+Bild,B185,bestaetigt,U74-11 U109-8 U110-8,N644,Rueckseite
+Bild,B186,bestaetigt,U74-12 U99-8 U100-8,N645,Rueckseite
+Bild,B187,bestaetigt,U74-13 U89-8 U90-8,N646,Rueckseite
+Bild,B188,bestaetigt,U74-14 U80-8 U81-8,N647,Rueckseite
+Bild,B189,bestaetigt,U76-2 U76-4 U78-9,N509,Rueckseite
+Bild,B190,bestaetigt,U76-5 U78-5,N510,Rueckseite
+Bild,B191,bestaetigt,U76-12 U77-9,N634,Rueckseite
+Bild,B192,bestaetigt,U78-1 U86-8,N655,Rueckseite
+Bild,B193,bestaetigt,U78-2 U86-9,N630,Rueckseite
+Bild,B194,bestaetigt,U79-4 U88-12,N063,Rueckseite
+Bild,B195,bestaetigt,U80-2 U89-2 U99-2,N428,RAM-Regel
+Bild,B196,bestaetigt,U80-12 U89-12 U99-12 U109-12,N408,RAM-Regel
+Bild,B197,bestaetigt,U80-13 U89-13,N410,RAM-Regel
+Bild,B198,bestaetigt,U81-13 U90-13,N411,RAM-Regel
+Bild,B199,bestaetigt,U82-4 U91-4,N430,RAM-Regel
+Bild,B200,bestaetigt,U82-7 U91-7 U101-7 U111-7 U121-7 U131-7,N363,RAM-Regel
+Bild,B201,bestaetigt,U82-8 U84-14,N660,Rueckseite
+Bild,B202,bestaetigt,U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N417,RAM-Regel
+Bild,B203,bestaetigt,U82-14 U91-14,N423,RAM-Regel
+Bild,B204,bestaetigt,U84-10 U121-8 U122-8,N663,Rueckseite
+Bild,B205,bestaetigt,U84-11 U111-8,N664,Rueckseite
+Bild,B206,bestaetigt,U84-12 U101-8,N665,Rueckseite
+Bild,B207,bestaetigt,U84-13 U91-8,N666,Rueckseite
+Bild,B208,bestaetigt,U85-1 U86-6,N667,Rueckseite
+Bild,B209,bestaetigt,U85-2 U86-3,N668,Rueckseite
+Bild,B210,bestaetigt,U86-2 U87-5,N671,Rueckseite
+Bild,B211,bestaetigt,U86-5 U87-9,N672,Rueckseite
 Bild,B212,neu,U90-17 U100-17,,RAM-Regel
-Bild,B213,Ergaenzung,U92-10 U94-3,N441,Rueckseite
-Bild,B214,bestaetigt,U93-1 U93-4,N157,Rueckseite
-Bild,B215,bestaetigt,U93-2 U94-2,N577,Rueckseite
-Bild,B216,bestaetigt,U93-5 U94-1,N603,Rueckseite
-Bild,B217,bestaetigt,U93-9 U94-10,N604,Rueckseite
-Bild,B218,bestaetigt,U95-3 U96-1 U105-13,N608,Rueckseite+Vorderseite
-Bild,B219,bestaetigt,U95-4 U107-10 U107-12,N023,Rueckseite
-Bild,B220,bestaetigt,U95-5 U97-6,N609,Rueckseite
-Bild,B221,bestaetigt,U95-6 U105-10,N610,Vorderseite
-Bild,B222,bestaetigt,U97-4 U97-5,N616,Rueckseite
-Bild,B223,bestaetigt,U99-11 U109-11,N376,RAM-Regel
-Bild,B224,bestaetigt,U100-5 U110-5,N335,RAM-Regel
-Bild,B225,bestaetigt,U100-6 U110-6 U120-6,N334,RAM-Regel
-Bild,B226,bestaetigt,U100-14 U110-14 U120-14 U130-14,N383,RAM-Regel
-Bild,B227,bestaetigt,U101-2 U111-2 U121-2 U131-2,N398,RAM-Regel
-Bild,B228,bestaetigt,U101-4 U111-4,N400,RAM-Regel
-Bild,B229,bestaetigt,U101-5 U111-5,N335,RAM-Regel
-Bild,B230,bestaetigt,U101-6 U111-6,N334,RAM-Regel
-Bild,B231,bestaetigt,U101-12 U111-12 U121-12 U131-12,N389,RAM-Regel
-Bild,B232,bestaetigt,U103-1 U104-1,N550,Rueckseite
-Bild,B233,bestaetigt,U103-6 U104-5,N607,Rueckseite
-Bild,B234,bestaetigt,U103-8 U104-13,N619,Rueckseite
-Bild,B235,bestaetigt,U105-5 U117-9,N578,Rueckseite
-Bild,B236,bestaetigt,U105-8 U107-13,N625,Rueckseite
-Bild,B237,bestaetigt,U105-9 U107-9,N626,Rueckseite
-Bild,B238,bestaetigt,U106-2 U106-5,N629,Rueckseite
-Bild,B239,bestaetigt,U106-10 U106-13,N632,Rueckseite
-Bild,B240,bestaetigt,U107-5 U117-8,N635,Rueckseite
-Bild,B241,bestaetigt,U109-2 U119-2,N398,RAM-Regel
+Bild,B213,Ergaenzung,U92-10 U94-3,N471,Rueckseite
+Bild,B214,bestaetigt,U93-1 U93-4,N187,Rueckseite
+Bild,B215,bestaetigt,U93-2 U94-2,N649,Rueckseite
+Bild,B216,bestaetigt,U93-5 U94-1,N675,Rueckseite
+Bild,B217,bestaetigt,U93-9 U94-10,N676,Rueckseite
+Bild,B218,bestaetigt,U95-3 U96-1 U105-13,N680,Rueckseite+Vorderseite
+Bild,B219,bestaetigt,U95-4 U107-10 U107-12,N028,Rueckseite
+Bild,B220,bestaetigt,U95-5 U97-6,N681,Rueckseite
+Bild,B221,bestaetigt,U95-6 U105-10,N682,Vorderseite
+Bild,B222,bestaetigt,U97-4 U97-5,N689,Rueckseite
+Bild,B223,bestaetigt,U99-11 U109-11,N406,RAM-Regel
+Bild,B224,bestaetigt,U100-5 U110-5,N365,RAM-Regel
+Bild,B225,bestaetigt,U100-6 U110-6 U120-6,N364,RAM-Regel
+Bild,B226,bestaetigt,U100-14 U110-14 U120-14 U130-14,N413,RAM-Regel
+Bild,B227,bestaetigt,U101-2 U111-2 U121-2 U131-2,N428,RAM-Regel
+Bild,B228,bestaetigt,U101-4 U111-4,N430,RAM-Regel
+Bild,B229,bestaetigt,U101-5 U111-5,N365,RAM-Regel
+Bild,B230,bestaetigt,U101-6 U111-6,N364,RAM-Regel
+Bild,B231,bestaetigt,U101-12 U111-12 U121-12 U131-12,N419,RAM-Regel
+Bild,B232,bestaetigt,U103-1 U104-1,N622,Rueckseite
+Bild,B233,bestaetigt,U103-6 U104-5,N679,Rueckseite
+Bild,B234,bestaetigt,U103-8 U104-13,N001,Rueckseite
+Bild,B235,bestaetigt,U105-5 U117-9,N650,Rueckseite
+Bild,B236,bestaetigt,U105-8 U107-13,N698,Rueckseite
+Bild,B237,bestaetigt,U105-9 U107-9,N699,Rueckseite
+Bild,B238,bestaetigt,U106-2 U106-5,N702,Rueckseite
+Bild,B239,bestaetigt,U106-10 U106-13,N705,Rueckseite
+Bild,B240,bestaetigt,U107-5 U117-8,N708,Rueckseite
+Bild,B241,bestaetigt,U109-2 U119-2,N428,RAM-Regel
 Bild,B242,neu,U110-15 U120-15,,RAM-Regel
 Bild,B243,neu,U110-17 U120-17,,RAM-Regel
-Bild,B244,bestaetigt,U111-3 U121-3 U131-3,N399,RAM-Regel
-Bild,B245,bestaetigt,U113-1 U113-2,N550,Rueckseite
-Bild,B246,bestaetigt,U113-4 U113-13,N157,Rueckseite
-Bild,B247,bestaetigt,U113-5 U124-13,N638,Rueckseite
-Bild,B248,bestaetigt,U113-6 U113-12,N617,Rueckseite
-Bild,B249,bestaetigt,U113-9 U124-12,N639,Rueckseite
-Bild,B250,bestaetigt,U114-3 U114-4,N640,Rueckseite
-Bild,B251,bestaetigt,U115-9 U115-12 U116-11,N427,Rueckseite
-Bild,B252,bestaetigt,U116-10 U116-13,N564,Rueckseite
-Bild,B253,bestaetigt,U117-2 U117-5,N024,Rueckseite
-Bild,B254,bestaetigt,U117-4 U125-9 U126-5,N646,Rueckseite
-Bild,B255,bestaetigt,U117-6 U127-9 U127-10,N634,Rueckseite+Vorderseite
-Bild,B256,bestaetigt,U119-7 U129-7,N333,RAM-Regel
-Bild,B257,bestaetigt,U119-11 U129-11,N376,RAM-Regel
+Bild,B244,bestaetigt,U111-3 U121-3 U131-3,N429,RAM-Regel
+Bild,B245,bestaetigt,U113-1 U113-2,N622,Rueckseite
+Bild,B246,bestaetigt,U113-4 U113-13,N187,Rueckseite
+Bild,B247,bestaetigt,U113-5 U124-13,N711,Rueckseite
+Bild,B248,bestaetigt,U113-6 U113-12,N691,Rueckseite
+Bild,B249,bestaetigt,U113-9 U124-12,N712,Rueckseite
+Bild,B250,bestaetigt,U114-3 U114-4,N713,Rueckseite
+Bild,B251,bestaetigt,U115-9 U115-12 U116-11,N457,Rueckseite
+Bild,B252,bestaetigt,U116-10 U116-13,N636,Rueckseite
+Bild,B253,bestaetigt,U117-2 U117-5,N029,Rueckseite
+Bild,B254,bestaetigt,U117-4 U125-9 U126-5,N720,Rueckseite
+Bild,B255,bestaetigt,U117-6 U127-9 U127-10,N707,Rueckseite+Vorderseite
+Bild,B256,bestaetigt,U119-7 U129-7,N363,RAM-Regel
+Bild,B257,bestaetigt,U119-11 U129-11,N406,RAM-Regel
 Bild,B258,neu,U121-16 U131-16,,RAM-Regel
-Bild,B259,bestaetigt,U123-2 U134-11,N647,Rueckseite
-Bild,B260,bestaetigt,U123-3 U124-3,N648,Rueckseite
-Bild,B261,bestaetigt,U123-6 U124-4,N649,Rueckseite
-Bild,B262,bestaetigt,U123-9 U124-5,N650,Rueckseite
-Bild,B263,bestaetigt,U123-10 U123-13,N157,Rueckseite
-Bild,B264,bestaetigt,U125-3 U126-3,N651,Rueckseite
-Bild,B265,bestaetigt,U125-5 U126-4,N633,Rueckseite
-Bild,B266,bestaetigt,U125-10 U126-11,N653,Rueckseite
-Bild,B267,bestaetigt,U126-2 U136-13,N586,Vorderseite
-Bild,B268,bestaetigt,U127-1 U127-2,N626,Rueckseite
-Bild,B269,bestaetigt,U131-8 U132-8,N590,Rueckseite
-Bild,B270,Ergaenzung,U131-15 U140-40,N402,RAM-Regel
-Bild,B271,bestaetigt,U133-1 U140-22,N577,Vorderseite
-Bild,B272,bestaetigt,U133-2 U133-4,N491,Rueckseite
-Bild,B273,bestaetigt,U133-9 U134-13,N452,Rueckseite
-Bild,B274,bestaetigt,U133-12 U134-12 U135-10,N450,Rueckseite
-Bild,B275,bestaetigt,U134-3 U134-4 U139-26 U142-37,N659,Rueckseite
-Bild,B276,bestaetigt,U135-1 U135-6 U136-1,N566,Rueckseite
-Bild,B277,bestaetigt,U136-3 U142-36,N491,Rueckseite
-Bild,B278,bestaetigt,U136-5 U142-32,N655,Rueckseite
-Bild,B279,bestaetigt,U137-1 U137-4,N157,Rueckseite
-Bild,B280,bestaetigt,U139-12 U140-19,N002,Rueckseite
-Bild,B281,neu,U139-18 U140-5,,Rueckseite
-Bild,B282,neu,U139-19 U140-4,,Rueckseite
-Bild,B283,neu,U139-20 U140-3,,Rueckseite
-Bild,B284,bestaetigt,U139-38 U142-22,N661,Rueckseite
-Bild,B285,bestaetigt,U140-20 U141-10,N491,Rueckseite
-Bild,D1,bestaetigt,U54-9 U140-23,N518,Faedeldraht Rueckseite
-Bild,D2,bestaetigt,U44-18 U54-8,N490,Faedeldraht Rueckseite
-Bild,D3,bestaetigt,U24-10 U33-15,N087,Faedeldraht Rueckseite
+Bild,B259,bestaetigt,U123-2 U134-11,N721,Rueckseite
+Bild,B260,bestaetigt,U123-3 U124-3,N722,Rueckseite
+Bild,B261,bestaetigt,U123-6 U124-4,N723,Rueckseite
+Bild,B262,bestaetigt,U123-9 U124-5,N724,Rueckseite
+Bild,B263,bestaetigt,U123-10 U123-13,N187,Rueckseite
+Bild,B264,bestaetigt,U125-3 U126-3,N725,Rueckseite
+Bild,B265,bestaetigt,U125-5 U126-4,N706,Rueckseite
+Bild,B266,bestaetigt,U125-10 U126-11,N727,Rueckseite
+Bild,B267,bestaetigt,U126-2 U136-13,N658,Vorderseite
+Bild,B268,bestaetigt,U127-1 U127-2,N699,Rueckseite
+Bild,B269,bestaetigt,U131-8 U132-8,N662,Rueckseite
+Bild,B270,Ergaenzung,U131-15 U140-40,N432,RAM-Regel
+Bild,B271,bestaetigt,U133-1 U140-22,N649,Vorderseite
+Bild,B272,bestaetigt,U133-2 U133-4,N531,Rueckseite
+Bild,B273,bestaetigt,U133-9 U134-13,N482,Rueckseite
+Bild,B274,bestaetigt,U133-12 U134-12 U135-10,N480,Rueckseite
+Bild,B275,bestaetigt,U134-3 U134-4 U139-26 U142-37,N734,Rueckseite
+Bild,B276,bestaetigt,U135-1 U135-6 U136-1,N638,Rueckseite
+Bild,B277,bestaetigt,U136-3 U142-36,N531,Rueckseite
+Bild,B278,bestaetigt,U136-5 U142-32,N730,Rueckseite
+Bild,B279,bestaetigt,U137-1 U137-4,N187,Rueckseite
+Bild,B280,bestaetigt,U139-12 U140-19,N006,Rueckseite
+Bild,B281,bestaetigt,U139-18 U140-5,N620,Rueckseite
+Bild,B282,bestaetigt,U139-19 U140-4,N619,Rueckseite
+Bild,B283,bestaetigt,U139-20 U140-3,N618,Rueckseite
+Bild,B284,bestaetigt,U139-38 U142-22,N736,Rueckseite
+Bild,B285,bestaetigt,U140-20 U141-10,N531,Rueckseite
+Bild,D1,bestaetigt,U54-9 U140-23,N563,Faedeldraht Rueckseite
+Bild,D2,bestaetigt,U44-18 U54-8,N530,Faedeldraht Rueckseite
+Bild,D3,bestaetigt,U24-10 U33-15,N117,Faedeldraht Rueckseite
