@@ -1,7 +1,6 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheet 12 reviewed 2026-12-23, sheet 2 drawn and waiting for
-review. Both were corrected on 2026-12-23 with the later measurements and need a new look. The sheet assignment was made from the measured
+Status: sheet division approved 2026-12-23; sheets 2 and 12 finished 2026-12-24, sheet 3 is next. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
@@ -11,12 +10,13 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 |---|---|
 | Files | `S8000_WDC.kicad_sch` (root) and `S8000_WDC_01.kicad_sch` ... `_13.kicad_sch`; sheet names `S8000 WDC 01` ... |
 | Root sheet | A4 in the CPU project. Sheet symbols 15.24 x 29.21 mm in one row, without sheet pins. Below them the spare gates with no-connects and the power units of all multi-gate ICs between +5V and GND. |
-| Paper | A2 for logic sheets, A3 for small sheets, decoupling and connectors |
+| Paper | A3 where the logic fits (sheet 2), otherwise A2 |
 | Grid | 1.27 mm; symbols and wires mostly on 2.54 mm. All text 1.27 mm. |
 | Connections on a sheet | always drawn, no loose labels in the middle of a sheet. Local connections are wires. Many parallel lines to one connector or data path are drawn as a bus; every line has its name at each bus entry (sheet 12: bus `{P2_DRIVE}` with all P2 signals, defined as bus alias in the project). |
+| Gates | A gate is mirrored (pin 10 above pin 9, for example) if this saves a crossing of its input wires. Reference and value stay above the gate. |
 | Links between sheets | global labels only, always at the left or right edge, never in the middle of a sheet. Inputs in one column at the left edge (x = 59.69 mm), outputs at the right edge (x = 533.4 mm on A2, 359.41 mm on A3). |
-| Sheet references | text `(Sh. n)` or `(Sh. 10,11)` outside each global label (x = 39.37 mm left; 553.72 mm right on A2). The margin outside the label columns is reserved for these references; nothing else is placed there, and no reference is placed anywhere else. |
-| Net names | capitals, active low as `~{NAME}`, prefixes `BUS_` for P1 and `P2_` for P2 |
+| Sheet references | text `(Sh. n)` or `(Sh. 10,11)` outside each global label (x = 34.29 mm left; right 558.8 mm on A2, 384.81 mm on A3). The margin outside the label columns is reserved for these references; nothing else is placed there, and no reference is placed anywhere else. |
+| Net names | capitals, active low as `~{NAME}`, prefixes `BUS_` for P1 and `P2_` for P2. Names say what the signal is for, not its number: `~{SEL_HOST_CS}`, not `~{PORT70}`. `SEL_` = select signal of a decoder, `Z80_` = bus and control lines of the Z80. `HIGH_1` to `HIGH_3` = inputs that are always 1, tied to +5V through one resistor of RN3 each. A pull-up on a real signal gets the name of the signal. Names follow the constants in `firmware.asm` where possible. The port numbers stand as text at U44. P2 lines keep the names of the handbook; their real meaning stands as text at the connector. |
 | Buses | drawn as bus with a global bus label such as `IAD[0..15]`, local labels at the entries |
 | Connectors | on the last sheet as units A, B, C with global labels at the pins, without `(Sh. n)`. On logic sheets a text such as `P1 - 12C` above the wire. |
 | Supply | symbols +5V and GND directly at ICs with one unit. PWR_FLAGs and supply test points on the last sheet. |
@@ -44,10 +44,10 @@ have pins on another sheet, without the supply.
 |---|---|---|---|---|
 | root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
 | 01 | Supply, clock drivers, decoupling | A3 | 64 | - |
-| 02 | Z80 CPU, EPROMs, I/O decoder | A2 | 16 | 60 |
+| 02 | Z80 CPU, EPROMs, I/O decoder | A3 | 22 | 60 |
 | 03 | Z80 DMA, CTC, PIO | A2 | 5 | 58 |
 | 04 | Buffer RAM array | A2 | 28 | 41 |
-| 05 | RAM control and data path | A2 | 39 | 58 |
+| 05 | RAM control and data path | A2 | 33 | 58 |
 | 06 | ZBI address and data path | A2 | 14 | 92 |
 | 07 | ZBI control and bus master logic | A2 | 48 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
@@ -85,7 +85,7 @@ U106 with U116.
 
 - ICs: U27, U28, U44, U65, U106, U140
 - Gates: U54 D/E, U116 C/D, U133 A/B/D, U134 A/B
-- Other: RN2
+- Other: E4-E9, RN2
 
 ### 03 Z80 DMA, CTC, PIO
 
@@ -102,11 +102,11 @@ The three peripheral chips and their bus request gates.
 
 ### 05 RAM control and data path
 
-Bank decoders U74/U84, bus transceivers U25/U26, word latches U41/U42, access control, memory jumpers.
+Bank decoders U74/U84, bus transceivers U25/U26, word latches U41/U42, access control, wait state jumpers.
 
 - ICs: U25, U26, U41, U42, U55, U74, U84
 - Gates: U29 A/B/C/D, U30 A, U37 A/D, U45 A/B, U46 A, U54 B/C, U64 A/B/C/D, U75 B/C/D, U97 F
-- Other: E1-E9, E41-E43
+- Other: E1-E3, E41-E43 (wait states)
 
 ### 06 ZBI address and data path
 
@@ -172,7 +172,7 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 
 | Unit | Reason |
 |---|---|
-| RN3 | pull-ups for sheets 2, 3, 7, 8 and 10-12; drawn once, connected by labels |
+| RN3 | `HIGH_1` (pin 6), `HIGH_2` (pin 3) and `HIGH_3` (pin 2) for sheets 2, 3, 7, 8 and 10-12; drawn once, connected by labels |
 | U59G | input on the inverted `MCLK` (U59-9), output confirmed unconnected; spare |
 | U69 | the buffers 8/12 and 17/3 have no measured partner |
 | U97F | output confirmed unconnected; spare gate with its input tied to a signal |
@@ -209,9 +209,10 @@ The rule for sheets 10 and 11: sheet 10 decides, sheet 11 moves the bits.
 Sheet 2 (Z80):
 
 - U44-11 and U44-13 to U44-17, U65-10/11/14, U106-3/6/11 and U140-18 (`HALT-`): open.
-- U140-24 (`WAIT-`) goes to the global label `CPU_WAIT-`; its driver U64-8 is on sheet 5.
-- U27/U28 pins 20 and 21 have the net names `CA12` and `CA11`, because the jumpers E8-E9 and
-  E5-E6 (sheet 5) are set.
+- U140-24 (`WAIT-`) goes to the global label `~{Z80_WAIT}`; its driver U64-8 is on sheet 5.
+- The jumpers E4-E9 (2716 or 2732) are on this sheet, because they only belong to the EPROMs. For the 2716 set
+  E4-E6 (+5V at pin 21) and E7-E9. Never E4-E5: this connects +5V to `Z80_A11`.
+- RN2-6 is the pull-up of `RD_WORDS_DONE`, the output O2 of the read sequencer U22 (sheet 10).
 
 Sheet 12 (drive interface):
 
