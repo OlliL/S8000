@@ -6,6 +6,10 @@ disk format and the way the CPU firmware and ZEUS use the controller. It goes
 with the commented source in [firmware.asm](firmware.asm) and replaces
 `S8000_WDC_INTERFACE.md`.
 
+It is a reference: tables, evidence and open questions. How the circuits work together, with block and
+timing diagrams, is explained in
+[THEORY_OF_OPERATION.md](../../CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md).
+
 Evidence levels used in the tables:
 
 - **proven**: follows from the executed code, from measured nets, or both
@@ -169,7 +173,7 @@ can bridge them:
 |---|---|---|---|
 | E13B | `BAI-`/`BAO-` (bus acknowledge) | uses it (U95, U107) | open, as required |
 | E13D | `IEI2`/`IEO2` (VI acknowledge) | uses it (U117) | open, as required |
-| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | not connected as far as known (measuring list 49) | open; the CPU board does not drive these chains |
+| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | only passes them through: P1-A4 to B4, A5 to B5, A7 to B7 (measured) | open; the CPU board does not drive these chains |
 | none | `CAI-`/`CAO-` | connected on the board (P1-A2 to P1-B2) | - |
 
 Source of the setting: photo `DSCF0639.JPG` of the machine. Only E12B and E12D are fitted there. They bridge the
@@ -318,7 +322,7 @@ Interrupts (mode 2, table at `0020h`):
 | `26h` | CTC3 | timeout tick, 46 ticks set `timeout_flag` |
 | `28h` | PIO PA7 | CRC error while reading |
 
-**Clock.** The Z80 runs with the inverted bus clock: P1-C27 `BCLK`, U59-13 to U59-7, clock driver
+**Clock.** The Z80 clock comes from the bus clock: P1-C27 `BCLK`, U59-13 to U59-7, clock driver
 2, U140-6 (proven by nets). In the schematic of the CPU board `BCLK` is 44.44 MHz / 8 = **5.56
 MHz** (U85, U98, U96, U109). This fits the 6 MHz type Z80B. The DMA, a 4 MHz type Z80A, gets a clock
 of its own: U103B halves `BCLK` to 2.78 MHz and can stop it, among others with `WAIT-`
@@ -330,8 +334,10 @@ enough for its start-up delay of 32 s, but not for the 45 s of a 4 MHz clock.
 
 **Wait states.** The jumpers E2-E3 and E42-E43 are set. According to the hardware manual [S5] every
 access to EPROM or RAM then gets one wait state. The logic for it is measured (U29, U55, U45,
-output U64-8); the connection from U64-8 to `WAIT-` of the Z80 (U140-24) is expected, but
-not measured yet. All times below include this wait state.
+output U64-8 to `WAIT-` of the Z80, U140-24). All times below include this wait state. A simulation of the net
+list gives one wait state only if the clock driver CLKDRV2 inverts, with a non-inverting driver it gives two;
+so the driver probably inverts, and the Z80 clock is then in phase with `BCLK` (assumed). Accesses to the DMA (port `00h`) get
+three wait states.
 
 One timeout period is 46 x 256 x 255 CPU clocks: 0.54 s at 5.56 MHz.
 
@@ -814,7 +820,10 @@ Proven by nets unless stated otherwise.
   while writing; U57D combines both. Its output replaces the write data at the CRC word (U67A).
   Its error output goes to flip-flop U66B, which is PIO PA7.
 - **`BI-DATA`:** the output pair of driver U49 (pins 8, 9) and the input pair of receiver U48 are
-  connected. The connection to P2-A16 and P2-B17 is expected, but not measured yet.
+  connected, and go to P2-B17 (`BI-DATA`, U49-8) and P2-A16 (`BI-DATA-`, U49-9). `WRITE-CLK` is U49-13 to
+  P2-B13 (measured).
+- **Missing mark:** if the mark is not found within 8 words (E36-E37, BASF) or 16 words (E35-E37, IMI), U66A
+  starts the word transfer anyway. The transfer ends, and the firmware finds a wrong header.
 - U40 drives `READ_ENABLE` and `WRITE_ENABLE` from the flip-flops U78A and U78B. The same
   flip-flops switch the LEDs: DS1 (`READ`) lights while reading, DS2 while writing.
 
@@ -1032,8 +1041,7 @@ sections 2.2, 8 and 9. Still useful:
 |---|---|---|
 | frequency at TP1 (CPU) and TP2 (DMA), board in the running system | 5.56 MHz and 2.78 MHz | timeouts, step rate |
 | pulse distance at P2-B8 during a long seek | 17.1 us | clock and wait states together |
-| U64-8 to U140-24 | connected | wait state of the Z80 |
-| P2-A16, P2-B17, P2-B13 | U49-8, U49-9, U49-13 | `BI-DATA` and `WRITE-CLK` pairs |
+| phase of TP1 against U59-7 (scope) | inverted | whether the clock drivers invert (section 5) |
 
 Other open points:
 

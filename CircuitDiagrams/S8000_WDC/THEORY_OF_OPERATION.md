@@ -1,0 +1,595 @@
+# S8000 WDC: theory of operation
+
+This document explains **how the board works**: what each circuit does, why it is there, and how
+the circuits play together in time. It goes
+from the outside to the inside: first the host side, then the core and its buffer, then the disk side. Each
+chapter names the task of a block, explains the circuit and shows it at work.
+
+| Document | Question it answers |
+|---|---|
+| this file | How does the hardware work, and in which order do things happen? |
+| [HARDWARE_NOTES.md](../../firmware/WDC/HARDWARE_NOTES.md) | What exactly is register, port, pin, bit or command X, and how sure are we? Also disk format, firmware, drive, adapter board and emulator |
+| [SCHEMATIC_PLAN.md](SCHEMATIC_PLAN.md) | On which schematic sheet is part X? |
+| [firmware.asm](../../firmware/WDC/firmware.asm) | What does the Z80 program do? |
+
+Tables of bits, pins and PROM contents are not repeated here; "notes 8.6" means section 8.6 of the
+hardware notes. If a fact changes, change it there, and here only if the explanation changes.
+
+**Where the timing diagrams come from.** They are not measurements. A small simulator
+([simulation/](simulation)) builds all TTL parts, PROMs and RAMs from the measured net list and runs
+the typical sequences on them. The Z80, its DMA, the host and the drive are models made from
+data sheets. Every sequence is also checked: a sector written by the simulated board has the right
+mark, data and CRC words, and it can be read back. The limits are listed in [appendix B](#appendix-b-how-far-the-simulation-can-be-trusted).
+[Appendix A](#appendix-a-what-we-expect-to-see-in-the-signal-captures) collects predictions for the final
+comparison with the signal captures, which were not used for this document.
+
+## Contents
+
+- [1. Overview](#1-overview)
+- [2. Host interface](#2-host-interface)
+- [3. Controller core](#3-controller-core)
+- [4. Track buffer and DMA](#4-track-buffer-and-dma)
+- [5. Host transfer](#5-host-transfer)
+- [6. Disk transfer](#6-disk-transfer)
+- [7. Drive interface](#7-drive-interface)
+- [8. Clocks, reset and power failure](#8-clocks-reset-and-power-failure)
+- [Appendix A: What we expect to see in the signal captures](#appendix-a-what-we-expect-to-see-in-the-signal-captures)
+- [Appendix B: How far the simulation can be trusted](#appendix-b-how-far-the-simulation-can-be-trusted)
+
+## 1. Overview
+
+### 1.1 Purpose and key data
+
+The WDC connects up to four Winchester drives to the ZBI bus of the S8000. It takes complete commands
+such as "read 5 sectors from here to there" and carries them out alone, including seeks, retries and the
+replacement of defective sectors.
+
+| Item | Value |
+|---|---|
+| Host side | ZBI bus, 16 bit; 16 command registers and one status register at `8000h`; vectored interrupt |
+| Host transfer | the board is bus master, 24-bit addresses, 1.44 µs per word (1.39 MB/s) within a burst of 64 words |
+| Processor | Z80 at 5.56 MHz, Z80 DMA, CTC and PIO, 8 KB EPROM |
+| Buffer | 14 KB static RAM, holds one complete track |
+| Drives | CDC Finch with Zilog adapter board, 24 MB; jumpers for a second type (IMI) |
+| Disk data | 6.45 Mbit/s serial with clock, one 16-bit word every 2.48 µs |
+| Sector | 24 per track, 512 data bytes, separate CRC-16 for header and data |
+
+### 1.2 Block diagram and data flow
+
+![Block diagram](theory/board.svg)
+
+The diagram follows the internal block diagram of SysML, with wide arrows for data and addresses. To keep it
+readable, some paths are left out:
+
+- The Z80 also addresses the track buffer itself, and it sets up the bus master control through port `50h`.
+- The sector pulse also goes to the CTC, which counts the sectors.
+- The transceivers also point to the bus when the host reads a register or acknowledges an interrupt.
+
+The controller is a complete small computer. A Z80 with 8 KB of EPROM accepts commands, positions
+the heads and handles errors. It is far too slow to touch the data itself: the disk delivers a
+16-bit word every 2.48 µs, about 14 Z80 clocks. Data is therefore moved by a **Z80 DMA**, and always
+in two separate steps with the **track buffer** between them:
+
+    disk  <-- step 1: disk transfer -->  track buffer  <-- step 2: host transfer -->  host memory
+
+The disk cannot wait, the host bus can. The buffer separates the two, so a busy ZBI bus never
+causes lost data.
+
+Three ideas explain most of the logic:
+
+- **An 8-bit DMA moves 16-bit words.** Only the addresses and strobes of the DMA are used. The
+  data goes past it, through a 16-bit latch (chapter 4).
+- **One DMA channel, two worlds.** Port `50h` decides whether the DMA works for the disk or as
+  master of the ZBI bus. This changes who grants it the bus and where its cycles go (section 4.3).
+- **A PROM sequencer knows the sector format.** The Z80 only starts it. From the sector pulse to the
+  last CRC bit the hardware works alone (chapter 6).
+
+### 1.3 The clocks in short
+
+| Clock | Frequency | From | Used by |
+|---|---|---|---|
+| `MCLK` | 22.22 MHz | bus | U137 only: fine steps inside a bus transaction |
+| `BCLK` | 5.56 MHz | bus | bus master logic, Z80, CTC, PIO (TP1) |
+| DMA clock | 2.78 MHz, can be stopped | `BCLK` halved by U103B | Z80 DMA (TP2) |
+| `DRIVE CLOCK` | 6.45 MHz | servo clock of the drive | everything on sheets 10 and 11 (TP3) |
+
+`BCLK` and `DRIVE CLOCK` are independent of each other. Chapter 8 has the details.
+
+### 1.4 One read command from start to end
+
+The host reads one sector and wants an interrupt at the end. "Unit" is Zilog's word for the drive number, 0 to 3.
+
+![Sequence diagram of a read command](theory/read_command.svg)
+
+The diagram uses the rules of SysML and UML: time runs from top to bottom, but not to scale. A `loop` frame is
+repeated, an `opt` frame is only carried out if its condition is true. A bar on a lane shows
+when this part is working; where the bar of the Z80 has a gap, the DMA has its bus. The lane "Drive" includes the adapter
+board. The diagram shows the case without errors.
+
+**Command** (sections 2.1, 2.2). The host fills the registers and writes the command code `21h` last. This write
+sets bit 7 of the status to 0. The Z80 is not interrupted: it polls PB4 in its main loop, then reads the
+registers and answers `91h`.
+
+**Find sector** (sections 6.5, 7.1). The Z80 selects the unit. It remembers the cylinder of every drive and
+sends step pulses only if the heads have to move. Then it selects the head and waits for "ready".
+
+The drive does not know sectors. It delivers the bits of the track, a clock and one index pulse per
+revolution, from which the adapter board makes 24 equal sections. Which sector passes under the head can only be
+read from its header. The Z80 therefore reads 4 words after each sector pulse and compares them.
+
+It looks for the **preceding** sector, not for the wanted one. When the header of the wanted sector has been read, its
+data is already passing by, and it is too late to set up the DMA for it. After the header of the
+preceding sector there are 0.66 ms left, and the next sector pulse belongs to the wanted sector.
+
+**Disk to buffer** (chapter 6). The Z80 sets up the DMA, which means it tells it the address and the number of
+words. Then it starts the sequencer and loses its bus until the sector is complete. The sector is read as it
+stands on the disk: 4 words header, 256 words data and 1 word CRC, together 261 words. The disk cannot wait, so this
+is one transfer without a break.
+
+**Buffer to host** (chapter 5). The host gets only the 256 data words; header and CRC are needed for checking
+and stay in the buffer. The host bus can wait, and other modules need it too. The data is therefore sent in 4 bursts of 64
+words, and between them the bus is free.
+
+**Report** (section 2.3). The Z80 writes unit and ending status to the interrupt logic, which requests the
+interrupt, and then `99h` to the status register. The host acknowledges and reads the identifier. Its lower
+half is the board number that the host itself has set before with command `0Ch`. At the end the handler
+writes 0 to `8010h`.
+
+The rotation of the disk dominates the time: 16.7 ms per revolution against 0.67 ms for the sector and about
+0.4 ms for the way to the host.
+
+## 2. Host interface
+
+Sheets 6, 8 and 9. **Task:** take commands from the host, show the status and report the end. In this chapter the
+board only answers; as bus master it appears in chapter 5.
+
+### 2.1 Addressing
+
+The ZBI multiplexes addresses and data. The rising edge of `AS-` stores the address in
+U9 and U10. U1 compares the upper byte with the switch U2 (`80h`). U3 needs this match and
+the bus status "I/O" from U79; it then selects either the 16 command registers (`8000h`-`800Fh`) or
+the C/S register (`8010h`).
+
+**Command registers.** U18 and U19 are dual-port register files. The host writes and reads through
+one port, the Z80 reads through the other, so no arbitration is needed. Only the lower byte of the
+data bus is connected.
+
+![Host register access](theory/host_register.svg)
+
+### 2.2 Status and command handshake
+
+The C/S register consists of single flip-flops with different owners, and this makes the
+handshake work:
+
+| Bits | Part | Set by | Cleared by |
+|---|---|---|---|
+| 0-3 | U20 | Z80, port `70h` | Z80 |
+| 7 | U12B | Z80, port `70h` | Z80 **or a host write to the command register** |
+| "no command" (PB4) | U12A | Z80, port `70h` | the same |
+
+![Command handshake](theory/command.svg)
+
+1. The host fills registers 1 to 12 in any order. Nothing happens.
+2. The host writes register 0. In the same write pulse U30D clears both halves of U12. The host now
+   reads bit 7 = 0, and the Z80 sees PB4 = 0.
+3. The Z80 polls PB4 in its main loop, reads registers 0 to 14 and writes `91h` to port `70h`. Bit 7
+   returns to 1.
+4. At the end it writes `99h`, `9Dh` or `9Ah`.
+
+Because the *hardware* clears bit 7, the host can never read an old "done" status after it has
+written a command. There is no lock: a host that writes the registers while bit 7 is 0 changes a
+command that the Z80 may just be reading.
+
+A host write to `8010h` does not change these bits. It clocks bit 6 into U21B and is the interrupt
+acknowledge (next section).
+
+### 2.3 Interrupt
+
+The logic follows the usual Zilog scheme with two flip-flops, both in U125:
+
+| Flip-flop | Meaning | Set | Cleared |
+|---|---|---|---|
+| U125B | request | Z80 writes port `41h` | when "under service" is set, or by reset |
+| U125A | under service | end of the acknowledge transaction | host writes `8010h` with bit 5 = 0, or reset |
+
+![Interrupt](theory/interrupt.svg)
+
+1. The low byte of the identifier is already in U16: the host has set it once with the command Set Interrupt
+   Address (`0Ch`), and the Z80 has copied it to port `40h`. For each interrupt the Z80 only writes the
+   high byte, unit and ending status, to `41h` (U17). This write also sets the request. U127C pulls `INT2-`, the vectored interrupt line.
+2. The CPU answers with status 7. U79 decodes it. If `IEI2` is high and the request is set, U16 and
+   U17 drive the 16-bit identifier onto the bus.
+3. The end of `DS-` sets "under service", which removes the request. `INT2-` goes high.
+4. The interrupt handler writes 0 to `8010h`. This clears "under service".
+
+`IEO2` stays low from step 1 to step 4, so modules further down the chain have to wait. The Z80 sees
+the same time as PB5 and does not send a new request before it has ended. **A handler that forgets step
+4 blocks the controller's next interrupt and every module behind it.** U126D ignores
+a new request while an acknowledge is running, so the identifier cannot change under the CPU.
+
+## 3. Controller core
+
+Sheets 2 and 3. **Task:** run the firmware and give it access to all parts of the board.
+
+### 3.1 Address decoding
+
+U65 divides the memory space into 8 KB blocks: EPROM at `0000h`, RAM at `4000h` and
+`6000h`, and the *disk window* at `C000h`. U44 decodes the upper half of the port address. While the
+Z80 has given up its bus, U44 is disabled (hand wire from `BUSACK-` through U54D): the I/O cycles of
+the DMA go to the host and must not hit a port of the board. Maps: notes 7 and 8.
+
+### 3.2 Wait states
+
+U55 is a shift chain that starts with a memory access or with an access to the
+DMA (port `00h`).
+
+![Z80 wait states](theory/z80_wait.svg)
+
+- Memory: U45B holds `WAIT-` low until U55 Q1 is set: **one wait state** for every opcode fetch, read
+  and write. Jumpers E2-E3 and E42-E43 switch this on.
+- DMA port: U45A waits for Q3: **three wait states**, because the DMA runs with half the clock and
+  needs longer strobes.
+- All other ports: only the automatic wait state of the Z80.
+
+### 3.3 What the firmware does
+
+After a reset the firmware sets up the PIO, tests the RAM, waits about 32 s for the drives to spin up, moves the
+heads of every drive to cylinder 0 and loads its defect table. Then it stays in one main loop:
+
+1. If PB4 shows a new command, copy the registers into the record of the drive.
+2. Run one step for the next drive with work to do. A failed command stays pending and is repeated in a later
+   round, so other drives get their turn in between.
+3. At the end store the error, interrupt the host if requested and update the C/S register.
+
+Interrupts of the Z80 have small tasks only: counting sector and index pulses, the timeout, and noting a CRC error.
+The firmware knows sectors and retries; it never sees single words or bits, which are the job of chapters 4 to 6.
+Structure and states: notes 5.
+
+## 4. Track buffer and DMA
+
+Sheets 3, 4 and 5. **Task:** store one track, and move 16-bit words with an 8-bit DMA.
+
+### 4.1 Buffer
+
+28 RAMs 2114 form 7 banks of 1 K x 16 bit. Even addresses are the upper byte, odd ones the
+lower byte, as in the Z8000.
+
+| Who | Width | How |
+|---|---|---|
+| Z80 | 8 bit | A0 selects one half: U84 and transceiver U26 for even, U74 and U25 for odd addresses |
+| DMA | 16 bit | both halves at once; U116B switches off the selection by A0. The transceivers U25, U26 stay off |
+
+The address outputs of the DMA are wired one position higher (its A0 to line A1). It counts words
+and never sees bytes. There is no separate
+address counter for the buffer: the DMA does this job.
+
+### 4.2 The word latch
+
+U41 and U42 are the reason why this works. A DMA transfer is a read cycle followed by
+a write cycle. The DMA stores 8 bits internally, but here nobody uses them:
+
+1. In the read cycle the source puts 16 bits on the memory bus. The end of the read strobe
+   clocks them into U41 and U42 (U30A).
+2. In the write cycle the latch drives the memory bus (U46A) and the target takes them.
+
+### 4.3 Two kinds of transfer
+
+The DMA needs one or two permissions, depending on port `50h`:
+
+| Port `50h` | Transfer | Permission |
+|---|---|---|
+| `00h` | disk and buffer | Z80 releases its own bus |
+| `88h` | host memory and buffer | Z80 releases its own bus **and** the CPU grants the ZBI |
+
+The first permission is always the same: the DMA pulls its `BUSREQ-`, U68C passes it on to the Z80, and the Z80 stops
+after the current machine cycle and answers with `BUSACK-`. Chapter 5 explains the host transfer, chapter 6 the
+disk transfer.
+
+## 5. Host transfer
+
+Sheets 5 to 7. **Task:** become master of the ZBI bus and turn DMA cycles into bus transactions.
+
+### 5.1 Getting the ZBI bus
+
+![Bus request](theory/bus_request.svg)
+
+1. The enabled DMA requests the bus of the Z80 (section 4.3).
+2. In parallel U96A requests the ZBI. U105B may only be set while `BAI-` and `BUSREQ-` are both
+   high, that is when no other module uses or wants the bus. Then U127A pulls `BUSREQ-`.
+3. The CPU grants the bus with `BAI-`. As U105B is set, the board keeps `BAO-` high; the modules
+   behind it see nothing.
+4. U107B combines both permissions into `BAI-` of the DMA. U135B, "board is bus master", switches on
+   the bus drivers U69, U88 and U98.
+5. After the last word everything is taken back. `BAO-` now goes low for a moment, because `BAI-` is
+   still low. U127D holds `BUSREQ-` low until this pulse has travelled on.
+
+**Why U127D?** It repeats an active `BUSREQ-` as long as `BAO-` is still high. So `BUSREQ-` only goes
+away when the grant has passed through the whole chain, and every module sees the end of the
+bus use before anybody can ask again. This makes the sharing fair.
+
+### 5.2 Moving words
+
+The firmware programs the DMA for two-clock cycles, "memory" for the buffer and "I/O"
+for the host. `IORQ-` is thus the sign for "this half goes to the ZBI", and the logic of sheet 7
+translates it into a bus transaction.
+
+![Host DMA write](theory/host_dma_write.svg)
+
+Four DMA clocks per word = 1.44 µs, about 1.39 MB/s:
+
+1. **Buffer read** (2 clocks). The word goes into the latch U41, U42.
+2. **Address phase.** `IORQ-` starts a chain of flip-flops: U113A with `BCLK`, U137 with `MCLK`, then
+   U103A and U113B. They open U108 and U118, which put the address on `AD0-AD15`, and form the `AS-`
+   pulse of 114 ns. U98 supplies `AD16-AD23`, U88 the status.
+3. **Data phase.** U103A ends the address phase and opens U34 and U35 for the data. U123 makes `DS-`.
+4. `R/W-` is the write strobe of the DMA (U94A). It becomes valid between the edges of `AS-`.
+
+In the other direction the host half comes first:
+
+![Host DMA read with WAIT-](theory/host_dma_read.svg)
+
+**Slow memory.** U93B samples `WAIT-` with `BCLK` while `DS-` is active. A low level stops the DMA
+clock (U114D, U103B) and holds `DS-` (U94C). Each wait adds one bus clock of 180 ns. In the simulation
+`WAIT-` has to be low about 0.3 µs after `AS-` has gone high to be seen. If the memory is ready before
+that, the transfer runs at full speed.
+
+**Address bit 0.** The DMA counts words, and in this mode nobody drives line A0. The level of `AD0`
+in the address phase is therefore undefined (the diagrams show `FA01` for word address `FA00`). It does no harm,
+because `B/W-` says "word".
+
+**Bursts.** The DMA moves 64 words per bus grant, then the bus is free until the Z80 has
+restarted it with three output instructions. One sector takes four bursts of 92 µs each.
+
+## 6. Disk transfer
+
+Sheets 10 and 11. **Task:** find the sector, convert between 16-bit words and serial bits, and protect them with a
+CRC. All of this must keep pace with the disk.
+
+### 6.1 Start: the DMA before the sequencer
+
+![Start of a disk transfer](theory/disk_start.svg)
+
+Here the order in the firmware looks strange: it enables the DMA first and sets the start bit of the
+sequencer afterwards. How can it still execute the second instruction? The answer is U58:
+
+- Without a start bit (PA4, PA5) and without a host transfer, U76C keeps U58 cleared, and U68C
+  blocks the request of the DMA.
+- The start bit releases U58. It counts five clocks; only then does the Z80 see the bus request. The
+  output instruction is complete, and the Z80 stops during the next instruction.
+- During the first three clocks U68D holds `RDY` active. The DMA needs an active `RDY` to
+  request the bus at all.
+
+From now on the **Z80 stands still until the last word has been moved**, and the start bit stays
+set. The instruction that clears it is the first one after the transfer. This is why the firmware
+has no loop that waits for the end of a transfer. It also means that no timeout can run: if the drive
+stops sending its clock or the sector pulses, only a reset helps.
+
+### 6.2 Serial/parallel converter
+
+![Serial/parallel converter](theory/datapath.svg)
+
+- **Reading:** U43 and U53 are a 16-bit window over the bit stream. When a word is complete, U50 and
+  U51 store it, and the DMA has a full word time to fetch it at address `C000h`.
+- **Writing:** the DMA puts a word into U60 and U61. At the next word boundary U62 and U63 take it over
+  and shift it out, bit 7 of the even byte first.
+- **CRC:** U56 calculates CRC-16 over the bits passing by. When writing, `CWE` low turns it into a shift
+  register that sends the check word instead of data. When reading, the check word itself runs
+  through the generator. The result must then be zero. After each correct check word the register is zero
+  again and thus ready for the next field, with no extra reset.
+- **Jumper E38-E40** delays the write data by one clock with respect to the write clock.
+
+### 6.3 Sequencer
+
+U39 counts the 16 bits of a word, U32, U23 and U14 count the words of the sector. The word number is the
+address of the PROMs: U22 while reading, U31 while writing. Each output bit answers one question
+for the current word (contents: notes 10).
+
+| | U31, writing | U22, reading |
+|---|---|---|
+| O0 | request the next word from the DMA? | still inside the sector? |
+| O1 | shift data, or send zeros? | look at the CRC result? |
+| O2 | send the CRC? | is this word a CRC word that nobody needs? |
+| O3 | keep writing? | not used |
+
+**The start.** PA4 or PA5 only *prepares* a transfer. The leading edge of the next sector or index
+pulse copies the bit into U78 (through U7C and U68A, which also takes `PWRBAD-`, see 8.3). `READ_ENABLE` or `WRITE_ENABLE` and the LED go on
+at that moment. While neither flip-flop is set, U76B holds all counters at zero.
+
+**The word request** is a short handshake between the clock worlds. At each word boundary U87
+notes "word needed". U77B passes this on to `RDY` in step with the DMA clock, and U68B clears
+U87 again. `RDY` is therefore active for exactly one DMA clock per word. The DMA answers with one
+transfer, which takes 1.44 µs of the 2.48 µs available.
+
+### 6.4 Writing a sector
+
+![Disk write, start](theory/disk_write_start.svg)
+
+| Words after the pulse | On the disk |
+|---|---|
+| 0-5 | zeros. The first bit of the mark leaves the board 98 clocks after the pulse: 6 words and two clocks of delay in the output path |
+| 6-8 | header: mark `19h`, sector and head, cylinder, defect flag |
+| 9 | header CRC, replaces word 4 of the buffer |
+| 10-265 | 256 data words |
+| 266 | data CRC, replaces the last word of the buffer |
+| 267 | zeros |
+| 268 | `WRITE_ENABLE` off, 664.8 µs after the pulse |
+
+O0 comes one word ahead of the data, because the word has to travel from the RAM to the latch first.
+The words that are replaced by the CRC are still fetched from the buffer. That is why a sector
+in the buffer has 261 words and the firmware leaves two of them empty.
+
+![Disk write, end](theory/disk_write_end.svg)
+
+O3 clears the write flip-flop. Clearing it also switches off the PROM, so the signal is only a
+needle in the diagram. In a longer transfer PA5 is still set: the next sector pulse, 694.6 µs after the
+first one, starts the sequence again. The rest of the track between the sectors is not written.
+
+### 6.5 Reading a sector
+
+![Disk read, start](theory/disk_read_start.svg)
+
+1. The sector pulse switches on `READ_ENABLE`. The counters run, but U22 is not "in the sector"
+   yet: U77A says *searching*. During the search `CWE` is low, so noise cannot get into the CRC.
+2. U52 finds `19h` in U53. U77A flips, U47 makes a clear pulse for the counters, and the first
+   word goes into the latch. From here word 0 is the header.
+3. Every 16 bits one word goes to the buffer.
+4. In word 4 and word 261 PROM output O1 clocks the zero check of the CRC generator into U66B. An error sets PIO input
+   PA7 and later interrupts the Z80. The flip-flop does not hold back the data: the sector is in the
+   buffer anyway, and the firmware decides what to do.
+
+![Disk read, end](theory/disk_read_end.svg)
+
+5. After the last word the DMA gives the bus back. The Z80 clears PA4, and this ends `READ_ENABLE`
+   and also clears U66B. The PIO has stored the interrupt by then.
+
+A wrong header CRC leaves a wrong value in the generator. The data CRC then fails as well, even if the
+data is good.
+
+**If there is no mark.** U66A is a safety net. If the word counter reaches 8 during the search
+(19.8 µs), U66A starts the word transfer without a mark. The transfer then ends normally, and the
+firmware sees a wrong header. An unformatted or damaged sector can therefore not lock up the
+controller. Jumper E36-E37 (BASF) selects 8 words, E35-E37 (IMI) 16 words.
+
+**Reading only headers.** To find a sector the firmware requests 4 words. The DMA is finished after the
+header, and clearing PA4 stops the disk side in the middle of the sector. The next
+sector pulse is still 0.66 ms away: enough time to compare the header and to start again.
+
+## 7. Drive interface
+
+Sheet 12. **Task:** control the drive and carry the serial data to and from it. Pins, levels and timing: notes 8
+and 9.
+
+### 7.1 Control and status
+
+| Direction | Signals | Path |
+|---|---|---|
+| to the drive | unit, head, strobe | latch U15 (port `90h`); U59 and U46C enable its outputs |
+| to the drive | step, direction, restore | PIO port A and the drivers U59 |
+| to the drive | reset | PIO PB0 or the board reset, U96B |
+| from the drive | ready, fault, type | U33 (port `80h`) |
+| from the drive | index and sector pulses | CTC, and through U7C the sequencer |
+
+There is no logic in these paths. The Z80 makes the step pulses by program, and the CTC counts the sector
+pulses, so the firmware knows which sector comes next.
+
+### 7.2 Data and clock
+
+These signals are too fast for single lines. They run as differential pairs, with 75110 current drivers, 75107
+receivers and 56 ohm terminators:
+
+- `SYSTEMCLK` from the drive is the servo clock. U48 receives it as `DRIVE CLOCK`.
+- `WRITE-CLK` is the same clock, sent back by U49 together with the write data. The drive thus gets data and clock
+  with the same delay.
+- `BI-DATA` is **one pair for both directions**. U49 drives it only while the write flip-flop is set; otherwise its
+  outputs are off and U48 listens.
+- `READ_ENABLE` and `WRITE_ENABLE` come from the two flip-flops U78 through U40.
+
+### 7.3 Why there is no data separator
+
+Many controllers of this time have a phase-locked loop that separates clock and data, an MFM encoder and a
+write precompensation. Here these circuits are missing, and that is correct: the interface of the Finch carries plain
+bits (NRZ) with their own clock. MFM exists only inside the drive. The one bit of this analogue world that the
+controller sees are the strobe lines CB5 and CB6: in a retry they move the sampling point of the drive a little
+earlier or later.
+
+The controller only detects errors, it cannot correct them: a CRC, not an ECC. Its answers are retries and, for bad
+places on the disk, the defect table.
+
+## 8. Clocks, reset and power failure
+
+Sheets 1, 2, 7 and 12. The table of clocks is in section 1.3.
+
+### 8.1 Clocks
+
+![Clocks](theory/clocks.svg)
+
+- `BCLK` is inverted by U59 and goes to the clock driver of the Z80. The simulation needs an
+  **inverting** clock driver to get the one wait state that the handbook describes; with a
+  non-inverting driver it would be two. We therefore assume that the Z80 clock is in phase with
+  `BCLK`. A scope at U59-7 and TP1 would prove it.
+- **The DMA clock is a tool, not only a clock.** U103B toggles only while U93B says "go". When a
+  slow memory board pulls `WAIT-`, the clock of the DMA simply stops, and the DMA does not
+  notice (section 5.2).
+- The two worlds meet at one place: the word request to the DMA (U87, U77B). All other crossings are
+  slow start signals.
+
+### 8.2 Reset
+
+`RESET-` of the bus clears the shift chain U106. The board reset ends four clocks after
+`RESET-` goes away (U116D). It resets the Z80, the CTC, C/S bits 7 and 4 and the interrupt
+flip-flops. It also reaches the drive as `MASTER_RESET-` (U96B). The PIO has no reset pin; as usual
+in Z80 systems it is reset by `M1-` alone, which U134A pulls low during reset.
+
+### 8.3 What prevents unwanted writing?
+
+After power-on the flip-flops on the board have random states, and the pins of the PIO are inputs until the firmware
+has set them up. An open TTL input reads as 1, so both start bits look active. The write flip-flop U78B has no
+connection to the reset. Even so nothing is written, because the protection is in the line `MASTER_RESET-`:
+
+1. During the board reset U96B holds `MASTER_RESET-` low. On the adapter board this blocks `WRITE_ENABLE`.
+2. After the reset the open pin PB0 keeps the line low until the firmware has set up the PIO. It sets up port A first, so
+   the start bits are 0 before port B releases the line.
+3. The adapter then waits until it has counted 23 sector pulses in one revolution before it lets `WRITE_ENABLE`
+   through (notes 9.2). A write flip-flop that was set by chance has long been cleared by its sequencer.
+
+The same applies to a reset during a write: `MASTER_RESET-` goes low within 1 µs, and the adapter closes the
+gate. The sector being written is lost. The protection therefore needs the adapter board; the WDC alone keeps
+`WRITE_ENABLE` active until the end of the sector.
+
+**Power failure.** The power supply announces it with `PWRBAD-`. U68A combines this line with the sector pulse:
+
+- A sector that is being written is completed.
+- No later sector pulse gets through, so no further sector starts.
+- The falling edge itself acts like one last sector pulse. If a transfer is prepared and still waiting for its pulse,
+  it starts at once, at the wrong place. This looks like an unwanted side effect; the time window is less than one
+  sector (0.7 ms).
+
+The Z80 cannot see `PWRBAD-`. If the DMA is waiting for the next sector, the board stands still until the reset.
+
+## Appendix A: What we expect to see in the signal captures
+
+Predictions from net list, firmware and simulation. They are written down **before** the captures are
+evaluated. Two results of the captures were already in the notes, and are marked `known`.
+
+| # | Expectation | Based on |
+|---|---|---|
+| 1 | after writing `A5h` to `8001h`, reading gives `A5h` on `AD0-AD7`; `AD8-AD15` carry no useful data | nets, simulation |
+| 2 | idle status is `F1h` (`known`), bits 4 to 6 always read 1 | nets |
+| 3 | the first status read after a write to `8000h` shows bit 7 = 0 with the other bits unchanged, e.g. `71h`, `79h` or `7Dh`, unless the Z80 has already answered | nets, simulation |
+| 4 | the status then goes to `F1h` and at the end to `F9h` or `FDh` (`FDh` `known`), never directly from `7xh` to `F9h` | firmware |
+| 5 | the controller as bus master: `S0-S3` = 8, `S4` = 0, `B/W-` = 0; `N/S-` high | nets |
+| 6 | words of a burst follow each other every 1.44 µs, or a multiple of 0.18 µs more if the memory uses `WAIT-` | simulation |
+| 7 | `AS-` about 114 ns, `DS-` about 212 ns without `WAIT-` | simulation |
+| 8 | `R/W-` goes low only after `AS-` has gone low | simulation |
+| 9 | `AD0` in the address phase of the controller has no meaning | nets |
+| 10 | one sector: 4 bus grants of 64 words, with pauses of about 12-15 µs (estimated from the instruction times) | firmware |
+| 11 | Read Detailed Status (`03h`): one grant with 3 words | firmware |
+| 12 | Read Extended ID (`16h`) at boot: one grant with 12 words from `00FEB4h` | firmware |
+| 13 | a single word is written twice to the same address, first with a wrong value | firmware |
+| 14 | `BAO-` high during the grant, then a short low pulse at its end; `BUSREQ-` goes high only after `BAO-` went low | nets, simulation |
+| 15 | the controller starts a request only while `BAI-` and `BUSREQ-` are high. It also repeats requests of other modules on `BUSREQ-` (U127D), so a low level alone does not show who asks | nets, simulation |
+| 16 | `INT2-` low until the end of the acknowledge transaction (status 7), identifier on all 16 lines, `IEO2` low until the write to `8010h` | nets, simulation |
+| 17 | the interrupt request comes before the status changes to "done" | firmware |
+
+If a prediction fails, the suspects are, in this order: the models of Z80 and DMA, the assumed clock phase,
+a measuring error in the net list, a mistake in this text.
+
+## Appendix B: How far the simulation can be trusted
+
+    cd simulation
+    python3 scenarios.py                  # all checks and timing diagrams, about a minute
+    python3 ../theory/figures.py                # block diagram of the board, sequence diagram
+    dot -Tsvg datapath.dot -o ../theory/datapath.svg
+
+| Part | Source | Trust |
+|---|---|---|
+| connections, jumpers | `netlist/netze.csv`, `pins.csv`; fitted jumpers | measured |
+| PROMs | `u22.bin`, `u31.bin` | read from the chips |
+| logic functions | data sheets | high |
+| gate delays | typical values for LS and S types, no variation | order of effects reliable, single nanoseconds not |
+| Z80, DMA | bus cycles from the data sheets; the DMA cycle length is the one programmed by the firmware | good; the exact start of the DMA after `RDY` can differ by a clock |
+| Z80 clock phase | assumed inverting clock drivers, see section 8.1 | plausible, not proven |
+| host CPU, host memory | generic Z8000 transactions | only the reaction of the board counts |
+| drive | ideal clock and data, no noise, no start-up time of the read amplifier | the logic is tested, not the margins |
+
+Not simulated: the firmware itself, CTC and PIO inside, seeks, power-up, and analogue effects.

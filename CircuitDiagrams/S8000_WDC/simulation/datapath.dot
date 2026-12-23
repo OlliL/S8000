@@ -1,0 +1,20 @@
+// Serial data path: dot -Tsvg datapath.dot -o ../theory/datapath.svg
+digraph datapath {
+  rankdir=LR; nodesep=0.3; ranksep=0.45; bgcolor=white;
+  node [shape=box style="filled" fillcolor="#eef3f8" color="#1f2933" fontname="Arial" fontsize=11 margin="0.12,0.07"];
+  edge [color="#1f2933" fontname="Arial" fontsize=9 fontcolor="#6b7785"];
+  { rank=same; bi; bus2; } { rank=same; bus; bi2; }
+  bi [label="BI-DATA pair\nP2-B17, A16" fillcolor="#ffffff" shape=box3d];
+  bus [label="16-bit\nmemory bus" fillcolor="#ffffff" shape=box3d];
+  bus2 [label="16-bit\nmemory bus" fillcolor="#ffffff" shape=box3d];
+  bi2 [label="BI-DATA pair\nP2-B17, A16" fillcolor="#ffffff" shape=box3d];
+  rx [label="Receiver\nU48"]; s1 [label="Shift register\nU43"]; s2 [label="Shift register\nU53"];
+  cmp [label="Mark 19h?\nU52"]; ff [label="Mark found\nU77A"]; rl [label="Read latches\nU50, U51"];
+  crcin [label="CRC data select\nU94D, U86D, U57D"]; crc [label="CRC-16\nU56 (9401)"]; err [label="Error flip-flop\nU66B, PIO PA7"];
+  wl [label="Write latches\nU60, U61"]; ws [label="Shift registers\nU62, U63"]; mux [label="Data or CRC\nU67A, U57A"];
+  dly [label="One clock delay\nU47, E38-E40"]; tx [label="Driver\nU49"];
+  bi -> rx -> s1 -> s2; s2 -> cmp -> ff; s1 -> rl [label="8 bit"]; s2 -> rl [label="8 bit"]; rl -> bus [penwidth=2.5 label="read"];
+  s2 -> crcin; crcin -> crc -> err;
+  bus2 -> wl [penwidth=2.5 label="write"]; wl -> ws -> mux -> dly -> tx -> bi2;
+  ws -> crcin; crc -> mux [label="CRC bits" constraint=false];
+}

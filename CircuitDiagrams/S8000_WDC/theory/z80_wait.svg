@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="410" viewBox="0 0 1040 410" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1040" height="410" fill="#ffffff"/>
+<text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Z80: read from RAM (one wait state), then write to the DMA (port 00h, three wait states)</text>
+<path d="M220.8 42V382" stroke="#d9dee4"/>
+<text x="220.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M290.3 42V382" stroke="#d9dee4"/>
+<text x="290.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">200</text>
+<path d="M359.8 42V382" stroke="#d9dee4"/>
+<text x="359.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">400</text>
+<path d="M429.3 42V382" stroke="#d9dee4"/>
+<text x="429.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">600</text>
+<path d="M498.8 42V382" stroke="#d9dee4"/>
+<text x="498.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">800</text>
+<path d="M568.3 42V382" stroke="#d9dee4"/>
+<text x="568.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">1000</text>
+<path d="M637.8 42V382" stroke="#d9dee4"/>
+<text x="637.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">1200</text>
+<path d="M707.3 42V382" stroke="#d9dee4"/>
+<text x="707.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">1400</text>
+<path d="M776.8 42V382" stroke="#d9dee4"/>
+<text x="776.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">1600</text>
+<path d="M846.3 42V382" stroke="#d9dee4"/>
+<text x="846.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">1800</text>
+<path d="M915.8 42V382" stroke="#d9dee4"/>
+<text x="915.8" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">2000</text>
+<path d="M985.3 42V382" stroke="#d9dee4"/>
+<text x="985.3" y="396.0" font-size="11" fill="#6b7785" text-anchor="middle">2200</text>
+<text x="12.0" y="396.0" font-size="11" fill="#6b7785" text-anchor="start">time in ns</text>
+<text x="12.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="start">Z80 clock</text>
+<text x="190.0" y="65.0" font-size="10" fill="#6b7785" text-anchor="end">TP1</text>
+<path d="M200 69H220.8V52H252.1V69H283.4V52H314.7V69H345.9V52H377.2V69H408.5V52H439.7V69H471.0V52H502.3V69H533.6V52H564.8V69H596.1V52H627.4V69H658.6V52H689.9V69H721.2V52H752.5V69H783.7V52H815.0V69H846.3V52H877.5V69H908.8V52H940.1V69H971.4V52H1002.6V69H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="start">A0-A15</text>
+<text x="190.0" y="95.0" font-size="10" fill="#6b7785" text-anchor="end">U140</text>
+<path d="M200.0 90.5L203.0 82H485.4L488.4 90.5L485.4 99H203.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="344.2" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">4242</text>
+<path d="M488.4 90.5L491.4 82H923.2L926.2 90.5L923.2 99H491.4Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="707.3" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">0000</text>
+<path d="M926.2 90.5L929.2 82H1017.0L1020.0 90.5L1017.0 99H929.2Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="973.1" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">0070</text>
+<text x="12.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="start">MREQ-</text>
+<text x="190.0" y="125.0" font-size="10" fill="#6b7785" text-anchor="end">U140-19</text>
+<path d="M200 129H203.5V112H266.0V129H453.6V112H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="start">IORQ-</text>
+<text x="190.0" y="155.0" font-size="10" fill="#6b7785" text-anchor="end">U140-20</text>
+<path d="M200 142H547.5V159H891.4V142H985.3V159H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start">RD-</text>
+<text x="190.0" y="185.0" font-size="10" fill="#6b7785" text-anchor="end">U140-21</text>
+<path d="M200 172H266.0V189H453.6V172H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start">WR-</text>
+<text x="190.0" y="215.0" font-size="10" fill="#6b7785" text-anchor="end">U140-22</text>
+<path d="M200 219H203.5V202H547.5V219H891.4V202H985.3V219H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="245.0" font-size="12" fill="#1f2933" text-anchor="start">U55 Q0</text>
+<text x="190.0" y="245.0" font-size="10" fill="#6b7785" text-anchor="end">U55-2</text>
+<path d="M200 232H209.4V249H284.4V232H459.6V249H597.1V232H905.0V249H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="start">U55 Q1</text>
+<text x="190.0" y="275.0" font-size="10" fill="#6b7785" text-anchor="end">U55-7</text>
+<path d="M200 262H209.4V279H347.0V262H459.6V279H659.7V262H905.0V279H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="305.0" font-size="12" fill="#1f2933" text-anchor="start">U55 Q3</text>
+<text x="190.0" y="305.0" font-size="10" fill="#6b7785" text-anchor="end">U55-15</text>
+<path d="M200 309H784.8V292H905.0V309H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="335.0" font-size="12" fill="#1f2933" text-anchor="start">WAIT-</text>
+<text x="190.0" y="335.0" font-size="10" fill="#6b7785" text-anchor="end">U64-8</text>
+<path d="M200 322H273.0V339H353.9V322H607.6V339H795.2V322H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="365.0" font-size="12" fill="#1f2933" text-anchor="start">D0-D7</text>
+<text x="190.0" y="365.0" font-size="10" fill="#6b7785" text-anchor="end">U140</text>
+<path d="M200.0 360.5L203.0 352H228.3L231.3 360.5L228.3 369H203.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="215.6" y="364.5" font-size="11" fill="#1f2933" text-anchor="middle">5A</text>
+<path d="M231.3 360.5H281.3" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M281.3 360.5L284.3 352H334.6L337.6 360.5L334.6 369H284.3Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="309.4" y="364.5" font-size="11" fill="#1f2933" text-anchor="middle">FF</text>
+<path d="M337.6 360.5L340.6 352H454.8L457.8 360.5L454.8 369H340.6Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="397.7" y="364.5" font-size="11" fill="#1f2933" text-anchor="middle">5A</text>
+<path d="M457.8 360.5H523.1" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M523.1 360.5L526.1 352H916.2L919.2 360.5L916.2 369H526.1Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="721.2" y="364.5" font-size="11" fill="#1f2933" text-anchor="middle">87</text>
+<path d="M919.2 360.5H960.9" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M960.9 360.5L963.9 352H1017.0L1020.0 360.5L1017.0 369H963.9Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="990.5" y="364.5" font-size="11" fill="#1f2933" text-anchor="middle">91</text>
+</svg>

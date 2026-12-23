@@ -66,11 +66,10 @@ Every part of `BOM.csv` and every unit is on exactly one sheet; P1 and P2, which
 ### Root sheet
 
 - Spare, confirmed unconnected: U6 C, U30 C, U38 E
-- Parked until measured: U46 B/D, U67 D, U94 B, U97 E, U104 C, U115 B, U116 A, U117 D, U127 B, U134 C
+- Spare too, measured free with list 49: U46 B/D, U67 D, U94 B, U97 E, U104 C, U115 B, U116 A, U117 D, U127 B, U134 C
 - Power units: U4, U5, U6, U7, U11, U12, U21, U29, U30, U36, U37, U38, U45, U46, U54, U57, U59, U64, U66, U67, U68, U75, U76, U77, U78, U85, U86, U87, U93, U94, U95, U96, U97, U103, U104, U105, U107, U113, U114, U115, U116, U117, U123, U124, U125, U126, U127, U133, U134, U135, U136, U137
 
-The parked units have no measured partner on any pin. All used inputs of the board now have a
-source, so they are very likely spare gates. Measuring list 49 is the last check.
+None of these units has a partner on any input. All used inputs of the board have a source.
 
 ### 01 Supply, clock drivers, decoupling
 
@@ -198,7 +197,7 @@ Moved on 2026-12-23, after the remaining inputs were measured:
 2. **U59 (74S240) is split** into its gates (`74xx:74LS240_Split`), because they belong to
    different sheets: A-D (pins 2/18, 4/16, 6/14, 8/12) to the drive interface on sheet 12, the
    others to the bus clocks on sheet 7. `BOM.csv` has the symbol. Approved 2026-12-23.
-3. The parked units stay on the root sheet until they are measured.
+3. The spare gates stay on the root sheet.
 4. Open pins are marked as described in section 1.
 
 ## 6. Drawn sheets: what is still open
@@ -206,19 +205,15 @@ Moved on 2026-12-23, after the remaining inputs were measured:
 Sheet 2 (Z80):
 
 - U44-11 and U44-13 to U44-17, U65-10/11/14, U106-3/6/11 and U140-18 (`HALT-`): open.
-- U140-24 (`WAIT-`) is drawn with its pull-up only. U64-8 on sheet 5 is expected to drive it
-  (measuring list 50); it then needs a global label.
+- U140-24 (`WAIT-`) goes to the global label `CPU_WAIT-`; its driver U64-8 is on sheet 5.
 - U27/U28 pins 20 and 21 have the net names `CA12` and `CA11`, because the jumpers E8-E9 and
   E5-E6 (sheet 5) are set.
 
 Sheet 12 (drive interface):
 
-- P2-A16, B13, B17: named in the handbook, no measured partner. Expected at U49-8, U49-9 and
-  U49-13 (measuring list 50).
 - P2 supply pins (A28-A32, B28-B32, C28-C32, C4, C7, C11, C15, C19, C23) and all pins without
   a name: not measured.
 - RN7: no pin measured.
-- U49-13: open.
 
 The root sheet holds only the symbols of the drawn sheets so far. ERC therefore still reports missing
 power units (planned on the root sheet), undriven supplies (PWR_FLAGs on sheet 13) and global

@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 48 eingearbeitet) | IC-Pins |
+| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 50 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2149 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2172 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
 | Hinweise aus Altplan und/oder Bild | 0 |
-| Ohne jede Information | 91 |
+| Ohne jede Information | 68 |
 
 ## Spielregeln
 
@@ -117,8 +117,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Liste 46: U104-6 speist U104-2
   - [x] Liste 47: Testpunkte TP1–TP4 und LEDs DS1, DS2
   - [x] Liste 48: SRAM-Pins 10, 15, 16, 17 an allen 28 RAMs
-  - [ ] Liste 49: Gegenprobe, dass die 21 offenen Eingänge frei sind, und Durchreichungen an P1
-  - [ ] Liste 50: Datenpaar P2-A16/B17 und WRITE-CLK P2-B13 an U49, WAIT- der CPU (U64-8 an U140-24)
+  - [x] Liste 49: die 21 offenen Eingänge sind frei; P1-A4/B4, A5/B5, A7/B7 nur durchgereicht;
+        P1-A8, C8, C9, C13 frei
+  - [x] Liste 50: P2-A16 an U49-9, P2-B17 an U49-8, P2-B13 an U49-13, WAIT- der CPU: U64-8 an U140-24
   - [ ] Z80-Bausteine U139–U142
   - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
   - [x] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
@@ -143,20 +144,29 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
 ## Schritt 2: Board verstehen → `THEORY_OF_OPERATION.md`
 
-- [ ] Gesamtbild und Blockschaltbild
-- [ ] Blöcke festlegen, jedes Bauteil genau einem Block zuordnen. Arbeitshypothese:
-  - [ ] ZBI-Interface (P1, U59, U69, U79, U88, U98, U128, U138)
-  - [ ] Host-Register und Status (U1, U2, U18, U19, U20)
-  - [ ] Z80-Kern (U140, U27, U28, U141, U142, U44, Wait-Logik)
-  - [ ] Pufferspeicher (28× 2114, U74, U84, U25, U26, U34, U35)
-  - [ ] DMA und Busarbitrierung (U139)
-  - [ ] Disk-Datenpfad (Schieberegister, U52, CRC U56)
-  - [ ] Disk-Sequencer (PROMs U22/U31, Zähler U14, U23, U32, U39)
-  - [ ] Laufwerksinterface (P2, U8, U15, U24, U33, U40, U48, U49)
-  - [ ] Takt, Reset, Versorgung
-- [ ] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
+- [x] Gesamtbild und Blockschaltbild
+- [x] Blöcke festgelegt: Zuordnung jedes Bauteils in `SCHEMATIC_PLAN.md`, Abschnitt 3. Erste Idee war:
+  - ZBI-Interface (P1, U59, U69, U79, U88, U98, U128, U138)
+  - Host-Register und Status (U1, U2, U18, U19, U20)
+  - Z80-Kern (U140, U27, U28, U141, U142, U44, Wait-Logik)
+  - Pufferspeicher (28× 2114, U74, U84, U25, U26, U34, U35)
+  - DMA und Busarbitrierung (U139)
+  - Disk-Datenpfad (Schieberegister, U52, CRC U56)
+  - Disk-Sequencer (PROMs U22/U31, Zähler U14, U23, U32, U39)
+  - Laufwerksinterface (P2, U8, U15, U24, U33, U40, U48, U49)
+  - Takt, Reset, Versorgung
+- [x] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
+      (Timing-Diagramme aus der Simulation der gemessenen Netzliste, `simulation/scenarios.py`)
+- [x] Bilder nach SysML-Art (`theory/figures.py`): Platine (1.2) und Lesebefehl (1.4), mit Oliver durchgesehen
+- [ ] weitere Bilder: System-Übersicht, Host-Transfer, Serial/parallel converter (ersetzt `datapath.svg`),
+      Sektorformat, Zustände (C/S-Register, Interrupt, Sequencer), Hauptschleife der Firmware
+- [ ] Timing-Diagramme auf die schmalere Schrift der neuen Bilder umstellen
+- [ ] (O) `THEORY_OF_OPERATION.md` durchsehen
+- [ ] (O) Mit dem Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber
+- [ ] Ganz am Ende, erst nach Freigabe durch Oliver: Erwartungen aus Anhang A gegen
+      `SignalCaptures/` prüfen. Bis dahin die Aufzeichnungen nicht lesen
 - [x] Inhalt der PROMs U22/U31 auswerten
-- [ ] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware
+- [x] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware (`HARDWARE_NOTES.md`, 7 und 8)
 - [ ] Netze sinnvoll benennen
 
 ## Schritt 3: Schaltplan in KiCad 10
@@ -223,6 +233,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   direkt an P2-A19 (`MASTER_RESET-`, gemessen). Reset und PB0 = 1 ziehen die Leitung auf Low.
 - **Ports (gemessen):** 10h → CTC, 20h → PIO, 30h → Takt U98-11 (Hostadresse 23–16),
   50h → U135 → Takt U105-3 (DMA-Weg).
+- **Zwei Funde aus der Simulation:** Der eine Wartezyklus des Handbuchs ergibt sich nur mit
+  invertierenden Taktreibern. Und E35–E37 legen fest, nach wie vielen Wörtern ohne Sync-Byte
+  das Lesen trotzdem startet (BASF 8, IMI 16), daher hängt ein unformatierter Sektor nicht.
 - **Taktreiber:** CLKDRV1 sitzt neben U141 und treibt den DMA-Takt (U139-7). Sein
   Eingang (Pin 3) kommt vom Flipflop U103-8, dessen D-Eingang U103-12 von U114-11
   (UND aus U103-8 und U93-9, gemessen),
