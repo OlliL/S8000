@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
 <rect width="1040" height="320" fill="#ffffff"/>
 <text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Start of a disk transfer: the DMA takes the bus before the sector pulse</text>
 <path d="M200.0 42V292" stroke="#d9dee4"/>

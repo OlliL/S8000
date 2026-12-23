@@ -42,9 +42,11 @@ class Svg:
              'd': ((-s, -2 * s), (s, -2 * s)), 'u': ((-s, 2 * s), (s, 2 * s))}[d]
         self.o.append(f'<path d="M{x} {y}L{x + a[0][0]} {y + a[0][1]}L{x + a[1][0]} {y + a[1][1]}Z" fill="{color}"/>')
 
-    def line(self, pts, data=False, start=False, end=True, dash='', color=None, halo=False):
+    def line(self, pts, data=False, start=False, end=True, dash='', color=None, halo=False, serial=False):
         """Orthogonal connection; data = wide line, halo = passes over another line."""
         c, w, s = (DATA, 5, 7) if data else (CTRL, 1.5, 4)
+        if serial:                                      # one bit at a time: thinner than a word
+            c, w, s = DATA, 2.5, 5
         color = color or c
 
         def dirn(a, b):
@@ -65,6 +67,14 @@ class Svg:
         if end:
             self.head(*pts[-1], d2, color, s)
 
+    def block(self, x, y, w, h, fill, name, lines, parts):
+        self.rect(x, y, w, h, fill, r=4)
+        ty = y + h / 2 - (len(lines) + 1) * 8.5 + 4
+        self.text(x + w / 2, ty, name, 14 if len(name) * 8 < w + 10 else 12.5, anchor='middle', bold=True)
+        for k, s in enumerate(lines):
+            self.text(x + w / 2, ty + 18 + 16 * k, s, 11.5, anchor='middle')
+        self.text(x + w / 2, ty + 20 + 16 * len(lines), parts, 10, SOFT, 'middle')
+
     def save(self, name):
         if self.behind is not None:
             k = self.o.index('<!-- behind -->')
@@ -75,14 +85,6 @@ class Svg:
 
 def board():
     g = Svg(1520, 950, 'WDC board: internal block diagram')
-
-    def block(x, y, w, h, fill, name, lines, parts):
-        g.rect(x, y, w, h, fill, r=4)
-        ty = y + h / 2 - (len(lines) + 1) * 8.5 + 4
-        g.text(x + w / 2, ty, name, 14 if len(name) * 8 < w + 10 else 12.5, anchor='middle', bold=True)
-        for k, s in enumerate(lines):
-            g.text(x + w / 2, ty + 18 + 16 * k, s, 11.5, anchor='middle')
-        g.text(x + w / 2, ty + 20 + 16 * len(lines), parts, 10, SOFT, 'middle')
 
     def label(x, y, s, color=INK, anchor='middle'):
         g.text(x, y, s, 11, color, anchor, bold=color != INK)
@@ -145,19 +147,19 @@ def board():
     g.line([(1260, 197), (1400, 197)], start=True)
     g.line([(1260, 657), (1400, 657)], start=True)
     # blocks last: they cover the ends of the lines
-    block(20, 85, 100, 780, OUT, 'S8000', ['ZBI bus'], 'connector P1')
-    block(1400, 150, 100, 555, OUT, 'Drive', ['with adapter', 'board'], 'connector P2')
-    block(260, 150, 140, 390, HOST, 'Bus transceivers', ['address and data', 'AD0-AD15'], 'sheet 6')
-    block(260, 610, 140, 95, HOST, 'Address drivers', ['and latch A16-A23'], 'sheet 6')
-    block(510, 150, 170, 95, HOST, 'Host registers', ['commands, status'], 'sheet 8')
-    block(510, 280, 170, 95, HOST, 'Interrupt logic', ['request, identifier'], 'sheet 9')
-    block(510, 765, 170, 100, HOST, 'Bus master control', ['bus request, timing', 'stops the DMA clock'], 'sheet 7')
-    block(760, 150, 180, 225, CORE, 'Z80 computer', ['CPU, EPROM', 'CTC, PIO', 'runs the firmware'], 'sheets 2, 3')
-    block(760, 445, 140, 95, CORE, 'Track buffer', ['14 KB RAM', 'and word latch'], 'sheets 4, 5')
-    block(760, 610, 180, 95, CORE, 'Z80 DMA', ['counts words,', 'makes addresses'], 'sheet 3')
-    block(1080, 150, 180, 95, DISK, 'Drive control', ['select, step, status'], 'sheet 12')
-    block(1080, 445, 180, 95, DISK, 'Serial/parallel converter', ['shift registers,', 'word latches, CRC'], 'sheet 11')
-    block(1080, 610, 180, 95, DISK, 'Disk sequencer', ['PROMs, word counter', 'knows the sector format'], 'sheet 10')
+    g.block(20, 85, 100, 780, OUT, 'S8000', ['ZBI bus'], 'connector P1')
+    g.block(1400, 150, 100, 555, OUT, 'Drive', ['with adapter', 'board'], 'connector P2')
+    g.block(260, 150, 140, 390, HOST, 'Bus transceivers', ['address and data', 'AD0-AD15'], 'sheet 6')
+    g.block(260, 610, 140, 95, HOST, 'Address drivers', ['and latch A16-A23'], 'sheet 6')
+    g.block(510, 150, 170, 95, HOST, 'Host registers', ['commands, status'], 'sheet 8')
+    g.block(510, 280, 170, 95, HOST, 'Interrupt logic', ['request, identifier'], 'sheet 9')
+    g.block(510, 765, 170, 100, HOST, 'Bus master control', ['bus request, timing', 'stops the DMA clock'], 'sheet 7')
+    g.block(760, 150, 180, 225, CORE, 'Z80 computer', ['CPU, EPROM', 'CTC, PIO', 'runs the firmware'], 'sheets 2, 3')
+    g.block(760, 445, 140, 95, CORE, 'Track buffer', ['14 KB RAM', 'and word latch'], 'sheets 4, 5')
+    g.block(760, 610, 180, 95, CORE, 'Z80 DMA', ['counts words,', 'makes addresses'], 'sheet 3')
+    g.block(1080, 150, 180, 95, DISK, 'Drive control', ['select, step, status'], 'sheet 12')
+    g.block(1080, 445, 180, 95, DISK, 'Serial/parallel converter', ['shift registers,', 'word latches, CRC'], 'sheet 11')
+    g.block(1080, 610, 180, 95, DISK, 'Disk sequencer', ['PROMs, word counter', 'knows the sector format'], 'sheet 10')
 
     # ports with the names of the signals
     for x, y in ((190, 100), (190, 125), (190, 315), (190, 355), (190, 657), (190, 835), (1330, 197), (1330, 492), (1330, 657)):
@@ -308,6 +310,155 @@ def read_command():
     g.save('read_command.svg')
 
 
+def converter():
+    g = Svg(1510, 902, 'Serial/parallel converter: internal block diagram')
+
+    def label(x, y, s, color=INK, anchor='middle'):
+        g.text(x, y, s, 11, color, anchor, bold=color != INK)
+
+    lane = '#f6f9fb'
+    g.rect(190, 50, 1140, 664, 'none', SOFT, 1.5, dash='7 4')
+    g.text(202, 70, 'Serial/parallel converter', 13, SOFT, bold=True)
+    for y, h, s in ((82, 140, 'Writing'), (252, 140, 'CRC'), (422, 276, 'Reading')):
+        g.rect(204, y, 1092, h, lane, SOFT, 1, r=6)
+        g.text(214, y + 19, s, 13, bold=True)
+    # writing, left to right
+    g.line([(130, 160), (270, 160)], True)
+    g.line([(410, 160), (490, 160)], True)
+    g.line([(630, 160), (840, 160)], serial=True)
+    g.line([(990, 160), (1050, 160)], serial=True)
+    g.line([(1150, 160), (1190, 160)], serial=True)
+    g.line([(1290, 160), (1400, 160)], serial=True)
+    label(156, 149, '16 bit', DATA)
+    label(450, 149, '16 bit', DATA)
+    label(735, 149, 'data bits', DATA)
+    label(1346, 149, '')
+    # reading, right to left
+    g.line([(1400, 500), (1290, 500)], serial=True)
+    g.line([(1190, 500), (770, 500)], serial=True)
+    g.line([(610, 500), (410, 500)], True)
+    g.line([(270, 500), (130, 500)], True)
+    label(980, 489, 'data and CRC bits', DATA)
+    label(510, 489, '16 bit', DATA)
+    label(156, 489, '16 bit', DATA)
+    # CRC
+    g.line([(690, 160), (690, 280)], serial=True)
+    g.line([(690, 450), (690, 380)], serial=True)
+    g.line([(770, 330), (840, 330)], serial=True)
+    g.line([(915, 280), (915, 210)], serial=True)
+    label(925, 241, 'CRC word', DATA, 'start')
+    g.line([(990, 330), (1050, 330)])
+    label(1020, 324, 'not 0')
+    g.rect(1114, 494, 12, 12, lane, 'none')
+    g.line([(1120, 380), (1120, 777)])
+    label(1130, 747, 'CRC error', anchor='start')
+    # mark
+    g.line([(690, 550), (690, 590)])
+    label(700, 574, '8 bit', anchor='start')
+    g.line([(690, 682), (690, 777)])
+    label(700, 747, 'mark found: start counting words', anchor='start')
+    # blocks
+    g.block(20, 85, 110, 612, CORE, 'Track buffer', ['written and read', 'by the DMA'], 'sheets 4, 5')
+    g.block(1400, 85, 90, 612, OUT, 'Drive', ['with adapter', 'board'], 'connector P2')
+    g.block(270, 110, 140, 100, DISK, 'Write latches', ['hold the next word'], 'U60, U61')
+    g.block(490, 110, 140, 100, DISK, 'Shift registers', ['16 bits out'], 'U62, U63')
+    g.block(840, 110, 150, 100, DISK, 'Data or CRC', ['sends the CRC at', 'the end of a field'], 'U67A, U57A')
+    g.block(1050, 110, 100, 100, DISK, 'Delay', ['1 clock', '(jumper)'], 'U47')
+    g.block(1190, 110, 100, 100, DISK, 'Driver', ['on only', 'when writing'], 'U49')
+    g.block(610, 280, 160, 100, DISK, 'CRC input', ['written or read bits'], 'U94D, U86D, U57D')
+    g.block(840, 280, 150, 100, DISK, 'CRC generator', ['CRC-16'], 'U56')
+    g.block(1050, 280, 140, 100, DISK, 'Error flip-flop', ['looks at the result', 'after a CRC word'], 'U66B')
+    g.block(1190, 450, 100, 100, DISK, 'Receiver', [], 'U48')
+    g.block(610, 450, 160, 100, DISK, 'Shift registers', ['the last 16 bits'], 'U43, U53')
+    g.block(270, 450, 140, 100, DISK, 'Read latches', ['hold a full word'], 'U50, U51')
+    g.block(610, 590, 160, 92, DISK, 'Mark detector', ['finds the start of the', 'first word (19h)'], 'U52')
+    g.block(590, 777, 200, 60, DISK, 'Disk sequencer', [], 'sheet 10')
+    g.block(1040, 777, 160, 60, CORE, 'Z80 computer', [], 'PIO input PA7')
+    for y in (160, 500):
+        for x in (190, 1330):
+            g.rect(x - 6, y - 6, 12, 12, '#ffffff')
+    for x, y, a in ((1330, 160, ('BI-DATA,', 'WRITE-CLK')), (1330, 500, ('BI-DATA,', 'same pair'))):
+        for k, s in enumerate(a):
+            g.text(x, y + 24 + 13 * k, s, 10, SOFT, 'middle', back=True)
+    y = 872
+    g.line([(190, y), (250, y)], True)
+    g.text(260, y + 4, '16-bit words', 11)
+    g.line([(370, y), (430, y)], serial=True)
+    g.text(440, y + 4, 'serial, one bit per clock', 11)
+    g.line([(610, y), (670, y)])
+    g.text(680, y + 4, 'control', 11)
+    g.rect(764, y - 6, 12, 12, '#ffffff')
+    g.text(784, y + 4, 'port of the converter', 11)
+    g.save('converter.svg')
+
+
+def sector():
+    g = Svg(1240, 575, 'Track and sector format')
+    GAP, MARK = '#e9ecef', '#f7d9a8'
+
+    def cell(x, y, w, h, fill, *t):
+        g.rect(x, y, w, h, fill, sw=1.1)
+        for k, s in enumerate(t):
+            g.text(x + w / 2, y + h / 2 + 4 + (k - (len(t) - 1) / 2) * 15, s, 11.5 if k else 12, INK if not k else SOFT, 'middle', bold=not k)
+
+    def zoom(x1, x2, y1, x3, x4, y2):
+        g.o.append(f'<path d="M{x1} {y1}L{x3} {y2}H{x4}L{x2} {y1}Z" fill="#f4f7fa" stroke="{SOFT}" stroke-width="0.8" stroke-dasharray="4 3"/>')
+
+    X, W = 170, 1040
+    # track
+    g.text(20, 88, 'One track', 13, bold=True)
+    g.text(20, 104, '1 turn, 16.7 ms', 10.5, SOFT)
+    w = W / 24
+    zoom(X + 6 * w, X + 7 * w, 110, X, X + W, 285)
+    for k in range(24):
+        cell(X + k * w, 74, w, 36, DISK if k != 6 else CORE, str(k))
+    g.text(X, 64, 'index pulse', 10.5)
+    g.text(X + w * 6.5, 64, 'a sector pulse starts each of the others', 10.5, anchor='start')
+    # section
+    g.text(20, 306, 'One section', 13, bold=True)
+    g.text(20, 322, '560 bytes, 0.69 ms', 10.5, SOFT)
+    parts = ((120, GAP, 'zeros', '12 bytes'), (150, MARK, 'header', '8 bytes'), (470, CORE, 'data', '512 bytes'),
+             (90, MARK, 'CRC', '2 bytes'), (70, GAP, 'zeros', '2 bytes'), (140, '#ffffff', 'not written', '24 bytes'))
+    x = X
+    pos = []
+    for pw, c, a, b in parts:
+        pos.append((x, pw))
+        x += pw
+    zoom(pos[1][0], pos[1][0] + 150, 335, X, X + 760, 410)
+    x = X
+    for pw, c, a, b in parts:
+        cell(x, 285, pw, 50, c, a, b)
+        x += pw
+
+    def span(a, b, y, s, back):
+        g.o.append(f'<path d="M{a} {y - 6}V{y + 6}M{b} {y - 6}V{y + 6}M{a} {y}H{b}" stroke="{INK}" stroke-width="1.2" fill="none"/>')
+        g.rect((a + b) / 2 - len(s) * 2.9, y - 8, len(s) * 5.8, 16, back, 'none')
+        g.text((a + b) / 2, y + 4, s, 11, anchor='middle')
+    g.line([(X, 262), (X, 283)])
+    g.text(X - 8, 272, 'sector pulse', 10.5, anchor='end')
+    h0, d0, c0 = pos[1][0], pos[2][0], pos[3][0]
+    span(d0, c0, 218, 'the host gets: 512 bytes = 256 words', '#f4f7fa')
+    span(h0, c0 + 90, 250, 'the buffer holds: 522 bytes = 261 words', '#f4f7fa')
+    # header
+    g.text(20, 436, 'The header', 13, bold=True)
+    g.text(20, 452, '8 bytes = 4 words', 10.5, SOFT)
+    w = 95
+    for k, n, c, a, b in ((0, 1, MARK, '19h', 'mark'), (1, 1, CORE, 'sector, head', 'bits 7-3, 2-0'), (2, 2, CORE, 'cylinder', 'high byte first'),
+                          (4, 2, CORE, 'defect flag', '0000h good, FFFFh bad'), (6, 2, MARK, 'header CRC', 'made by the hardware')):
+        cell(X + k * w, 410, n * w, 50, c, a, b)
+    for k in range(4):
+        g.text(X + (2 * k + 1) * w, 474, f'word {k + 1}', 10.5, SOFT, 'middle')
+    span(X, X + 6 * w, 496, 'checked by the header CRC', '#ffffff')
+    y = 540
+    for x, c, t in ((170, MARK, 'mark and CRC: used by the hardware'), (430, CORE, 'written and read by the firmware or the host'), (740, GAP, 'gap')):
+        g.rect(x, y - 8, 20, 15, c)
+        g.text(x + 27, y + 4, t, 11)
+    g.text(1210, y + 4, 'Widths are not to scale', 11, SOFT, 'end', italic=True)
+    g.save('sector.svg')
+
+
 if __name__ == '__main__':
+    converter()
+    sector()
     board()
     read_command()

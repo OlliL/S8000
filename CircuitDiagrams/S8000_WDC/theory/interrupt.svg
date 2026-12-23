@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
 <rect width="1040" height="470" fill="#ffffff"/>
 <text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Interrupt: request, vector interrupt acknowledge, clearing by a write to 8010h</text>
 <path d="M233.5 42V442" stroke="#d9dee4"/>

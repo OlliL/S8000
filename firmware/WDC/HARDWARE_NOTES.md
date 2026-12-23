@@ -377,14 +377,14 @@ displayed one.
 | sectors per track | 24 | constant in the firmware, SADIE |
 | heads | 5, 4, 3 or 1 | drive type lines 3, 2, 1, 0 at port `80h` |
 | logical cylinders | 600 | constant |
-| physical cylinders | 605 | constant; the Finch has 605 tracks per surface [S19] |
+| physical cylinders | 605 | constant; the Finch has 605 tracks per surface [S25] |
 
 With 3 heads this gives 600 x 3 x 24 = 43,200 blocks of 512 bytes, the size listed
 for the 24 MB `zd` drive [S15]. Cylinder 0 is reserved for the defect table. The
 remaining 4 cylinders are spare sectors.
 
 Cylinder 0 is a good place for the table: the drive specification guarantees that tracks
-0 and 604 have no defects. A new drive has the factory defect list there, see 9.3.
+0 and 604 have no defects. On older drives the factory defect list is there, see 9.3.
 
 If the defect table can be read, the geometry comes from there, not from the drive
 type lines.
@@ -494,8 +494,8 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 |---|---|---|
 | 0 | A15 `UNITACK0-` | 0 = drive ready (Finch `READY`) |
 | 1 | B16 `UNITACK1-` | 0 = drive fault (Finch `WRITE FAULT`) |
-| 2 | A17 `UNITACK2-` | drive type, low bit (reserved line of the drive, pulled up by U24) |
-| 3 | B18 `UNITACK3-` | drive type, high bit (Finch `TWO DISKS`, 0 = 24 MB) |
+| 2 | A17 `UNITACK2-` | drive type, low bit (Finch `DRIVE CAPACITY 2^1`, low = 32 MB; pulled up by U24) |
+| 3 | B18 `UNITACK3-` | drive type, high bit (Finch `DRIVE CAPACITY 2^0`, also called `TWO DISKS`, low = 24 MB) |
 | 4 | B12 `SEEKEND-` | not used; open on the adapter |
 | 5 | A13 `DRIVEFAULT-` | not used; open on the adapter |
 | 6 | B14 `ATTACK` | not used; open on the adapter |
@@ -569,8 +569,8 @@ All pins with a known net on both boards agree. "Drive" names the signal at the 
 | A15 | 30 | `UNITACK0-` | port `80h` bit 0 | `READY` |
 | B16 | 31 | `UNITACK1-` | port `80h` bit 1 | `WRITE FAULT` |
 | A16, B17 | 32, 33 | `BI-DATA-`, `BI-DATA` | - | `WRITE DATA` or `READ DATA` pair |
-| A17 | 34 | `UNITACK2-` | port `80h` bit 2 | reserved line 2 (J2-12) |
-| B18 | 35 | `UNITACK3-` | port `80h` bit 3 | `TWO DISKS` |
+| A17 | 34 | `UNITACK2-` | port `80h` bit 2 | `DRIVE CAPACITY 2^1` (J2-12) |
+| B18 | 35 | `UNITACK3-` | port `80h` bit 3 | `DRIVE CAPACITY 2^0`, `TWO DISKS` (J2-10) |
 | A18, B19 | 36, 37 | `READ-ENABLE-`, `READ-ENABLE` | - | `READ ENABLE` |
 | A19 | 38 | `MASTER_RESET-` | PIO PB0, driver U96-4 | `FAULT RESET`, sector counter reset |
 | B20, A20 | 39, 40 | `WRITE_ENABLE-`, `WRITE_ENABLE` | - | `WRITE ENABLE`, gated |
@@ -636,7 +636,7 @@ write gate). In the redrawn board it is a track.
 | 6 | `FAULT RESET` | 34 | `DIRECTION` (9.4) |
 | 8 | `HEAD SELECT 2^1` | 36 | `STEP` (9.4) |
 | 10 | `TWO DISKS` | 40 | `WRITE ENABLE` |
-| 12 | reserved 2 | 48 | `WRITE FAULT` |
+| 12 | `DRIVE CAPACITY 2^1` (reserved 2) | 48 | `WRITE FAULT` |
 | 14 | `HEAD SELECT 2^0` | 16, 38, 42, 44, 46, 50 | open |
 | 18 | `RETURN TO ZERO` | 20 | `INDEX`, not used |
 | 22 | `READY` | | |
@@ -651,11 +651,12 @@ write gate). In the redrawn board it is a track.
 
 ### 9.3 The CDC Finch drive
 
-From the product specification of the model 9410-1F [S19]:
+From the product specification of the model 9410-3F of March 1982 [S25], the version with the interface used here. Its
+predecessor for the 9410-1F [S19] and the brochure [S24] have the same values:
 
 | Item | Value |
 |---|---|
-| models | 9410-8 (8 MB, 1 head) and 9410-24 (24 MB, 2 disks, 3 heads), unformatted |
+| models | 8 MB (1 disk, 1 head), 24 MB (2 disks, 3 heads; 9410-24) and, only in [S25], 32 MB (3 disks, 4 heads), unformatted |
 | tracks per surface | 605: 596 primary, 2 good spares, up to 7 with defects |
 | track | 13,440 bytes, 13,440 byte clocks per revolution |
 | speed | 3600 r/min +-1.5 %, 16.67 ms per revolution |
@@ -678,7 +679,7 @@ From the product specification of the model 9410-1F [S19]:
 - **`READY`** means: up to speed, on cylinder, no seek, no write fault.
 - **`WRITE FAULT`** is stored until `FAULT RESET` or power-off. Causes: `WRITE ENABLE`
   without write current or data, while not ready, together with `READ ENABLE`, or with an
-  invalid head (head 3 is invalid).
+  invalid head (head 3 exists only in the 32 MB drive).
 - **Timing** in servo clocks (155 ns): `READ ENABLE` 80 +-4 after the sector pulse; read
   data valid within 88 after a field of 11 zero bytes; at least 5 between `READ ENABLE` off
   and `WRITE ENABLE` on; write clock 2.5 before `WRITE ENABLE`. In time: 10 us between
@@ -688,20 +689,37 @@ From the product specification of the model 9410-1F [S19]:
   The strobe lines shift the sampling point for marginal data.
 - **Levels**: single lines are active low (true below 0.4 V), 220/330 ohm terminators.
   Differential pairs use 75110A drivers and 75107A receivers. Cables up to 6.1 m.
-- **Factory defect list**: head 0, track 0, sector 0. Data: month, day, year, category of
-  the disk, then for each defect head (1 byte), track (2), sector (2), type (1: `00`
-  correctable, `01` not correctable); filled with `FFh`. **The format command of the WDC
-  overwrites it**, because it writes all 605 cylinders.
+- **Factory defect list**: head 0, sector 0 of **track 604** according to [S25]; the older [S19] says track 0. So the
+  place depends on the age of the drive. Data: month, day, year, category of
+  the disk, then for each defect head (1 byte), track (2), position (1: byte count divided by 64) and type (1: `00`
+  correctable, `01` not correctable); filled with `FFh`. The layout is that of [S25]. **The format command of the WDC
+  overwrites the list in both places**, because it writes all 605 cylinders.
+- **Sector format**: the specification suggests separate address and data areas, each after 11 zero bytes, and
+  `READ ENABLE` 80 clocks after the sector pulse. The WDC does it in its own way: one area for both, 12 zero bytes after the
+  pulse, and `READ_ENABLE` directly at the pulse. The 98 clocks from the pulse to the mark are 10 more than the 88
+  that the drive needs to synchronize; with the suggested delay it would not work. The 2 zero bytes at the end of the sector are the
+  "pad" that the drive demands (at least 1 byte).
 
-**The specification describes a different command connector.** Its "Dash 1" interface
-has, for example, `RETURN TO ZERO` on pin 4, `STEP` on 12, `DIRECTION` on 14, `DRIVE
-SELECT` on 20-26, `READ ENABLE` on 38 and the byte clock on 48. The adapter has them on
-18, 36, 34, 26-32, 4 and 24. The data connector is the same in both. **The drives used here therefore
-have another interface version than the 9410-1F** (assumed, supported by the partial
-drive schematic [S20]): it has the command index as an output of a 74LS38, named like
-J2-20 of the adapter, where Dash 1 has the input `UNIT SELECT 1`. Function and timing of
-the signals can be taken from the specification, the pin numbers of the command connector
-cannot.
+**Interface version: Dash 3.** The Finch exists with two pin assignments of the command connector. All 19 signal pins
+of J2 on the adapter agree with **Dash 3**, described in [S25] and [S24]: for example `READ ENABLE` on 4,
+`RETURN TO ZERO` on 18, `DRIVE SELECT` on 26-32, `DIRECTION` on 34 and `STEP` on 36. The older specification [S19]
+describes Dash 1, with the same signals on other pins. The data connector is the same in both, except for the name
+of pin 7: `UNIT SELECTED` in Dash 1, `UNIT READY` in Dash 3; the adapter does not use it.
+
+The specification of 1982 names two more lines:
+
+- **Drive capacity**, J2-12 and J2-10. The brochure of 1981 still calls them "reserved" and `TWO DISKS`. (Section 14.3 of
+  the specification still lists pin 12 as reserved, apparently an oversight.) The lines are active low, so a
+  1 in the table of the specification is a 0 at port `80h`:
+
+| Drive | J2-12, J2-10 (1 = low) | Type at port `80h` | Heads assumed by the WDC | |
+|---|---|---|---|---|
+| 8 MB | 0, 0 | 3 | 5 | wrong, the drive has 1 |
+| 24 MB | 0, 1 | 1 | 3 | correct |
+| 32 MB | 1, 0 | 2 | 4 | correct |
+
+- **`CYLINDER 000`**, J2-42: the heads are on cylinder 0; "first quarter 82 production availability". This explains the hand wire
+  at J2-42 (below) and the track 0 output of the drive firmware. The adapter does not use the line.
 
 **What is known of the drive electronics** [S20]. The schematic is only a beginning, made
 in 2016 in an old KiCad format; the photos show the component sides only.
@@ -716,7 +734,7 @@ in 2016 in an old KiCad format; the photos show the component sides only.
 | unit selection | 2 x 5 pin jumper block for `DRIVE SELECT 1-4` |
 | index | from a hybrid module (77666001) through an MC10125 (ECL to TTL). `INDEX` in the data cable is always active, `INDEX` in the command cable only while the drive is selected, as in the specification |
 | motor speed signal | light barrier on the motor board, 4 pulses per revolution |
-| hand wires | several white wires on both boards, one of them at the 21st card edge contact, J2-42, which is open on the adapter |
+| hand wires | several white wires on both boards, one of them at the 21st card edge contact, J2-42 = `CYLINDER 000`, which is open on the adapter |
 
 **Firmware of the drive** [S21]. 2 KB, MCS-48 code of the 8749 at U30. The commented source
 is [../FINCH/firmware.asm](../FINCH/firmware.asm). The image is good:
@@ -778,7 +796,7 @@ READY = B (U59-4) AND U59-5                          -> U59-6 -> J2-22, active l
 | sector length | counter strapping gives 560 bytes, 24 per revolution without a remainder; the firmware uses 24 sectors with 522 bytes |
 | number of pulses | 23 sector pulses + 1 index = 24 counts at the CTC |
 | cylinders | 605 in the specification, the drive firmware and the WDC firmware |
-| drive type | `TWO DISKS` low and reserved line high give type 1 = 3 heads, correct for 24 MB |
+| drive type | the capacity lines give 3 heads for the 24 MB and 4 heads for the 32 MB drive, both correct (9.3) |
 | `CYACK-` at GND | needed by the WDC: together with PA2 it enables the bus drivers U15 and U6 |
 | step rate | the loop in `step_heads` takes 78 clocks plus 17 wait states = 95 clocks = 17.1 us at 5.56 MHz (58 kHz), inside 16-25 us. Without the wait states it would be 14.0 us, too fast |
 | step pulse, direction | 18 clocks = 3.2 us wide; direction set 41 clocks = 7.4 us before the pulse; both allowed |
@@ -1027,8 +1045,8 @@ from the bus at the same time.
   firmware really needs up to nearly 100 us (section 9.3), unless hardware in the drive
   drops `READY` earlier.
 - The start-up delay is fixed: 60 periods, about 32 s at 5.56 MHz. The drive may need up to 60 s.
-- A Finch with one disk (`TWO DISKS` high) would be type 3 = 5 heads, unless its reserved
-  line differs. The 8 MB model has 1 head, which the firmware expects as type 0.
+- The 8 MB Finch with 1 head reports type 3, for which the firmware assumes 5 heads (9.3). It expects 1 head as type 0,
+  which no Finch reports.
 - Several pieces of code are never reached, among them a second write path, a compare
   loop and a delay loop. They are marked in the source.
 
@@ -1045,12 +1063,11 @@ sections 2.2, 8 and 9. Still useful:
 
 Other open points:
 
-- Which interface version do the drives have? The type label (9410-24-...) would show it.
-  The specification at hand covers only the 9410-1F.
 - What do U46 and U32 in the drive add to `READY` (9.3)? If one of them reacts to the step
   pulse, `READY` drops at once and not only when the drive processor sees the step. This only
   matters if seeks fail; a scope on J2-36 and J2-22 answers it faster than more tracing.
-- What do the reserved lines J2-2 (CB4) and J2-12 (type, low bit) do in the drive?
+- Does the line J2-2 (CB4) do anything in the drive? The specification says "reserved" and asks to leave it open or
+  inactive.
 - Purpose of the 10-byte copy in `cmd_format_read` and of `bump_request_cylinder`.
 - Do other firmware revisions exist? SADIE also supports a controller that keeps a map
   of defective *cylinders* instead of sectors, and four commands that are missing here.
@@ -1075,11 +1092,13 @@ Other open points:
 | S16 | Z8000 CPU technical manual, `https://bitsavers.org/components/zilog/z8000/Z8000_CPU_Technical_Manual_Jan83.pdf` |
 | S17 | SADIE 3.5 tape, standalone programs WDCFMT, WDCMEDIA, WDCTEST, WDCMON, WDCCRC (tests 12-16); disassembled with load address `9000h` |
 | S18 | `CircuitDiagrams/FINCH_Adapter_Board`, KiCad schematic and layout, traced from the original Zilog board |
-| S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980 (PDF, not in this repository) |
+| S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/finch/7765331A_9410-1F_Finch_Product_Specification_Oct80.pdf). Describes the Dash 1 interface |
 | S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
 | S21 | `firmware/FINCH/firmware.bin` and `firmware.asm`, firmware of the drive; original file `FINCH_9410_77667595.rom` from `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
 | S22 | `CircuitDiagrams/S8000_CPU`, schematic and net list `S8000_CPU.net` of the CPU board |
 | S23 | `CircuitDiagrams/S8000_Backplane`, schematic of the backplane |
+| S24 | Control Data, brochure "9410 Finch Eight-Inch Fixed Disk Drive", 202,531, March 1981, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/brochures/CDC_9410_Finch_Brochure_Mar81.pdf): data of the 9410-8 and 9410-24, pins of the Dash 1 and Dash 3 interface |
+| S25 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-3F, 77653332 rev. C, March 1982, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/finch/77653332C_Finch_9410-3F_Product_Specification_Mar1982.pdf). **The main source for the drive**: Dash 3 interface; more documents in the [same directory](https://bitsavers.org/pdf/cdc/discs/finch/) |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names

@@ -50,9 +50,11 @@ replacement of defective sectors.
 | Host transfer | the board is bus master, 24-bit addresses, 1.44 µs per word (1.39 MB/s) within a burst of 64 words |
 | Processor | Z80 at 5.56 MHz, Z80 DMA, CTC and PIO, 8 KB EPROM |
 | Buffer | 14 KB static RAM, holds one complete track |
-| Drives | CDC Finch with Zilog adapter board, 24 MB; jumpers for a second type (IMI) |
+| Drives | CDC Finch 9410-24 with Zilog adapter board, 24 MB, 3600 r/min; also ready for the 32 MB model; jumpers for a second type (IMI) |
 | Disk data | 6.45 Mbit/s serial with clock, one 16-bit word every 2.48 µs |
 | Sector | 24 per track, 512 data bytes, separate CRC-16 for header and data |
+
+Speed and data rate of the drive are taken from the CDC documents (notes 9.3), not measured.
 
 ### 1.2 Block diagram and data flow
 
@@ -345,6 +347,14 @@ restarted it with three output instructions. One sector takes four bursts of 92 
 Sheets 10 and 11. **Task:** find the sector, convert between 16-bit words and serial bits, and protect them with a
 CRC. All of this must keep pace with the disk.
 
+**What is on the disk.** The track has 24 equal sections, and each contains one sector:
+
+![Track and sector format](theory/sector.svg)
+
+Header and data have a CRC of their own. The drive needs 88 clocks of zeros to synchronize its read circuits; 98 pass
+before the header, and the mark `19h` shows where the first word begins. The unwritten rest is a reserve, so
+that a sector written a little late does not run into the next one.
+
 ### 6.1 Start: the DMA before the sequencer
 
 ![Start of a disk transfer](theory/disk_start.svg)
@@ -366,10 +376,20 @@ stops sending its clock or the sector pulses, only a reset helps.
 
 ### 6.2 Serial/parallel converter
 
-![Serial/parallel converter](theory/datapath.svg)
+![Serial/parallel converter](theory/converter.svg)
+
+The converter has a write path and a read path, and a CRC part that serves both. Wide arrows are
+16-bit words, thin blue arrows single bits, one per `DRIVE CLOCK`. The disk sequencer tells every
+block when to work; to keep the picture simple, only its input "mark found" is drawn.
 
 - **Reading:** U43 and U53 are a 16-bit window over the bit stream. When a word is complete, U50 and
   U51 store it, and the DMA has a full word time to fetch it at address `C000h`.
+- **In time?** The shift registers never stop, but the latches change only once per word, every 16 clocks = 2.48 µs.
+  The DMA needs 1.44 µs to move a word to the track buffer. It also starts without delay, because it already
+  has the bus before the sector begins (6.1) and only waits for the word request (6.3).
+- **Mark:** the drive sends a stream of bits without word boundaries. U52 compares the last 8 bits with
+  `19h` on every clock. Only zeros come before the mark, so the first match is the right one. The disk sequencer
+  then sets its counters to the start of a word and knows from there when a word is complete.
 - **Writing:** the DMA puts a word into U60 and U61. At the next word boundary U62 and U63 take it over
   and shift it out, bit 7 of the even byte first.
 - **CRC:** U56 calculates CRC-16 over the bits passing by. When writing, `CWE` low turns it into a shift
@@ -578,8 +598,7 @@ a measuring error in the net list, a mistake in this text.
 
     cd simulation
     python3 scenarios.py                  # all checks and timing diagrams, about a minute
-    python3 ../theory/figures.py                # block diagram of the board, sequence diagram
-    dot -Tsvg datapath.dot -o ../theory/datapath.svg
+    python3 ../theory/figures.py        # block, sequence and format diagrams
 
 | Part | Source | Trust |
 |---|---|---|

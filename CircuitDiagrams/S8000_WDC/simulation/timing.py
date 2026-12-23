@@ -59,7 +59,7 @@ class Diagram:
     def save(self, path):
         h = HEAD + ROW * len(self.rows) + 34
         o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{h}" '
-             f'viewBox="0 0 {self.w} {h}" font-family="DejaVu Sans, Arial, sans-serif">',
+             f'viewBox="0 0 {self.w} {h}" font-family="Arial, Helvetica, Liberation Sans, sans-serif">',
              f'<rect width="{self.w}" height="{h}" fill="#ffffff"/>',
              self.text(12, 18, self.title, 14, extra=' font-weight="bold"')]
         span = self.b - self.a

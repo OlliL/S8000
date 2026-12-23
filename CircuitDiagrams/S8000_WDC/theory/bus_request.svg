@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440" font-family="DejaVu Sans, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
 <rect width="1040" height="440" fill="#ffffff"/>
 <text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Bus request: from the enabled DMA to the first bus transaction and back</text>
 <path d="M235.7 42V412" stroke="#d9dee4"/>
