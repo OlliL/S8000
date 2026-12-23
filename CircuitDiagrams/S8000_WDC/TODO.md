@@ -101,7 +101,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 23 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
-  - [x] Liste 33: gezielte Messungen zu den damals offenen Fragen aus `firmware/WDC/HARDWARE_NOTES.md`
+  - [x] Liste 33: gezielte Messungen zu den damals offenen Fragen aus der Firmware-Analyse
   - [x] Liste 34: Hinweise aus Altplan und Bild bestätigt
   - [x] Liste 36: P2-A19 (`MASTER_RESET-`) und Taktreiber
   - [x] Liste 37: Takteingang des DMA-Treibers (CLKDRV1-3)
@@ -166,7 +166,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [ ] Ganz am Ende, erst nach Freigabe durch Oliver: Erwartungen aus Anhang A gegen
       `SignalCaptures/` prüfen. Bis dahin die Aufzeichnungen nicht lesen
 - [x] Inhalt der PROMs U22/U31 auswerten
-- [x] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware (`HARDWARE_NOTES.md`, 7 und 8)
+- [x] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware (`FIRMWARE_MANUAL.md`, 7 und 8)
 - [ ] Netze sinnvoll benennen
 
 ## Schritt 3: Schaltplan in KiCad 10
@@ -186,28 +186,26 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] Interruptvektoren und Handler
 - [x] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
 - [x] Routinen einzeln kommentieren, geratene Labels prüfen
-- [x] Rebuild bleibt bitidentisch (`make` in `firmware/WDC`)
-- [x] `firmware/WDC/HARDWARE_NOTES.md` aktualisiert, offene Fragen geschlossen oder hierher übernommen
+- [x] Rebuild bleibt bitidentisch (`make` in `firmware/WDC/01`)
 
-## Noch zu klärende Punkte aus den HARDWARE_NOTES.md
+## Dokumente
 
-Am laufenden System messen:
+Jedes Dokument liegt neben dem, was es beschreibt, und jede Tatsache steht nur an einer Stelle:
 
-- [ ] (O) Frequenz an TP1 (CPU) und TP2 (DMA). Erwartet 5,56 MHz und 2,78 MHz. Klärt Timeouts und Schrittrate
-- [ ] (O) Abstand der Schrittimpulse an P2-B8 bei einem langen Seek. Erwartet 17,1 µs. Klärt Takt und
-      Wartezyklen zusammen
-- [ ] (O) Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber
+| Dokument | Inhalt |
+|---|---|
+| `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md` | wie die Platine arbeitet; Anhänge: P2, Sequencer-PROMs, Backplane |
+| `firmware/WDC/FIRMWARE_MANUAL.md` | Register, Befehle, Ports, Diskformat, Firmware-Versionen |
+| `CircuitDiagrams/FINCH_Adapter_Board/ADAPTER_BOARD.md` | die Adapterplatine |
+| `CircuitDiagrams/FINCH_Harddisk/FINCH_DRIVE.md` | das Laufwerk |
+| `firmware/WDC/EMULATOR_NOTES.md` | Ideen zum Nachbau |
 
-Laufwerk (CDC Finch), nur nötig, wenn Seeks Probleme machen:
+- [x] `HARDWARE_NOTES.md` auf diese Dokumente aufgeteilt (23.12.2026)
+- [x] Firmware-Versionen: zwei sind bekannt, beide im Git (`firmware/WDC/00` und `01`)
 
-- [ ] Was tragen U46 und U32 im Laufwerk zu `READY` bei? Reagiert einer davon auf den Schrittimpuls, fällt `READY`
-      sofort und nicht erst nach bis zu 100 µs. Am schnellsten mit dem Oszilloskop an J2-36 und J2-22
-- [ ] Hat die Leitung J2-2 (CB4) im Laufwerk eine Funktion? Laut Spezifikation reserviert
-
-Recherche:
-
-- [ ] Gibt es andere Firmware-Versionen? SADIE kennt vier Befehle, die unserer Version fehlen, und einen Controller, der
-      defekte Zylinder statt Sektoren verwaltet
+**Nicht geplant** (Entscheidung Oliver, 23.12.2026): Messungen am laufenden System. Im Cage sind die Signale nicht zugänglich,
+und es gibt keine funktionierende Festplatte. Was darauf beruht (Taktfrequenz, Phase der Taktreiber, `READY` beim Seek),
+bleibt in den Dokumenten als nicht gemessen gekennzeichnet.
 
 ## Erkenntnisse
 

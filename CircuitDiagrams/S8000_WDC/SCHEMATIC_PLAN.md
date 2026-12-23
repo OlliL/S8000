@@ -3,7 +3,7 @@
 Status: sheet division approved 2026-12-23; sheet 12 reviewed 2026-12-23, sheet 2 drawn and waiting for
 review. Both were corrected on 2026-12-23 with the later measurements and need a new look. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
-`firmware/WDC/HARDWARE_NOTES.md`. It may change where nets are still open.
+`THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
 ## 1. Style, taken from `../S8000_CPU`
 

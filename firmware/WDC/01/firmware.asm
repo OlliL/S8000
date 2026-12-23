@@ -6,7 +6,7 @@
 ; Build:  make (z80asm); the result must stay identical to firmware.bin
 ;
 ; This source was reconstructed from the EPROM image. All names and comments
-; are ours, not Zilog's. HARDWARE_NOTES.md explains the
+; are ours, not Zilog's. ../FIRMWARE_MANUAL.md explains the
 ; hardware, the host interface and the evidence behind the names.
 ;
 ; Overview

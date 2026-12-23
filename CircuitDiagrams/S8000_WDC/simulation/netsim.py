@@ -439,7 +439,7 @@ class Chip:
 
     def f_2732(self):
         if 'rom' not in self.s:
-            with open(os.path.join(FIRMWARE, 'firmware.bin'), 'rb') as f:
+            with open(os.path.join(FIRMWARE, '01', 'firmware.bin'), 'rb') as f:
                 rom = f.read()
             self.s['rom'] = rom
         a = sum(self.i(f'A{k}') << k for k in range(12))

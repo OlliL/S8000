@@ -8,12 +8,14 @@ chapter names the task of a block, explains the circuit and shows it at work.
 | Document | Question it answers |
 |---|---|
 | this file | How does the hardware work, and in which order do things happen? |
-| [HARDWARE_NOTES.md](../../firmware/WDC/HARDWARE_NOTES.md) | What exactly is register, port, pin, bit or command X, and how sure are we? Also disk format, firmware, drive, adapter board and emulator |
+| [FIRMWARE_MANUAL.md](../../firmware/WDC/FIRMWARE_MANUAL.md) | What does the firmware do, and how do I talk to it? Registers, commands, ports, disk format |
+| [ADAPTER_BOARD.md](../FINCH_Adapter_Board/ADAPTER_BOARD.md) | What does the board between WDC and drive do? |
+| [FINCH_DRIVE.md](../FINCH_Harddisk/FINCH_DRIVE.md) | What does the drive need, and how does it behave? |
 | [SCHEMATIC_PLAN.md](SCHEMATIC_PLAN.md) | On which schematic sheet is part X? |
-| [firmware.asm](../../firmware/WDC/firmware.asm) | What does the Z80 program do? |
+| [firmware.asm](../../firmware/WDC/01/firmware.asm) | What does the Z80 program do? |
 
-Tables of bits, pins and PROM contents are not repeated here; "notes 8.6" means section 8.6 of the
-hardware notes. If a fact changes, change it there, and here only if the explanation changes.
+Every fact stands in one place only. The bits of registers and ports are in the firmware manual ("manual 8.6" means its section 8.6); the
+tables of the hardware are in the appendices of this file.
 
 **Where the timing diagrams come from.** They are not measurements. A small simulator
 ([simulation/](simulation)) builds all TTL parts, PROMs and RAMs from the measured net list and runs
@@ -35,6 +37,9 @@ comparison with the signal captures, which were not used for this document.
 - [8. Clocks, reset and power failure](#8-clocks-reset-and-power-failure)
 - [Appendix A: What we expect to see in the signal captures](#appendix-a-what-we-expect-to-see-in-the-signal-captures)
 - [Appendix B: How far the simulation can be trusted](#appendix-b-how-far-the-simulation-can-be-trusted)
+- [Appendix C: Connector P2 and what its pins really do](#appendix-c-connector-p2-and-what-its-pins-really-do)
+- [Appendix D: Contents of the sequencer PROMs](#appendix-d-contents-of-the-sequencer-proms)
+- [Appendix E: The backplane](#appendix-e-the-backplane)
 
 ## 1. Overview
 
@@ -73,7 +78,7 @@ power supply is not shown.
 | Disk data | 6.45 Mbit/s serial with clock, one 16-bit word every 2.48 µs |
 | Sector | 24 per track, 512 data bytes, separate CRC-16 for header and data |
 
-Speed and data rate of the drive are taken from the CDC documents (notes 9.3), not measured.
+Speed and data rate of the drive are taken from the CDC documents ([FINCH_DRIVE.md](../FINCH_Harddisk/FINCH_DRIVE.md)), not measured.
 
 ### 1.2 Block diagram and data flow
 
@@ -261,7 +266,7 @@ Sheets 2 and 3, wait states on sheet 5. **Task:** run the firmware and give it a
 U65 divides the memory space into 8 KB blocks: EPROM at `0000h`, RAM at `4000h` and
 `6000h`, and the *disk window* from `C000h` to `FFFFh`. U44 decodes the upper half of the port address. While the
 Z80 has given up its bus, U44 is disabled (hand wire from `BUSACK-` through U54D): the I/O cycles of
-the DMA go to the host and must not hit a port of the board. Maps: notes 7 and 8.
+the DMA go to the host and must not hit a port of the board. Maps: manual 7 and 8.
 
 ### 3.2 Wait states
 
@@ -299,7 +304,7 @@ host cannot see these moments (2.2).
 
 Interrupts of the Z80 have small tasks only: counting sector and index pulses, the timeout, and noting a CRC error.
 The firmware knows sectors and retries; it never sees single words or bits, which are the job of chapters 4 to 6.
-Structure and states: notes 5.
+Structure and states: manual 5.
 
 ### 3.4 What is in the RAM
 
@@ -315,7 +320,7 @@ another 1.4 KB for itself, and 0.4 KB stay free:
   rest of a track). After each part the firmware subtracts "words now" from "words left"; at 0 the command is done. A command that is repeated
   after an error therefore goes on where it stopped and does not start again from the beginning.
 - **Defect lists:** the firmware reads them from cylinder 0 of each drive after the start. With them it finds out where a sector really is,
-  because bad sectors are replaced (notes 6).
+  because bad sectors are replaced (manual 6).
 - **DMA programs:** the command bytes for the DMA. The firmware fills in address and length and sends them to the DMA before each transfer.
 - **Last header read:** used while the firmware looks for a sector on the track (6.5).
 
@@ -551,7 +556,9 @@ block when to work; to keep the picture simple, only its input "mark found" is d
   register that sends the check word instead of data. When reading, the check word itself runs
   through the generator. The result must then be zero. After each correct check word the register is zero
   again and thus ready for the next field, with no extra reset.
-- **Jumper E38-E40** delays the write data by one clock with respect to the write clock.
+- **Which bits does U56 see?** U94D lets the read data through, U86D the write data, and U57D combines both. U67A puts the check word in
+  the place of the write data.
+- **Jumper E38-E40** delays the write data by one clock with respect to the write clock (flip-flop in U47); E39-E40 bypasses it.
 
 ### 6.3 Disk sequencer
 
@@ -563,7 +570,7 @@ table what to do in each of them.** The tables are the two PROMs, one for readin
 
 U39 counts the 16 bits of a word, U32, U23 and U14 count the words of the sector. The word number is the
 address of the PROMs: U22 while reading, U31 while writing. Each output bit answers one question
-for the current word (contents: notes 10). The same output has a different meaning in the two PROMs; the picture
+for the current word (contents: appendix D). The same output has a different meaning in the two PROMs; the picture
 shows the outputs at the arrows.
 
 | | U31, writing | U22, reading |
@@ -684,8 +691,7 @@ sector pulse is still 0.66 ms away: enough time to compare the header and to sta
 
 ## 7. Drive interface
 
-Sheet 12. **Task:** control the drive and carry the serial data to and from it. Pins, levels and timing: notes 8
-and 9.
+Sheet 12. **Task:** control the drive and carry the serial data to and from it. Pins: appendix C. Ports: manual 8.
 
 ### 7.1 Control and status
 
@@ -710,7 +716,8 @@ receivers and 56 ohm terminators:
   with the same delay.
 - `BI-DATA` is **one pair for both directions**. U49 drives it only while the write flip-flop is set; otherwise its
   outputs are off and U48 listens.
-- `READ_ENABLE` and `WRITE_ENABLE` come from the two flip-flops U78 through U40.
+- `READ_ENABLE` and `WRITE_ENABLE` come from the two flip-flops U78 through U40. The same flip-flops switch the LEDs: DS1 lights while
+  reading, DS2 while writing.
 
 ### 7.3 Why there is no data separator
 
@@ -734,7 +741,7 @@ Sheets 1, 2, 7 and 12. The table of clocks is in section 1.3.
 - `BCLK` is inverted by U59 and goes to the clock driver of the Z80. The simulation needs an
   **inverting** clock driver to get the one wait state that the handbook describes; with a
   non-inverting driver it would be two. We therefore assume that the Z80 clock is in phase with
-  `BCLK`. A scope at U59-7 and TP1 would prove it.
+  `BCLK`. This has not been measured.
 - **The DMA clock is a tool, not only a clock.** U103B toggles only while U93B says "go". When a
   slow memory board pulls `WAIT-`, the clock of the DMA simply stops, and the DMA does not
   notice (section 5.2).
@@ -758,7 +765,7 @@ connection to the reset. Even so nothing is written, because the protection is i
 2. After the reset the open pin PB0 keeps the line low until the firmware has set up the PIO. It sets up port A first, so
    the start bits are 0 before port B releases the line.
 3. The adapter then waits until it has counted 23 sector pulses in one revolution before it lets `WRITE_ENABLE`
-   through (notes 9.2). A write flip-flop that was set by chance has long been cleared by its sequencer.
+   through ([ADAPTER_BOARD.md](../FINCH_Adapter_Board/ADAPTER_BOARD.md)). A write flip-flop that was set by chance has long been cleared by its sequencer.
 
 The same applies to a reset during a write: `MASTER_RESET-` goes low within 1 µs, and the adapter closes the
 gate. The sector being written is lost. The protection therefore needs the adapter board; the WDC alone keeps
@@ -777,7 +784,7 @@ The Z80 cannot see `PWRBAD-`. If the DMA is waiting for the next sector, the boa
 ## Appendix A: What we expect to see in the signal captures
 
 Predictions from net list, firmware and simulation. They are written down **before** the captures are
-evaluated. Two results of the captures were already in the notes, and are marked `known`.
+evaluated. Two results of the captures were already known, and are marked `known`.
 
 | # | Expectation | Based on |
 |---|---|---|
@@ -811,7 +818,7 @@ a measuring error in the net list, a mistake in this text.
 | Part | Source | Trust |
 |---|---|---|
 | connections, jumpers | `netlist/netze.csv`, `pins.csv`; fitted jumpers | measured |
-| PROMs | `u22.bin`, `u31.bin` | read from the chips |
+| PROMs | `firmware/WDC/u22.bin`, `u31.bin` | read from the chips |
 | logic functions | data sheets | high |
 | gate delays | typical values for LS and S types, no variation | order of effects reliable, single nanoseconds not |
 | Z80, DMA | bus cycles from the data sheets; the DMA cycle length is the one programmed by the firmware | good; the exact start of the DMA after `RDY` can differ by a clock |
@@ -820,3 +827,130 @@ a measuring error in the net list, a mistake in this text.
 | drive | ideal clock and data, no noise, no start-up time of the read amplifier | the logic is tested, not the margins |
 
 Not simulated: the firmware itself, CTC and PIO inside, seeks, power-up, and analogue effects.
+
+## Appendix C: Connector P2 and what its pins really do
+
+The chain is: WDC (P2) - cable - Finch adapter board (J1) - drive command cable (J2, 50
+pins) and drive data cable (J3, 20 pins) - CDC Finch.
+
+The handbook gives the P2 pins the names of a different interface: commands and status
+words travel over the control bus with the handshake `ATTN-`, `ATTACK`, `CYACK-`. **This
+firmware and the adapter do not use that protocol.** The pins carry plain step, direction
+and status lines instead. The handbook says that the controller handles "CDC or Finch"
+drives, so the protocol probably belongs to the other CDC drives (assumed).
+
+The WDC board supports BASF and IMI drives by jumpers (E26-E40) and is set to BASF. In
+this setting the unit bits are always passed on; in the IMI setting they are masked
+while reading or writing (nets E27, E30).
+
+J1 on the adapter has the same signals as P2: J1 pin 2n is P2-An, J1 pin 2n-1 is P2-Bn.
+All pins with a known net on both boards agree. "Drive" names the signal at the Finch.
+
+| P2 | J1 | Handbook name | Firmware | Drive (adapter) |
+|---|---|---|---|---|
+| A1, B2 | 2, 3 | `CB0`, `CB1` | port `90h` bits 0-1 | `DRIVE SELECT 1-4`, decoded by U4 |
+| A2, A3 | 4, 6 | `CB2`, `CB3` | port `90h` bits 2-3 | `HEAD SELECT 2^0`, `2^1` |
+| B4 | 7 | `CB4` | port `90h` bit 4 | reserved line 1 (J2-2) |
+| A4 | 8 | `CB5` | port `90h` bit 5 | `EARLY DATA STROBE` |
+| A5 | 10 | `CB6` | port `90h` bit 6 | `LATE DATA STROBE` |
+| B6 | 11 | `CB7` | port `90h` bit 7 | open |
+| A6 | 12 | `DIRECTION-` | PIO PA2, driver U59-14 | open |
+| A7 | 14 | `CWD0-` | PIO PA0, driver U59-18 | `DIRECTION` (measured) |
+| B8 | 15 | `CWD1-` | PIO PA1, driver U59-16 | `STEP` (measured) |
+| B9 | 17 | `ATTN-` | PIO PA3, driver U59-12 | `RETURN TO ZERO` |
+| A9 | 18 | `CYACK-` | PIO PA6 | tied to GND |
+| A10 | 20 | `INDEX-` | CTC channel 1 | index pulse from U7 |
+| B11 | 21 | `SECTOR-` | CTC channel 0 | sector pulse from U7 |
+| B12 | 23 | `SEEKEND-` | port `80h` bit 4 | open |
+| A12, B13 | 24, 25 | `WRITE-CLK-`, `WRITE-CLK` | - | `WRITE CLOCK` pair |
+| A13 | 26 | `DRIVEFAULT-` | port `80h` bit 5 | open |
+| B14 | 27 | `ATTACK` | port `80h` bit 6 | open |
+| A14, B15 | 28, 29 | `SYSTEMCLK`, `SYSTEMCLK-` | - | `SERVO/READ CLOCK` pair |
+| A15 | 30 | `UNITACK0-` | port `80h` bit 0 | `READY` |
+| B16 | 31 | `UNITACK1-` | port `80h` bit 1 | `WRITE FAULT` |
+| A16, B17 | 32, 33 | `BI-DATA-`, `BI-DATA` | - | `WRITE DATA` or `READ DATA` pair |
+| A17 | 34 | `UNITACK2-` | port `80h` bit 2 | `DRIVE CAPACITY 2^1` (J2-12) |
+| B18 | 35 | `UNITACK3-` | port `80h` bit 3 | `DRIVE CAPACITY 2^0`, `TWO DISKS` (J2-10) |
+| A18, B19 | 36, 37 | `READ-ENABLE-`, `READ-ENABLE` | - | `READ ENABLE` |
+| A19 | 38 | `MASTER_RESET-` | PIO PB0, driver U96-4 | `FAULT RESET`, sector counter reset |
+| B20, A20 | 39, 40 | `WRITE_ENABLE-`, `WRITE_ENABLE` | - | `WRITE ENABLE`, gated |
+
+GND: J1 pins 1, 5, 9, 13, 16, 19, 22, that is P2-B1, B3, B5, B7, A8, B10, A11.
+
+Two details of the wiring (measured):
+
+- `BI-DATA`: the output pair of the driver U49 (pins 8, 9) and the input pair of the receiver U48 are connected, and go to P2-B17
+  (`BI-DATA`, U49-8) and P2-A16 (`BI-DATA-`, U49-9). `WRITE-CLK` is U49-13 to P2-B13.
+- The control bus CB0-CB7 is driven while PA2 = 1 and `CYACK-` or `ATTN-` is low. The adapter ties `CYACK-` to GND for this. Path of PA2: E32,
+  U59, U46, output enables of U15 and U6. U59-14 also drives `DIRECTION-`, low while the controller drives the bus.
+
+## Appendix D: Contents of the sequencer PROMs
+
+Both are 512 x 4 bit PROMs. Counters U32, U23 and U14 supply the address, which is
+the word number within the current sector. The chip select of U22 is the inverted
+output of the read flip-flop U78-1, the one of U31 that of the write flip-flop U78-2.
+**U22 is therefore the read sequencer and U31 the write sequencer** (proven). A third PROM socket (U13) is empty.
+
+U22, read:
+
+| Words | O3 O2 O1 O0 | Phase |
+|---|---|---|
+| `000`-`003` | 1 0 1 1 | 4 header words |
+| `004` | 1 0 0 1 | check the header CRC; first data word |
+| `005`-`103` | 1 0 1 1 | data words |
+| `104` | 1 1 1 1 | data CRC word |
+| `105` | 1 1 0 1 | check the data CRC |
+| `106`-`1FF` | 1 1 1 0 | end of the sector |
+
+| Output | Function | Evidence |
+|---|---|---|
+| O0 | 1 = sector is being read; 0 clears the read flip-flop through U86-8 | proven |
+| O1 | 0 = clock the CRC result into the error flip-flop U66-9 (through U96-10) | net and data |
+| O2 | 1 = all 261 words, including the data CRC, have been passed on: no more word requests to the DMA, through U85-10 and U87 | net; simulation: last request at the start of word `104` |
+| O3 | not connected | proven |
+
+U31, write:
+
+| Words | O3 O2 O1 O0 | Phase |
+|---|---|---|
+| `000`-`004` | 1 1 0 0 | gap, zeros |
+| `005` | 1 1 0 1 | last gap word |
+| `006`-`008` | 1 0 1 1 | header words 1-3 |
+| `009` | 1 1 1 1 | header word 4: CRC |
+| `00A`-`109` | 1 0 1 1 | 256 data words |
+| `10A` | 1 1 1 0 | word 261: data CRC |
+| `10B` | 1 1 0 0 | zeros |
+| `10C`-`1F9` | 0 1 0 0 | end |
+| `1FA`-`1FF` | 0 0 0 0 | - |
+
+| Output | Function | Evidence |
+|---|---|---|
+| O0 | request the next word from the DMA, one word ahead, through U86-1, U85A and U77B to the DMA `RDY` input | proven |
+| O1 | 0 = clear the shift registers U62 and U63, zeros are written | proven |
+| O2 | 1 = send the CRC instead of data, through U21-5 and U124 to CWE of U56 | net and data |
+| O3 | 0 = clear the write flip-flop U78-2, end of writing | proven |
+
+The active phase covers 261 words in both PROMs, exactly the raw sector of the
+firmware. In a transfer of several sectors the start line (PA4 or PA5) stays high
+because the DMA holds the bus; each sector pulse starts the sequencer again.
+
+## Appendix E: The backplane
+
+From the backplane schematic in `CircuitDiagrams/S8000_Backplane`; all 96 signal names of P1 agree with it. The WDC sits in slot 3 (J13, drive cable at
+J23 according to the hardware manual). The daisy chains run from slot to slot, and a jumper field per slot (E13 for J13)
+can bridge them:
+
+| Jumper | Chain | WDC | Setting with the WDC in slot 3 |
+|---|---|---|---|
+| E13B | `BAI-`/`BAO-` (bus acknowledge) | uses it (U95, U107) | open, as required |
+| E13D | `IEI2`/`IEO2` (VI acknowledge) | uses it (U117) | open, as required |
+| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | only passes them through: P1-A4 to B4, A5 to B5, A7 to B7 (measured) | open; the CPU board does not drive these chains. E13E cannot be fitted, its second pin is missing |
+| none | `CAI-`/`CAO-` | connected on the board (P1-A2 to P1-B2) | - |
+
+Source of the setting: photo `DSCF0639.JPG` of the machine. Only E12B and E12D are fitted there. They bridge the
+empty slot 2; the hardware manual 03-3237-04 (page 3-36) says to remove exactly these two when the Secondary Serial
+Board is installed there. **When the WDC is taken out**, E13B and E13D have to be fitted in the same way, or the chains end at
+slot 3 and the boards behind it get no bus and no VI interrupt acknowledge. A photo of December 2026 shows both fitted (white
+jumpers). They **must be removed before the WDC goes back in**, because they connect its chain inputs with its chain outputs.
+The backplane terminates the bus lines with 330/470 ohms (some with 220/330 ohms). Lines that the
+WDC does not drive as bus master, such as `N/S-`, `W/LW-` and `AD24-AD31`, are therefore high.
