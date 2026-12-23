@@ -475,6 +475,68 @@ def sequencer():
     g.save('sequencer.svg')
 
 
+def sequencer_states():
+    g = Svg(1520, 660, 'Disk sequencer: state diagram for one sector')
+    lane = '#f6f9fb'
+
+    def label(x, y, *s, color=INK, size=11):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, size, color, 'middle')
+
+    def state(x, y, w, h, name, lines):
+        g.rect(x, y, w, h, DISK, r=16)
+        y += (h - 18 * len(lines)) / 2 + 2
+        g.text(x + w / 2, y, name, 14, INK, 'middle', bold=True)
+        for k, a in enumerate(lines):
+            g.text(x + w / 2, y + 20 + 16 * k, a, 11.5, INK, 'middle')
+
+    for y, s, n in ((50, 'Reading', 'word 0 = first word of the header, it begins with the mark'), (330, 'Writing', 'word 0 begins with the sector pulse')):
+        g.rect(370, y, 1130, 250, lane, SOFT, 1, r=6)
+        g.text(382, y + 21, s, 13, bold=True)
+        g.text(450, y + 21, n, 11, SOFT)
+    # reading
+    g.line([(210, 185), (390, 185)])
+    label(290, 163, 'sector or index pulse', 'while "start read" is set')
+    g.line([(370, 245), (210, 245)])
+    label(290, 237, '"start read" cleared')
+    g.line([(560, 185), (690, 185)])
+    label(625, 163, 'mark found:', 'counter to 0')
+    label(625, 201, 'or 8 words, no mark')
+    g.line([(860, 185), (980, 185)])
+    label(920, 177, 'word 4')
+    g.line([(1170, 185), (1290, 185)])
+    label(1230, 177, 'word 260')
+    g.line([(1385, 130), (1385, 95), (135, 95), (135, 130)])
+    label(920, 87, 'word 262: end of the sector')
+    # writing
+    g.line([(210, 465), (390, 465)])
+    label(290, 443, 'sector or index pulse', 'while "start write" is set')
+    for a, b, s in ((545, 630, 'word 6'), (780, 860, 'word 9'), (990, 1075, 'word 10'), (1225, 1310, 'word 266')):
+        g.line([(a, 465), (b, 465)])
+        label((a + b) / 2 - 3, 457, s)
+    g.line([(1395, 520), (1395, 555), (135, 555), (135, 520)])
+    label(920, 547, 'word 268: end of the sector')
+    # states
+    state(60, 130, 150, 390, 'Wait', ['for the next pulse', '', 'nothing enabled,', 'counters held at 0'])
+    state(390, 130, 170, 110, 'Search the mark', ['read enable on', 'compare after every bit'])
+    state(690, 130, 170, 110, 'Header', ['words 0 to 3', 'DMA takes 4 words,', 'the last one is the CRC'])
+    state(980, 130, 190, 110, 'Data', ['words 4 to 259', 'DMA takes 256 words', 'word 4: header CRC good?'])
+    state(1290, 130, 190, 110, 'Data CRC', ['word 260: DMA takes', 'the CRC word', 'word 261: is the CRC good?'])
+    state(390, 410, 155, 110, 'Zeros', ['words 0 to 5', 'write enable on', 'word 5: DMA begins'])
+    state(630, 410, 150, 110, 'Header', ['words 6 to 8', 'send 3 words,', 'the first has the mark'])
+    state(860, 410, 130, 110, 'Header CRC', ['word 9', 'send the CRC'])
+    state(1075, 410, 150, 110, 'Data', ['words 10 to 265', 'send 256 words'])
+    state(1310, 410, 170, 110, 'Data CRC', ['words 266 and 267', 'send the CRC,', 'then zeros'])
+    y = 625
+    g.rect(60, y - 11, 40, 22, DISK, r=8)
+    g.text(110, y + 4, 'state', 11)
+    g.line([(180, y), (230, y)])
+    g.text(240, y + 4, 'change of state, with its cause', 11)
+    g.text(450, y + 4, '1 word = 16 bits = 2.48 µs', 11)
+    g.text(650, y + 4, 'pulses per revolution: 1 index pulse (starts sector 0) and 23 sector pulses (sectors 1 to 23)', 11)
+    g.save('sequencer_states.svg')
+
+
 def sector():
     g = Svg(1240, 575, 'Track and sector format')
     GAP, MARK = '#e9ecef', '#f7d9a8'
@@ -544,5 +606,6 @@ if __name__ == '__main__':
     converter()
     sector()
     sequencer()
+    sequencer_states()
     board()
     read_command()

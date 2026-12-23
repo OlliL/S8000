@@ -422,6 +422,29 @@ shows the outputs at the arrows.
 pulse copies the bit into U78 (through U7C and U68A, which also takes `PWRBAD-`, see 8.3). `READ_ENABLE` or `WRITE_ENABLE` and the LED go on
 at that moment. While neither flip-flop is set, U76B holds all counters at zero.
 
+**The states.** Together, the start flip-flops, the mark search and the word counter run through this sequence for every sector:
+
+![States of the disk sequencer](theory/sequencer_states.svg)
+
+Each of the 24 sectors begins with a pulse: sector 0 with the index pulse of the drive, sectors 1 to 23 with the sector pulses
+that the adapter board makes. For the sequencer both are the same, U7C combines them. Only the firmware needs the difference: the
+index pulse tells it where the count of the sectors begins.
+
+There is no state register on the board. The state is simply the word number, and the PROMs give each range of numbers its
+meaning. The search is the exception: U77A holds it. After each sector the sequencer waits again. If the
+start bit is still set, the next pulse starts the next sector; so the sequencer never needs to know how many sectors were
+requested. Four details:
+
+- Reading can end early, because the Z80 may clear the start bit after the header (6.5). The write sequence always runs up
+  to the end of the sector. Not even a reset stops it; then the adapter board blocks `WRITE_ENABLE` (8.3).
+- After power-on the start flip-flops have random states, so the sequencer can begin in the middle of the picture. It runs
+  to the end of the sector and then waits. Why this writes nothing: see 8.3.
+- The CRC check comes one word after the CRC word: header CRC in word 3, check at the start of word 4; data CRC in word 260,
+  check at the start of word 261. The reason is that the generator gets the bits later than the latch: it takes them from
+  the end of the shift register. While the DMA fetches the CRC word, its bits are still running through the generator. Word 261
+  itself carries nothing, only zeros from the disk.
+- If no mark was found, the words begin at number 8 and not at 0, so the numbers in the picture do not fit in this case.
+
 **"Move word?"** means: shall the DMA move a word between the converter and the track buffer now? The answer is yes for
 header, data and both CRC words, and no for the zeros around them. The buffer thus gets the complete sector;
 the firmware later sends only the data to the host.

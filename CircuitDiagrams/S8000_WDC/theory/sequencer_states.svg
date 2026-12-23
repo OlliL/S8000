@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="660" viewBox="0 0 1520 660" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1520" height="660" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Disk sequencer: state diagram for one sector</text>
+<rect x="370" y="50" width="1130" height="250" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="382" y="71" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Reading</text>
+<text x="450" y="71" font-size="11" fill="#5f6b78" text-anchor="start">word 0 = first word of the header, it begins with the mark</text>
+<rect x="370" y="330" width="1130" height="250" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="382" y="351" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Writing</text>
+<text x="450" y="351" font-size="11" fill="#5f6b78" text-anchor="start">word 0 begins with the sector pulse</text>
+<path d="M210 185L382 185" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M390 185L382 181L382 189Z" fill="#1f2933"/>
+<text x="290" y="163" font-size="11" fill="#1f2933" text-anchor="middle">sector or index pulse</text>
+<text x="290" y="177" font-size="11" fill="#1f2933" text-anchor="middle">while &quot;start read&quot; is set</text>
+<path d="M370 245L218 245" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M210 245L218 241L218 249Z" fill="#1f2933"/>
+<text x="290" y="237" font-size="11" fill="#1f2933" text-anchor="middle">&quot;start read&quot; cleared</text>
+<path d="M560 185L682 185" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M690 185L682 181L682 189Z" fill="#1f2933"/>
+<text x="625" y="163" font-size="11" fill="#1f2933" text-anchor="middle">mark found:</text>
+<text x="625" y="177" font-size="11" fill="#1f2933" text-anchor="middle">counter to 0</text>
+<text x="625" y="201" font-size="11" fill="#1f2933" text-anchor="middle">or 8 words, no mark</text>
+<path d="M860 185L972 185" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M980 185L972 181L972 189Z" fill="#1f2933"/>
+<text x="920" y="177" font-size="11" fill="#1f2933" text-anchor="middle">word 4</text>
+<path d="M1170 185L1282 185" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1290 185L1282 181L1282 189Z" fill="#1f2933"/>
+<text x="1230" y="177" font-size="11" fill="#1f2933" text-anchor="middle">word 260</text>
+<path d="M1385 130L1385 95L135 95L135 122" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M135 130L131 122L139 122Z" fill="#1f2933"/>
+<text x="920" y="87" font-size="11" fill="#1f2933" text-anchor="middle">word 262: end of the sector</text>
+<path d="M210 465L382 465" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M390 465L382 461L382 469Z" fill="#1f2933"/>
+<text x="290" y="443" font-size="11" fill="#1f2933" text-anchor="middle">sector or index pulse</text>
+<text x="290" y="457" font-size="11" fill="#1f2933" text-anchor="middle">while &quot;start write&quot; is set</text>
+<path d="M545 465L622 465" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M630 465L622 461L622 469Z" fill="#1f2933"/>
+<text x="584.5" y="457" font-size="11" fill="#1f2933" text-anchor="middle">word 6</text>
+<path d="M780 465L852 465" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M860 465L852 461L852 469Z" fill="#1f2933"/>
+<text x="817.0" y="457" font-size="11" fill="#1f2933" text-anchor="middle">word 9</text>
+<path d="M990 465L1067 465" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1075 465L1067 461L1067 469Z" fill="#1f2933"/>
+<text x="1029.5" y="457" font-size="11" fill="#1f2933" text-anchor="middle">word 10</text>
+<path d="M1225 465L1302 465" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1310 465L1302 461L1302 469Z" fill="#1f2933"/>
+<text x="1264.5" y="457" font-size="11" fill="#1f2933" text-anchor="middle">word 266</text>
+<path d="M1395 520L1395 555L135 555L135 528" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M135 520L131 528L139 528Z" fill="#1f2933"/>
+<text x="920" y="547" font-size="11" fill="#1f2933" text-anchor="middle">word 268: end of the sector</text>
+<rect x="60" y="130" width="150" height="390" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="135.0" y="291.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Wait</text>
+<text x="135.0" y="311.0" font-size="11.5" fill="#1f2933" text-anchor="middle">for the next pulse</text>
+<text x="135.0" y="327.0" font-size="11.5" fill="#1f2933" text-anchor="middle"></text>
+<text x="135.0" y="343.0" font-size="11.5" fill="#1f2933" text-anchor="middle">nothing enabled,</text>
+<text x="135.0" y="359.0" font-size="11.5" fill="#1f2933" text-anchor="middle">counters held at 0</text>
+<rect x="390" y="130" width="170" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="475.0" y="169.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Search the mark</text>
+<text x="475.0" y="189.0" font-size="11.5" fill="#1f2933" text-anchor="middle">read enable on</text>
+<text x="475.0" y="205.0" font-size="11.5" fill="#1f2933" text-anchor="middle">compare after every bit</text>
+<rect x="690" y="130" width="170" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="775.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Header</text>
+<text x="775.0" y="180.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 0 to 3</text>
+<text x="775.0" y="196.0" font-size="11.5" fill="#1f2933" text-anchor="middle">DMA takes 4 words,</text>
+<text x="775.0" y="212.0" font-size="11.5" fill="#1f2933" text-anchor="middle">the last one is the CRC</text>
+<rect x="980" y="130" width="190" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1075.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Data</text>
+<text x="1075.0" y="180.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 4 to 259</text>
+<text x="1075.0" y="196.0" font-size="11.5" fill="#1f2933" text-anchor="middle">DMA takes 256 words</text>
+<text x="1075.0" y="212.0" font-size="11.5" fill="#1f2933" text-anchor="middle">word 4: header CRC good?</text>
+<rect x="1290" y="130" width="190" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1385.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Data CRC</text>
+<text x="1385.0" y="180.0" font-size="11.5" fill="#1f2933" text-anchor="middle">word 260: DMA takes</text>
+<text x="1385.0" y="196.0" font-size="11.5" fill="#1f2933" text-anchor="middle">the CRC word</text>
+<text x="1385.0" y="212.0" font-size="11.5" fill="#1f2933" text-anchor="middle">word 261: is the CRC good?</text>
+<rect x="390" y="410" width="155" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="467.5" y="440.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Zeros</text>
+<text x="467.5" y="460.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 0 to 5</text>
+<text x="467.5" y="476.0" font-size="11.5" fill="#1f2933" text-anchor="middle">write enable on</text>
+<text x="467.5" y="492.0" font-size="11.5" fill="#1f2933" text-anchor="middle">word 5: DMA begins</text>
+<rect x="630" y="410" width="150" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="705.0" y="440.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Header</text>
+<text x="705.0" y="460.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 6 to 8</text>
+<text x="705.0" y="476.0" font-size="11.5" fill="#1f2933" text-anchor="middle">send 3 words,</text>
+<text x="705.0" y="492.0" font-size="11.5" fill="#1f2933" text-anchor="middle">the first has the mark</text>
+<rect x="860" y="410" width="130" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="925.0" y="449.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Header CRC</text>
+<text x="925.0" y="469.0" font-size="11.5" fill="#1f2933" text-anchor="middle">word 9</text>
+<text x="925.0" y="485.0" font-size="11.5" fill="#1f2933" text-anchor="middle">send the CRC</text>
+<rect x="1075" y="410" width="150" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1150.0" y="449.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Data</text>
+<text x="1150.0" y="469.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 10 to 265</text>
+<text x="1150.0" y="485.0" font-size="11.5" fill="#1f2933" text-anchor="middle">send 256 words</text>
+<rect x="1310" y="410" width="170" height="110" rx="16" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1395.0" y="440.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Data CRC</text>
+<text x="1395.0" y="460.0" font-size="11.5" fill="#1f2933" text-anchor="middle">words 266 and 267</text>
+<text x="1395.0" y="476.0" font-size="11.5" fill="#1f2933" text-anchor="middle">send the CRC,</text>
+<text x="1395.0" y="492.0" font-size="11.5" fill="#1f2933" text-anchor="middle">then zeros</text>
+<rect x="60" y="614" width="40" height="22" rx="8" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="110" y="629" font-size="11" fill="#1f2933" text-anchor="start">state</text>
+<path d="M180 625L222 625" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M230 625L222 621L222 629Z" fill="#1f2933"/>
+<text x="240" y="629" font-size="11" fill="#1f2933" text-anchor="start">change of state, with its cause</text>
+<text x="450" y="629" font-size="11" fill="#1f2933" text-anchor="start">1 word = 16 bits = 2.48 µs</text>
+<text x="650" y="629" font-size="11" fill="#1f2933" text-anchor="start">pulses per revolution: 1 index pulse (starts sector 0) and 23 sector pulses (sectors 1 to 23)</text>
+</svg>
