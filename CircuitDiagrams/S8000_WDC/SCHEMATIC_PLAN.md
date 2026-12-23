@@ -52,8 +52,8 @@ have pins on another sheet, without the supply.
 | 07 | ZBI control and bus master logic | A2 | 48 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
 | 09 | Interrupt logic | A3 | 22 | 36 |
-| 10 | Disk sequencer | A2 | 38 | 31 |
-| 11 | Disk data path | A2 | 26 | 42 |
+| 10 | Disk sequencer | A2 | 44 | 31 |
+| 11 | Disk data path | A2 | 20 | 39 |
 | 12 | Drive interface | A2 | 41 | 30 |
 | 13 | ZBI connector P1 | A3 | 2 | 45 |
 
@@ -144,7 +144,7 @@ Sequencer PROMs U22/U31, word and bit counters, read, write and error flip-flops
 LEDs, word request to the DMA (U58, U77, U87).
 
 - ICs: U13, U14, U22, U23, U31, U32, U39, U58
-- Gates: U21 A, U38 B, U66 A/B, U68 A/B/D, U76 A/B/C/D, U77 B, U78 A/B, U85 A/C/D, U86 A/B/C, U87 A/B, U95 C, U96 C
+- Gates: U21 A, U38 B, U57 B/C, U66 A/B, U67 B/C, U68 A/B/D, U76 A/B/C/D, U77 A/B, U78 A/B, U85 A/C/D, U86 A/B/C, U87 A/B, U95 C, U96 C, U115 C
 - Other: DS1, DS2, E35-E37, RN4
 
 ### 11 Disk data path
@@ -152,7 +152,7 @@ LEDs, word request to the DMA (U58, U77, U87).
 Shift registers, sync comparator U52, read latches U50/U51, write latches U60/U61, CRC generator U56.
 
 - ICs: U43, U47, U50, U51, U52, U53, U56, U60, U61, U62, U63
-- Gates: U38 C/D, U54 A, U57 A/B/C/D, U67 A/B/C, U77 A, U86 D, U94 D, U115 C, U124 C
+- Gates: U38 C/D, U54 A, U57 A/D, U67 A, U86 D, U94 D, U124 C
 
 ### 12 Drive interface
 
@@ -189,6 +189,10 @@ Moved on 2026-12-23, after the remaining inputs were measured:
 | U96B, U136E | 7 | 12 | `MASTER_RESET-` on P2-A19 |
 | TP3 | 1 | 12 | `DRIVE CLOCK`, output of U48 |
 | DS1, DS2 | - | 10 | LEDs, driven by the read and write flip-flops U78 |
+| U77A, U115C, U67B | 11 | 10 | mark found, or timeout: part of the sequencer (theory 6.3) |
+| U57B/C, U67C | 11 | 10 | "word complete" for reading and writing: orders of the sequencer |
+
+The rule for sheets 10 and 11: sheet 10 decides, sheet 11 moves the bits.
 
 ## 5. Decisions
 

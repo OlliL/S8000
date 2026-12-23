@@ -254,7 +254,7 @@ a new request while an acknowledge is running, so the identifier cannot change u
 
 ## 3. Controller core
 
-Sheets 2 and 3. **Task:** run the firmware and give it access to all parts of the board.
+Sheets 2 and 3, wait states on sheet 5. **Task:** run the firmware and give it access to all parts of the board.
 
 ### 3.1 Address decoding
 
