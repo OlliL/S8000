@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1000" viewBox="0 0 1390 1000" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1390" height="1000" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Host transfer: from the track buffer to the memory of the S8000</text>
+<rect x="163" y="48" width="104" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="215" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Host</text>
+<text x="215" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">memory</text>
+<path d="M215 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="378" y="48" width="104" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="430" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Host CPU</text>
+<path d="M430 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="608" y="48" width="104" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="660" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Bus master</text>
+<text x="660" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">control</text>
+<path d="M660 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="828" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="880" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80</text>
+<path d="M880 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1038" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1090" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80 DMA</text>
+<path d="M1090 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1238" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1290" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Track buffer,</text>
+<text x="1290" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">word latch</text>
+<path d="M1290 90V950" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="662.3" y="121.0" width="215.4" height="12" fill="#ffffff"/>
+<rect x="655.5" y="151.0" width="229.1" height="12" fill="#ffffff"/>
+<rect x="887.5" y="189.0" width="195.0" height="12" fill="#ffffff"/>
+<rect x="901.2" y="211.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="174.0" y="252.0" width="242.7" height="12" fill="#ffffff"/>
+<rect x="931.9" y="272.0" width="106.3" height="12" fill="#ffffff"/>
+<rect x="901.2" y="296.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="669.1" y="322.0" width="201.8" height="12" fill="#ffffff"/>
+<rect x="682.8" y="408.0" width="174.5" height="12" fill="#ffffff"/>
+<rect x="492.0" y="356.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="450.9" y="408.0" width="188.1" height="12" fill="#ffffff"/>
+<rect x="420.2" y="430.0" width="249.5" height="12" fill="#ffffff"/>
+<rect x="824.3" y="459.0" width="181.3" height="12" fill="#ffffff"/>
+<rect x="228.0" y="532.0" width="58.6" height="12" fill="#ffffff"/>
+<rect x="1143.7" y="567.0" width="92.7" height="12" fill="#ffffff"/>
+<rect x="760.7" y="624.0" width="208.6" height="12" fill="#ffffff"/>
+<rect x="244.5" y="624.0" width="385.9" height="12" fill="#ffffff"/>
+<rect x="353.7" y="650.0" width="167.7" height="12" fill="#ffffff"/>
+<rect x="758.9" y="679.0" width="31.3" height="12" fill="#ffffff"/>
+<rect x="226.0" y="716.0" width="351.8" height="12" fill="#ffffff"/>
+<rect x="418.4" y="736.0" width="38.1" height="12" fill="#ffffff"/>
+<rect x="774.3" y="736.0" width="181.3" height="12" fill="#ffffff"/>
+<rect x="835.7" y="804.0" width="58.6" height="12" fill="#ffffff"/>
+<rect x="955.7" y="834.0" width="58.6" height="12" fill="#ffffff"/>
+<rect x="502.1" y="854.0" width="85.8" height="12" fill="#ffffff"/>
+<path d="M20 105H1370" stroke="#d9dee4"/>
+<text x="20" y="127" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Prepare</text>
+<text x="20" y="143" font-size="10.5" fill="#5f6b78" text-anchor="start">once</text>
+<path d="M20 235H1370" stroke="#d9dee4"/>
+<text x="20" y="257" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Get both buses</text>
+<text x="20" y="273" font-size="10.5" fill="#5f6b78" text-anchor="start">about 2.6 µs</text>
+<path d="M20 520H1370" stroke="#d9dee4"/>
+<text x="20" y="542" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Move words</text>
+<text x="20" y="558" font-size="10.5" fill="#5f6b78" text-anchor="start">1.44 µs per word</text>
+<path d="M20 790H1370" stroke="#d9dee4"/>
+<text x="20" y="812" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Give them back</text>
+<rect x="875" y="112" width="10" height="312" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="875" y="855" width="10" height="90" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1085" y="196" width="10" height="18" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1085" y="279" width="10" height="566" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="655" y="128" width="10" height="18" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="655" y="158" width="10" height="18" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="655" y="331" width="10" height="547" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="425" y="112" width="10" height="333" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="425" y="871" width="10" height="74" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="210" y="633" width="10" height="128" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="1285" y="574" width="10" height="51" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1285" y="690" width="10" height="71" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<path d="M875 137L673 137" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M665 137L673 133L673 141Z" fill="#1f2933"/>
+<text x="770.0" y="131" font-size="11" fill="#1f2933" text-anchor="middle">host address A16-A23 (port 30h)</text>
+<path d="M875 167L673 167" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M665 167L673 163L673 171Z" fill="#1f2933"/>
+<text x="770.0" y="161" font-size="11" fill="#1f2933" text-anchor="middle">use the ZBI bus (88h to port 50h)</text>
+<path d="M885 205L1077 205" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1085 205L1077 201L1077 209Z" fill="#1f2933"/>
+<text x="985.0" y="199" font-size="11" fill="#1f2933" text-anchor="middle">set up: host address A1-A15,</text>
+<text x="985.0" y="221" font-size="11" fill="#1f2933" text-anchor="middle">buffer address, 64 words</text>
+<rect x="122" y="248" width="1243" height="664" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M122 248h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="130" y="262" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="176" y="262" font-size="11" fill="#5f6b78" text-anchor="start">4 bursts of 64 words for one sector</text>
+<path d="M885 288L1077 288" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1085 288L1077 284L1077 292Z" fill="#1f2933"/>
+<text x="985.0" y="282" font-size="11" fill="#1f2933" text-anchor="middle">start the burst</text>
+<path d="M1085 312L893 312" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M885 312L893 308L893 316Z" fill="#1f2933"/>
+<text x="985.0" y="306" font-size="11" fill="#1f2933" text-anchor="middle">BUSREQ-: I need your bus</text>
+<path d="M1085 338L673 338" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M665 338L673 334L673 342Z" fill="#1f2933"/>
+<text x="770.0" y="332" font-size="11" fill="#1f2933" text-anchor="middle">same signal: get the ZBI, too</text>
+<path d="M875 424L673 424" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M665 424L673 420L673 428Z" fill="#1f2933"/>
+<text x="770.0" y="418" font-size="11" fill="#1f2933" text-anchor="middle">BUSACK-: Z80 stands still</text>
+<rect x="444" y="352" width="261" height="44" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M444 352h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="452" y="366" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="494" y="366" font-size="11" fill="#5f6b78" text-anchor="start">[bus used or requested]</text>
+<text x="646" y="388" font-size="11" fill="#1f2933" text-anchor="end">wait</text>
+<path d="M655 424L443 424" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M435 424L443 420L443 428Z" fill="#1f2933"/>
+<text x="545.0" y="418" font-size="11" fill="#1f2933" text-anchor="middle">BUSREQ-: I need the ZBI bus</text>
+<path d="M435 446L647 446" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M655 446L647 442L647 450Z" fill="#1f2933"/>
+<text x="545.0" y="440" font-size="11" fill="#1f2933" text-anchor="middle">BAI-: granted, CPU stays off the bus</text>
+<path d="M665 475L1077 475" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1085 475L1077 471L1077 479Z" fill="#1f2933"/>
+<text x="915.0" y="469" font-size="11" fill="#1f2933" text-anchor="middle">BAI-: both buses are yours</text>
+<rect x="674" y="486" width="127.39999999999999" height="23" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="681" y="502" font-size="10.5" fill="#1f2933" text-anchor="start">bus drivers are on</text>
+<rect x="142" y="528" width="1208" height="252" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M142 528h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="150" y="542" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="230" y="542" font-size="11" fill="#5f6b78" text-anchor="start">64 words</text>
+<path d="M1095 583L1277 583" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1285 583L1277 579L1277 587Z" fill="#1f2933"/>
+<text x="1190.0" y="577" font-size="11" fill="#1f2933" text-anchor="middle">read, address</text>
+<path d="M1285 602L1258 602L1258 618L1277 618" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1285 618L1277 614L1277 622Z" fill="#1f2933"/>
+<text x="1250" y="614" font-size="11" fill="#1f2933" text-anchor="end">word into the latch</text>
+<path d="M1085 640L673 640" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M665 640L673 636L673 644Z" fill="#1f2933"/>
+<text x="865.0" y="634" font-size="11" fill="#1f2933" text-anchor="middle">IORQ-: now the half on the ZBI</text>
+<path d="M655 640L228 640" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M220 640L228 636L228 644Z" fill="#1f2933"/>
+<text x="437.5" y="634" font-size="11" fill="#1f2933" text-anchor="middle">AS-: address, A1-A15 from the DMA, A16-A23 from port 30h</text>
+<path d="M655 666L228 666" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M220 666L228 662L228 670Z" fill="#1f2933"/>
+<text x="437.5" y="660" font-size="11" fill="#1f2933" text-anchor="middle">DS-, R/W-: take the word</text>
+<path d="M1285 698L234 698" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M220 698L234 691L234 705Z" fill="#1f6fb2"/>
+<text x="774.5" y="689" font-size="11" fill="#1f6fb2" text-anchor="middle">word</text>
+<rect x="160" y="712" width="975" height="56" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M160 712h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="168" y="726" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="228" y="726" font-size="11" fill="#5f6b78" text-anchor="start">[memory is not ready: it needs the word for longer]</text>
+<path d="M220 752L647 752" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M655 752L647 748L647 756Z" fill="#1f2933"/>
+<text x="437.5" y="746" font-size="11" fill="#1f2933" text-anchor="middle">WAIT-</text>
+<path d="M665 752L1077 752" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1085 752L1077 748L1077 756Z" fill="#1f2933"/>
+<text x="865.0" y="746" font-size="11" fill="#1f2933" text-anchor="middle">stops the clock of the DMA</text>
+<path d="M1085 820L673 820" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M665 820L673 816L673 824Z" fill="#1f2933"/>
+<text x="865.0" y="814" font-size="11" fill="#1f2933" text-anchor="middle">finished</text>
+<path d="M1085 850L893 850" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M885 850L893 846L893 854Z" fill="#1f2933"/>
+<text x="985.0" y="844" font-size="11" fill="#1f2933" text-anchor="middle">bus back</text>
+<path d="M655 870L443 870" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M435 870L443 866L443 874Z" fill="#1f2933"/>
+<text x="545.0" y="864" font-size="11" fill="#1f2933" text-anchor="middle">ZBI bus free</text>
+<rect x="240" y="860" width="140.0" height="38" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="247" y="876" font-size="10.5" fill="#1f2933" text-anchor="start">CPU and other boards</text>
+<text x="247" y="891" font-size="10.5" fill="#1f2933" text-anchor="start">can use the bus now</text>
+<path d="M175 978L227 978" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M235 978L227 974L227 982Z" fill="#1f2933"/>
+<text x="243" y="982" font-size="11" fill="#1f2933" text-anchor="start">command or signal</text>
+<path d="M390 978L442 978" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M450 978L442 974L442 982Z" fill="#1f2933"/>
+<text x="458" y="982" font-size="11" fill="#1f2933" text-anchor="start">answer</text>
+<path d="M540 978L586 978" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M600 978L586 971L586 985Z" fill="#1f6fb2"/>
+<text x="610" y="982" font-size="11" fill="#1f2933" text-anchor="start">data</text>
+<rect x="693" y="970" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="707" y="970" width="10" height="16" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="721" y="970" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<text x="743" y="982" font-size="11" fill="#1f2933" text-anchor="start">bar on a line: this part is active. No bar: it has nothing to do, or it had to give its bus away (Z80, host CPU)</text>
+</svg>

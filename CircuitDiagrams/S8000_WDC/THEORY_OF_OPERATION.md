@@ -287,9 +287,43 @@ The first permission is always the same: the DMA pulls its `BUSREQ-`, U68C passe
 after the current machine cycle and answers with `BUSACK-`. Chapter 5 explains the host transfer, chapter 6 the
 disk transfer.
 
+**Everything goes through the track buffer.** There is no direct way between disk and host. A read or write command consists of
+two steps that never overlap, because there is only one DMA:
+
+| Command | First step | Second step |
+|---|---|---|
+| read | disk to buffer, without the ZBI | buffer to host, with the ZBI |
+| write | host to buffer, with the ZBI | buffer to disk, without the ZBI |
+
+One pass covers at most the rest of a track; for longer commands the firmware repeats both steps.
+
+The reason for the buffer: the disk cannot wait, it brings or takes a word every 2.48 µs. The ZBI is not always free, and
+how long the board waits for it depends on the CPU and the other boards. The buffer separates the two. In addition, the S8000 can
+use its bus without limits during the seek and the disk transfer, which take most of the time of a command.
+
+This is about the board as bus *master*. As a *slave* it can always be reached, even while the Z80 stands still: the host
+reads the status and accesses the command registers through their own port (chapter 2). It must not write a new command,
+however, before the last one is finished.
+
 ## 5. Host transfer
 
 Sheets 5 to 7. **Task:** become master of the ZBI bus and turn DMA cycles into bus transactions.
+
+![Host transfer](theory/host_transfer.svg)
+
+The picture shows a read command: the data goes from the track buffer to the memory of the S8000. Three things are important:
+
+- **The DMA needs two buses**, the one of the Z80 and the ZBI. It asks only the Z80. The bus master control sees this request,
+  asks for the ZBI in parallel, and says "go" to the DMA only when both are granted.
+- **The host address has two sources.** The DMA has 16 address lines. It supplies the word address A1-A15 and counts it up by
+  itself. A16-A23 come from port `30h` and stay the same during a transfer: they select the 64 KB block. If the data crosses
+  the end of a block, the firmware splits the transfer and increases port `30h`.
+- **The ZBI belongs to everybody.** That is why the transfer is cut into bursts of 64 words. After each burst the bus is
+  free, and the CPU or another board can use it before the WDC asks again. During a disk transfer this is not needed,
+  because it uses only the bus of the Z80.
+
+For a write command the word takes the opposite way: the half on the ZBI comes first, and the word goes from the latch into
+the track buffer. Sections 5.1 and 5.2 show the details.
 
 ### 5.1 Getting the ZBI bus
 
@@ -334,6 +368,15 @@ In the other direction the host half comes first:
 clock (U114D, U103B) and holds `DS-` (U94C). Each wait adds one bus clock of 180 ns. In the simulation
 `WAIT-` has to be low about 0.3 µs after `AS-` has gone high to be seen. If the memory is ready before
 that, the transfer runs at full speed.
+
+**There is no "ready".** The memory only speaks up if it needs more time. If it says nothing, the board assumes that the word has
+been taken. An address without memory behind it is not noticed.
+
+**What if the DMA hangs?** The DMA counts its 64 words without asking anybody, so this can only happen if its clock stops:
+because a defective board holds `WAIT-` low, or because of a defect on the WDC. Then the board keeps both buses. The Z80 stands
+still and the host CPU cannot use the ZBI. The WDC has no watchdog for this case, only a reset frees the ZBI (simulated with a permanent
+`WAIT-`). A drive that stops in the middle of a disk transfer is less serious: the WDC does not answer any more, but
+the ZBI stays free for the others.
 
 **Address bit 0.** The DMA counts words, and in this mode nobody drives line A0. The level of `AD0`
 in the address phase is therefore undefined (the diagrams show `FA01` for word address `FA00`). It does no harm,

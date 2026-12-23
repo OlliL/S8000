@@ -185,23 +185,8 @@ def board():
     g.save('board.svg')
 
 
-def read_command():
-    names = [('Host', 'memory', OUT), ('Host CPU', '', OUT), ('Host', 'registers', HOST), ('Interrupt', 'logic', HOST), ('Z80', '', CORE),
-             ('Z80 DMA', '', CORE), ('Track', 'buffer', CORE), ('Sequencer,', 'converter', DISK), ('Drive', '', OUT)]
-    X = [175 + 140 * k for k in range(9)]
-    MEM, CPU, REG, INT, Z80, DMA, BUF, SEQ, DRV = X
-    H = 1485
-    g = Svg(1370, H, 'Read one sector with interrupt: sequence diagram')
-    for x, (a, b, c) in zip(X, names):
-        g.rect(x - 52, 48, 104, 42, c, r=4)
-        g.text(x, 74 if not b else 66, a, 12.5, anchor='middle', bold=True)
-        if b:
-            g.text(x, 82, b, 12.5, anchor='middle', bold=True)
-        g.o.append(f'<path d="M{x} 90V{H - 50}" stroke="#9aa5b1" stroke-dasharray="5 4"/>')
-
-    g.o.append('<!-- behind -->')
-    g.behind = []
-
+def sequence(g, right):
+    """Drawing functions for sequence diagrams."""
     def active(x, a, b, fill):
         g.rect(x - 5, a, 10, b - a, fill, sw=1)
 
@@ -223,10 +208,31 @@ def read_command():
         g.text(x1 + tx, y1 + 14, t, 11, SOFT, back=True)
 
     def phase(y1, y2, n, *t):
-        g.o.append(f'<path d="M20 {y1}H{1350}" stroke="#d9dee4"/>')
+        g.o.append(f'<path d="M20 {y1}H{right}" stroke="#d9dee4"/>')
         g.text(20, y1 + 22, n, 13, bold=True)
         for k, s in enumerate(t):
             g.text(20, y1 + 38 + 14 * k, s, 10.5, SOFT)
+    return active, msg, note, frame, phase
+
+
+def read_command():
+    names = [('Host', 'memory', OUT), ('Host CPU', '', OUT), ('Host', 'registers', HOST), ('Interrupt', 'logic', HOST), ('Z80', '', CORE),
+             ('Z80 DMA', '', CORE), ('Track', 'buffer', CORE), ('Sequencer,', 'converter', DISK), ('Drive', '', OUT)]
+    X = [175 + 140 * k for k in range(9)]
+    MEM, CPU, REG, INT, Z80, DMA, BUF, SEQ, DRV = X
+    H = 1485
+    g = Svg(1370, H, 'Read one sector with interrupt: sequence diagram')
+    for x, (a, b, c) in zip(X, names):
+        g.rect(x - 52, 48, 104, 42, c, r=4)
+        g.text(x, 74 if not b else 66, a, 12.5, anchor='middle', bold=True)
+        if b:
+            g.text(x, 82, b, 12.5, anchor='middle', bold=True)
+        g.o.append(f'<path d="M{x} 90V{H - 50}" stroke="#9aa5b1" stroke-dasharray="5 4"/>')
+
+    g.o.append('<!-- behind -->')
+    g.behind = []
+
+    active, msg, note, frame, phase = sequence(g, 1350)
     phase(105, 0, 'Command')
     phase(380, 0, 'Find sector', 'seek, then up to', 'one turn of the disk')
     phase(805, 0, 'Disk to buffer', 'whole sector, 261 words:', 'header 4, data 256,', 'CRC 1')
@@ -305,9 +311,76 @@ def read_command():
     g.text(458, y + 4, 'answer', 11)
     g.line([(540, y), (600, y)], True)
     g.text(610, y + 4, 'data', 11)
-    g.rect(793, y - 8, 10, 16, OUT, sw=1)
-    g.text(811, y + 4, 'working; a gap in the Z80 bar: its bus is given to the DMA', 11)
+    for k, c in enumerate((OUT, HOST, CORE, DISK)):
+        g.rect(693 + 14 * k, y - 8, 10, 16, c, sw=1)
+    g.text(757, y + 4, 'bar on a line: this part is active. No bar: it has nothing to do, or the DMA has its bus (Z80)', 11)
     g.save('read_command.svg')
+
+
+def host_transfer():
+    names = [('Host', 'memory', OUT), ('Host CPU', '', OUT), ('Bus master', 'control', HOST), ('Z80', '', CORE), ('Z80 DMA', '', CORE), ('Track buffer,', 'word latch', CORE)]
+    X = [215, 430, 660, 880, 1090, 1290]
+    MEM, CPU, BMC, Z80, DMA, BUF = X
+    H = 1000
+    g = Svg(1390, H, 'Host transfer: from the track buffer to the memory of the S8000')
+    for x, (a, b, c) in zip(X, names):
+        g.rect(x - 52, 48, 104, 42, c, r=4)
+        g.text(x, 74 if not b else 66, a, 12.5, anchor='middle', bold=True)
+        if b:
+            g.text(x, 82, b, 12.5, anchor='middle', bold=True)
+        g.o.append(f'<path d="M{x} 90V{H - 50}" stroke="#9aa5b1" stroke-dasharray="5 4"/>')
+    g.o.append('<!-- behind -->')
+    g.behind = []
+    active, msg, note, frame, phase = sequence(g, 1370)
+    phase(105, 0, 'Prepare', 'once')
+    phase(235, 0, 'Get both buses', 'about 2.6 µs')
+    phase(520, 0, 'Move words', '1.44 µs per word')
+    phase(790, 0, 'Give them back')
+    for x, c, spans in ((Z80, CORE, ((112, 424), (855, 945))), (DMA, CORE, ((196, 214), (279, 845))), (BMC, HOST, ((128, 146), (158, 176), (331, 878))),
+                        (CPU, OUT, ((112, 445), (871, 945))), (MEM, OUT, ((633, 761),)), (BUF, CORE, ((574, 625), (690, 761)))):
+        for a, b in spans:
+            active(x, a, b, c)
+    msg(Z80, BMC, 137, 'host address A16-A23 (port 30h)')
+    msg(Z80, BMC, 167, 'use the ZBI bus (88h to port 50h)')
+    msg(Z80, DMA, 205, 'set up: host address A1-A15,')
+    g.text((Z80 + DMA) / 2, 221, 'buffer address, 64 words', 11, INK, 'middle', back=True)
+    frame(122, BUF + 75, 248, 912, '4 bursts of 64 words for one sector', 54)
+    msg(Z80, DMA, 288, 'start the burst')
+    msg(DMA, Z80, 312, 'BUSREQ-: I need your bus')
+    msg(DMA, BMC, 338, 'same signal: get the ZBI, too', dx=-105)
+    msg(Z80, BMC, 424, 'BUSACK-: Z80 stands still', reply=True)
+    frame(CPU + 14, BMC + 45, 352, 396, '[bus used or requested]', 50, 'opt')
+    g.text(BMC - 14, 388, 'wait', 11, INK, 'end')
+    msg(BMC, CPU, 424, 'BUSREQ-: I need the ZBI bus')
+    msg(CPU, BMC, 446, 'BAI-: granted, CPU stays off the bus', reply=True)
+    msg(BMC, DMA, 475, 'BAI-: both buses are yours', dx=40)
+    note(BMC + 14, 486, 'bus drivers are on')
+    frame(142, BUF + 60, 528, 780, '64 words', 88)
+    msg(DMA, BUF, 583, 'read, address')
+    g.line([(BUF - 5, 602), (BUF - 32, 602), (BUF - 32, 618), (BUF - 5, 618)])
+    g.text(BUF - 40, 614, 'word into the latch', 11, INK, 'end')
+    msg(DMA, BMC, 640, 'IORQ-: now the half on the ZBI', dx=-10)
+    msg(BMC, MEM, 640, 'AS-: address, A1-A15 from the DMA, A16-A23 from port 30h')
+    msg(BMC, MEM, 666, 'DS-, R/W-: take the word')
+    msg(BUF, MEM, 698, 'word', True, dx=22)
+    frame(160, DMA + 45, 712, 768, '[memory is not ready: it needs the word for longer]', 68, 'opt')
+    msg(MEM, BMC, 752, 'WAIT-')
+    msg(BMC, DMA, 752, 'stops the clock of the DMA', dx=-10)
+    msg(DMA, BMC, 820, 'finished', dx=-10)
+    msg(DMA, Z80, 850, 'bus back', reply=True)
+    msg(BMC, CPU, 870, 'ZBI bus free', reply=True)
+    note(CPU - 190, 860, 'CPU and other boards', 'can use the bus now')
+    y = H - 22
+    g.line([(175, y), (235, y)])
+    g.text(243, y + 4, 'command or signal', 11)
+    g.line([(390, y), (450, y)], dash='6 4')
+    g.text(458, y + 4, 'answer', 11)
+    g.line([(540, y), (600, y)], True)
+    g.text(610, y + 4, 'data', 11)
+    for k, c in enumerate((OUT, HOST, CORE)):
+        g.rect(693 + 14 * k, y - 8, 10, 16, c, sw=1)
+    g.text(743, y + 4, 'bar on a line: this part is active. No bar: it has nothing to do, or it had to give its bus away (Z80, host CPU)', 11)
+    g.save('host_transfer.svg')
 
 
 def converter():
@@ -609,3 +682,4 @@ if __name__ == '__main__':
     sequencer_states()
     board()
     read_command()
+    host_transfer()
