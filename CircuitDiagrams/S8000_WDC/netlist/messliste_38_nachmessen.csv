@@ -1,0 +1,29 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+U43-3,U50-3,U50-3,Lesen: U43 nach U50
+U43-4,U50-4,U50-4,Lesen: U43 nach U50
+U43-5,U50-7,U50-7,Lesen: U43 nach U50
+U43-6,U50-8,U50-8,Lesen: U43 nach U50
+U43-10,U50-18,U50-18,Lesen: U43 nach U50
+U43-11,U50-17,U50-17,Lesen: U43 nach U50
+U43-12,U50-14,U50-14,Lesen: U43 nach U50
+U53-10,U51-18 U52-11,U51-18 U52-11,Lesen: U53 nach U51 und Sync-Vergleicher U52
+U53-11,U51-17 U52-13,U51-17 U52-13,Lesen: U53 nach U51 und Sync-Vergleicher U52
+U53-12,U51-14 U52-15,U51-14 U52-15,Lesen: U53 nach U51 und Sync-Vergleicher U52
+U53-13,U51-13 U52-17,U51-13 U52-17,Lesen: U53 nach U51 und Sync-Vergleicher U52
+U60-2,U62-2,U62-2,Schreiben: U60 nach U62
+U60-5,U62-3,U62-3,Schreiben: U60 nach U62
+U60-6,U62-4,U62-4,Schreiben: U60 nach U62
+U60-9,U62-5,U62-5,Schreiben: U60 nach U62
+U60-12,U62-14,U62-14,Schreiben: U60 nach U62
+U60-15,U62-12,U62-12,Schreiben: U60 nach U62
+U60-16,U62-11,U62-11,Schreiben: U60 nach U62
+U60-19,U62-10,U62-10,Schreiben: U60 nach U62
+U61-2,U63-2,U63-2,Schreiben: U61 nach U63
+U61-5,U63-3,U63-3,Schreiben: U61 nach U63
+U61-6,U63-4,U63-4,Schreiben: U61 nach U63
+U61-9,U63-5,U63-5,Schreiben: U61 nach U63
+U61-12,U63-14,U63-14,Schreiben: U61 nach U63
+U61-15,U63-12,U63-12,Schreiben: U61 nach U63
+U61-16,U63-11,U63-11,Schreiben: U61 nach U63
+U61-19,U63-10,U63-10,Schreiben: U61 nach U63
+U62-13,U63-1,U63-1,Schreiben: Kaskade der Schieberegister

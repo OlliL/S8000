@@ -1,0 +1,9 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+U55-9,U58-8 U55-10 U55-13,U58-8,"U58-8 erwartet, nicht gefunden (nahe Klemme)"
+U55-13,U55-10 U53-6 U45-10 U46-3 U64-13 U74-9 U84-10 U95-13,U55-10,"gefunden, Klemme unklar"
+U84-10,U122-8,U122-8,"U122-u notiert, vermutlich Tippfehler"
+U44-10,U45-10 U55-9 U46-2 U64-13 U95-13,U45-13 U45-10 ,"Ausgang, Klemme unklar"
+U46-2,U45-10 U55-9 U53-6 U64-13 U74-9 U84-10 U95-13 U46-3,U64-1 U64-13,"gefunden, Klemme unklar"
+U116-6,U64-13 U97-13 U135-4 U45-10 U55-9 U95-13,U64-13 U46-2 U97-13 U135-4,"Ausgang, laut Altplan an U64-13"
+U136-2,U95-13 U79-5 U45-10 U55-9 U64-13,U95-13 U79-5 ,"Ausgang, Klemme unklar"
+U79-5,U95-13 U64-13 U45-10 U55-9 U46-3 U53-6 U74-9 U84-10,U95-13 ,laut Altplan an U95-13

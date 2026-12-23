@@ -1,0 +1,7 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+P1-A27,U115-5 U68-2 U104-9 U128-1 U136-8 U66-9 U124-8,U68-2,"PWRBAD-, Klemme unklar"
+U114-6,U104-9 U68-2 U115-5 U128-1,U128-1,"Ausgang, Klemme unklar"
+U138-1,U128-1 U124-8 U136-8 U66-9 U113-9 U68-2 U104-9 U115-5,U128-1 U114-6,"DIR des Bustreibers, vermutlich mit U128-1 zusammen"
+U126-9,U136-8 U124-8 U66-9 U113-9 U68-2 U104-9 U115-5 U128-1,U136-8,"Eingang, vermutlich an U136-8"
+U142-7,U68-2 U66-9 U115-5 U104-9 U128-1 U124-8 U136-8 U113-9,U66-9,"PIO PA7, Klemme unklar"
+U56-10,U66-9 U124-8 U136-8 U113-9 U68-2 U104-9 U115-5 U128-1,U124-8,"Eingang CWE, Klemme unklar"
