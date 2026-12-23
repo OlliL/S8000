@@ -667,6 +667,38 @@ def cs_register():
     g.save('cs_register.svg')
 
 
+def interrupt_states():
+    g = Svg(1240, 390, 'Interrupt logic: state diagram')
+
+    def label(x, y, *s):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, 11, INK, 'middle')
+
+    g.rect(460, 60, 730, 190, '#f6f9fb', SOFT, 1, r=6)
+    g.text(472, 81, 'Pending', 13, bold=True)
+    g.text(536, 81, 'PIO input PB5 = 1: the next interrupt of the Z80 and the boards behind the WDC in the chain must wait', 11, SOFT)
+    g.o.append(f'<circle cx="26" cy="175" r="7" fill="{INK}"/>')
+    g.line([(33, 175), (60, 175)])
+    g.line([(260, 175), (490, 175)])
+    label(355, 139, '**Z80:** command finished,', 'writes unit and ending', 'status to port 41h')
+    g.line([(710, 175), (940, 175)])
+    label(825, 139, '**Host CPU:** interrupt', 'acknowledge, reads', 'the identifier')
+    g.line([(1050, 220), (1050, 290), (160, 290), (160, 220)])
+    label(620, 282, '**Host:** interrupt handler is finished, writes 0 to the C/S register 8010h (bit 5 = 0 means "done")')
+    state(g, 60, 130, 200, 90, 'Free', ['INT2- high: nothing to report'], HOST)
+    state(g, 490, 130, 220, 90, 'Requested', ['INT2- low: WDC calls the host CPU', 'no answer yet'], HOST)
+    state(g, 940, 130, 220, 90, 'Under service', ['INT2- high: call was answered', 'the interrupt handler is running'], HOST)
+    y = 355
+    g.o.append(f'<circle cx="67" cy="{y}" r="7" fill="{INK}"/>')
+    g.text(84, y + 4, 'after a reset', 11)
+    g.rect(190, y - 11, 40, 22, HOST, r=8)
+    g.text(240, y + 4, 'state', 11)
+    g.line([(300, y), (350, y)])
+    g.text(360, y + 4, 'change of state, with the one who causes it', 11)
+    g.text(660, y + 4, 'INT2-: line of the ZBI bus, from the WDC to the host CPU (Z8001)', 11)
+    g.save('interrupt_states.svg')
+
+
 def sector():
     g = Svg(1240, 575, 'Track and sector format')
     GAP, MARK = '#e9ecef', '#f7d9a8'
@@ -741,3 +773,4 @@ if __name__ == '__main__':
     read_command()
     host_transfer()
     cs_register()
+    interrupt_states()

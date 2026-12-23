@@ -197,12 +197,21 @@ acknowledge (next section).
 
 ### 2.3 Interrupt
 
-The logic follows the usual Zilog scheme with two flip-flops, both in U125:
+The logic follows the usual Zilog scheme. The three states show the idea:
+
+![States of the interrupt logic](theory/interrupt_states.svg)
+
+Nothing can get lost, because the Z80 sends the next interrupt only in the state "free". In the state "requested" `INT2-` goes low only
+while `IEI2` is high, that is when no board before the WDC has an interrupt pending.
+
+The states consist of two flip-flops, both in U125:
 
 | Flip-flop | Meaning | Set | Cleared |
 |---|---|---|---|
 | U125B | request | Z80 writes port `41h` | when "under service" is set, or by reset |
 | U125A | under service | end of the acknowledge transaction | host writes `8010h` with bit 5 = 0, or reset |
+
+The timing of one interrupt:
 
 ![Interrupt](theory/interrupt.svg)
 
@@ -212,11 +221,14 @@ The logic follows the usual Zilog scheme with two flip-flops, both in U125:
 2. The CPU answers with status 7. U79 decodes it. If `IEI2` is high and the request is set, U16 and
    U17 drive the 16-bit identifier onto the bus.
 3. The end of `DS-` sets "under service", which removes the request. `INT2-` goes high.
-4. The interrupt handler writes 0 to `8010h`. This clears "under service".
+4. The interrupt handler writes 0 to `8010h`. This clears "under service". Reading and writing at this address have nothing to
+   do with each other: reading gives the status (2.2), writing goes to the interrupt logic. The gate U85B looks only at
+   the write pulse and bit 5; with bit 5 = 0 it clears U125A at once, without the Z80.
 
 `IEO2` stays low from step 1 to step 4, so modules further down the chain have to wait. The Z80 sees
 the same time as PB5 and does not send a new request before it has ended. **A handler that forgets step
-4 blocks the controller's next interrupt and every module behind it.** U126D ignores
+4 blocks the controller and every module behind it:** at its next interrupt the firmware waits for PB5 without a time limit, and
+in this time it takes no commands either. U126D ignores
 a new request while an acknowledge is running, so the identifier cannot change under the CPU.
 
 ## 3. Controller core
