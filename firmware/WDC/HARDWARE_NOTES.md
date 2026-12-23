@@ -169,16 +169,18 @@ From the backplane schematic [S23]; all 96 signal names of P1 agree with it. The
 J23 [S5]). The daisy chains run from slot to slot, and a jumper field per slot (E13 for J13)
 can bridge them:
 
-| Jumper | Chain | WDC | Setting in the machine |
+| Jumper | Chain | WDC | Setting with the WDC in slot 3 |
 |---|---|---|---|
 | E13B | `BAI-`/`BAO-` (bus acknowledge) | uses it (U95, U107) | open, as required |
 | E13D | `IEI2`/`IEO2` (VI acknowledge) | uses it (U117) | open, as required |
-| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | only passes them through: P1-A4 to B4, A5 to B5, A7 to B7 (measured) | open; the CPU board does not drive these chains |
+| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | only passes them through: P1-A4 to B4, A5 to B5, A7 to B7 (measured) | open; the CPU board does not drive these chains. E13E cannot be fitted, its second pin is missing |
 | none | `CAI-`/`CAO-` | connected on the board (P1-A2 to P1-B2) | - |
 
 Source of the setting: photo `DSCF0639.JPG` of the machine. Only E12B and E12D are fitted there. They bridge the
 empty slot 2; the hardware manual 03-3237-04 (page 3-36) says to remove exactly these two when the Secondary Serial
-Board is installed there.
+Board is installed there. **When the WDC is taken out**, E13B and E13D have to be fitted in the same way, or the chains end at
+slot 3 and the boards behind it get no bus and no VI interrupt acknowledge. A photo of December 2026 shows both fitted (white
+jumpers). They **must be removed before the WDC goes back in**, because they connect its chain inputs with its chain outputs.
 The backplane terminates the bus lines with 330/470 ohms (some with 220/330 ohms). Lines that the
 WDC does not drive as bus master, such as `N/S-`, `W/LW-` and `AD24-AD31`, are therefore high.
 
