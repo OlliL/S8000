@@ -321,7 +321,7 @@ def host_transfer():
     names = [('Host', 'memory', OUT), ('Host CPU', '', OUT), ('Bus master', 'control', HOST), ('Z80', '', CORE), ('Z80 DMA', '', CORE), ('Track buffer,', 'word latch', CORE)]
     X = [215, 430, 660, 880, 1090, 1290]
     MEM, CPU, BMC, Z80, DMA, BUF = X
-    H = 1000
+    H = 1030
     g = Svg(1390, H, 'Host transfer: from the track buffer to the memory of the S8000')
     for x, (a, b, c) in zip(X, names):
         g.rect(x - 52, 48, 104, 42, c, r=4)
@@ -335,16 +335,16 @@ def host_transfer():
     phase(105, 0, 'Prepare', 'once')
     phase(235, 0, 'Get both buses', 'about 2.6 µs')
     phase(520, 0, 'Move words', '1.44 µs per word')
-    phase(790, 0, 'Give them back')
-    for x, c, spans in ((Z80, CORE, ((112, 424), (855, 945))), (DMA, CORE, ((196, 214), (279, 845))), (BMC, HOST, ((128, 146), (158, 176), (331, 878))),
-                        (CPU, OUT, ((112, 445), (871, 945))), (MEM, OUT, ((633, 761),)), (BUF, CORE, ((574, 625), (690, 761)))):
+    phase(820, 0, 'Give them back')
+    for x, c, spans in ((Z80, CORE, ((112, 424), (885, 975))), (DMA, CORE, ((196, 214), (279, 875))), (BMC, HOST, ((128, 146), (158, 176), (331, 908))),
+                        (CPU, OUT, ((112, 445), (901, 975))), (MEM, OUT, ((633, 761),)), (BUF, CORE, ((574, 625), (690, 761)))):
         for a, b in spans:
             active(x, a, b, c)
     msg(Z80, BMC, 137, 'host address A16-A23 (port 30h)')
     msg(Z80, BMC, 167, 'use the ZBI bus (88h to port 50h)')
     msg(Z80, DMA, 205, 'set up: host address A1-A15,')
     g.text((Z80 + DMA) / 2, 221, 'buffer address, 64 words', 11, INK, 'middle', back=True)
-    frame(122, BUF + 75, 248, 912, '4 bursts of 64 words for one sector', 54)
+    frame(122, BUF + 75, 248, 942, '4 bursts of 64 words for one sector', 54)
     msg(Z80, DMA, 288, 'start the burst')
     msg(DMA, Z80, 312, 'BUSREQ-: I need your bus')
     msg(DMA, BMC, 338, 'same signal: get the ZBI, too', dx=-105)
@@ -355,7 +355,7 @@ def host_transfer():
     msg(CPU, BMC, 446, 'BAI-: granted, CPU stays off the bus', reply=True)
     msg(BMC, DMA, 475, 'BAI-: both buses are yours', dx=40)
     note(BMC + 14, 486, 'bus drivers are on')
-    frame(142, BUF + 60, 528, 780, '64 words', 88)
+    frame(142, BUF + 60, 528, 810, '64 words', 88)
     msg(DMA, BUF, 583, 'read, address')
     g.line([(BUF - 5, 602), (BUF - 32, 602), (BUF - 32, 618), (BUF - 5, 618)])
     g.text(BUF - 40, 614, 'word into the latch', 11, INK, 'end')
@@ -366,10 +366,13 @@ def host_transfer():
     frame(160, DMA + 45, 712, 768, '[memory is not ready: it needs the word for longer]', 68, 'opt')
     msg(MEM, BMC, 752, 'WAIT-')
     msg(BMC, DMA, 752, 'stops the clock of the DMA', dx=-10)
-    msg(DMA, BMC, 820, 'finished', dx=-10)
-    msg(DMA, Z80, 850, 'bus back', reply=True)
-    msg(BMC, CPU, 870, 'ZBI bus free', reply=True)
-    note(CPU - 190, 860, 'CPU and other boards', 'can use the bus now')
+    g.line([(DMA + 5, 781), (DMA + 32, 781), (DMA + 32, 797), (DMA + 5, 797)])
+    g.text(DMA + 40, 787, 'track buffer address and host', 11)
+    g.text(DMA + 40, 801, 'address: go to the next word', 11)
+    msg(DMA, BMC, 850, 'finished', dx=-10)
+    msg(DMA, Z80, 880, 'bus back', reply=True)
+    msg(BMC, CPU, 900, 'ZBI bus free', reply=True)
+    note(CPU - 190, 890, 'CPU and other boards', 'can use the bus now')
     y = H - 22
     g.line([(175, y), (235, y)])
     g.text(243, y + 4, 'command or signal', 11)
