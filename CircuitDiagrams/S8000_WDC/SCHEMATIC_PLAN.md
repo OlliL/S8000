@@ -1,6 +1,6 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheets 2 and 12 finished 2026-12-24, sheet 3 is next. The sheet assignment was made from the measured
+Status: sheet division approved 2026-12-23; sheets 2, 3 and 12 finished 2026-12-24, sheet 4 is next. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
@@ -10,7 +10,7 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 |---|---|
 | Files | `S8000_WDC.kicad_sch` (root) and `S8000_WDC_01.kicad_sch` ... `_13.kicad_sch`; sheet names `S8000 WDC 01` ... |
 | Root sheet | A4 in the CPU project. Sheet symbols 15.24 x 29.21 mm in one row, without sheet pins. Below them the spare gates with no-connects and the power units of all multi-gate ICs between +5V and GND. |
-| Paper | A3 where the logic fits (sheet 2), otherwise A2 |
+| Paper | A3 where the logic fits (sheets 2 and 3), otherwise A2 |
 | Grid | 1.27 mm; symbols and wires mostly on 2.54 mm. All text 1.27 mm. |
 | Connections on a sheet | always drawn, no loose labels in the middle of a sheet. Local connections are wires. Many parallel lines to one connector or data path are drawn as a bus; every line has its name at each bus entry (sheet 12: bus `{P2_DRIVE}` with all P2 signals, defined as bus alias in the project). |
 | Gates | A gate is mirrored (pin 10 above pin 9, for example) if this saves a crossing of its input wires. Reference and value stay above the gate. |
@@ -45,7 +45,7 @@ have pins on another sheet, without the supply.
 | root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
 | 01 | Supply, clock drivers, decoupling | A3 | 64 | - |
 | 02 | Z80 CPU, EPROMs, I/O decoder | A3 | 22 | 60 |
-| 03 | Z80 DMA, CTC, PIO | A2 | 5 | 58 |
+| 03 | Z80 DMA, CTC, PIO | A3 | 5 | 58 |
 | 04 | Buffer RAM array | A2 | 28 | 41 |
 | 05 | RAM control and data path | A2 | 33 | 58 |
 | 06 | ZBI address and data path | A2 | 14 | 92 |
@@ -213,6 +213,12 @@ Sheet 2 (Z80):
 - The jumpers E4-E9 (2716 or 2732) are on this sheet, because they only belong to the EPROMs. For the 2716 set
   E4-E6 (+5V at pin 21) and E7-E9. Never E4-E5: this connects +5V to `Z80_A11`.
 - RN2-6 is the pull-up of `RD_WORDS_DONE`, the output O2 of the read sequencer U22 (sheet 10).
+
+Sheet 3 (DMA, CTC, PIO):
+
+- The DMA counts words: its A0-A14 are on `Z80_A1`-`Z80_A15`; U139-17 (A15) is open.
+- Interrupt priority: CTC, PIO, DMA (IEI of the CTC is `HIGH_2`).
+- Open: U139-17/36, U141-7/8/9/20, U142-18/21/28/29/30.
 
 Sheet 12 (drive interface):
 
