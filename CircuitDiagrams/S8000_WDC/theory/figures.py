@@ -392,6 +392,89 @@ def converter():
     g.save('converter.svg')
 
 
+def sequencer():
+    g = Svg(1540, 860, 'Disk sequencer: internal block diagram')
+    lane = '#f6f9fb'
+
+    def label(x, y, s, anchor='start'):
+        g.text(x, y, s, 11, INK, anchor)
+
+    g.rect(320, 50, 1025, 600, 'none', SOFT, 1.5, dash='7 4')
+    g.text(332, 70, 'Disk sequencer', 13, SOFT, bold=True)
+    for x, y, w, h, s in ((326, 290, 444, 140, 'Counters'), (860, 255, 260, 255, 'Tables: what to do in this word?')):
+        g.rect(x, y, w, h, lane, SOFT, 1, r=6)
+        g.text(x + 10, y + 20, s, 13, bold=True)
+    # start and stop
+    g.line([(150, 120), (340, 120)])
+    label(235, 112, 'start read, start write', 'middle')
+    g.line([(150, 165), (340, 165)])
+    label(235, 157, 'sector or index pulse', 'middle')
+    g.line([(340, 210), (150, 210)])
+    label(235, 202, 'read enable, write enable', 'middle')
+    g.line([(520, 130), (1060, 130), (1060, 255)])
+    label(540, 122, 'read or write: selects one of the two tables')
+    g.line([(920, 255), (920, 170), (520, 170)])
+    label(540, 162, 'end of the sector')
+    g.text(640, 162, 'read O0, write O3', 10, SOFT)
+    g.line([(430, 230), (430, 290)])
+    label(440, 264, 'run')
+    # counters
+    g.line([(150, 370), (340, 370)])
+    label(235, 362, 'DRIVE CLOCK', 'middle')
+    g.line([(500, 370), (600, 370)])
+    label(550, 362, 'every 16 bits', 'middle')
+    g.line([(770, 370), (860, 370)])
+    label(815, 362, 'word number', 'middle')
+    # mark
+    g.line([(430, 720), (430, 590)])
+    label(440, 690, 'mark found')
+    g.line([(430, 500), (430, 430)])
+    label(440, 470, 'start again at 0')
+    g.line([(640, 430), (640, 545), (520, 545)])
+    label(530, 537, '8 words, no mark:')
+    label(530, 561, 'begin anyway')
+    # to the converter
+    for x, a in ((700, ('word complete:', 'latch or load it')), (900, ('zeros', 'or data')), (990, ('send', 'the CRC')), (1080, ('check', 'the CRC'))):
+        g.line([(x, 430 if x == 700 else 510), (x, 720)])
+        for k, s in enumerate(a):
+            label(x + 10, 674 + 14 * k, s)
+    for x, s in ((900, 'write O1'), (990, 'write O2'), (1080, 'read O1')):
+        g.text(x + 10, 702, s, 10, SOFT)
+    # word request
+    for x in (920, 1060):
+        g.rect(x - 6, 208, 12, 12, '#ffffff', 'none')
+    g.line([(700, 290), (700, 214), (1262, 214), (1262, 320)])
+    label(710, 206, 'word complete')
+    g.line([(1120, 370), (1200, 370)])
+    label(1159, 362, 'move word?', 'middle')
+    g.text(1159, 385, 'read O2,', 10, SOFT, 'middle')
+    g.text(1159, 398, 'write O0', 10, SOFT, 'middle')
+    g.line([(1324, 370), (1420, 370)])
+    label(1384, 362, 'RDY', 'middle')
+    # blocks
+    g.block(20, 90, 130, 60, CORE, 'Z80 computer', [], 'PIO PA4, PA5')
+    g.block(20, 158, 130, 260, OUT, 'Drive', ['with adapter', 'board'], 'connector P2')
+    g.block(1420, 320, 100, 100, CORE, 'DMA', ['moves', 'one word'], 'U139')
+    g.block(340, 100, 180, 130, DISK, 'Start and stop', ['prepared by the Z80,', 'started by the pulse,', 'stopped by the table'], 'U78')
+    g.block(340, 325, 160, 92, DISK, 'Bit counter', ['16 bits = 1 word'], 'U39')
+    g.block(600, 325, 156, 92, DISK, 'Word counter', ['where in the sector?'], 'U32, U23, U14')
+    g.block(340, 500, 180, 90, DISK, 'Mark search', ['waits for the mark,', 'but not forever'], 'U77A, U66A')
+    g.block(885, 290, 210, 92, DISK, 'Table for reading', ['header, CRC, data, CRC'], 'PROM U22')
+    g.block(885, 400, 210, 92, DISK, 'Table for writing', ['zeros, header, CRC, data, CRC'], 'PROM U31')
+    g.block(1200, 320, 124, 100, DISK, 'Word request', ['once per word'], 'U87, U77B')
+    g.block(340, 720, 780, 60, DISK, 'Serial/parallel converter', [], 'sheet 11')
+    for x, y in [(320, y) for y in (120, 165, 210, 370)] + [(1345, 370)] + [(x, 650) for x in (430, 700, 900, 990, 1080)]:
+        g.rect(x - 6, y - 6, 12, 12, '#ffffff')
+    y = 825
+    g.line([(340, y), (400, y)])
+    label(410, y + 4, 'control')
+    g.rect(494, y - 6, 12, 12, '#ffffff')
+    label(514, y + 4, 'port of the sequencer')
+    g.text(690, y + 4, 'O0-O3', 10, SOFT)
+    label(730, y + 4, 'output of the table for reading or writing')
+    g.save('sequencer.svg')
+
+
 def sector():
     g = Svg(1240, 575, 'Track and sector format')
     GAP, MARK = '#e9ecef', '#f7d9a8'
@@ -460,5 +543,6 @@ def sector():
 if __name__ == '__main__':
     converter()
     sector()
+    sequencer()
     board()
     read_command()

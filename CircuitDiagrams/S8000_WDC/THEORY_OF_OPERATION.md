@@ -398,25 +398,47 @@ block when to work; to keep the picture simple, only its input "mark found" is d
   again and thus ready for the next field, with no extra reset.
 - **Jumper E38-E40** delays the write data by one clock with respect to the write clock.
 
-### 6.3 Sequencer
+### 6.3 Disk sequencer
+
+![Disk sequencer](theory/sequencer.svg)
+
+The sequencer moves no data, it only gives orders. The idea: **count the words of the sector and look up in a
+table what to do in each of them.** The tables are the two PROMs, one for reading and one for writing. The converter
+(6.2) carries out the orders, and the DMA brings or takes the words.
 
 U39 counts the 16 bits of a word, U32, U23 and U14 count the words of the sector. The word number is the
 address of the PROMs: U22 while reading, U31 while writing. Each output bit answers one question
-for the current word (contents: notes 10).
+for the current word (contents: notes 10). The same output has a different meaning in the two PROMs; the picture
+shows the outputs at the arrows.
 
 | | U31, writing | U22, reading |
 |---|---|---|
 | O0 | request the next word from the DMA? | still inside the sector? |
 | O1 | shift data, or send zeros? | look at the CRC result? |
-| O2 | send the CRC? | is this word a CRC word that nobody needs? |
+| O2 | send the CRC? | have all words been passed on? Then no more requests |
 | O3 | keep writing? | not used |
 
 **The start.** PA4 or PA5 only *prepares* a transfer. The leading edge of the next sector or index
 pulse copies the bit into U78 (through U7C and U68A, which also takes `PWRBAD-`, see 8.3). `READ_ENABLE` or `WRITE_ENABLE` and the LED go on
 at that moment. While neither flip-flop is set, U76B holds all counters at zero.
 
-**The word request** is a short handshake between the clock worlds. At each word boundary U87
-notes "word needed". U77B passes this on to `RDY` in step with the DMA clock, and U68B clears
+**"Move word?"** means: shall the DMA move a word between the converter and the track buffer now? The answer is yes for
+header, data and both CRC words, and no for the zeros around them. The buffer thus gets the complete sector;
+the firmware later sends only the data to the host.
+
+**Why this is not the same signal as "end of the sector".** The DMA must get exactly 261 requests per sector, but the
+sequencer has to run longer than that:
+
+| | words requested | end of the sector | in between |
+|---|---|---|---|
+| reading (word 0 = header) | the last one at the start of word 260 | word 262 | the check of the data CRC |
+| writing (word 0 = sector pulse) | in words 5 to 265 | word 268 | the last word and the CRC go out, then a word of zeros |
+
+One request too many would do harm when several sectors are transferred: the DMA would take the wrong word, and all following
+sectors would be shifted in the buffer.
+
+**The word request** is a short handshake between the clock worlds. It needs two things: the moment ("word complete"
+from the counters) and the permission ("move word?" from the table). Then U87 notes "word needed". U77B passes this on to `RDY` in step with the DMA clock, and U68B clears
 U87 again. `RDY` is therefore active for exactly one DMA clock per word. The DMA answers with one
 transfer, which takes 1.44 µs of the 2.48 µs available.
 
@@ -465,10 +487,18 @@ first one, starts the sequence again. The rest of the track between the sectors 
 A wrong header CRC leaves a wrong value in the generator. The data CRC then fails as well, even if the
 data is good.
 
-**If there is no mark.** U66A is a safety net. If the word counter reaches 8 during the search
-(19.8 µs), U66A starts the word transfer without a mark. The transfer then ends normally, and the
-firmware sees a wrong header. An unformatted or damaged sector can therefore not lock up the
-controller. Jumper E36-E37 (BASF) selects 8 words, E35-E37 (IMI) 16 words.
+**If there is no mark** (sector unformatted or damaged). The Z80 stands still during the transfer and cannot run a
+timeout. If the sequencer waited forever, the DMA would never get its words, the Z80 would never get the bus back, and the
+controller would hang until a reset. So the sequencer has its own timeout:
+
+1. The word counter runs during the search, too. If it reaches 8 (19.8 µs after the pulse; the mark normally comes
+   after about 15 µs), U66A starts the word transfer without a mark.
+2. The DMA gets its words, although their content is wrong, and the Z80 runs again.
+3. The firmware checks the header. After a CRC error it tries the next sector, at most 96 headers = 4 revolutions. If the
+   CRC is good but head or cylinder are wrong, it ends the search at once.
+
+The principle: better wrong data than no data, because the firmware can detect wrong data. Jumper E36-E37 (BASF)
+selects 8 words, E35-E37 (IMI) 16 words.
 
 **Reading only headers.** To find a sector the firmware requests 4 words. The DMA is finished after the
 header, and clearing PA4 stops the disk side in the middle of the sector. The next

@@ -870,7 +870,7 @@ U22, read:
 |---|---|---|
 | O0 | 1 = sector is being read; 0 clears the read flip-flop through U86-8 | proven |
 | O1 | 0 = clock the CRC result into the error flip-flop U66-9 (through U96-10) | net and data |
-| O2 | 1 = the word just read is a CRC word: no word request to the DMA, through U85-10 and U87 | net; function follows from the data |
+| O2 | 1 = all 261 words, including the data CRC, have been passed on: no more word requests to the DMA, through U85-10 and U87 | net; simulation: last request at the start of word `104` |
 | O3 | not connected | proven |
 
 U31, write:
