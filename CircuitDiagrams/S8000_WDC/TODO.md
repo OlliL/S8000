@@ -101,7 +101,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Gruppe 23 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
 - [ ] (O) Messlisten abarbeiten:
   - [ ] Logik U41–U138 (ohne RAMs)
-  - [x] Liste 33: gezielte Messungen aus `firmware/WDC/HARDWARE_NOTES.md`, Abschnitt 16
+  - [x] Liste 33: gezielte Messungen zu den damals offenen Fragen aus `firmware/WDC/HARDWARE_NOTES.md`
   - [x] Liste 34: Hinweise aus Altplan und Bild bestätigt
   - [x] Liste 36: P2-A19 (`MASTER_RESET-`) und Taktreiber
   - [x] Liste 37: Takteingang des DMA-Treibers (CLKDRV1-3)
@@ -163,7 +163,6 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] zusätzliche Bilder RAM-Karte (3.4) und Weg eines Wortes (4.2), mit Oliver durchgesehen
 - [x] Timing-Diagramme auf die schmalere Schrift der neuen Bilder umgestellt
 - [ ] (O) `THEORY_OF_OPERATION.md` durchsehen
-- [ ] (O) Mit dem Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber
 - [ ] Ganz am Ende, erst nach Freigabe durch Oliver: Erwartungen aus Anhang A gegen
       `SignalCaptures/` prüfen. Bis dahin die Aufzeichnungen nicht lesen
 - [x] Inhalt der PROMs U22/U31 auswerten
@@ -188,7 +187,27 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
 - [x] Routinen einzeln kommentieren, geratene Labels prüfen
 - [x] Rebuild bleibt bitidentisch (`make` in `firmware/WDC`)
-- [ ] `firmware/WDC/HARDWARE_NOTES.md` aktualisieren und offene Fragen dort schließen
+- [x] `firmware/WDC/HARDWARE_NOTES.md` aktualisiert, offene Fragen geschlossen oder hierher übernommen
+
+## Noch zu klärende Punkte aus den HARDWARE_NOTES.md
+
+Am laufenden System messen:
+
+- [ ] (O) Frequenz an TP1 (CPU) und TP2 (DMA). Erwartet 5,56 MHz und 2,78 MHz. Klärt Timeouts und Schrittrate
+- [ ] (O) Abstand der Schrittimpulse an P2-B8 bei einem langen Seek. Erwartet 17,1 µs. Klärt Takt und
+      Wartezyklen zusammen
+- [ ] (O) Oszilloskop: TP1 gegen U59-7. Erwartet gegenphasig, dann invertieren die Taktreiber
+
+Laufwerk (CDC Finch), nur nötig, wenn Seeks Probleme machen:
+
+- [ ] Was tragen U46 und U32 im Laufwerk zu `READY` bei? Reagiert einer davon auf den Schrittimpuls, fällt `READY`
+      sofort und nicht erst nach bis zu 100 µs. Am schnellsten mit dem Oszilloskop an J2-36 und J2-22
+- [ ] Hat die Leitung J2-2 (CB4) im Laufwerk eine Funktion? Laut Spezifikation reserviert
+
+Recherche:
+
+- [ ] Gibt es andere Firmware-Versionen? SADIE kennt vier Befehle, die unserer Version fehlen, und einen Controller, der
+      defekte Zylinder statt Sektoren verwaltet
 
 ## Erkenntnisse
 
@@ -252,10 +271,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).
 - **Gemeinsamer Pull-up RN3-3:** Preset- und Clear-Eingänge an U93, U103, U113, U123 und
   U137, dazu /NMI der CPU und IEI des CTC. /NMI ist damit unbenutzt (gemessen).
-- **RAM-Größe:** 28× 2114 ergeben 14 KB, das Firmware-Listing nennt 16 KB
-  (4000h–7FFFh). Zu klären, welcher Bereich unbestückt ist.
-- **Host-Register (Hypothese):** U18/U19 bilden 16×8 Bit Dual-Port-RAM, passend zu
-  den 16 Kommandoregistern xx00–xx0F.
+- **RAM-Größe:** 28× 2114 ergeben 14 KB, 4000h–77FFh. Der Bereich 7800h–7FFFh ist unbestückt.
+- **Host-Register:** U18/U19 bilden 16×8 Bit Dual-Port-RAM, die 16 Kommandoregister
+  xx00–xx0F (durch Netze belegt).
 - **Altplan:** 168 Netze durch Messung bestätigt, 26 widersprechen ihr, 146 neu,
   8 ergänzen gemessene Netze. Im Altplan ist U86 als 74S38 eingetragen, laut BOM
   ist es ein 74S08. Details in `netlist/hinweise.csv`.

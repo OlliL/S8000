@@ -6,8 +6,7 @@
 ; Build:  make (z80asm); the result must stay identical to firmware.bin
 ;
 ; This source was reconstructed from the EPROM image. All names and comments
-; are ours, not Zilog's. Claims that are not proven by the code, the manuals or
-; the measured nets are marked UNVERIFIED. HARDWARE_NOTES.md explains the
+; are ours, not Zilog's. HARDWARE_NOTES.md explains the
 ; hardware, the host interface and the evidence behind the names.
 ;
 ; Overview
@@ -1313,7 +1312,7 @@ cmd_format_read:
         ld      de,track_buffer + SECTOR_RAW_SIZE
         ld      bc,10
         ldir                                    ; copies the last 10 bytes behind the sector;
-                                                ; purpose unknown, the host never gets them
+                                                ; no use: the host never gets them
         ld      hl,track_buffer / 2
         ld      e,(ix+DRV_ADDR_LO)
         ld      d,(ix+DRV_ADDR_MID)
@@ -3048,8 +3047,8 @@ map_skip:
 ;==============================================================================
 ; bump_request_cylinder
 ; Increment the cylinder of the request. If it leaves the valid range, set it to the
-; last logical cylinder - 1. The record is overwritten by the next command, so this
-; seems to have no effect (UNVERIFIED).
+; last logical cylinder - 1. This has no effect: none of the four callers uses the
+; cylinder afterwards, and the next command overwrites the record.
 ;==============================================================================
 bump_request_cylinder:
         ld      h,(ix+DRV_CYL_HI)

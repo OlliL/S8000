@@ -3,24 +3,23 @@
 This document collects what is known about the S8000 Winchester Disk
 Controller (WDC): the host interface, the Z80 firmware, the board logic, the
 disk format and the way the CPU firmware and ZEUS use the controller. It goes
-with the commented source in [firmware.asm](firmware.asm) and replaces
-`S8000_WDC_INTERFACE.md`.
+with the commented source in [firmware.asm](firmware.asm).
 
-It is a reference: tables, evidence and open questions. How the circuits work together, with block and
+It is a reference: tables and evidence. How the circuits work together, with block and
 timing diagrams, is explained in
 [THEORY_OF_OPERATION.md](../../CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md).
 
 Evidence levels used in the tables:
 
 - **proven**: follows from the executed code, from measured nets, or both
-- **documented**: stated in a Zilog manual, see [References](#17-references)
+- **documented**: stated in a Zilog manual, see [References](#16-references)
 - **adapter**: taken from the schematic of the Finch adapter board [S18]. The owner
   traced it by hand from the original Zilog board; the layout was compared with photos of
   the two-layer board. Mistakes are possible, so section 9.4 lists the cross-checks
 - **assumed**: fits everything known so far, but is not proven
 
-The net list is almost complete (2026-12-23): every used input has a known source. What is still
-open is listed in section 16.
+The net list is almost complete (2026-12-23): every used input has a known source. The points
+that are still open are listed in [TODO.md](../../CircuitDiagrams/S8000_WDC/TODO.md).
 
 ## Contents
 
@@ -39,9 +38,7 @@ open is listed in section 16.
 13. [ZEUS driver](#13-zeus-driver)
 14. [Building an emulator](#14-building-an-emulator)
 15. [Firmware oddities](#15-firmware-oddities)
-16. [Open questions and useful measurements](#16-open-questions-and-useful-measurements)
-17. [References](#17-references)
-18. [Old and new label names](#18-old-and-new-label-names)
+16. [References](#16-references)
 
 ## 1. Overview
 
@@ -1055,32 +1052,14 @@ from the bus at the same time.
 - The start-up delay is fixed: 60 periods, about 32 s at 5.56 MHz. The drive may need up to 60 s.
 - The 8 MB Finch with 1 head reports type 3, for which the firmware assumes 5 heads (9.3). It expects 1 head as type 0,
   which no Finch reports.
+- `bump_request_cylinder` has no effect. Format, Restore, Exit CE mode and Read Defect Table increment the cylinder of the
+  request with it, but none of them uses the value afterwards, and the next command overwrites it (proven by the code).
+- `cmd_format_read` copies the last 10 bytes of the sector behind its end in the buffer. The host gets only the 261 words
+  before them, so the copy has no use.
 - Several pieces of code are never reached, among them a second write path, a compare
   loop and a delay loop. They are marked in the source.
 
-## 16. Open questions and useful measurements
-
-The nets that the firmware predicted here have all been measured and agree; the results are in
-sections 2.2, 8 and 9. Still useful:
-
-| Measure | Expected | Settles |
-|---|---|---|
-| frequency at TP1 (CPU) and TP2 (DMA), board in the running system | 5.56 MHz and 2.78 MHz | timeouts, step rate |
-| pulse distance at P2-B8 during a long seek | 17.1 us | clock and wait states together |
-| phase of TP1 against U59-7 (scope) | inverted | whether the clock drivers invert (section 5) |
-
-Other open points:
-
-- What do U46 and U32 in the drive add to `READY` (9.3)? If one of them reacts to the step
-  pulse, `READY` drops at once and not only when the drive processor sees the step. This only
-  matters if seeks fail; a scope on J2-36 and J2-22 answers it faster than more tracing.
-- Does the line J2-2 (CB4) do anything in the drive? The specification says "reserved" and asks to leave it open or
-  inactive.
-- Purpose of the 10-byte copy in `cmd_format_read` and of `bump_request_cylinder`.
-- Do other firmware revisions exist? SADIE also supports a controller that keeps a map
-  of defective *cylinders* instead of sectors, and four commands that are missing here.
-
-## 17. References
+## 16. References
 
 | ID | Source |
 |---|---|
@@ -1108,153 +1087,3 @@ Other open points:
 | S24 | Control Data, brochure "9410 Finch Eight-Inch Fixed Disk Drive", 202,531, March 1981, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/brochures/CDC_9410_Finch_Brochure_Mar81.pdf): data of the 9410-8 and 9410-24, pins of the Dash 1 and Dash 3 interface |
 | S25 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-3F, 77653332 rev. C, March 1982, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/finch/77653332C_Finch_9410-3F_Product_Specification_Mar1982.pdf). **The main source for the drive**: Dash 3 interface; more documents in the [same directory](https://bitsavers.org/pdf/cdc/discs/finch/) |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
-
-## 18. Old and new label names
-
-`S8000_WDC_INTERFACE.md` and older notes use the names of the first disassembly.
-
-| Address | Old name | New name |
-|---|---|---|
-| `0000h` | `reset_vector` | `reset` |
-| `0003h` | `unclassified_boot_bytes` | `firmware_id` |
-| `0020h` | `interrupt_vector_table` | `ctc_vectors` |
-| `002Ah` | `rom_entry` | `cold_start` |
-| `0033h` | `startup_stage_2` | `pio_ready` |
-| `003Dh` | `application_entry` | `ram_ok` |
-| `0043h` | `main_loop_entry` | `main_loop` |
-| `0046h` | `input_wait_loop` | `poll_host` |
-| `0055h` | `process_input_event` | `host_command` |
-| `0061h` | `scan_input_event` | `fetch_command` |
-| `0094h` | `build_input_mask` | `find_record` |
-| `00ABh` | `record_input_event` | (removed) |
-| `00C4h` | `write_control_9a` | `reject_command` |
-| `00C9h` | `initialize_runtime` | `initialize` |
-| `00E7h` | `startup_timer_countdown_loop` | `spin_up_period` |
-| `00EAh` | `startup_wait_for_timer_tick` | `spin_up_wait` |
-| `0156h` | `complete_startup_device_scan` | `startup_done` |
-| `0160h` | `service_pending_event` | `run_next_unit` |
-| `019Ch` | `invalid_state_fallback` | `reject_request` |
-| `01A4h` | `dispatch_device_state` | `state_new_command` |
-| `01AAh` | `device_state_dispatch_loop` | `dispatch_command` |
-| `01E4h` | `command_05_format_handler` | `cmd_format` |
-| `0206h` | `command_11_invalid_handler` | `cmd_11_invalid` |
-| `0209h` | `command_10_invalid_handler` | `cmd_10_invalid` |
-| `020Ch` | `command_01_readsector_handler` | `cmd_read_sector` |
-| `029Eh` | `handle_sector_transfer_progress` | `fail_data` |
-| `02C6h` | `complete_device_state` | `fail_data_final` |
-| `02DCh` | `command_02_writesector_handler` | `cmd_write_sector` |
-| `02FAh` | `setup_write_sector_transfer` | `write_next_run` |
-| `0375h` | `command_03_readdetailedstatus_handler` | `cmd_read_status` |
-| `03C5h` | `command_04_restore_handler` | `cmd_restore` |
-| `03E1h` | `command_00_null_handler` | `cmd_null` |
-| `03F8h` | `clear_device_event` | `finish_command` |
-| `042Dh` | `transfer_port_data` | `interrupt_host` |
-| `047Bh` | `query_channel_state` | `store_media_error` |
-| `049Fh` | `status_error_nc` | `fail_timeout` |
-| `04A4h` | `status_error_z` | `fail_drive_fault` |
-| `04AEh` | `status_error_minus` | `fail_not_found` |
-| `04BBh` | `status_error_overflow` | `fail_map_error` |
-| `04E5h` | `record_device_operation_status` | `fail_with_restore` |
-| `052Ah` | `command_06_seek_handler` | `cmd_seek` |
-| `0542h` | `transfer_controller_data` | `select_and_seek` |
-| `0552h` | `wdc_load_event_disk_address` | `seek_to_request` |
-| `0576h` | `wdc_check_cylinder_limit` | `seek_to_cylinder` |
-| `05A2h` | `command_07_setstrobeoffset_handler` | `cmd_set_strobe` |
-| `05ABh` | `command_08_invalid_handler` | `cmd_08_invalid` |
-| `05AEh` | `command_09_invalid_handler` | `cmd_09_invalid` |
-| `05B1h` | `command_0A_invalid_handler` | `cmd_0a_invalid` |
-| `05B4h` | `command_0B_formatread_handler` | `cmd_format_read` |
-| `0610h` | `command_17_formatverify_handler` | `cmd_format_write` |
-| `0692h` | `command_0C_setinterruptaddress_handler` | `cmd_set_int_address` |
-| `069Ah` | `command_0D_invalid_handler` | `cmd_0d_invalid` |
-| `069Dh` | `command_0E_startup_handler` | `ram_test` |
-| `06D5h` | `command_0F_updatecylinder_handler` | `cmd_ce_mode` |
-| `06E8h` | `command_14_unknown_handler` | `cmd_exit_ce_mode` |
-| `06F3h` | `update_channel_value` | `next_strobe` |
-| `06F7h` | `channel_mapping_search_loop` | `next_strobe_search` |
-| `0705h` | `channel_mapping_match` | `next_strobe_found` |
-| `070Eh` | `command_12_readcontrollerstate_handler` | `cmd_read_defect_table` |
-| `073Eh` | `command_13_unitformatverify_handler` | `cmd_rebuild_table` |
-| `07D9h` | `finish_unit_format_verify` | `rebuild_done` |
-| `0801h` | `command_15_unknown_handler` | `cmd_read_firmware_id` |
-| `0835h` | `command_16_readdeviceinfo_handler` | `cmd_read_extended_id` |
-| `088Dh` | `state_dispatch_table` | `state_table` |
-| `0895h` | `opcode_dispatch_table` | `command_table` |
-| `08C5h` | `unclassified_table_data_08c5` | `format_patterns` |
-| `08DDh` | `device_action_handler` | `format_drive` |
-| `0907h` | `format_track_verification_loop` | `format_cylinder` |
-| `0966h` | `wdc_initialize_drive_operation` | `write_defect_table` |
-| `09E8h` | `wdc_initialize_device_position` | `load_defect_table` |
-| `0A3Bh` | `wdc_get_unit_configuration` | `use_defect_table` |
-| `0A64h` | `wdc_select_unit_record` | `clear_defect_list` |
-| `0A81h` | `copy_block_from_decrementing_source` | `clear_list_loop` |
-| `0A88h` | `wdc_append_sector_address` | `append_skip_entry` |
-| `0B20h` | `wdc_verify_format_track` | `write_pattern_cylinder` |
-| `0B75h` | `wdc_verify_format_unit` | `mark_defective_sectors` |
-| `0BCDh` | `wdc_compare_format_track` | `verify_pattern_cylinder` |
-| `0C38h` | `wdc_check_sector_data` | `find_bad_sectors` |
-| `0C76h` | `wdc_advance_event_disk_address` | `advance_logical` |
-| `0CA8h` | `wdc_advance_scan_disk_address` | `advance_physical` |
-| `0CDCh` | `wdc_read_sector_address` | `next_defect` |
-| `0D0Ah` | `initialize_io_controller` | `init_ram` |
-| `0D10h` | `clear_event_queue_loop` | `clear_records` |
-| `0D9Bh` | `io_controller_config_block_1` | `dma_disk_template` |
-| `0DC9h` | `io_controller_config_block_2` | `dma_single_template` |
-| `0DE4h` | `wdc_build_sector_record` | `build_sectors` |
-| `0E03h` | `wdc_copy_sector_data` | `fill_pattern` |
-| `0E29h` | `wdc_advance_data_pointer` | `store_byte` |
-| `0E2Fh` | `wdc_set_sector_context` | `build_headers` |
-| `0E90h` | `wdc_calculate_transfer_size` | `raw_word_count` |
-| `0EF7h` | `wdc_validate_request_address` | `check_disk_address` |
-| `0F05h` | `wdc_validate_cylinder_range` | `check_cylinder` |
-| `0F2Ah` | `wdc_prepare_sector_transfer` | `plan_transfer` |
-| `0FCBh` | `wdc_advance_host_transfer` | `advance_request` |
-| `104Fh` | `wdc_update_current_sector` | `map_defects` |
-| `10B4h` | `wdc_advance_cylinder` | `bump_request_cylinder` |
-| `10D4h` | `wdc_build_track_record` | `check_headers` |
-| `1134h` | `wdc_find_sector_header` | `check_pattern` |
-| `114Fh` | `wdc_compare_sector_header` | `compare_pattern` |
-| `116Ch` | `wdc_advance_header_pointer` | `next_byte` |
-| `1174h` | `wdc_verify_sector_record` | `collect_defects` |
-| `11AAh` | `wdc_select_controller_unit` | `select_unit` |
-| `11B3h` | `wdc_wait_for_controller_ready` | `wait_ready` |
-| `11D5h` | `wdc_reset_controller_interface` | `restore_drive` |
-| `11E5h` | `wdc_load_drive_geometry` | `set_default_geometry` |
-| `1227h` | `wdc_wait_controller_event` | `wait_restore` |
-| `1236h` | `wdc_check_controller_status` | `check_drive_fault` |
-| `1242h` | `wdc_check_device_ready` | `step_heads` |
-| `1273h` | `wdc_check_drive_configuration` | `find_sector` |
-| `12EAh` | `wdc_apply_head_select_bits` | `select_head_strobe` |
-| `12FAh` | `wdc_set_selected_head` | `select_head` |
-| `130Bh` | `wdc_configure_controller_write` | `write_disk` |
-| `1324h` | `wdc_configure_controller_input` | `read_disk` |
-| `1336h` | `wdc_save_device_state` | `collect_drive_status` |
-| `134Bh` | `program_io_controller` | `init_dma` |
-| `1355h` | `io_controller_otir_payload` | `dma_reset_program` |
-| `136Bh` | `configure_io_channel` | `start_dma_to_disk` |
-| `137Bh` | `wdc_configure_channel_read` | `start_dma_from_disk` |
-| `1388h` | `write_io_channel_configuration` | `load_disk_dma` |
-| `139Bh` | `wdc_configure_controller_output` | `send_to_host` |
-| `13E3h` | `adjust_dma_transfer_range` | `send_sector_crossing` |
-| `13F5h` | `wdc_configure_controller_read` | `fetch_from_host` |
-| `142Ah` | `wdc_transfer_dma_window` | `transfer_block` |
-| `1437h` | `transfer_dma_to_window_boundary` | `split_block` |
-| `1463h` | `wdc_transfer_dma_block` | `transfer_words` |
-| `147Eh` | `calculate_dma_transfer_chunk` | `transfer_divide` |
-| `14C1h` | `program_dma_transfer_ports` | `transfer_rest` |
-| `14E1h` | `wdc_initialize_dma_channel` | `enable_dma` |
-| `1535h` | `initialize_timer_counters` | `init_ctc` |
-| `154Bh` | `interrupt_handler_1` | `isr_sector_pulse` |
-| `156Bh` | `interrupt_handler_2` | `isr_index_pulse` |
-| `158Ah` | `interrupt_handler_3` | `isr_ctc2_unused` |
-| `1593h` | `interrupt_handler_4` | `isr_timeout_tick` |
-| `15ACh` | `wdc_program_dma_count` | `wait_for_sector` |
-| `15EBh` | `clear_timer_interrupts` | `start_timeout` |
-| `15FCh` | `enable_timer_interrupts` | `stop_timeout` |
-| `1603h` | `select_and_jump` | `init_pio` |
-| `1623h` | `interrupt_handler_5` | `isr_read_error` |
-| `162Dh` | `erased_eprom_fill` | (removed) |
-
-The old record offsets `WDC_EVENT_*` are now `DRV_*`, the old `WDC_STAT_*` values `ERR_*`
-and the old `WDC_CMD_FLAG_*` values `CMD_INTERRUPT`, `CMD_NO_RETRY` and `CMD_NO_SEEK`.
-Labels of the form `loc_xxxx` were named after their address and are not listed.
