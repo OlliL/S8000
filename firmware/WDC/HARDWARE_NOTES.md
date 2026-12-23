@@ -238,6 +238,12 @@ Codes `00h`, `0ch`, `15h` and `16h` ignore the unit register and use the record 
 unit 0. They are rejected while unit 0 is busy. Each unit takes one command at a
 time. While a unit waits for a retry, commands for other units are accepted.
 
+The host cannot use this safely. Every write to port `70h` has bit 4 = 1 and so sets the "no
+command pending" flip-flop U12A, also the write at the end of a command. A host command that arrives
+while the firmware works on another one is therefore lost, unless a retry gives the main loop a
+chance to read it first (proven by code and nets, simulated). The host reads `F9h` and cannot
+notice it. ZEUS has only one command under way for all units (13).
+
 **Warning:** `05h`, `13h` and `17h` write to the disk.
 
 Read Extended ID reply, once per unit:

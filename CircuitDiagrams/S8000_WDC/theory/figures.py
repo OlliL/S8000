@@ -636,8 +636,6 @@ def cs_register():
     label(355, 317, '**Host:** writes a command')
     g.line([(660, 325), (830, 325)])
     label(745, 317, '**Z80:** accepted (91h)')
-    g.line([(930, 270), (930, 235), (560, 235), (560, 270)])
-    label(745, 227, '**Host:** writes a command for another drive')
     # end
     for y in (150, 290, 430):
         g.line([(1030, 325), (1090, 325), (1090, y), (1170, y)])
@@ -653,7 +651,7 @@ def cs_register():
     state(g, 460, 100, 200, 100, 'Self test error', ['host reads 7Bh', 'only a reset helps'], HOST)
     state(g, 60, 270, 190, 110, 'After the start', ['host reads F1h', 'bit 7 = 1', 'drives may still start'], HOST)
     state(g, 460, 270, 200, 110, 'Command waiting', ['bit 7 = 0', 'rest: still the old value', '(71h, 79h, 7Dh, 7Ah)'], HOST)
-    state(g, 830, 270, 200, 110, 'Working', ['host reads F1h', 'bit 7 = 1, bit 3 = 0'], HOST)
+    state(g, 830, 270, 200, 110, 'Working', ['host reads F1h', 'bit 7 = 1, bit 3 = 0', 'host must not send a command'], HOST)
     state(g, 1170, 100, 210, 100, 'Good', ['host reads F9h'], HOST)
     state(g, 1170, 240, 210, 100, 'Error or retry', ['host reads FDh, bit 2 = 1', 'ask for the details'], HOST)
     state(g, 1170, 380, 210, 130, 'Rejected', ['host reads FAh, bit 1 = 1', 'nothing was done'], HOST)
@@ -697,6 +695,81 @@ def interrupt_states():
     g.text(360, y + 4, 'change of state, with the one who causes it', 11)
     g.text(660, y + 4, 'INT2-: line of the ZBI bus, from the WDC to the host CPU (Z8001)', 11)
     g.save('interrupt_states.svg')
+
+
+def main_loop():
+    g = Svg(1400, 790, 'Firmware: main loop')
+
+    def label(x, y, *s, anchor='start'):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, 11, INK, anchor)
+
+    def step(x, y, w, h, name, lines, fill=CORE):
+        g.rect(x, y, w, h, fill, r=4)
+        ty = y + h / 2 - len(lines) * 8 + 4
+        g.text(x + w / 2, ty, name, 13, anchor='middle', bold=True)
+        for k, s in enumerate(lines):
+            g.text(x + w / 2, ty + 17 + 15 * k, s, 11, anchor='middle')
+
+    def question(x, y, *s):
+        g.o.append(f'<path d="M{x - 115} {y}L{x} {y - 45}L{x + 115} {y}L{x} {y + 45}Z" fill="#ffffff" stroke="{INK}" stroke-width="1.3"/>')
+        for k, a in enumerate(s):
+            g.text(x, y + 4 - 7 * (len(s) - 1) + 14 * k, a, 11.5, INK, 'middle')
+
+    g.rect(300, 55, 1080, 670, '#f6f9fb', SOFT, 1, r=6)
+    g.text(312, 76, 'Main loop, forever', 13, bold=True)
+    # start
+    g.o.append(f'<circle cx="150" cy="70" r="7" fill="{INK}"/>')
+    g.line([(150, 77), (150, 105)])
+    step(40, 105, 220, 60, 'Self test', ['set up the PIO, test the RAM'])
+    g.line([(150, 165), (150, 200)])
+    step(40, 200, 220, 60, 'Wait for the drives', ['about 32 s to spin up'])
+    g.line([(150, 260), (150, 295)])
+    step(40, 295, 220, 76, 'Prepare every drive', ['heads to cylinder 0,', 'load its defect table'])
+    g.line([(150, 371), (150, 400), (280, 400), (280, 110), (480, 110), (480, 145)])
+    # loop, left column
+    question(480, 190, 'Does a host', 'command wait?')
+    g.line([(595, 190), (760, 190)])
+    label(605, 182, 'yes (PB4 = 0)')
+    step(760, 150, 270, 80, 'Take the command', ['copy it into the RAM area of its drive', 'and report "accepted" (91h)', 'or report "rejected" (9Ah)'])
+    g.line([(895, 230), (895, 262), (650, 262), (650, 430), (610, 430)])
+    g.line([(480, 235), (480, 285)])
+    label(490, 262, 'no')
+    question(480, 330, 'Does any drive', 'have work?')
+    g.line([(365, 330), (330, 330), (330, 190), (365, 190)])
+    label(340, 322, 'no')
+    g.line([(480, 375), (480, 400)])
+    label(490, 392, 'yes')
+    step(350, 400, 260, 60, 'Go to the next drive', ['0, 1, 2, 3, 0, 1, ...'])
+    g.line([(480, 460), (480, 500)])
+    question(480, 545, 'Does this drive', 'have work?')
+    g.line([(365, 545), (330, 545), (330, 330)], end=False)
+    label(340, 537, 'no')
+    g.line([(595, 545), (700, 545)])
+    label(605, 537, 'yes')
+    # attempt
+    step(700, 495, 250, 100, 'Run its command', ['one attempt from start to end;', 'the Z80 waits for the drive', 'and does nothing else'])
+    g.line([(950, 545), (1005, 545)])
+    question(1120, 545, 'Error, and more', 'attempts allowed?')
+    g.line([(1120, 500), (1120, 410)])
+    label(1130, 480, 'yes')
+    step(1000, 330, 240, 80, 'Keep the command', ['it stays in the RAM area of the drive:', 'next attempt in a later round'])
+    g.line([(1120, 590), (1120, 630)])
+    label(1130, 610, 'no: good, or given up')
+    step(1000, 630, 240, 76, 'Finish', ['interrupt to the host, if wanted;', 'C/S register: 99h, 9Dh or 9Ah'])
+    # back
+    g.line([(1240, 668), (1340, 668), (1340, 110), (480, 110)], end=False)
+    g.line([(1240, 370), (1340, 370)], end=False)
+    g.o.append(f'<circle cx="1340" cy="370" r="3.5" fill="{INK}"/><circle cx="480" cy="110" r="3.5" fill="{INK}"/><circle cx="330" cy="330" r="3.5" fill="{INK}"/>')
+    label(1330, 102, 'back to the start of the loop', anchor='end')
+    y = 757
+    g.o.append(f'<circle cx="67" cy="{y}" r="7" fill="{INK}"/>')
+    g.text(84, y + 4, 'after a reset', 11)
+    g.rect(200, y - 9, 36, 18, CORE, r=3)
+    g.text(246, y + 4, 'the Z80 does something', 11)
+    g.o.append(f'<path d="M420 {y}L440 {y - 10}L460 {y}L440 {y + 10}Z" fill="#ffffff" stroke="{INK}" stroke-width="1.3"/>')
+    g.text(470, y + 4, 'the Z80 decides', 11)
+    g.save('main_loop.svg')
 
 
 def sector():
@@ -774,3 +847,4 @@ if __name__ == '__main__':
     host_transfer()
     cs_register()
     interrupt_states()
+    main_loop()

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="790" viewBox="0 0 1400 790" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1400" height="790" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Firmware: main loop</text>
+<rect x="300" y="55" width="1080" height="670" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="312" y="76" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Main loop, forever</text>
+<circle cx="150" cy="70" r="7" fill="#1f2933"/>
+<path d="M150 77L150 97" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M150 105L146 97L154 97Z" fill="#1f2933"/>
+<rect x="40" y="105" width="220" height="60" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="150.0" y="131.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Self test</text>
+<text x="150.0" y="148.0" font-size="11" fill="#1f2933" text-anchor="middle">set up the PIO, test the RAM</text>
+<path d="M150 165L150 192" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M150 200L146 192L154 192Z" fill="#1f2933"/>
+<rect x="40" y="200" width="220" height="60" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="150.0" y="226.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Wait for the drives</text>
+<text x="150.0" y="243.0" font-size="11" fill="#1f2933" text-anchor="middle">about 32 s to spin up</text>
+<path d="M150 260L150 287" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M150 295L146 287L154 287Z" fill="#1f2933"/>
+<rect x="40" y="295" width="220" height="76" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="150.0" y="321.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Prepare every drive</text>
+<text x="150.0" y="338.0" font-size="11" fill="#1f2933" text-anchor="middle">heads to cylinder 0,</text>
+<text x="150.0" y="353.0" font-size="11" fill="#1f2933" text-anchor="middle">load its defect table</text>
+<path d="M150 371L150 400L280 400L280 110L480 110L480 137" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 145L476 137L484 137Z" fill="#1f2933"/>
+<path d="M365 190L480 145L595 190L480 235Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="480" y="187" font-size="11.5" fill="#1f2933" text-anchor="middle">Does a host</text>
+<text x="480" y="201" font-size="11.5" fill="#1f2933" text-anchor="middle">command wait?</text>
+<path d="M595 190L752 190" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M760 190L752 186L752 194Z" fill="#1f2933"/>
+<text x="605" y="182" font-size="11" fill="#1f2933" text-anchor="start">yes (PB4 = 0)</text>
+<rect x="760" y="150" width="270" height="80" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="895.0" y="170.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Take the command</text>
+<text x="895.0" y="187.0" font-size="11" fill="#1f2933" text-anchor="middle">copy it into the RAM area of its drive</text>
+<text x="895.0" y="202.0" font-size="11" fill="#1f2933" text-anchor="middle">and report &quot;accepted&quot; (91h)</text>
+<text x="895.0" y="217.0" font-size="11" fill="#1f2933" text-anchor="middle">or report &quot;rejected&quot; (9Ah)</text>
+<path d="M895 230L895 262L650 262L650 430L618 430" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M610 430L618 426L618 434Z" fill="#1f2933"/>
+<path d="M480 235L480 277" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 285L476 277L484 277Z" fill="#1f2933"/>
+<text x="490" y="262" font-size="11" fill="#1f2933" text-anchor="start">no</text>
+<path d="M365 330L480 285L595 330L480 375Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="480" y="327" font-size="11.5" fill="#1f2933" text-anchor="middle">Does any drive</text>
+<text x="480" y="341" font-size="11.5" fill="#1f2933" text-anchor="middle">have work?</text>
+<path d="M365 330L330 330L330 190L357 190" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M365 190L357 186L357 194Z" fill="#1f2933"/>
+<text x="340" y="322" font-size="11" fill="#1f2933" text-anchor="start">no</text>
+<path d="M480 375L480 392" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 400L476 392L484 392Z" fill="#1f2933"/>
+<text x="490" y="392" font-size="11" fill="#1f2933" text-anchor="start">yes</text>
+<rect x="350" y="400" width="260" height="60" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="480.0" y="426.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Go to the next drive</text>
+<text x="480.0" y="443.0" font-size="11" fill="#1f2933" text-anchor="middle">0, 1, 2, 3, 0, 1, ...</text>
+<path d="M480 460L480 492" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M480 500L476 492L484 492Z" fill="#1f2933"/>
+<path d="M365 545L480 500L595 545L480 590Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="480" y="542" font-size="11.5" fill="#1f2933" text-anchor="middle">Does this drive</text>
+<text x="480" y="556" font-size="11.5" fill="#1f2933" text-anchor="middle">have work?</text>
+<path d="M365 545L330 545L330 330" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="340" y="537" font-size="11" fill="#1f2933" text-anchor="start">no</text>
+<path d="M595 545L692 545" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M700 545L692 541L692 549Z" fill="#1f2933"/>
+<text x="605" y="537" font-size="11" fill="#1f2933" text-anchor="start">yes</text>
+<rect x="700" y="495" width="250" height="100" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="825.0" y="525.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Run its command</text>
+<text x="825.0" y="542.0" font-size="11" fill="#1f2933" text-anchor="middle">one attempt from start to end;</text>
+<text x="825.0" y="557.0" font-size="11" fill="#1f2933" text-anchor="middle">the Z80 waits for the drive</text>
+<text x="825.0" y="572.0" font-size="11" fill="#1f2933" text-anchor="middle">and does nothing else</text>
+<path d="M950 545L997 545" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1005 545L997 541L997 549Z" fill="#1f2933"/>
+<path d="M1005 545L1120 500L1235 545L1120 590Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1120" y="542" font-size="11.5" fill="#1f2933" text-anchor="middle">Error, and more</text>
+<text x="1120" y="556" font-size="11.5" fill="#1f2933" text-anchor="middle">attempts allowed?</text>
+<path d="M1120 500L1120 418" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1120 410L1116 418L1124 418Z" fill="#1f2933"/>
+<text x="1130" y="480" font-size="11" fill="#1f2933" text-anchor="start">yes</text>
+<rect x="1000" y="330" width="240" height="80" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1120.0" y="358.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Keep the command</text>
+<text x="1120.0" y="375.0" font-size="11" fill="#1f2933" text-anchor="middle">it stays in the RAM area of the drive:</text>
+<text x="1120.0" y="390.0" font-size="11" fill="#1f2933" text-anchor="middle">next attempt in a later round</text>
+<path d="M1120 590L1120 622" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1120 630L1116 622L1124 622Z" fill="#1f2933"/>
+<text x="1130" y="610" font-size="11" fill="#1f2933" text-anchor="start">no: good, or given up</text>
+<rect x="1000" y="630" width="240" height="76" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1120.0" y="656.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Finish</text>
+<text x="1120.0" y="673.0" font-size="11" fill="#1f2933" text-anchor="middle">interrupt to the host, if wanted;</text>
+<text x="1120.0" y="688.0" font-size="11" fill="#1f2933" text-anchor="middle">C/S register: 99h, 9Dh or 9Ah</text>
+<path d="M1240 668L1340 668L1340 110L480 110" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1240 370L1340 370" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<circle cx="1340" cy="370" r="3.5" fill="#1f2933"/><circle cx="480" cy="110" r="3.5" fill="#1f2933"/><circle cx="330" cy="330" r="3.5" fill="#1f2933"/>
+<text x="1330" y="102" font-size="11" fill="#1f2933" text-anchor="end">back to the start of the loop</text>
+<circle cx="67" cy="757" r="7" fill="#1f2933"/>
+<text x="84" y="761" font-size="11" fill="#1f2933" text-anchor="start">after a reset</text>
+<rect x="200" y="748" width="36" height="18" rx="3" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="246" y="761" font-size="11" fill="#1f2933" text-anchor="start">the Z80 does something</text>
+<path d="M420 757L440 747L460 757L440 767Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="470" y="761" font-size="11" fill="#1f2933" text-anchor="start">the Z80 decides</text>
+</svg>

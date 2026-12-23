@@ -184,8 +184,10 @@ handshake work:
   long as bit 7 is 0, the other bits still belong to the previous command.
 - `F1h` alone does not say that the board works on something: it reads the same after the start. During the first 32 s, while
   the drives spin up, a command simply stays in the state "waiting".
-- There is one C/S register for four drives. The host may send a command for another drive while the first one is working. Then
-  the register shows the latest change, and only the identifier of the interrupt (2.3) tells which drive has finished.
+- **One command at a time, for all four drives together.** A command that the host writes in the state "working" can get lost: the
+  value that the Z80 writes at the end of the first command also sets bit 7 and "no command" again. The host then reads "good", but the
+  second command was never read (simulated). ZEUS keeps all requests in one queue and sends the next one only after the
+  interrupt of the last one.
 - The command Self Test leads back to the state "self test", like a reset.
 
 Because the *hardware* clears bit 7, the host can never read an old "done" status after it has
@@ -257,13 +259,24 @@ DMA (port `00h`).
 
 ### 3.3 What the firmware does
 
+![Main loop of the firmware](theory/main_loop.svg)
+
 After a reset the firmware sets up the PIO, tests the RAM, waits about 32 s for the drives to spin up, moves the
 heads of every drive to cylinder 0 and loads its defect table. Then it stays in one main loop:
 
-1. If PB4 shows a new command, copy the registers into the record of the drive.
-2. Run one step for the next drive with work to do. A failed command stays pending and is repeated in a later
-   round, so other drives get their turn in between.
-3. At the end store the error, interrupt the host if requested and update the C/S register.
+1. If PB4 shows a new command, copy the registers into the RAM area of the drive. The RAM holds one such area of 42 bytes for
+   each of the four drives (the "drive record" in the source, `75C4h` to `766Bh`): the command, how far it has got, the number of
+   attempts left, the position of the heads, the last error and the size of the drive.
+2. Go to the next drive. If its area contains work, run the command: one attempt from start to end.
+3. After an error that is worth another attempt, leave the command in the area. The loop comes back to it in a later round.
+4. Otherwise finish it: store the error, interrupt the host if requested and update the C/S register.
+
+**How often does it try?** After a CRC error it reads up to 6 times with each of the 3 strobe/offset settings, 18
+times in all. After most other errors it moves the heads to cylinder 0 and tries once more. The host can forbid both with a bit in the command.
+
+**The Z80 does one thing at a time.** During an attempt it also waits for the drive to move its heads, so two drives never work
+at the same time. The main loop could work on several drives in turn, but only between two attempts, and the
+host cannot see these moments (2.2).
 
 Interrupts of the Z80 have small tasks only: counting sector and index pulses, the timeout, and noting a CRC error.
 The firmware knows sectors and retries; it never sees single words or bits, which are the job of chapters 4 to 6.
