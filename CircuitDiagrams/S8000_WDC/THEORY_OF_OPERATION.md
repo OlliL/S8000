@@ -44,6 +44,25 @@ The WDC connects up to four Winchester drives to the ZBI bus of the S8000. It ta
 such as "read 5 sectors from here to there" and carries them out alone, including seeks, retries and the
 replacement of defective sectors.
 
+![The WDC in the S8000 system](theory/system.svg)
+
+1. The CPU writes the command into the registers of the WDC: which sectors, and which place in the memory.
+2. The WDC moves the data between the disk and the memory. The CPU does not touch it and can run other programs meanwhile; it only
+   has to leave the bus to the WDC for short moments (chapter 5).
+3. An interrupt tells the CPU that the command has ended.
+
+Between the WDC and the drive sits an adapter board from Zilog. It fits the Finch to the cable of the WDC and makes the
+sector pulses that the drive does not have. Up to four drives share the cable, each with its own adapter board. The
+power supply is not shown.
+
+| Connector | On | Goes to |
+|---|---|---|
+| P1 | WDC | ZBI bus, slot 3 of the backplane (J13) |
+| P2 | WDC | drive cable; it is plugged in at the backplane (J23) |
+| J1 | adapter board | the other end of the drive cable |
+| J2 | adapter board | command cable of the drive, 50 pins |
+| J3 | adapter board | data cable of the drive, 20 pins |
+
 | Item | Value |
 |---|---|
 | Host side | ZBI bus, 16 bit; 16 command registers and one status register at `8000h`; vectored interrupt |

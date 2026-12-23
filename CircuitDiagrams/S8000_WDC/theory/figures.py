@@ -772,6 +772,92 @@ def main_loop():
     g.save('main_loop.svg')
 
 
+def system():
+    g = Svg(1420, 690, 'The WDC in the S8000 system')
+
+    def label(x, y, *s, color=INK, anchor='middle'):
+        for k, a in enumerate(s):
+            g.text(x, y + 14 * k, a, 11, color, anchor, bold=color != INK)
+
+    def number(x, y, n):
+        g.o.append(f'<circle cx="{x}" cy="{y}" r="9" fill="{INK}"/>')
+        g.text(x, y + 4, str(n), 11, '#ffffff', 'middle', bold=True)
+
+    g.rect(30, 50, 730, 510, 'none', SOFT, 1.5, dash='7 4')
+    g.text(42, 70, 'S8000 card cage', 13, SOFT, bold=True)
+    g.rect(880, 340, 510, 220, 'none', SOFT, 1.5, dash='7 4')
+    g.text(892, 360, 'Drive 0', 13, SOFT, bold=True)
+    # bus
+    g.rect(60, 265, 670, 34, '#ffffff', INK, 1.5)
+    g.text(395, 287, 'ZBI bus on the backplane: all boards share it', 13, anchor='middle', bold=True)
+    # upper boards
+    g.block(60, 90, 200, 110, OUT, 'CPU board', ['slot 1, Z8001', 'runs ZEUS with the', 'disk driver zd'], '')
+    g.block(295, 90, 200, 110, OUT, 'Memory', ['slots 6-10', 'here the programs want', 'to have their data'], '')
+    g.block(530, 90, 200, 110, OUT, 'Other boards', ['slots 2, 4, 5', 'serial lines, tape', 'controller'], '')
+    g.line([(110, 200), (110, 265)])
+    label(120, 226, 'command', anchor='start')
+    g.line([(210, 265), (210, 200)])
+    label(200, 246, 'interrupt', anchor='end')
+    g.line([(395, 200), (395, 265)], True, True)
+    label(408, 236, 'data', color=DATA, anchor='start')
+    g.line([(630, 200), (630, 265)], start=True)
+    # WDC
+    g.block(210, 390, 370, 130, HOST, 'WDC', ['Winchester Disk Controller, slot 3', 'carries out a complete command alone:', 'moves the heads, finds the sector,', 'moves the data, repeats after errors'], '')
+    def plug(x, y, w, h, name):
+        g.rect(x, y, w, h, '#ffffff', INK, 1.3)
+        g.text(x + w / 2, y + h / 2 + 4, name, 11, anchor='middle', bold=True)
+
+    plug(240, 374, 330, 16, 'P1')
+    plug(580, 400, 24, 110, 'P2')
+    plug(886, 400, 24, 110, 'J1')
+    plug(1080, 402, 24, 66, 'J2')
+    plug(1080, 480, 24, 30, 'J3')
+    g.line([(270, 299), (270, 374)])
+    number(270, 332, 1)
+    label(286, 329, 'command:', 'which sectors, where to', anchor='start')
+    g.line([(450, 374), (450, 299)], True, True)
+    number(450, 336, 2)
+    label(466, 340, 'data', color=DATA, anchor='start')
+    g.line([(540, 374), (540, 299)])
+    number(540, 332, 3)
+    label(556, 329, 'interrupt:', 'finished', anchor='start')
+    # drive
+    g.block(910, 390, 170, 130, DISK, 'Adapter board', ['made by Zilog', 'fits the Finch to the', 'WDC, makes the', 'sector pulses'], '')
+    g.block(1220, 390, 150, 130, OUT, 'CDC Finch', ['the drive itself', '24 MB, 3 heads'], '')
+    label(820, 384, 'one cable')
+    g.line([(604, 415), (886, 415)])
+    label(682, 408, 'select, head, step')
+    g.line([(886, 455), (604, 455)])
+    label(682, 448, 'ready, fault, index, sector')
+    g.line([(604, 495), (886, 495)], start=True, serial=True)
+    label(682, 485, 'serial data, clock', color=DATA)
+    g.line([(1104, 415), (1220, 415)])
+    label(1162, 408, 'commands')
+    g.line([(1220, 455), (1104, 455)])
+    label(1162, 448, 'ready, fault')
+    g.line([(1104, 495), (1220, 495)], start=True, serial=True)
+    label(1162, 472, 'serial data,', 'clock, index', color=DATA)
+    # more drives
+    g.rect(910, 590, 460, 40, OUT, SOFT, 1.3, r=4, dash='5 4')
+    g.text(1140, 614, 'room for drives 1 to 3, each with its own adapter board', 12, anchor='middle')
+    g.o.append(f'<ellipse cx="820" cy="455" rx="12" ry="62" fill="none" stroke="{SOFT}" stroke-width="1.5"/>')
+    g.line([(820, 517), (820, 610), (910, 610)], end=False, dash='5 4')
+    label(810, 590, 'the same cable goes on', anchor='end')
+    y = 665
+    plug(1130, y - 9, 24, 18, 'P1')
+    g.text(1162, y + 4, 'connector, as marked on the board', 11)
+    g.line([(60, y), (110, y)])
+    g.text(120, y + 4, 'command or signal', 11)
+    g.line([(260, y), (320, y)], True, True)
+    g.text(332, y + 4, 'data, 16 bit at a time', 11)
+    g.line([(490, y), (550, y)], start=True, serial=True)
+    g.text(562, y + 4, 'data, bit by bit', 11)
+    for k in (1, 2, 3):
+        number(690 + 22 * k, y, k)
+    g.text(772, y + 4, 'the three steps of a read or write command, in this order', 11)
+    g.save('system.svg')
+
+
 def sector():
     g = Svg(1240, 575, 'Track and sector format')
     GAP, MARK = '#e9ecef', '#f7d9a8'
@@ -848,3 +934,4 @@ if __name__ == '__main__':
     cs_register()
     interrupt_states()
     main_loop()
+    system()

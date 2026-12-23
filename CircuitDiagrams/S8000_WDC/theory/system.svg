@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="690" viewBox="0 0 1420 690" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1420" height="690" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">The WDC in the S8000 system</text>
+<rect x="30" y="50" width="730" height="510" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="42" y="70" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">S8000 card cage</text>
+<rect x="880" y="340" width="510" height="220" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="892" y="360" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">Drive 0</text>
+<rect x="60" y="265" width="670" height="34" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5"/>
+<text x="395" y="287" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">ZBI bus on the backplane: all boards share it</text>
+<rect x="60" y="90" width="200" height="110" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="160.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">CPU board</text>
+<text x="160.0" y="133.0" font-size="11.5" fill="#1f2933" text-anchor="middle">slot 1, Z8001</text>
+<text x="160.0" y="149.0" font-size="11.5" fill="#1f2933" text-anchor="middle">runs ZEUS with the</text>
+<text x="160.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="middle">disk driver zd</text>
+<text x="160.0" y="183.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="295" y="90" width="200" height="110" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="395.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Memory</text>
+<text x="395.0" y="133.0" font-size="11.5" fill="#1f2933" text-anchor="middle">slots 6-10</text>
+<text x="395.0" y="149.0" font-size="11.5" fill="#1f2933" text-anchor="middle">here the programs want</text>
+<text x="395.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="middle">to have their data</text>
+<text x="395.0" y="183.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="530" y="90" width="200" height="110" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="630.0" y="115.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Other boards</text>
+<text x="630.0" y="133.0" font-size="11.5" fill="#1f2933" text-anchor="middle">slots 2, 4, 5</text>
+<text x="630.0" y="149.0" font-size="11.5" fill="#1f2933" text-anchor="middle">serial lines, tape</text>
+<text x="630.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="middle">controller</text>
+<text x="630.0" y="183.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M110 200L110 257" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M110 265L106 257L114 257Z" fill="#1f2933"/>
+<text x="120" y="226" font-size="11" fill="#1f2933" text-anchor="start">command</text>
+<path d="M210 265L210 208" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M210 200L206 208L214 208Z" fill="#1f2933"/>
+<text x="200" y="246" font-size="11" fill="#1f2933" text-anchor="end">interrupt</text>
+<path d="M395 214L395 251" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M395 200L388 214L402 214Z" fill="#1f6fb2"/>
+<path d="M395 265L388 251L402 251Z" fill="#1f6fb2"/>
+<text x="408" y="236" font-size="11" fill="#1f6fb2" text-anchor="start" font-weight="bold">data</text>
+<path d="M630 208L630 257" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M630 200L626 208L634 208Z" fill="#1f2933"/>
+<path d="M630 265L626 257L634 257Z" fill="#1f2933"/>
+<rect x="210" y="390" width="370" height="130" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="395.0" y="416.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">WDC</text>
+<text x="395.0" y="434.5" font-size="11.5" fill="#1f2933" text-anchor="middle">Winchester Disk Controller, slot 3</text>
+<text x="395.0" y="450.5" font-size="11.5" fill="#1f2933" text-anchor="middle">carries out a complete command alone:</text>
+<text x="395.0" y="466.5" font-size="11.5" fill="#1f2933" text-anchor="middle">moves the heads, finds the sector,</text>
+<text x="395.0" y="482.5" font-size="11.5" fill="#1f2933" text-anchor="middle">moves the data, repeats after errors</text>
+<text x="395.0" y="500.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="240" y="374" width="330" height="16" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="405.0" y="386.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">P1</text>
+<rect x="580" y="400" width="24" height="110" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="592.0" y="459.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">P2</text>
+<rect x="886" y="400" width="24" height="110" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="898.0" y="459.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">J1</text>
+<rect x="1080" y="402" width="24" height="66" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1092.0" y="439.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">J2</text>
+<rect x="1080" y="480" width="24" height="30" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1092.0" y="499.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">J3</text>
+<path d="M270 299L270 366" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M270 374L266 366L274 366Z" fill="#1f2933"/>
+<circle cx="270" cy="332" r="9" fill="#1f2933"/>
+<text x="270" y="336" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="286" y="329" font-size="11" fill="#1f2933" text-anchor="start">command:</text>
+<text x="286" y="343" font-size="11" fill="#1f2933" text-anchor="start">which sectors, where to</text>
+<path d="M450 360L450 313" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M450 374L443 360L457 360Z" fill="#1f6fb2"/>
+<path d="M450 299L443 313L457 313Z" fill="#1f6fb2"/>
+<circle cx="450" cy="336" r="9" fill="#1f2933"/>
+<text x="450" y="340" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="466" y="340" font-size="11" fill="#1f6fb2" text-anchor="start" font-weight="bold">data</text>
+<path d="M540 374L540 307" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M540 299L536 307L544 307Z" fill="#1f2933"/>
+<circle cx="540" cy="332" r="9" fill="#1f2933"/>
+<text x="540" y="336" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="556" y="329" font-size="11" fill="#1f2933" text-anchor="start">interrupt:</text>
+<text x="556" y="343" font-size="11" fill="#1f2933" text-anchor="start">finished</text>
+<rect x="910" y="390" width="170" height="130" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="995.0" y="416.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Adapter board</text>
+<text x="995.0" y="434.5" font-size="11.5" fill="#1f2933" text-anchor="middle">made by Zilog</text>
+<text x="995.0" y="450.5" font-size="11.5" fill="#1f2933" text-anchor="middle">fits the Finch to the</text>
+<text x="995.0" y="466.5" font-size="11.5" fill="#1f2933" text-anchor="middle">WDC, makes the</text>
+<text x="995.0" y="482.5" font-size="11.5" fill="#1f2933" text-anchor="middle">sector pulses</text>
+<text x="995.0" y="500.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="1220" y="390" width="150" height="130" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1295.0" y="433.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">CDC Finch</text>
+<text x="1295.0" y="451.5" font-size="11.5" fill="#1f2933" text-anchor="middle">the drive itself</text>
+<text x="1295.0" y="467.5" font-size="11.5" fill="#1f2933" text-anchor="middle">24 MB, 3 heads</text>
+<text x="1295.0" y="485.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<text x="820" y="384" font-size="11" fill="#1f2933" text-anchor="middle">one cable</text>
+<path d="M604 415L878 415" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M886 415L878 411L878 419Z" fill="#1f2933"/>
+<text x="682" y="408" font-size="11" fill="#1f2933" text-anchor="middle">select, head, step</text>
+<path d="M886 455L612 455" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M604 455L612 451L612 459Z" fill="#1f2933"/>
+<text x="682" y="448" font-size="11" fill="#1f2933" text-anchor="middle">ready, fault, index, sector</text>
+<path d="M614 495L876 495" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M604 495L614 490L614 500Z" fill="#1f6fb2"/>
+<path d="M886 495L876 490L876 500Z" fill="#1f6fb2"/>
+<text x="682" y="485" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">serial data, clock</text>
+<path d="M1104 415L1212 415" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1220 415L1212 411L1212 419Z" fill="#1f2933"/>
+<text x="1162" y="408" font-size="11" fill="#1f2933" text-anchor="middle">commands</text>
+<path d="M1220 455L1112 455" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1104 455L1112 451L1112 459Z" fill="#1f2933"/>
+<text x="1162" y="448" font-size="11" fill="#1f2933" text-anchor="middle">ready, fault</text>
+<path d="M1114 495L1210 495" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M1104 495L1114 490L1114 500Z" fill="#1f6fb2"/>
+<path d="M1220 495L1210 490L1210 500Z" fill="#1f6fb2"/>
+<text x="1162" y="472" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">serial data,</text>
+<text x="1162" y="486" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">clock, index</text>
+<rect x="910" y="590" width="460" height="40" rx="4" fill="#f1f3f5" stroke="#5f6b78" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="1140" y="614" font-size="12" fill="#1f2933" text-anchor="middle">room for drives 1 to 3, each with its own adapter board</text>
+<ellipse cx="820" cy="455" rx="12" ry="62" fill="none" stroke="#5f6b78" stroke-width="1.5"/>
+<path d="M820 517L820 610L910 610" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="810" y="590" font-size="11" fill="#1f2933" text-anchor="end">the same cable goes on</text>
+<rect x="1130" y="656" width="24" height="18" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1142.0" y="669.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="bold">P1</text>
+<text x="1162" y="669" font-size="11" fill="#1f2933" text-anchor="start">connector, as marked on the board</text>
+<path d="M60 665L102 665" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M110 665L102 661L102 669Z" fill="#1f2933"/>
+<text x="120" y="669" font-size="11" fill="#1f2933" text-anchor="start">command or signal</text>
+<path d="M274 665L306 665" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M260 665L274 658L274 672Z" fill="#1f6fb2"/>
+<path d="M320 665L306 658L306 672Z" fill="#1f6fb2"/>
+<text x="332" y="669" font-size="11" fill="#1f2933" text-anchor="start">data, 16 bit at a time</text>
+<path d="M500 665L540 665" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M490 665L500 660L500 670Z" fill="#1f6fb2"/>
+<path d="M550 665L540 660L540 670Z" fill="#1f6fb2"/>
+<text x="562" y="669" font-size="11" fill="#1f2933" text-anchor="start">data, bit by bit</text>
+<circle cx="712" cy="665" r="9" fill="#1f2933"/>
+<text x="712" y="669" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<circle cx="734" cy="665" r="9" fill="#1f2933"/>
+<text x="734" y="669" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<circle cx="756" cy="665" r="9" fill="#1f2933"/>
+<text x="756" y="669" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="772" y="669" font-size="11" fill="#1f2933" text-anchor="start">the three steps of a read or write command, in this order</text>
+</svg>
