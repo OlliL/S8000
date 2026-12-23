@@ -1,6 +1,6 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheets 2, 3 and 12 finished 2026-12-24, sheet 4 is next. The sheet assignment was made from the measured
+Status: sheet division approved 2026-12-23; sheets 2, 3, 4 and 12 finished 2026-12-24, sheet 5 is next. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
@@ -16,7 +16,7 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 | Gates | A gate is mirrored (pin 10 above pin 9, for example) if this saves a crossing of its input wires. Reference and value stay above the gate. |
 | Links between sheets | global labels only, always at the left or right edge, never in the middle of a sheet. Inputs in one column at the left edge (x = 59.69 mm), outputs at the right edge (x = 533.4 mm on A2, 359.41 mm on A3). |
 | Sheet references | text `(Sh. n)` or `(Sh. 10,11)` outside each global label (x = 34.29 mm left; right 558.8 mm on A2, 384.81 mm on A3). The margin outside the label columns is reserved for these references; nothing else is placed there, and no reference is placed anywhere else. |
-| Net names | capitals, active low as `~{NAME}`, prefixes `BUS_` for P1 and `P2_` for P2. Names say what the signal is for, not its number: `~{SEL_HOST_CS}`, not `~{PORT70}`. `SEL_` = select signal of a decoder, `Z80_` = bus and control lines of the Z80. `HIGH_1` to `HIGH_3` = inputs that are always 1, tied to +5V through one resistor of RN3 each. A pull-up on a real signal gets the name of the signal. Names follow the constants in `firmware.asm` where possible. The port numbers stand as text at U44. P2 lines keep the names of the handbook; their real meaning stands as text at the connector. |
+| Net names | capitals, active low as `~{NAME}`, prefixes `BUS_` for P1 and `P2_` for P2. Names say what the signal is for, not its number: `~{SEL_HOST_CS}`, not `~{PORT70}`. `SEL_` = select signal of a decoder, `Z80_` = bus and control lines of the Z80. `MEM_` = the 16-bit memory bus between RAM, word latch, converter and host transceivers; `MEM_D0-7` is the lower byte (odd addresses). `HIGH_1` to `HIGH_3` = inputs that are always 1, tied to +5V through one resistor of RN3 each. A pull-up on a real signal gets the name of the signal. Names follow the constants in `firmware.asm` where possible. The port numbers stand as text at U44. P2 lines keep the names of the handbook; their real meaning stands as text at the connector. |
 | Buses | drawn as bus with a global bus label such as `IAD[0..15]`, local labels at the entries |
 | Connectors | on the last sheet as units A, B, C with global labels at the pins, without `(Sh. n)`. On logic sheets a text such as `P1 - 12C` above the wire. |
 | Supply | symbols +5V and GND directly at ICs with one unit. PWR_FLAGs and supply test points on the last sheet. |
@@ -29,10 +29,10 @@ Differences for the WDC:
 
 - P2 is on the drive interface sheet (12), not on the last sheet.
 - The root sheet probably needs A3, because 52 power units and 13 sheet symbols have to fit.
-- **Open pins** get a visible red text `OPEN` directly at the pin end, no wire, no no-connect
-  flag and no assumed net. A no-connect flag is used only for pins confirmed as unconnected and for NC pins
-  of the data sheet. ERC therefore reports the open
-  pins (except connector pins with the electrical type "no connect").
+- **Unconnected pins** get a no-connect flag (blue X) if the measurements found no partner for them, or if they are NC in the data sheet.
+- **Pins that were never measured** get a visible red text `OPEN` at the pin end and no flag, so ERC reports them. These are
+  only P2 pins without a name and RN7 on sheet 12.
+- **Active low labels:** no wire may run 2.54 mm above the text, it would hide the bar of the name.
 - Pins known only from a hint (old plan, photo) are open pins too; the text is `OPEN (hint)`.
 
 ## 2. Sheets
@@ -44,10 +44,10 @@ have pins on another sheet, without the supply.
 |---|---|---|---|---|
 | root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
 | 01 | Supply, clock drivers, decoupling | A3 | 64 | - |
-| 02 | Z80 CPU, EPROMs, I/O decoder | A3 | 22 | 60 |
+| 02 | Z80 CPU, EPROMs, I/O decoder | A3 | 22 | 59 |
 | 03 | Z80 DMA, CTC, PIO | A3 | 5 | 58 |
-| 04 | Buffer RAM array | A2 | 28 | 41 |
-| 05 | RAM control and data path | A2 | 33 | 58 |
+| 04 | Buffer RAM array, bank decoders | A2 | 30 | 33 |
+| 05 | RAM control and data path | A2 | 31 | 44 |
 | 06 | ZBI address and data path | A2 | 14 | 92 |
 | 07 | ZBI control and bus master logic | A2 | 48 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
@@ -94,17 +94,17 @@ The three peripheral chips and their bus request gates.
 - ICs: U139, U141, U142
 - Gates: U38 F, U68 C
 
-### 04 Buffer RAM array
+### 04 Buffer RAM array, bank decoders
 
-28 x 2114.
+28 x 2114, one column per bank, and the bank decoders U74/U84. `LO` = odd addresses, lower byte; `HI` = even addresses, upper byte.
 
-- ICs: U70, U71, U72, U73, U80, U81, U82, U83, U89, U90, U91, U92, U99, U100, U101, U102, U109, U110, U111, U112, U119, U120, U121, U122, U129, U130, U131, U132
+- ICs: U70, U71, U72, U73, U74, U80, U81, U82, U83, U84, U89, U90, U91, U92, U99, U100, U101, U102, U109, U110, U111, U112, U119, U120, U121, U122, U129, U130, U131, U132
 
 ### 05 RAM control and data path
 
-Bank decoders U74/U84, bus transceivers U25/U26, word latches U41/U42, access control, wait state jumpers.
+Bus transceivers U25/U26, word latches U41/U42, access control, wait state jumpers.
 
-- ICs: U25, U26, U41, U42, U55, U74, U84
+- ICs: U25, U26, U41, U42, U55
 - Gates: U29 A/B/C/D, U30 A, U37 A/D, U45 A/B, U46 A, U54 B/C, U64 A/B/C/D, U75 B/C/D, U97 F
 - Other: E1-E3, E41-E43 (wait states)
 
