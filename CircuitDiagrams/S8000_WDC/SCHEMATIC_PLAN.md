@@ -1,6 +1,6 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheets 2, 3, 4 and 12 finished 2026-12-24, sheet 6 is next. The sheet assignment was made from the measured
+Status: sheet division approved 2026-12-23; sheets 2 to 6 and 12 finished 2026-12-24, sheet 7 is next. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
@@ -10,7 +10,7 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 |---|---|
 | Files | `S8000_WDC.kicad_sch` (root) and `S8000_WDC_01.kicad_sch` ... `_13.kicad_sch`; sheet names `S8000 WDC 01` ... |
 | Root sheet | A4 in the CPU project. Sheet symbols 15.24 x 29.21 mm in one row, without sheet pins. Below them the spare gates with no-connects and the power units of all multi-gate ICs between +5V and GND. |
-| Paper | A3 where the logic fits (sheets 2, 3 and 5), otherwise A2 |
+| Paper | A3 where the logic fits (sheets 2, 3, 5 and 6), otherwise A2 |
 | Grid | 1.27 mm; symbols and wires mostly on 2.54 mm. All text 1.27 mm. |
 | Connections on a sheet | always drawn, no loose labels in the middle of a sheet. Local connections are wires. Many parallel lines to one connector or data path are drawn as a bus; every line has its name at each bus entry (sheet 12: bus `{P2_DRIVE}` with all P2 signals, defined as bus alias in the project). |
 | Gates | A gate is mirrored (pin 10 above pin 9, for example) if this saves a crossing of its input wires. Reference and value stay above the gate. |
@@ -48,7 +48,7 @@ have pins on another sheet, without the supply.
 | 03 | Z80 DMA, CTC, PIO | A3 | 5 | 58 |
 | 04 | Buffer RAM array, bank decoders | A2 | 30 | 33 |
 | 05 | RAM control and data path | A3 | 31 | 44 |
-| 06 | ZBI address and data path | A2 | 14 | 92 |
+| 06 | ZBI address and data path | A3 | 14 | 92 |
 | 07 | ZBI control and bus master logic | A2 | 48 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
 | 09 | Interrupt logic | A3 | 22 | 36 |
@@ -224,6 +224,11 @@ Sheet 5 (RAM control and data path):
 
 - Jumpers as fitted: E2-E3 (wait state for all memory) and E42-E43 (wait state on). E1 would select the EPROMs only, E41 none.
 - U97F is a spare inverter, its input is tied to `~{DMA_CYCLE}`; U97-12 and U55-6/11/14 are unconnected.
+
+Sheet 6 (ZBI address and data path):
+
+- `IAD[0..15]` is the internal address and data bus between the bus transceivers U128, U138 and all sources (sheets 6, 8 and 9).
+- U128 and U138 are always enabled (pin 19 at GND); only their direction changes. 0 at pin 1 = the WDC drives the bus.
 
 Sheet 12 (drive interface):
 
