@@ -159,6 +159,25 @@ shows the request until the host has taken it.
 The firmware requests the interrupt before it updates the C/S register. A very
 fast interrupt handler could still see the old value.
 
+### 2.4 Backplane
+
+From the backplane schematic [S23]; all 96 signal names of P1 agree with it. The WDC sits in slot 3 (J13, drive cable at
+J23 [S5]). The daisy chains run from slot to slot, and a jumper field per slot (E13 for J13)
+can bridge them:
+
+| Jumper | Chain | WDC | Setting in the machine |
+|---|---|---|---|
+| E13B | `BAI-`/`BAO-` (bus acknowledge) | uses it (U95, U107) | open, as required |
+| E13D | `IEI2`/`IEO2` (VI acknowledge) | uses it (U117) | open, as required |
+| E13A, E13C, E13E | `MMAI-`/`MMAO-`, `IEI3`/`IEO3` (NVI), `IEI1`/`IEO1` (NMI) | not connected as far as known (measuring list 49) | open; the CPU board does not drive these chains |
+| none | `CAI-`/`CAO-` | connected on the board (P1-A2 to P1-B2) | - |
+
+Source of the setting: photo `DSCF0639.JPG` of the machine. Only E12B and E12D are fitted there. They bridge the
+empty slot 2; the hardware manual 03-3237-04 (page 3-36) says to remove exactly these two when the Secondary Serial
+Board is installed there.
+The backplane terminates the bus lines with 330/470 ohms (some with 220/330 ohms). Lines that the
+WDC does not drive as bus master, such as `N/S-`, `W/LW-` and `AD24-AD31`, are therefore high.
+
 ## 3. Commands
 
 ### 3.1 Command byte
@@ -1052,6 +1071,7 @@ Other open points:
 | S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
 | S21 | `firmware/FINCH/firmware.bin` and `firmware.asm`, firmware of the drive; original file `FINCH_9410_77667595.rom` from `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
 | S22 | `CircuitDiagrams/S8000_CPU`, schematic and net list `S8000_CPU.net` of the CPU board |
+| S23 | `CircuitDiagrams/S8000_Backplane`, schematic of the backplane |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names
