@@ -46,14 +46,16 @@ PORT_HOST_ADDR_HI:      equ 30h         ; host memory address bits 23-16
 PORT_INT_VECTOR:        equ 40h         ; interrupt identifier, low byte
 PORT_INT_STATUS:        equ 41h         ; interrupt identifier, high byte;
                                         ; writing it requests the interrupt
-PORT_DMA_PATH:          equ 50h         ; routes the DMA, see DMA_PATH_*
+PORT_DMA_PATH:          equ 50h         ; bus status and bus request of the
+                                        ; DMA, see DMA_PATH_*
 PORT_HOST_REGS:         equ 60h         ; 60h-6eh: host registers xx00-xx0e
 PORT_HOST_REG_UNIT:     equ 61h         ; host register xx01
 PORT_HOST_CS:           equ 70h         ; C/S register, host reads it at xx10
 PORT_DRIVE_STATUS:      equ 80h         ; see DRIVE_*
 PORT_DRIVE_SELECT:      equ 90h         ; unit, head and strobe/offset
 
-; PORT_DMA_PATH values
+; PORT_DMA_PATH values. Bits 0-3: bus status S0-S3, bit 4: S4, bit 5: B/W- (0 = word),
+; bit 7: 1 = request the ZBI. 88h = data memory access (status 1000b) on the host bus.
 DMA_PATH_DISK:          equ 00h         ; track buffer <-> disk
 DMA_PATH_HOST:          equ 88h         ; track buffer <-> host memory
 
@@ -73,6 +75,9 @@ PIOB_DRIVE_RESET:       equ 01h         ; pulsed before a restore; resets
                                         ; the write fault of the drive
 PIOB_HOST_IDLE:         equ 10h         ; 0 = host has written a command
 PIOB_INT_PENDING:       equ 20h         ; 1 = host interrupt not yet taken
+                                        ; bit 6: bit 6 of the last host write to
+                                        ; xx10, bit 7: 1 = memory error (ME-) on
+                                        ; the bus; both not used
 PIOB_INPUTS:            equ 0feh        ; direction mask
 
 ; PORT_DRIVE_STATUS
@@ -3367,9 +3372,10 @@ check_drive_fault:
 
 ;==============================================================================
 ; step_heads
-; Send one step pulse per cylinder. One pass takes 78 clocks (19.5 us at 4 MHz); the
-; drive wants 16 to 25 us. The drive buffers the pulses, and the next wait_ready
-; waits for the end of the seek.
+; Send one step pulse per cylinder. One pass takes 95 clocks including one wait state
+; per memory access (17.1 us at 5.56 MHz, the bus clock BCLK); the drive wants 16 to
+; 25 us. The drive buffers the pulses, and the next wait_ready waits for the end of
+; the seek.
 ; In:   HL = number of steps (not 0), A = direction (PIOA_STEP_INWARD or 0)
 ; Out:  CF = 0  timeout
 ;==============================================================================
@@ -4074,7 +4080,7 @@ wait_sector_found:
 
 ;==============================================================================
 ; start_timeout
-; Start a timeout period of TIMEOUT_TICKS * 256 * 255 CPU clocks (0.75 s at 4 MHz).
+; Start a timeout period of TIMEOUT_TICKS * 256 * 255 CPU clocks (0.54 s at 5.56 MHz).
 ; timeout_flag becomes 1 at the end.
 ;==============================================================================
 start_timeout:

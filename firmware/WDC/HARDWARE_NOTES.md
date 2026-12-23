@@ -15,8 +15,8 @@ Evidence levels used in the tables:
   the two-layer board. Mistakes are possible, so section 9.4 lists the cross-checks
 - **assumed**: fits everything known so far, but is not proven
 
-The net list is still being measured. "No connection known" never means
-"unused".
+The net list is almost complete (2026-12-23): every used input has a known source. What is still
+open is listed in section 16.
 
 ## Contents
 
@@ -120,20 +120,20 @@ A program should wait for bit 7, check bit 1, then wait for bit 3 and check bit 
 This is what the CPU firmware and ZEUS do. The bits are only valid in this order.
 
 `F1h` alone does not mean that the controller is ready to work: it shows this
-value during the whole startup, which waits 60 timeout periods (about 45 s with a
-4 MHz clock) for the drives to spin up. A command written in that time stays
+value during the whole startup, which waits 60 timeout periods (about 32 s with a
+5.56 MHz clock) for the drives to spin up. A command written in that time stays
 pending with bit 7 cleared until the startup is over.
 
 Writing to `8010h`: the CPU firmware writes 0 there before a command. The write
 clocks flip-flop U21, which latches bit 6 and feeds PIO input PB6 (proven). The
-firmware never reads PB6, so bit 6 has no effect. Bit 5 goes to gate U85-6, whose
-output is not traced yet.
+firmware never reads PB6, so bit 6 has no effect.
 
-Writing 0 to `8010h` is most likely the **interrupt acknowledge** (assumed): the
-interrupt handlers of ZEUS and of all five SADIE programs do it as their last access
-to the controller, and the SADIE programs also do it when they set up interrupts. The
-path would be bit 5 = 0 through U85-6. The write in the CPU boot code would then only
-clear an old request.
+Writing a value with bit 5 = 0 to `8010h` is the **interrupt acknowledge** (proven by nets):
+the write strobe (U5-3) and data bit 5 go to the OR gate U85B, whose output U85-6 clears the
+interrupt flip-flop U125A through U115-1. A reset clears it too. Software agrees: the
+interrupt handlers of ZEUS and of all five SADIE programs write 0 there as their last access
+to the controller, and the SADIE programs also do it when they set up interrupts. The write
+in the CPU boot code only clears an old request.
 
 ### 2.3 Interrupt
 
@@ -299,8 +299,22 @@ Interrupts (mode 2, table at `0020h`):
 | `26h` | CTC3 | timeout tick, 46 ticks set `timeout_flag` |
 | `28h` | PIO PA7 | CRC error while reading |
 
-One timeout period is 46 x 256 x 255 CPU clocks: 0.75 s at 4 MHz. The clock
-frequency itself has not been checked on the board.
+**Clock.** The Z80 runs with the inverted bus clock: P1-C27 `BCLK`, U59-13 to U59-7, clock driver
+2, U140-6 (proven by nets). In the schematic of the CPU board `BCLK` is 44.44 MHz / 8 = **5.56
+MHz** (U85, U98, U96, U109). This fits the 6 MHz type Z80B. The DMA, a 4 MHz type Z80A, gets a clock
+of its own: U103B halves `BCLK` to 2.78 MHz and can stop it, among others with `WAIT-`
+from P1-B1. The frequency has not been measured; test points are TP1 (CPU), TP2 (DMA).
+
+The CPU firmware supports the value: its delay loop `TEST_DELAY` takes 3087 x 18 = 55,566 clocks
+[S2], which is 10.0 ms at 5.56 MHz. The power-up test therefore waits at most 40 s for the WDC,
+enough for its start-up delay of 32 s, but not for the 45 s of a 4 MHz clock.
+
+**Wait states.** The jumpers E2-E3 and E42-E43 are set. According to the hardware manual [S5] every
+access to EPROM or RAM then gets one wait state. The logic for it is measured (U29, U55, U45,
+output U64-8); the connection from U64-8 to `WAIT-` of the Z80 (U140-24) is expected, but
+not measured yet. All times below include this wait state.
+
+One timeout period is 46 x 256 x 255 CPU clocks: 0.54 s at 5.56 MHz.
 
 ## 6. Disk format and defect handling
 
@@ -404,12 +418,12 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 | Port | R/W | Function | Net |
 |---|---|---|---|
 | `00h` | W | Z80 DMA | U44 /O0 to U139 /CE |
-| `10h`-`13h` | W | Z80 CTC channels 0-3 | open |
-| `20h`-`23h` | R/W | Z80 PIO: A data, B data, A control, B control | A0 = B//A, A1 = C//D |
-| `30h` | W | host address bits 23-16 | /O3 to U133 |
+| `10h`-`13h` | W | Z80 CTC channels 0-3 | /O1 to U141 /CE |
+| `20h`-`23h` | R/W | Z80 PIO: A data, B data, A control, B control | /O2 to U142 /CE; A0 = B//A, A1 = C//D |
+| `30h` | W | host address bits 23-16 | /O3, U133-11, clock of U98; U98 drives P1 `AD16-AD23` |
 | `40h` | W | interrupt identifier low byte | U16 |
 | `41h` | W | interrupt identifier high byte, requests the interrupt | U17, U126, U125 |
-| `50h` | W | DMA path: `00h` disk, `88h` host | open; assumed |
+| `50h` | W | bus status and host request, see 8.6: `00h` disk, `88h` host | /O5, U135-8, clocks of U88 and U105A |
 | `60h`-`6Fh` | R | host registers | U18, U19 |
 | `70h` | W | C/S register | U20, U12 |
 | `80h` | R | drive status | U33 |
@@ -420,10 +434,10 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 
 | Bit | Dir | Function | Evidence |
 |---|---|---|---|
-| 0 | out | step direction, 1 = towards higher cylinders | proven by code; `CWD0-` on P2-A7, see 9.4 |
-| 1 | out | step pulse, one per cylinder | proven by code; `CWD1-` on P2-B8, see 9.4 |
-| 2 | out | 1 = drive the control bus CB0-CB7. Always 1 after the start, 0 only during reset and RAM test. Path: E32, U59, U46, output enables of U15 and U6 | proven by nets; needs `CYACK-` or `ATTN-` low, and the adapter ties `CYACK-` to GND |
-| 3 | out | restore pulse | proven by code; adapter: `ATTN-`, `RETURN TO ZERO` |
+| 0 | out | step direction, 1 = towards higher cylinders | proven by code and nets; inverted by U59 to `CWD0-` on P2-A7 |
+| 1 | out | step pulse, one per cylinder | proven by code and nets; inverted by U59 to `CWD1-` on P2-B8 |
+| 2 | out | 1 = drive the control bus CB0-CB7. Always 1 after the start, 0 only during reset and RAM test. Path: E32, U59, U46, output enables of U15 and U6. U59-14 also drives P2-A6 `DIRECTION-`, low while the controller drives the bus | proven by nets; needs `CYACK-` or `ATTN-` low, and the adapter ties `CYACK-` to GND |
+| 3 | out | restore pulse | proven by code and nets; inverted by U59 to `ATTN-` on P2-B9; adapter: `RETURN TO ZERO` |
 | 4 | out | start reading; stays high until the DMA has finished | proven: data input of U78-1, clear input of the error flip-flop U66 |
 | 5 | out | start writing | proven: data input of U78-2 |
 | 6 | in | signal at P2-A9 (`CYACK-`); not used by the firmware; always 0 with the adapter | net |
@@ -433,12 +447,12 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 
 | Bit | Dir | Function | Evidence |
 |---|---|---|---|
-| 0 | out | pulse before each restore: resets the write fault of the drive and the sector counter of the adapter | code; adapter: `MASTER_RESET-`; net of the pin still open |
-| 1-3 | in | not used by the firmware | - |
+| 0 | out | pulse before each restore: resets the write fault of the drive and the sector counter of the adapter | proven by nets: NOR gate U96B to `MASTER_RESET-` on P2-A19; a board reset activates the line too |
+| 1-3 | in | not used by the firmware | no connection found |
 | 4 | in | 0 = the host has written a command (U12-5) | proven |
 | 5 | in | 1 = interrupt request pending (U126-6) | proven |
 | 6 | in | bit 6 of the last host write to `8010h` (U21-9); cleared by a C/S write; not used by the firmware | proven |
-| 7 | in | from U97-2; not used by the firmware | open |
+| 7 | in | 1 = `ME-` active on the bus (P1-A12, inverted by U97), the memory error line; not used by the firmware | proven by nets |
 
 ### 8.3 CTC
 
@@ -447,7 +461,7 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 | 0 | U7-8: `INDEX-` AND `SECTOR-` | counts sector starts. The adapter sends 23 sector pulses and 1 index pulse per revolution, together 24 |
 | 1 | P2-A10 `INDEX-` | index pulse |
 | 2 | same as channel 0 | not started |
-| 3 | - | timer for timeouts |
+| 3 | none (measured as unconnected) | timer for timeouts |
 
 ### 8.4 Port 80h, drive status
 
@@ -470,6 +484,22 @@ U44 (74154) decodes A4-A7. "Net" shows what the measured nets prove.
 | 2-4 | CB2-CB4 | head |
 | 5-6 | CB5, CB6 | bit 5 = early data strobe, bit 6 = late data strobe (adapter) |
 | 7 | CB7 | always 0; open on the adapter |
+
+### 8.6 Port 50h, bus status and host request
+
+Proven by nets. U88 (74LS374) holds the value and drives the bus while the controller is
+bus master; the lines agree with the schematic of the CPU board.
+
+| Bit | Goes to | Meaning |
+|---|---|---|
+| 0-3 | P1 `S0-S3` (A11, B11, A10, B10) | bus status of the transfer |
+| 4 | P1 `S4` (C10) | not used, 0 |
+| 5 | P1 `B/W-` (B9) | 0 = word |
+| 6 | - | output of U88 unconnected |
+| 7 | U105A | 1 = request the ZBI for the DMA; output of U88 unconnected |
+
+`88h` is therefore status `1000b`, which the Z8000 defines as a data memory access, plus the bus request.
+`00h` removes the request; the DMA then works with the disk registers.
 
 ## 9. Drive interface
 
@@ -499,10 +529,10 @@ All pins with a known net on both boards agree. "Drive" names the signal at the 
 | A4 | 8 | `CB5` | port `90h` bit 5 | `EARLY DATA STROBE` |
 | A5 | 10 | `CB6` | port `90h` bit 6 | `LATE DATA STROBE` |
 | B6 | 11 | `CB7` | port `90h` bit 7 | open |
-| A6 | 12 | `DIRECTION-` | - | open |
-| A7 | 14 | `CWD0-` | PIO PA0 (net open) | `DIRECTION` (measured, 9.4) |
-| B8 | 15 | `CWD1-` | PIO PA1 (net open) | `STEP` (measured, 9.4) |
-| B9 | 17 | `ATTN-` | PIO PA3 (net open), driver U59-12 | `RETURN TO ZERO` |
+| A6 | 12 | `DIRECTION-` | PIO PA2, driver U59-14 | open |
+| A7 | 14 | `CWD0-` | PIO PA0, driver U59-18 | `DIRECTION` (measured, 9.4) |
+| B8 | 15 | `CWD1-` | PIO PA1, driver U59-16 | `STEP` (measured, 9.4) |
+| B9 | 17 | `ATTN-` | PIO PA3, driver U59-12 | `RETURN TO ZERO` |
 | A9 | 18 | `CYACK-` | PIO PA6 | tied to GND |
 | A10 | 20 | `INDEX-` | CTC channel 1 | index pulse from U7 |
 | B11 | 21 | `SECTOR-` | CTC channel 0 | sector pulse from U7 |
@@ -517,7 +547,7 @@ All pins with a known net on both boards agree. "Drive" names the signal at the 
 | A17 | 34 | `UNITACK2-` | port `80h` bit 2 | reserved line 2 (J2-12) |
 | B18 | 35 | `UNITACK3-` | port `80h` bit 3 | `TWO DISKS` |
 | A18, B19 | 36, 37 | `READ-ENABLE-`, `READ-ENABLE` | - | `READ ENABLE` |
-| A19 | 38 | `MASTER_RESET-` | PIO PB0 (net open) | `FAULT RESET`, sector counter reset |
+| A19 | 38 | `MASTER_RESET-` | PIO PB0, driver U96-4 | `FAULT RESET`, sector counter reset |
 | B20, A20 | 39, 40 | `WRITE_ENABLE-`, `WRITE_ENABLE` | - | `WRITE ENABLE`, gated |
 
 GND: J1 pins 1, 5, 9, 13, 16, 19, 22, that is P2-B1, B3, B5, B7, A8, B10, A11.
@@ -725,11 +755,11 @@ READY = B (U59-4) AND U59-5                          -> U59-6 -> J2-22, active l
 | cylinders | 605 in the specification, the drive firmware and the WDC firmware |
 | drive type | `TWO DISKS` low and reserved line high give type 1 = 3 heads, correct for 24 MB |
 | `CYACK-` at GND | needed by the WDC: together with PA2 it enables the bus drivers U15 and U6 |
-| step rate | the loop in `step_heads` takes 78 clocks = 19.5 us at 4 MHz (51 kHz), inside 16-25 us |
-| step pulse, direction | 15 clocks = 3.75 us wide; direction set 33 clocks before the pulse; both allowed |
-| restore pulse | 18 clocks = 4.5 us, inside 0.5-25 us |
-| reset pulse | 15 clocks = 3.75 us; covers at least two byte clocks, as the synchronous clear of U19 and U20 needs |
-| polarity of the commands | drivers U59 (inverting) and U2, U1 (not inverting) turn a 1 of the PIO into an active low signal, if PA0, PA1, PA3 and PB0 use U59 |
+| step rate | the loop in `step_heads` takes 78 clocks plus 17 wait states = 95 clocks = 17.1 us at 5.56 MHz (58 kHz), inside 16-25 us. Without the wait states it would be 14.0 us, too fast |
+| step pulse, direction | 18 clocks = 3.2 us wide; direction set 41 clocks = 7.4 us before the pulse; both allowed |
+| restore pulse | 22 clocks = 4.0 us, inside 0.5-25 us |
+| reset pulse | 18 clocks = 3.2 us; covers at least two byte clocks (2.5 us), as the synchronous clear of U19 and U20 needs |
+| polarity of the commands | drivers U59 (inverting) and U2, U1 (not inverting) turn a 1 of the PIO into an active low signal. PA0, PA1 and PA3 use U59, PB0 the NOR gate U96B (proven by nets) |
 | polarity of the pairs | the A/B inputs and Y/Z outputs of all 75107 and 75110 fit the drive specification |
 
 KiCad 10 finds no ERC error in the adapter schematic and no unconnected pad on the board.
@@ -752,10 +782,22 @@ too: low on J2-34 gives 1 on bit 7 = towards higher tracks.
 
 ### 9.5 WDC side of the data path
 
-Read path as far as it is known: differential receiver U48, shift registers U43 and
-U53, latches U50 and U51, DMA. Write path: shift registers U62 and U63, CRC
-generator U56, driver U49, U40 for the enable signals (`READ_ENABLE`,
-`WRITE_ENABLE`).
+Proven by nets unless stated otherwise.
+
+- **Clock:** `SYSTEMCLK` pair, receiver U48, `DRIVE CLOCK` (U48-4, TP3). It clocks the counters
+  and shift registers and goes back to the drive through U49 as `WRITE-CLK`.
+- **Read:** receiver U48-9, shift registers U43 and U53 (16 bits), latches U50 and U51, DMA. U52
+  compares the bits in U53 with the header mark.
+- **Write:** latches U60 and U61, shift registers U62 and U63, U57A, driver U49. Between
+  U57A and U49 one flip-flop of U47 can be inserted: jumper E38-E40 with, E39-E40 without
+  this delay of one clock.
+- **CRC:** U56 gets the read data through U94D while reading and the write data through U86D
+  while writing; U57D combines both. Its output replaces the write data at the CRC word (U67A).
+  Its error output goes to flip-flop U66B, which is PIO PA7.
+- **`BI-DATA`:** the output pair of driver U49 (pins 8, 9) and the input pair of receiver U48 are
+  connected. The connection to P2-A16 and P2-B17 is expected, but not measured yet.
+- U40 drives `READ_ENABLE` and `WRITE_ENABLE` from the flip-flops U78A and U78B. The same
+  flip-flops switch the LEDs: DS1 (`READ`) lights while reading, DS2 while writing.
 
 ## 10. Sequencer PROMs U22 and U31
 
@@ -780,7 +822,7 @@ U22, read:
 |---|---|---|
 | O0 | 1 = sector is being read; 0 clears the read flip-flop through U86-8 | proven |
 | O1 | 0 = clock the CRC result into the error flip-flop U66-9 (through U96-10) | net and data |
-| O2 | end of the data field, to U85-10 and U87 | function assumed |
+| O2 | 1 = the word just read is a CRC word: no word request to the DMA, through U85-10 and U87 | net; function follows from the data |
 | O3 | not connected | proven |
 
 U31, write:
@@ -799,7 +841,7 @@ U31, write:
 
 | Output | Function | Evidence |
 |---|---|---|
-| O0 | request the next word from the DMA, one word ahead | assumed from the data |
+| O0 | request the next word from the DMA, one word ahead, through U86-1, U85A and U77B to the DMA `RDY` input | proven |
 | O1 | 0 = clear the shift registers U62 and U63, zeros are written | proven |
 | O2 | 1 = send the CRC instead of data, through U21-5 and U124 to CWE of U56 | net and data |
 | O3 | 0 = clear the write flip-flop U78-2, end of writing | proven |
@@ -810,8 +852,9 @@ because the DMA holds the bus; each sector pulse starts the sequencer again.
 
 ## 11. Host DMA
 
-- Two steps per transfer: port `50h` selects the path, `30h` holds host address bits
-  23-16.
+- Two steps per transfer: port `50h` sets the bus status and requests the bus (8.6), `30h`
+  holds host address bits 23-16.
+- `R/W-` on the bus follows the write strobe of the DMA (U94A, then U69-14).
 - The Z80 DMA works in continuous mode. For the disk it holds the bus for the whole
   transfer. For the host it moves bursts of 64 words; the Z80 releases each burst.
 - Ready is active high for the disk path and active low for the host path.
@@ -855,7 +898,7 @@ so that the wanted byte is in the low half.
 | bits 0 and 1 of the C/S register both set | `1001h`: self test error |
 | command `04h` for unit 0, wait for bit 7 and bit 3 | `1002h`: timeout, rejected or error |
 
-It polls the status up to 4000 times. If the restore fails, it sends command `03h`
+It polls the status up to 4000 times, 10 ms apart (40 s). If the restore fails, it sends command `03h`
 with host address `008000h`, reads the reply from *memory* at `8000h`, `8001h`, `8004h`
 and `8005h` and prints it. These are status bytes 0, 1, 4 and 5, so the third and
 fourth error parameter are the operation error and the media error. (The source
@@ -951,11 +994,11 @@ from the bus at the same time.
 - `last_unit`, `pulse_overflows` and `unused_4211` are written but never read.
 - `state_table` has 4 entries, the limit check allows 5.
 - After a short seek `wait_ready` can sample the ready line about 60 us after the step
-  pulse (counted at 4 MHz). The drive may take up to 100 us to drop it. The firmware could
+  pulse (counted at 4 MHz without wait states; roughly 50 us at 5.56 MHz with them). The drive may take up to 100 us to drop it. The firmware could
   then continue too early; the header check would find the wrong cylinder. The drive
   firmware really needs up to nearly 100 us (section 9.3), unless hardware in the drive
   drops `READY` earlier.
-- The start-up delay is fixed: 60 periods, about 45 s. The drive may need up to 60 s.
+- The start-up delay is fixed: 60 periods, about 32 s at 5.56 MHz. The drive may need up to 60 s.
 - A Finch with one disk (`TWO DISKS` high) would be type 3 = 5 heads, unless its reserved
   line differs. The 8 MB model has 1 head, which the firmware expects as type 0.
 - Several pieces of code are never reached, among them a second write path, a compare
@@ -963,25 +1006,15 @@ from the bus at the same time.
 
 ## 16. Open questions and useful measurements
 
-Each row names a pin that has no known net yet and what the firmware predicts.
+The nets that the firmware predicted here have all been measured and agree; the results are in
+sections 2.2, 8 and 9. Still useful:
 
 | Measure | Expected | Settles |
 |---|---|---|
-| U142-15 (PA0) | input of U59 whose output goes to P2-A7 (`CWD0-`) | direction line; the drive side is proven (9.4) |
-| U142-14 (PA1) | input of U59 whose output goes to P2-B8 (`CWD1-`) | step line; the drive side is proven (9.4) |
-| U142-12 (PA3) | U59-8 (output U59-12 is P2-B9) | restore line |
-| U142-27 (PB0) | input of an inverter whose output goes to P2-A19 (`MASTER_RESET-`) | fault reset |
-| P2-A6 | driver or open; not used by the adapter | `DIRECTION-` |
-| U44-6 (/O5) | latch for port `50h` | DMA path bits |
-| U133-11 | latch for port `30h` | host address bits 23-16 |
-| U85-6 | clear input in the interrupt logic (U105, U113, U123 or U125) | interrupt acknowledge by a host write to `8010h` |
-| U97-1 | - | meaning of PB7 |
-| U66-12 | ER output of U56 (pin 13) | CRC error path |
-| U78-3, U78-11 | sector pulse | start of the sequencers |
-| U56-11, U56-12 | serial data in and out | CRC in the read and write path |
-| U86-2, U86-3, U85-2, U87-5 | DMA ready logic | word request |
-| U142-4, U141-16 | U44-3 (/O2), U44-2 (/O1) | ports `20h` and `10h` |
-| CPU clock at U140 | 4 MHz | timeouts |
+| frequency at TP1 (CPU) and TP2 (DMA), board in the running system | 5.56 MHz and 2.78 MHz | timeouts, step rate |
+| pulse distance at P2-B8 during a long seek | 17.1 us | clock and wait states together |
+| U64-8 to U140-24 | connected | wait state of the Z80 |
+| P2-A16, P2-B17, P2-B13 | U49-8, U49-9, U49-13 | `BI-DATA` and `WRITE-CLK` pairs |
 
 Other open points:
 
@@ -1018,6 +1051,7 @@ Other open points:
 | S19 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-1F, 77653331 rev. A, October 1980 (PDF, not in this repository) |
 | S20 | `CircuitDiagrams/FINCH_Harddisk`, partial schematic and photos of the main board and the motor board of the drive |
 | S21 | `firmware/FINCH/firmware.bin` and `firmware.asm`, firmware of the drive; original file `FINCH_9410_77667595.rom` from `http://www.pofo.de/S8000/misc/EPROM/CDC_FINCH/`, SHA-1 `8e1d0a07434d1c03658188bd7fea5bc02d332c2d` |
+| S22 | `CircuitDiagrams/S8000_CPU`, schematic and net list `S8000_CPU.net` of the CPU board |
 | nets | `CircuitDiagrams/S8000_WDC/netlist/netze.csv`, `pins.csv`, `pinout.csv` |
 
 ## 18. Old and new label names

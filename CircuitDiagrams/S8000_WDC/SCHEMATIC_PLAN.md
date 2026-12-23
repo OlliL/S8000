@@ -1,8 +1,8 @@
 # S8000 WDC schematic plan
 
 Status: sheet division approved 2026-12-23; sheet 12 reviewed 2026-12-23, sheet 2 drawn and waiting for
-review. The sheet assignment was made from the measured
-nets of 2026-12-23 (`netlist/netze.csv`), the blocks in `TODO.md` and
+review. Both were corrected on 2026-12-23 with the later measurements and need a new look. The sheet assignment was made from the measured
+nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `firmware/WDC/HARDWARE_NOTES.md`. It may change where nets are still open.
 
 ## 1. Style, taken from `../S8000_CPU`
@@ -38,24 +38,24 @@ Differences for the WDC:
 ## 2. Sheets
 
 "Units" counts symbols without power units. "Global nets" counts the measured nets that also
-have pins on another sheet, without the supply. It will grow with the measurements.
+have pins on another sheet, without the supply.
 
 | Sheet | Content | Paper | Units | Global nets |
 |---|---|---|---|---|
 | root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
-| 01 | Supply, clock drivers, decoupling | A3 | 65 | - |
-| 02 | Z80 CPU, EPROMs, I/O decoder | A2 | 14 | 54 |
-| 03 | Z80 DMA, CTC, PIO | A2 | 5 | 51 |
-| 04 | Buffer RAM array | A2 | 28 | 37 |
-| 05 | RAM control and data path | A2 | 39 | 55 |
-| 06 | ZBI address and data path | A2 | 15 | 75 |
-| 07 | ZBI control and bus master logic | A2 | 55 | 45 |
+| 01 | Supply, clock drivers, decoupling | A3 | 64 | - |
+| 02 | Z80 CPU, EPROMs, I/O decoder | A2 | 16 | 60 |
+| 03 | Z80 DMA, CTC, PIO | A2 | 5 | 58 |
+| 04 | Buffer RAM array | A2 | 28 | 41 |
+| 05 | RAM control and data path | A2 | 39 | 58 |
+| 06 | ZBI address and data path | A2 | 14 | 92 |
+| 07 | ZBI control and bus master logic | A2 | 48 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
-| 09 | Interrupt logic | A3 | 22 | 35 |
-| 10 | Disk sequencer | A2 | 33 | 27 |
-| 11 | Disk data path | A2 | 25 | 37 |
-| 12 | Drive interface | A2 | 38 | 27 |
-| 13 | ZBI connector P1 | A3 | 2 | 20 |
+| 09 | Interrupt logic | A3 | 22 | 36 |
+| 10 | Disk sequencer | A2 | 38 | 31 |
+| 11 | Disk data path | A2 | 26 | 42 |
+| 12 | Drive interface | A2 | 41 | 30 |
+| 13 | ZBI connector P1 | A3 | 2 | 45 |
 
 ## 3. Assignment
 
@@ -69,21 +69,23 @@ Every part of `BOM.csv` and every unit is on exactly one sheet; P1 and P2, which
 - Parked until measured: U46 B/D, U67 D, U94 B, U97 E, U104 C, U115 B, U116 A, U117 D, U127 B, U134 C
 - Power units: U4, U5, U6, U7, U11, U12, U21, U29, U30, U36, U37, U38, U45, U46, U54, U57, U59, U64, U66, U67, U68, U75, U76, U77, U78, U85, U86, U87, U93, U94, U95, U96, U97, U103, U104, U105, U107, U113, U114, U115, U116, U117, U123, U124, U125, U126, U127, U133, U134, U135, U136, U137
 
-The parked units have no measured partner on any pin. They are spare gates or belong to a sheet
-that the measurements will show.
+The parked units have no measured partner on any pin. All used inputs of the board now have a
+source, so they are very likely spare gates. Measuring list 49 is the last check.
 
 ### 01 Supply, clock drivers, decoupling
 
-All capacitors between the rails, the two Z80 clock drivers and the clock test points.
+All capacitors between the rails, the two Z80 clock drivers and the test points of the CPU and
+DMA clock.
 
-- Other: C1-C60, CLKDRV1, CLKDRV2, TP1, TP2, TP3
+- Other: C1-C60, CLKDRV1, CLKDRV2, TP1, TP2
 
 ### 02 Z80 CPU, EPROMs, I/O decoder
 
-U140 with U27/U28, memory decoder U65, port decoder U44, reset and strobe gates.
+U140 with U27/U28, memory decoder U65, port decoder U44, strobe gates, reset synchronizer
+U106 with U116.
 
-- ICs: U27, U28, U44, U65, U140
-- Gates: U54 D/E, U116 D?, U133 A/B/D?, U134 A/B
+- ICs: U27, U28, U44, U65, U106, U140
+- Gates: U54 D/E, U116 C/D, U133 A/B/D, U134 A/B
 - Other: RN2
 
 ### 03 Z80 DMA, CTC, PIO
@@ -103,23 +105,23 @@ The three peripheral chips and their bus request gates.
 
 Bank decoders U74/U84, bus transceivers U25/U26, word latches U41/U42, access control, memory jumpers.
 
-- ICs: U25, U26, U41, U42, U55?, U74, U84
-- Gates: U29 A/B/C/D, U30 A, U37 A?/D, U45 A?/B?, U46 A, U54 B/C?, U64 A/B/C/D, U75 B/C/D, U97 F?
+- ICs: U25, U26, U41, U42, U55, U74, U84
+- Gates: U29 A/B/C/D, U30 A, U37 A/D, U45 A/B, U46 A, U54 B/C, U64 A/B/C/D, U75 B/C/D, U97 F
 - Other: E1-E9, E41-E43
 
 ### 06 ZBI address and data path
 
 Address latches and drivers, data transceivers between the bus, the internal word bus and the Z80 bus, and the gates of their enables.
 
-- ICs: U34, U35, U88, U98, U108, U118, U128, U138
+- ICs: U34, U35, U98, U108, U118, U128, U138
 - Gates: U30 B, U95 A, U114 A/B, U135 A/B/D
 
 ### 07 ZBI control and bus master logic
 
-Status decoder U79, control drivers U69, clock receiver U59, bus request, synchronizers and transfer timing. Largest sheet, but nearly all symbols are gates and flip-flops.
+Status decoder U79, status register U88 (port 50h), control drivers U69, clock receiver U59, bus request, synchronizers and transfer timing. Largest sheet, but nearly all symbols are gates and flip-flops.
 
-- ICs: U58?, U69, U79, U106
-- Gates: U59 E/F/G?/H, U68 D?, U75 A?, U76 C?/D?, U93 A/B, U94 A/C, U95 B, U96 A/B?/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B/C, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B/E?, U137 A/B
+- ICs: U69, U79, U88
+- Gates: U59 E/F/G/H, U75 A, U93 A/B, U94 A/C, U95 B, U96 A/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B, U137 A/B
 - Other: RN3?
 
 ### 08 Host registers and address selection
@@ -139,26 +141,27 @@ Identifier latches U16/U17, request and in-service flip-flops, daisy chain.
 
 ### 10 Disk sequencer
 
-Sequencer PROMs U22/U31, word and bit counters, read, write and error flip-flops.
+Sequencer PROMs U22/U31, word and bit counters, read, write and error flip-flops with the two
+LEDs, word request to the DMA (U58, U77, U87).
 
-- ICs: U13?, U14, U22, U23, U31, U32, U39
-- Gates: U21 A, U38 B, U66 A?/B, U68 A/B?, U76 A/B, U77 B?, U78 A/B, U85 A?/C/D, U86 A/B/C, U87 A/B, U94 D?, U95 C, U96 C
-- Other: E35-E37, RN4
+- ICs: U13, U14, U22, U23, U31, U32, U39, U58
+- Gates: U21 A, U38 B, U66 A/B, U68 A/B/D, U76 A/B/C/D, U77 B, U78 A/B, U85 A/C/D, U86 A/B/C, U87 A/B, U95 C, U96 C
+- Other: DS1, DS2, E35-E37, RN4
 
 ### 11 Disk data path
 
 Shift registers, sync comparator U52, read latches U50/U51, write latches U60/U61, CRC generator U56.
 
 - ICs: U43, U47, U50, U51, U52, U53, U56, U60, U61, U62, U63
-- Gates: U38 C/D, U54 A, U57 A/B/C/D, U67 A/B/C, U77 A, U86 D?, U115 C, U124 C
+- Gates: U38 C/D, U54 A, U57 A/B/C/D, U67 A/B/C, U77 A, U86 D, U94 D, U115 C, U124 C
 
 ### 12 Drive interface
 
 P2 with line drivers, line receivers, terminators, control bus latches and drive jumpers. **Trial sheet.**
 
 - ICs: U8, U15, U24, U33, U40, U48, U49
-- Gates: U6 A/B, U7 A/B/C/D, U45 C/D, U46 C, U59 A/B/C/D, U133 C
-- Other: E26-E34, E38-E40, P2, R1, RN5, RN6, RN7
+- Gates: U6 A/B, U7 A/B/C/D, U45 C/D, U46 C, U59 A/B/C/D, U96 B, U133 C, U136 E
+- Other: E26-E34, E38-E40, P2, R1, RN5, RN6, RN7, TP3
 
 ### 13 ZBI connector P1
 
@@ -170,18 +173,23 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 
 | Unit | Reason |
 |---|---|
-| U58, U68D, U76C, U76D | delay chain on the bus clock with links to the sequencer (U77B, U85D); sheet 7 or 10 |
-| U68B, U77B | word request to the DMA, between sheets 7 and 10 |
 | RN3 | pull-ups for sheets 2, 3, 7, 8 and 10-12; drawn once, connected by labels |
-| U96B, U136E | output of U96B open; U136E only inverts the reset for it |
-| U75A | output clocks U93B, input 2 open (old plan: P1-B1 `WAIT-`) |
-| U59G | input or output not measured |
-| U55, U45A, U45B, U54C, U37A | RAM access timing, some outputs not measured |
+| U59G | input on the inverted `MCLK` (U59-9), output confirmed unconnected; spare |
+| U69 | the buffers 8/12 and 17/3 have no measured partner |
 | U97F | output confirmed unconnected; spare gate with its input tied to a signal |
-| U116D, U133D | drives the reset net, input 12 open / write strobe of port 30h |
 | U13 | empty 16-pin socket; only the supply is connected. Probably the third PROM position (`u23.bin` in the firmware notes) |
-| U66A, U85A | partners partly not measured |
-| U86D, U94D | gated by the write and read flip-flops; outputs not measured; could belong to sheet 12 |
+
+Moved on 2026-12-23, after the remaining inputs were measured:
+
+| Unit | From | To | Reason |
+|---|---|---|---|
+| U88 | 6 | 7 | register of port `50h`; drives the bus status `S0-S4` and `B/W-`, not an address |
+| U106, U116C | 7 | 2 | generate the board reset together with U116D |
+| U58, U68D, U76C, U76D | 7 | 10 | delay chain and gate of the DMA `RDY` input |
+| U94D | 10 | 11 | serial read data to the CRC generator, partner of U86D |
+| U96B, U136E | 7 | 12 | `MASTER_RESET-` on P2-A19 |
+| TP3 | 1 | 12 | `DRIVE CLOCK`, output of U48 |
+| DS1, DS2 | - | 10 | LEDs, driven by the read and write flip-flops U78 |
 
 ## 5. Decisions
 
@@ -197,17 +205,19 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 
 Sheet 2 (Z80):
 
-- U140-3/4/5 (A13-A15) and U65-1/2/3: known only from the old plan, marked `OPEN (hint)`.
-- U44-11 and U44-13 to U44-17, U65-10/11/14, U116-12 and U140-18 (`HALT-`): open.
+- U44-11 and U44-13 to U44-17, U65-10/11/14, U106-3/6/11 and U140-18 (`HALT-`): open.
+- U140-24 (`WAIT-`) is drawn with its pull-up only. U64-8 on sheet 5 is expected to drive it
+  (measuring list 50); it then needs a global label.
 - U27/U28 pins 20 and 21 have the net names `CA12` and `CA11`, because the jumpers E8-E9 and
   E5-E6 (sheet 5) are set.
 
 Sheet 12 (drive interface):
 
-- P2-A16, A19, B13, B17: named in the handbook, no measured partner.
+- P2-A16, B13, B17: named in the handbook, no measured partner. Expected at U49-8, U49-9 and
+  U49-13 (measuring list 50).
 - P2 supply pins (A28-A32, B28-B32, C28-C32, C4, C7, C11, C15, C19, C23) and all pins without
   a name: not measured.
-- RN7: no pin measured. E33, E34, E38: no net known.
+- RN7: no pin measured.
 - U49-13: open.
 
 The root sheet holds only the symbols of the drawn sheets so far. ERC therefore still reports missing

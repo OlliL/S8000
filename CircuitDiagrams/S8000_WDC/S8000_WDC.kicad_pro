@@ -419,7 +419,8 @@
         "P2_~{INDEX}",
         "P2_~{DIRECTION}",
         "P2_~{CWD0}",
-        "P2_~{CWD1}"
+        "P2_~{CWD1}",
+        "P2_~{MASTER_RESET}"
       ]
     },
     "connection_grid_size": 50.0,

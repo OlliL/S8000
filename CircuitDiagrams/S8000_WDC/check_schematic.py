@@ -37,7 +37,7 @@ def natural(text):
 def pin_id(ref, pin):
     """Name of a schematic pin as it is used in netze.csv."""
     ref = ref.replace(' ', '')
-    if re.fullmatch(r'(E|TP)\d+', ref):         # single terminals have no pin number
+    if re.fullmatch(r'E\d+', ref):         # single terminals have no pin number
         return ref
     return f'{ref}-{pin.upper()}'
 

@@ -1,0 +1,5 @@
+Feste Spitze,Gegen,Verbunden mit,Grund
+P2-B13,U49-13 U49-12,,"WRITE-CLK, erwartet U49-13"
+P2-A16,U49-8 U49-9 U48-12 U48-11,,"BI-DATA-, U49-8 oder U49-9; Pins korrodiert, fest andruecken"
+P2-B17,U49-8 U49-9 U48-12 U48-11,,"BI-DATA, der jeweils andere"
+U64-8,U140-24 RN2-3,,"WAIT- der CPU: Wartezyklus fuer den Speicher (Handbuch, E2-E3 und E42-E43)"

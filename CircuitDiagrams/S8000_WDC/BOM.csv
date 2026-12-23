@@ -234,5 +234,8 @@ Z80 CLK DRV2,,,,,,,,,,S8000:Z80_CLK_DRV
 ,,,,,,,,,,
 TP1,CPU CLOCK,,,,,,,,,Connector:TestPoint
 TP2,DMA CLOCK,,,,,,,,,Connector:TestPoint
-TP3,??? CLOCK,,,,,,,,,Connector:TestPoint
+TP3,DRIVE CLOCK,,,,,,,,,Connector:TestPoint
 TP4,GND,,,,,,,,,Connector:TestPoint
+,,,,,,,,,,
+DS1,READ - Dialco 555-2003 - LED RED 2MM RIGHT ANGLE PCB 5V INTEGRAL RESISTOR TH (near U9),,,,,,,,,Device:LED
+DS2,Dialco 555-2003 - LED RED 2MM RIGHT ANGLE PCB 5V INTEGRAL RESISTOR TH (near U25),,,,,,,,,Device:LED

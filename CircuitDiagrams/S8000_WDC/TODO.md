@@ -8,13 +8,13 @@ eine vollständig kommentierte Firmware (`firmware/WDC`).
 
 Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 
-| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 42 eingearbeitet) | IC-Pins |
+| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 48 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2012 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2149 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 112 |
-| Ohne jede Information | 116 |
+| Hinweise aus Altplan und/oder Bild | 0 |
+| Ohne jede Information | 91 |
 
 ## Spielregeln
 
@@ -110,16 +110,28 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] Liste 39: 12 Gatterausgänge mit beschalteten Eingängen gegen die offenen Eingänge
   - [x] Liste 41: Zuordnung der acht Funde aus Liste 39
   - [x] Liste 42: Quellen für U50-1/U51-1 und U60-11/U61-11, Adresstreiber U118
-  - [ ] Liste 43: die letzten 16 Eingänge gegen die offenen Ausgänge (43a gemessen, 43b und 43c offen).
+  - [x] Liste 43: die letzten 16 Eingänge gegen die offenen Ausgänge, U141-20 (CTC CLK/TRG3) ist frei.
         Bei 43a meist nur die Pins der genannten ICs abgesucht, die Klemmen gelten nicht als abgefahren
-  - [ ] Liste 44: Zuordnung der Funde aus 43a
+  - [x] Liste 44: Zuordnung der Funde aus 43a
+  - [x] Liste 45: U59-9 ist der invertierte Takt von P1-B27 und geht an U59-15, U137-3, U137-11
+  - [x] Liste 46: U104-6 speist U104-2
+  - [x] Liste 47: Testpunkte TP1–TP4 und LEDs DS1, DS2
+  - [x] Liste 48: SRAM-Pins 10, 15, 16, 17 an allen 28 RAMs
+  - [ ] Liste 49: Gegenprobe, dass die 21 offenen Eingänge frei sind, und Durchreichungen an P1
+  - [ ] Liste 50: Datenpaar P2-A16/B17 und WRITE-CLK P2-B13 an U49, WAIT- der CPU (U64-8 an U140-24)
   - [ ] Z80-Bausteine U139–U142
   - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
-  - [ ] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
-        U129–U132, gesammelt am Ende
+  - [x] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
+        U129–U132, gesammelt am Ende (Liste 48)
   - [x] Liste 40: E33, E34 und E38 bei gezogenen Brücken; Netz U59-14/U46-9 war nur über
         die Brücke E33–E34 verbunden und ist getrennt. Alle anderen Brücken geprüft
-  - [ ] RN7, Testpunkte
+  - [ ] RN7
+  - [x] Testpunkte: TP1 (CPU CLOCK) an U140-6, TP2 (DMA CLOCK) an U139-7,
+        TP3 (DRIVE CLOCK) an U48-4, TP4 an GND
+  - [x] LEDs Dialco 555-2003 (rot, 5 V, Vorwiderstand eingebaut), Anoden an +5 V.
+        DS1 (READ, bei U9): Kathode an E30, U22-13, U78-6. DS2 (bei U25): Kathode an
+        E27, U31-13, U57-4, U78-8. Der Name DS2 fehlt auf unserem Board, steht aber auf
+        einer anderen Revision (DSCF0467.JPG). Im SCHEMATIC_PLAN und Schaltplan fehlen beide noch
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
 - [ ] (O) Fehlende BOM-Werte: Typ der Taktreiber
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)

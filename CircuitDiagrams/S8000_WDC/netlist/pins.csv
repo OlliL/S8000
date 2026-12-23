@@ -1,768 +1,768 @@
 Pin,Typ,Name,Art,Status,Netz
-U1-1,2521,/E_IN,in,gemessen,N203
-U1-2,2521,A0,in,gemessen,N204
-U1-3,2521,B0,in,gemessen,N180
-U1-4,2521,A1,in,gemessen,N205
-U1-5,2521,B1,in,gemessen,N179
-U1-6,2521,A2,in,gemessen,N206
-U1-7,2521,B2,in,gemessen,N178
-U1-8,2521,A3,in,gemessen,N207
-U1-9,2521,B3,in,gemessen,N177
-U1-10,2521,GND,pwr,gemessen,N208
-U1-11,2521,A4,in,gemessen,N209
-U1-12,2521,B4,in,gemessen,N176
-U1-13,2521,A5,in,gemessen,N210
-U1-14,2521,B5,in,gemessen,N175
-U1-15,2521,A6,in,gemessen,N211
-U1-16,2521,B6,in,gemessen,N174
-U1-17,2521,A7,in,gemessen,N212
-U1-18,2521,B7,in,gemessen,N173
-U1-19,2521,/E_OUT,out,gemessen,N213
-U1-20,2521,VCC,pwr,gemessen,N214
-U2-1,SHUNT16,E10,pas,gemessen,N180
-U2-2,SHUNT16,E11,pas,gemessen,N179
-U2-3,SHUNT16,E12,pas,gemessen,N178
-U2-4,SHUNT16,E13,pas,gemessen,N177
-U2-5,SHUNT16,E14,pas,gemessen,N176
-U2-6,SHUNT16,E15,pas,gemessen,N175
-U2-7,SHUNT16,E16,pas,gemessen,N174
-U2-8,SHUNT16,E17,pas,gemessen,N173
-U2-9,SHUNT16,E25,pas,gemessen,N215
-U2-10,SHUNT16,E24,pas,gemessen,N216
-U2-11,SHUNT16,E23,pas,gemessen,N217
-U2-12,SHUNT16,E22,pas,gemessen,N218
-U2-13,SHUNT16,E21,pas,gemessen,N219
-U2-14,SHUNT16,E20,pas,gemessen,N220
-U2-15,SHUNT16,E19,pas,gemessen,N221
-U2-16,SHUNT16,E18,pas,gemessen,N222
-U3-1,74138,A0,in,gemessen,N223
-U3-2,74138,A1,in,gemessen,N224
-U3-3,74138,A2,in,gemessen,N225
-U3-4,74138,/E1,in,gemessen,N226
-U3-5,74138,/E2,in,gemessen,N213
-U3-6,74138,E3,in,gemessen,N227
-U3-7,74138,/O7,out,"gemessen, frei",N228
-U3-8,74138,GND,pwr,gemessen,N229
-U3-9,74138,/O6,out,"gemessen, frei",N230
-U3-10,74138,/O5,out,"gemessen, frei",N231
-U3-11,74138,/O4,out,"gemessen, frei",N232
-U3-12,74138,/O3,out,"gemessen, frei",N233
-U3-13,74138,/O2,out,"gemessen, frei",N234
-U3-14,74138,/O1,out,gemessen,N235
-U3-15,74138,/O0,out,gemessen,N236
-U3-16,74138,VCC,pwr,gemessen,N237
-U4-1,7432,A1,in,gemessen,N238
-U4-2,7432,B1,in,gemessen,N236
-U4-3,7432,Y1,out,gemessen,N239
-U4-4,7432,A2,in,gemessen,N239
-U4-5,7432,B2,in,gemessen,N240
-U4-6,7432,Y2,out,gemessen,N241
-U4-7,7432,GND,pwr,gemessen,N242
-U4-8,7432,Y3,out,gemessen,N243
-U4-9,7432,A3,in,gemessen,N244
-U4-10,7432,B3,in,gemessen,N236
-U4-11,7432,Y4,out,gemessen,N245
-U4-12,7432,A4,in,gemessen,N246
-U4-13,7432,B4,in,gemessen,N235
-U4-14,7432,VCC,pwr,gemessen,N247
-U5-1,7432,A1,in,gemessen,N244
-U5-2,7432,B1,in,gemessen,N248
-U5-3,7432,Y1,out,gemessen,N249
-U5-4,7432,A2,in,gemessen,N238
-U5-5,7432,B2,in,gemessen,N248
-U5-6,7432,Y2,out,gemessen,N250
-U5-7,7432,GND,pwr,gemessen,N251
-U5-8,7432,Y3,out,gemessen,N252
-U5-9,7432,A3,in,gemessen,N243
-U5-10,7432,B3,in,gemessen,N246
-U5-11,7432,Y4,out,gemessen,N248
-U5-12,7432,A4,in,gemessen,N240
-U5-13,7432,B4,in,gemessen,N245
-U5-14,7432,VCC,pwr,gemessen,N253
-U6-1,74125,/OE1,in,gemessen,N254
-U6-2,74125,A1,in,gemessen,N255
-U6-3,74125,Y1,tri,gemessen,N107
-U6-4,74125,/OE2,in,gemessen,N254
-U6-5,74125,A2,in,gemessen,N256
-U6-6,74125,Y2,tri,gemessen,N075
-U6-7,74125,GND,pwr,gemessen,N257
-U6-8,74125,Y3,tri,"gemessen, frei",N258
-U6-9,74125,A3,in,"gemessen, frei",N259
-U6-10,74125,/OE3,in,"gemessen, frei",N260
-U6-11,74125,Y4,tri,gemessen,N261
-U6-12,74125,A4,in,gemessen,N262
-U6-13,74125,/OE4,in,gemessen,N250
-U6-14,74125,VCC,pwr,gemessen,N263
-U7-1,7408,A1,in,gemessen,N264
-U7-2,7408,B1,in,gemessen,N017
-U7-3,7408,Y1,out,gemessen,N255
-U7-4,7408,A2,in,gemessen,N265
-U7-5,7408,B2,in,gemessen,N015
-U7-6,7408,Y2,out,gemessen,N256
-U7-7,7408,GND,pwr,gemessen,N266
-U7-8,7408,Y3,out,gemessen,N267
-U7-9,7408,A3,in,gemessen,N083
-U7-10,7408,B3,in,gemessen,N116
-U7-11,7408,Y4,out,gemessen,N268
-U7-12,7408,A4,in,gemessen,N114
-U7-13,7408,B4,in,gemessen,N082
-U7-14,7408,VCC,pwr,gemessen,N269
-U8-1,74374,/OE,in,gemessen,N270
-U8-2,74374,Q1,tri,gemessen,N271
-U8-3,74374,D1,in,gemessen,N075
-U8-4,74374,D2,in,gemessen,N107
-U8-5,74374,Q2,tri,gemessen,N272
-U8-6,74374,Q3,tri,gemessen,N273
-U8-7,74374,D3,in,gemessen,N076
-U8-8,74374,D4,in,gemessen,N077
-U8-9,74374,Q4,tri,gemessen,N274
-U8-10,74374,GND,pwr,gemessen,N275
-U8-11,74374,CLK,in,gemessen,N114
-U8-12,74374,Q5,tri,gemessen,N276
-U8-13,74374,D5,in,gemessen,N109
-U8-14,74374,D6,in,gemessen,N078
-U8-15,74374,Q6,tri,gemessen,N277
-U8-16,74374,Q7,tri,gemessen,N278
-U8-17,74374,D7,in,gemessen,N079
-U8-18,74374,D8,in,gemessen,N111
-U8-19,74374,Q8,tri,gemessen,N279
-U8-20,74374,VCC,pwr,gemessen,N280
-U9-1,74374,/OE,in,gemessen,N281
-U9-2,74374,Q1,tri,gemessen,N282
-U9-3,74374,D1,in,gemessen,N283
-U9-4,74374,D2,in,gemessen,N284
-U9-5,74374,Q2,tri,gemessen,N285
-U9-6,74374,Q3,tri,gemessen,N286
-U9-7,74374,D3,in,gemessen,N287
-U9-8,74374,D4,in,gemessen,N288
-U9-9,74374,Q4,tri,gemessen,N289
-U9-10,74374,GND,pwr,gemessen,N290
-U9-11,74374,CLK,in,gemessen,N291
-U9-12,74374,Q5,tri,gemessen,N226
-U9-13,74374,D5,in,gemessen,N261
-U9-14,74374,D6,in,gemessen,N292
-U9-15,74374,Q6,tri,gemessen,N225
-U9-16,74374,Q7,tri,gemessen,N224
-U9-17,74374,D7,in,gemessen,N293
-U9-18,74374,D8,in,gemessen,N294
-U9-19,74374,Q8,tri,gemessen,N223
-U9-20,74374,VCC,pwr,gemessen,N295
-U10-1,74374,/OE,in,gemessen,N296
-U10-2,74374,Q1,tri,gemessen,N212
-U10-3,74374,D1,in,gemessen,N297
-U10-4,74374,D2,in,gemessen,N298
-U10-5,74374,Q2,tri,gemessen,N211
-U10-6,74374,Q3,tri,gemessen,N210
-U10-7,74374,D3,in,gemessen,N299
-U10-8,74374,D4,in,gemessen,N300
-U10-9,74374,Q4,tri,gemessen,N209
-U10-10,74374,GND,pwr,gemessen,N301
-U10-11,74374,CLK,in,gemessen,N291
-U10-12,74374,Q5,tri,gemessen,N204
-U10-13,74374,D5,in,gemessen,N302
-U10-14,74374,D6,in,gemessen,N303
-U10-15,74374,Q6,tri,gemessen,N205
-U10-16,74374,Q7,tri,gemessen,N206
-U10-17,74374,D7,in,gemessen,N304
-U10-18,74374,D8,in,gemessen,N305
-U10-19,74374,Q8,tri,gemessen,N207
-U10-20,74374,VCC,pwr,gemessen,N306
-U11-1,7432,A1,in,gemessen,N285
-U11-2,7432,B1,in,gemessen,N282
-U11-3,7432,Y1,out,gemessen,N307
-U11-4,7432,A2,in,gemessen,N286
-U11-5,7432,B2,in,gemessen,N289
-U11-6,7432,Y2,out,gemessen,N308
-U11-7,7432,GND,pwr,gemessen,N309
-U11-8,7432,Y3,out,gemessen,N310
-U11-9,7432,A3,in,gemessen,N311
-U11-10,7432,B3,in,gemessen,N278
-U11-11,7432,Y4,out,gemessen,N246
-U11-12,7432,A4,in,gemessen,N308
-U11-13,7432,B4,in,gemessen,N307
-U11-14,7432,VCC,pwr,gemessen,N312
-U12-1,7474,/CLR1,in,gemessen,N313
-U12-2,7474,D1,in,gemessen,N276
-U12-3,7474,CLK1,in,gemessen,N311
-U12-4,7474,/PR1,in,gemessen,N314
-U12-5,7474,Q1,out,gemessen,N315
-U12-6,7474,/Q1,out,"gemessen, frei",N316
-U12-7,7474,GND,pwr,gemessen,N317
-U12-8,7474,/Q2,out,"gemessen, frei",N318
-U12-9,7474,Q2,out,gemessen,N262
-U12-10,7474,/PR2,in,gemessen,N319
-U12-11,7474,CLK2,in,gemessen,N311
-U12-12,7474,D2,in,gemessen,N279
-U12-13,7474,/CLR2,in,gemessen,N313
-U12-14,7474,VCC,pwr,gemessen,N320
-U13-1,SOCKET16,leer,pas,"gemessen, frei",N321
-U13-2,SOCKET16,leer,pas,"gemessen, frei",N322
-U13-3,SOCKET16,leer,pas,"gemessen, frei",N323
-U13-4,SOCKET16,leer,pas,"gemessen, frei",N324
-U13-5,SOCKET16,leer,pas,"gemessen, frei",N325
-U13-6,SOCKET16,leer,pas,"gemessen, frei",N326
-U13-7,SOCKET16,leer,pas,"gemessen, frei",N327
-U13-8,SOCKET16,leer,pas,gemessen,N328
-U13-9,SOCKET16,leer,pas,"gemessen, frei",N329
-U13-10,SOCKET16,leer,pas,"gemessen, frei",N330
-U13-11,SOCKET16,leer,pas,"gemessen, frei",N331
-U13-12,SOCKET16,leer,pas,"gemessen, frei",N332
-U13-13,SOCKET16,leer,pas,"gemessen, frei",N333
-U13-14,SOCKET16,leer,pas,"gemessen, frei",N334
-U13-15,SOCKET16,leer,pas,"gemessen, frei",N335
-U13-16,SOCKET16,leer,pas,gemessen,N336
-U14-1,74161,/MR,in,gemessen,N337
-U14-2,74161,CP,in,gemessen,N338
-U14-3,74161,P0,in,gemessen,N339
-U14-4,74161,P1,in,gemessen,N340
-U14-5,74161,P2,in,gemessen,N341
-U14-6,74161,P3,in,gemessen,N342
-U14-7,74161,CEP,in,gemessen,N343
-U14-8,74161,GND,pwr,gemessen,N344
-U14-9,74161,/PE,in,gemessen,N345
-U14-10,74161,CET,in,gemessen,N346
-U14-11,74161,Q3,out,"gemessen, frei",N347
-U14-12,74161,Q2,out,"gemessen, frei",N348
-U14-13,74161,Q1,out,"gemessen, frei",N349
-U14-14,74161,Q0,out,gemessen,N350
-U14-15,74161,TC,out,"gemessen, frei",N351
-U14-16,74161,VCC,pwr,gemessen,N352
-U15-1,74374,/OE,in,gemessen,N254
-U15-2,74374,Q1,tri,gemessen,N265
-U15-3,74374,D1,in,gemessen,N271
-U15-4,74374,D2,in,gemessen,N272
-U15-5,74374,Q2,tri,gemessen,N264
-U15-6,74374,Q3,tri,gemessen,N076
-U15-7,74374,D3,in,gemessen,N273
-U15-8,74374,D4,in,gemessen,N274
-U15-9,74374,Q4,tri,gemessen,N077
-U15-10,74374,GND,pwr,gemessen,N353
-U15-11,74374,CLK,in,gemessen,N354
-U15-12,74374,Q5,tri,gemessen,N109
-U15-13,74374,D5,in,gemessen,N276
-U15-14,74374,D6,in,gemessen,N277
-U15-15,74374,Q6,tri,gemessen,N078
-U15-16,74374,Q7,tri,gemessen,N079
-U15-17,74374,D7,in,gemessen,N278
-U15-18,74374,D8,in,gemessen,N279
-U15-19,74374,Q8,tri,gemessen,N111
-U15-20,74374,VCC,pwr,gemessen,N355
-U16-1,74374,/OE,in,gemessen,N356
-U16-2,74374,Q1,tri,gemessen,N283
-U16-3,74374,D1,in,gemessen,N271
-U16-4,74374,D2,in,gemessen,N272
-U16-5,74374,Q2,tri,gemessen,N284
-U16-6,74374,Q3,tri,gemessen,N287
-U16-7,74374,D3,in,gemessen,N273
-U16-8,74374,D4,in,gemessen,N274
-U16-9,74374,Q4,tri,gemessen,N288
-U16-10,74374,GND,pwr,gemessen,N357
-U16-11,74374,CLK,in,gemessen,N358
-U16-12,74374,Q5,tri,gemessen,N261
-U16-13,74374,D5,in,gemessen,N279
-U16-14,74374,D6,in,gemessen,N278
-U16-15,74374,Q6,tri,gemessen,N292
-U16-16,74374,Q7,tri,gemessen,N293
-U16-17,74374,D7,in,gemessen,N277
-U16-18,74374,D8,in,gemessen,N276
-U16-19,74374,Q8,tri,gemessen,N294
-U16-20,74374,VCC,pwr,gemessen,N359
-U17-1,74374,/OE,in,gemessen,N356
-U17-2,74374,Q1,tri,gemessen,N297
-U17-3,74374,D1,in,gemessen,N271
-U17-4,74374,D2,in,gemessen,N272
-U17-5,74374,Q2,tri,gemessen,N298
-U17-6,74374,Q3,tri,gemessen,N299
-U17-7,74374,D3,in,gemessen,N273
-U17-8,74374,D4,in,gemessen,N274
-U17-9,74374,Q4,tri,gemessen,N300
-U17-10,74374,GND,pwr,gemessen,N360
-U17-11,74374,CLK,in,gemessen,N361
-U17-12,74374,Q5,tri,gemessen,N302
-U17-13,74374,D5,in,gemessen,N279
-U17-14,74374,D6,in,gemessen,N278
-U17-15,74374,Q6,tri,gemessen,N303
-U17-16,74374,Q7,tri,gemessen,N304
-U17-17,74374,D7,in,gemessen,N277
-U17-18,74374,D8,in,gemessen,N276
-U17-19,74374,Q8,tri,gemessen,N305
-U17-20,74374,VCC,pwr,gemessen,N362
-U18-1,29705,D1,in,gemessen,N284
-U18-2,29705,D0,in,gemessen,N283
-U18-3,29705,/WE1,in,gemessen,N240
-U18-4,29705,B0,in,gemessen,N282
-U18-5,29705,B1,in,gemessen,N285
-U18-6,29705,B2,in,gemessen,N286
-U18-7,29705,B3,in,gemessen,N289
-U18-8,29705,/A_LO,in,gemessen,N188
-U18-9,29705,LE,in,gemessen,N188
-U18-10,29705,YB0,tri,gemessen,N283
-U18-11,29705,YA0,tri,gemessen,N271
-U18-12,29705,YB1,tri,gemessen,N284
-U18-13,29705,YA1,tri,gemessen,N272
-U18-14,29705,GND,pwr,gemessen,N363
-U18-15,29705,YB2,tri,gemessen,N287
-U18-16,29705,YA2,tri,gemessen,N273
-U18-17,29705,YB3,tri,gemessen,N288
-U18-18,29705,YA3,tri,gemessen,N274
-U18-19,29705,/OE_B,in,gemessen,N241
-U18-20,29705,/OE_A,in,gemessen,N364
-U18-21,29705,A3,in,gemessen,N365
-U18-22,29705,A2,in,gemessen,N366
-U18-23,29705,A1,in,gemessen,N367
-U18-24,29705,A0,in,gemessen,N368
-U18-25,29705,/WE2,in,gemessen,N243
-U18-26,29705,D3,in,gemessen,N288
-U18-27,29705,D2,in,gemessen,N287
-U18-28,29705,VCC,pwr,gemessen,N369
-U19-1,29705,D1,in,gemessen,N293
-U19-2,29705,D0,in,gemessen,N294
-U19-3,29705,/WE1,in,gemessen,N240
-U19-4,29705,B0,in,gemessen,N282
-U19-5,29705,B1,in,gemessen,N285
-U19-6,29705,B2,in,gemessen,N286
-U19-7,29705,B3,in,gemessen,N289
-U19-8,29705,/A_LO,in,gemessen,N188
-U19-9,29705,LE,in,gemessen,N188
-U19-10,29705,YB0,tri,gemessen,N294
-U19-11,29705,YA0,tri,gemessen,N276
-U19-12,29705,YB1,tri,gemessen,N293
-U19-13,29705,YA1,tri,gemessen,N277
-U19-14,29705,GND,pwr,gemessen,N370
-U19-15,29705,YB2,tri,gemessen,N292
-U19-16,29705,YA2,tri,gemessen,N278
-U19-17,29705,YB3,tri,gemessen,N261
-U19-18,29705,YA3,tri,gemessen,N279
-U19-19,29705,/OE_B,in,gemessen,N241
-U19-20,29705,/OE_A,in,gemessen,N364
-U19-21,29705,A3,in,gemessen,N365
-U19-22,29705,A2,in,gemessen,N366
-U19-23,29705,A1,in,gemessen,N367
-U19-24,29705,A0,in,gemessen,N368
-U19-25,29705,/WE2,in,gemessen,N243
-U19-26,29705,D3,in,gemessen,N261
-U19-27,29705,D2,in,gemessen,N292
-U19-28,29705,VCC,pwr,gemessen,N371
-U20-1,74173,/M,in,gemessen,N250
-U20-2,74173,/N,in,gemessen,N250
-U20-3,74173,Q0,tri,gemessen,N287
-U20-4,74173,Q1,tri,gemessen,N288
-U20-5,74173,Q2,tri,gemessen,N283
-U20-6,74173,Q3,tri,gemessen,N284
-U20-7,74173,CLK,in,gemessen,N311
-U20-8,74173,GND,pwr,gemessen,N372
-U20-9,74173,/G1,in,gemessen,N373
-U20-10,74173,/G2,in,gemessen,N374
-U20-11,74173,D3,in,gemessen,N272
-U20-12,74173,D2,in,gemessen,N271
-U20-13,74173,D1,in,gemessen,N274
-U20-14,74173,D0,in,gemessen,N273
-U20-15,74173,CLR,in,gemessen,N375
-U20-16,74173,VCC,pwr,gemessen,N376
-U21-1,7474,/CLR1,in,gemessen,N377
-U21-2,7474,D1,in,gemessen,N198
-U21-3,7474,CLK1,in,gemessen,N338
-U21-4,7474,/PR1,in,gemessen,N378
-U21-5,7474,Q1,out,gemessen,N379
-U21-6,7474,/Q1,out,"gemessen, frei",N380
-U21-7,7474,GND,pwr,gemessen,N381
-U21-8,7474,/Q2,out,"gemessen, frei",N382
-U21-9,7474,Q2,out,gemessen,N383
-U21-10,7474,/PR2,in,gemessen,N384
-U21-11,7474,CLK2,in,gemessen,N249
-U21-12,7474,D2,in,gemessen,N292
-U21-13,7474,/CLR2,in,gemessen,N310
-U21-14,7474,VCC,pwr,gemessen,N385
-U22-1,6306,A6,in,gemessen,N386
-U22-2,6306,A5,in,gemessen,N387
-U22-3,6306,A4,in,gemessen,N021
-U22-4,6306,A3,in,gemessen,N022
-U22-5,6306,A0,in,gemessen,N388
-U22-6,6306,A1,in,gemessen,N389
-U22-7,6306,A2,in,gemessen,N390
-U22-8,6306,GND,pwr,gemessen,N391
-U22-9,6306,O3,tri,"gemessen, frei",N392
-U22-10,6306,O2,tri,gemessen,N186
-U22-11,6306,O1,tri,gemessen,N195
-U22-12,6306,O0,tri,gemessen,N194
-U22-13,6306,/CS,in,gemessen,N016
-U22-14,6306,A8,in,gemessen,N350
-U22-15,6306,A7,in,gemessen,N393
-U22-16,6306,VCC,pwr,gemessen,N394
-U23-1,74161,/MR,in,gemessen,N337
-U23-2,74161,CP,in,gemessen,N338
-U23-3,74161,P0,in,gemessen,N395
-U23-4,74161,P1,in,gemessen,N396
-U23-5,74161,P2,in,gemessen,N397
-U23-6,74161,P3,in,gemessen,N398
-U23-7,74161,CEP,in,gemessen,N343
-U23-8,74161,GND,pwr,gemessen,N399
-U23-9,74161,/PE,in,gemessen,N345
-U23-10,74161,CET,in,gemessen,N400
-U23-11,74161,Q3,out,gemessen,N393
-U23-12,74161,Q2,out,gemessen,N386
-U23-13,74161,Q1,out,gemessen,N387
-U23-14,74161,Q0,out,gemessen,N021
-U23-15,74161,TC,out,gemessen,N346
-U23-16,74161,VCC,pwr,gemessen,N401
-U24-1,MDP1405,T1,pas,gemessen,N082
-U24-2,MDP1405,T2,pas,gemessen,N088
-U24-3,MDP1405,T3,pas,gemessen,N116
-U24-4,MDP1405,T4,pas,gemessen,N090
-U24-5,MDP1405,T5,pas,gemessen,N123
-U24-6,MDP1405,T6,pas,gemessen,N083
-U24-7,MDP1405,GND,pwr,gemessen,N402
-U24-8,MDP1405,T7,pas,gemessen,N117
-U24-9,MDP1405,T8,pas,gemessen,N086
-U24-10,MDP1405,T9,pas,gemessen,N119
-U24-11,MDP1405,T10,pas,gemessen,N121
-U24-12,MDP1405,T11,pas,"gemessen, frei",N403
-U24-13,MDP1405,T12,pas,"gemessen, frei",N404
-U24-14,MDP1405,VCC,pwr,gemessen,N405
-U25-1,74245,DIR,in,gemessen,N406
-U25-2,74245,A1,io,gemessen,N276
-U25-3,74245,A2,io,gemessen,N271
-U25-4,74245,A3,io,gemessen,N277
-U25-5,74245,A4,io,gemessen,N272
-U25-6,74245,A5,io,gemessen,N278
-U25-7,74245,A6,io,gemessen,N273
-U25-8,74245,A7,io,gemessen,N279
-U25-9,74245,A8,io,gemessen,N274
-U25-10,74245,GND,pwr,gemessen,N407
-U25-11,74245,B8,io,gemessen,N408
-U25-12,74245,B7,io,gemessen,N409
-U25-13,74245,B6,io,gemessen,N410
-U25-14,74245,B5,io,gemessen,N411
-U25-15,74245,B4,io,gemessen,N412
-U25-16,74245,B3,io,gemessen,N413
-U25-17,74245,B2,io,gemessen,N414
-U25-18,74245,B1,io,gemessen,N415
-U25-19,74245,/OE,in,gemessen,N416
-U25-20,74245,VCC,pwr,gemessen,N417
-U26-1,74245,DIR,in,gemessen,N406
-U26-2,74245,A1,io,gemessen,N276
-U26-3,74245,A2,io,gemessen,N271
-U26-4,74245,A3,io,gemessen,N277
-U26-5,74245,A4,io,gemessen,N272
-U26-6,74245,A5,io,gemessen,N278
-U26-7,74245,A6,io,gemessen,N273
-U26-8,74245,A7,io,gemessen,N279
-U26-9,74245,A8,io,gemessen,N274
-U26-10,74245,GND,pwr,gemessen,N418
-U26-11,74245,B8,io,gemessen,N419
-U26-12,74245,B7,io,gemessen,N420
-U26-13,74245,B6,io,gemessen,N421
-U26-14,74245,B5,io,gemessen,N422
-U26-15,74245,B4,io,gemessen,N423
-U26-16,74245,B3,io,gemessen,N424
-U26-17,74245,B2,io,gemessen,N425
-U26-18,74245,B1,io,gemessen,N426
-U26-19,74245,/OE,in,gemessen,N427
-U26-20,74245,VCC,pwr,gemessen,N428
-U27-1,2732,A7,in,gemessen,N429
-U27-2,2732,A6,in,gemessen,N430
-U27-3,2732,A5,in,gemessen,N431
-U27-4,2732,A4,in,gemessen,N432
-U27-5,2732,A3,in,gemessen,N365
-U27-6,2732,A2,in,gemessen,N366
-U27-7,2732,A1,in,gemessen,N367
-U27-8,2732,A0,in,gemessen,N368
-U27-9,2732,D0,tri,gemessen,N271
-U27-10,2732,D1,tri,gemessen,N272
-U27-11,2732,D2,tri,gemessen,N273
-U27-12,2732,GND,pwr,gemessen,N433
-U27-13,2732,D3,tri,gemessen,N274
-U27-14,2732,D4,tri,gemessen,N276
-U27-15,2732,D5,tri,gemessen,N277
-U27-16,2732,D6,tri,gemessen,N278
-U27-17,2732,D7,tri,gemessen,N279
-U27-18,2732,/CE,in,gemessen,N005
-U27-19,2732,A10,in,gemessen,N434
-U27-20,2732,/OE_VPP,in,gemessen,N012
-U27-21,2732,A11,in,gemessen,N010
-U27-22,2732,A9,in,gemessen,N435
-U27-23,2732,A8,in,gemessen,N436
-U27-24,2732,VCC,pwr,gemessen,N437
-U28-1,2732,A7,in,gemessen,N429
-U28-2,2732,A6,in,gemessen,N430
-U28-3,2732,A5,in,gemessen,N431
-U28-4,2732,A4,in,gemessen,N432
-U28-5,2732,A3,in,gemessen,N365
-U28-6,2732,A2,in,gemessen,N366
-U28-7,2732,A1,in,gemessen,N367
-U28-8,2732,A0,in,gemessen,N368
-U28-9,2732,D0,tri,gemessen,N271
-U28-10,2732,D1,tri,gemessen,N272
-U28-11,2732,D2,tri,gemessen,N273
-U28-12,2732,GND,pwr,gemessen,N438
-U28-13,2732,D3,tri,gemessen,N274
-U28-14,2732,D4,tri,gemessen,N276
-U28-15,2732,D5,tri,gemessen,N277
-U28-16,2732,D6,tri,gemessen,N278
-U28-17,2732,D7,tri,gemessen,N279
-U28-18,2732,/CE,in,gemessen,N005
-U28-19,2732,A10,in,gemessen,N434
-U28-20,2732,/OE_VPP,in,gemessen,N439
-U28-21,2732,A11,in,gemessen,N010
-U28-22,2732,A9,in,gemessen,N435
-U28-23,2732,A8,in,gemessen,N436
-U28-24,2732,VCC,pwr,gemessen,N440
-U29-1,7400,A1,in,gemessen,N028
-U29-2,7400,B1,in,gemessen,N441
-U29-3,7400,/Y1,out,gemessen,N442
-U29-4,7400,A2,in,gemessen,N443
-U29-5,7400,B2,in,gemessen,N444
-U29-6,7400,/Y2,out,gemessen,N416
-U29-7,7400,GND,pwr,gemessen,N445
-U29-8,7400,/Y3,out,gemessen,N427
-U29-9,7400,A3,in,gemessen,N446
-U29-10,7400,B3,in,gemessen,N444
-U29-11,7400,/Y4,out,gemessen,N444
-U29-12,7400,A4,in,gemessen,N447
-U29-13,7400,B4,in,gemessen,N448
-U29-14,7400,VCC,pwr,gemessen,N449
-U30-1,7408,A1,in,gemessen,N450
-U30-2,7408,B1,in,gemessen,N451
-U30-3,7408,Y1,out,gemessen,N452
-U30-4,7408,A2,in,gemessen,N241
-U30-5,7408,B2,in,gemessen,N250
-U30-6,7408,Y2,out,gemessen,N453
-U30-7,7408,GND,pwr,gemessen,N454
-U30-8,7408,Y3,out,"gemessen, frei",N455
-U30-9,7408,A3,in,"gemessen, frei",N456
-U30-10,7408,B3,in,"gemessen, frei",N457
-U30-11,7408,Y4,out,gemessen,N313
-U30-12,7408,A4,in,gemessen,N458
-U30-13,7408,B4,in,gemessen,N459
-U30-14,7408,VCC,pwr,gemessen,N460
-U31-1,6306,A6,in,gemessen,N386
-U31-2,6306,A5,in,gemessen,N387
-U31-3,6306,A4,in,gemessen,N021
-U31-4,6306,A3,in,gemessen,N022
-U31-5,6306,A0,in,gemessen,N388
-U31-6,6306,A1,in,gemessen,N389
-U31-7,6306,A2,in,gemessen,N390
-U31-8,6306,GND,pwr,gemessen,N461
-U31-9,6306,O3,tri,gemessen,N199
-U31-10,6306,O2,tri,gemessen,N198
-U31-11,6306,O1,tri,gemessen,N197
-U31-12,6306,O0,tri,gemessen,N196
-U31-13,6306,/CS,in,gemessen,N014
-U31-14,6306,A8,in,gemessen,N350
-U31-15,6306,A7,in,gemessen,N393
-U31-16,6306,VCC,pwr,gemessen,N462
-U32-1,74161,/MR,in,gemessen,N337
-U32-2,74161,CP,in,gemessen,N338
-U32-3,74161,P0,in,gemessen,N463
-U32-4,74161,P1,in,gemessen,N464
-U32-5,74161,P2,in,gemessen,N465
-U32-6,74161,P3,in,gemessen,N466
-U32-7,74161,CEP,in,gemessen,N343
-U32-8,74161,GND,pwr,gemessen,N467
-U32-9,74161,/PE,in,gemessen,N345
-U32-10,74161,CET,in,gemessen,N343
-U32-11,74161,Q3,out,gemessen,N022
-U32-12,74161,Q2,out,gemessen,N390
-U32-13,74161,Q1,out,gemessen,N389
-U32-14,74161,Q0,out,gemessen,N388
-U32-15,74161,TC,out,gemessen,N400
-U32-16,74161,VCC,pwr,gemessen,N468
-U33-1,74244,/1G,in,gemessen,N469
-U33-2,74244,1A1,in,gemessen,N088
-U33-3,74244,2Y4,tri,gemessen,N279
-U33-4,74244,1A2,in,gemessen,N121
-U33-5,74244,2Y3,tri,gemessen,N278
-U33-6,74244,1A3,in,gemessen,N090
-U33-7,74244,2Y2,tri,gemessen,N277
-U33-8,74244,1A4,in,gemessen,N123
-U33-9,74244,2Y1,tri,gemessen,N276
-U33-10,74244,GND,pwr,gemessen,N470
-U33-11,74244,2A1,in,gemessen,N117
-U33-12,74244,1Y4,tri,gemessen,N274
-U33-13,74244,2A2,in,gemessen,N086
-U33-14,74244,1Y3,tri,gemessen,N273
-U33-15,74244,2A3,in,gemessen,N119
-U33-16,74244,1Y2,tri,gemessen,N272
-U33-17,74244,2A4,in,"gemessen, frei",N471
-U33-18,74244,1Y1,tri,gemessen,N271
-U33-19,74244,/2G,in,gemessen,N469
-U33-20,74244,VCC,pwr,gemessen,N472
-U34-1,74245,DIR,in,gemessen,N473
-U34-2,74245,A1,io,gemessen,N294
-U34-3,74245,A2,io,gemessen,N283
-U34-4,74245,A3,io,gemessen,N293
-U34-5,74245,A4,io,gemessen,N284
-U34-6,74245,A5,io,gemessen,N292
-U34-7,74245,A6,io,gemessen,N287
-U34-8,74245,A7,io,gemessen,N261
-U34-9,74245,A8,io,gemessen,N288
-U34-10,74245,GND,pwr,gemessen,N474
-U34-11,74245,B8,io,gemessen,N408
-U34-12,74245,B7,io,gemessen,N409
-U34-13,74245,B6,io,gemessen,N410
-U34-14,74245,B5,io,gemessen,N411
-U34-15,74245,B4,io,gemessen,N412
-U34-16,74245,B3,io,gemessen,N413
-U34-17,74245,B2,io,gemessen,N414
-U34-18,74245,B1,io,gemessen,N415
-U34-19,74245,/OE,in,gemessen,N475
-U34-20,74245,VCC,pwr,gemessen,N476
-U35-1,74245,DIR,in,gemessen,N473
-U35-2,74245,A1,io,gemessen,N305
-U35-3,74245,A2,io,gemessen,N297
-U35-4,74245,A3,io,gemessen,N304
-U35-5,74245,A4,io,gemessen,N298
-U35-6,74245,A5,io,gemessen,N303
-U35-7,74245,A6,io,gemessen,N299
-U35-8,74245,A7,io,gemessen,N302
-U35-9,74245,A8,io,gemessen,N300
-U35-10,74245,GND,pwr,gemessen,N477
-U35-11,74245,B8,io,gemessen,N419
-U35-12,74245,B7,io,gemessen,N420
-U35-13,74245,B6,io,gemessen,N421
-U35-14,74245,B5,io,gemessen,N422
-U35-15,74245,B4,io,gemessen,N423
-U35-16,74245,B3,io,gemessen,N424
-U35-17,74245,B2,io,gemessen,N425
-U35-18,74245,B1,io,gemessen,N426
-U35-19,74245,/OE,in,gemessen,N475
-U35-20,74245,VCC,pwr,gemessen,N478
-U36-1,7432,A1,in,gemessen,N368
-U36-2,7432,B1,in,gemessen,N479
-U36-3,7432,Y1,out,gemessen,N358
-U36-4,7432,A2,in,gemessen,N480
-U36-5,7432,B2,in,gemessen,N479
-U36-6,7432,Y2,out,gemessen,N361
-U36-7,7432,GND,pwr,gemessen,N481
-U36-8,7432,Y3,out,gemessen,N311
-U36-9,7432,A3,in,gemessen,N482
-U36-10,7432,B3,in,gemessen,N483
-U36-11,7432,Y4,out,gemessen,N364
-U36-12,7432,A4,in,gemessen,N484
-U36-13,7432,B4,in,gemessen,N485
-U36-14,7432,VCC,pwr,gemessen,N486
-U37-1,7432,A1,in,gemessen,N487
-U37-2,7432,B1,in,gemessen,N406
-U37-3,7432,Y1,out,gemessen,N450
-U37-4,7432,A2,in,gemessen,N488
-U37-5,7432,B2,in,gemessen,N482
-U37-6,7432,Y2,out,gemessen,N479
-U37-7,7432,GND,pwr,gemessen,N489
-U37-8,7432,Y3,out,gemessen,N458
-U37-9,7432,A3,in,gemessen,N252
-U37-10,7432,B3,in,gemessen,N240
-U37-11,7432,Y4,out,gemessen,N451
-U37-12,7432,A4,in,gemessen,N006
-U37-13,7432,B4,in,gemessen,N406
-U37-14,7432,VCC,pwr,gemessen,N490
-U38-1,7404,A1,in,gemessen,N244
-U38-2,7404,/Y1,out,gemessen,N238
-U38-3,7404,A2,in,gemessen,N343
-U38-4,7404,/Y2,out,gemessen,N491
-U38-5,7404,A3,in,gemessen,N338
-U38-6,7404,/Y3,out,gemessen,N492
-U38-7,7404,GND,pwr,gemessen,N493
-U38-8,7404,/Y4,out,gemessen,N494
-U38-9,7404,A4,in,gemessen,N345
-U38-10,7404,/Y5,out,"gemessen, frei",N495
-U38-11,7404,A5,in,"gemessen, frei",N496
-U38-12,7404,/Y6,out,gemessen,N497
-U38-13,7404,A6,in,gemessen,N184
-U38-14,7404,VCC,pwr,gemessen,N498
-U39-1,74161,/MR,in,gemessen,N337
-U39-2,74161,CP,in,gemessen,N338
-U39-3,74161,P0,in,gemessen,N499
-U39-4,74161,P1,in,gemessen,N500
-U39-5,74161,P2,in,gemessen,N501
-U39-6,74161,P3,in,gemessen,N502
-U39-7,74161,CEP,in,gemessen,N503
-U39-8,74161,GND,pwr,gemessen,N504
-U39-9,74161,/PE,in,gemessen,N345
-U39-10,74161,CET,in,gemessen,N505
-U39-11,74161,Q3,out,"gemessen, frei",N506
-U39-12,74161,Q2,out,"gemessen, frei",N507
-U39-13,74161,Q1,out,"gemessen, frei",N508
-U39-14,74161,Q0,out,"gemessen, frei",N509
-U39-15,74161,TC,out,gemessen,N343
-U39-16,74161,VCC,pwr,gemessen,N510
-U40-1,75110,1A,in,gemessen,N511
-U40-2,75110,1B,in,gemessen,N511
-U40-3,75110,1C,in,gemessen,N013
-U40-4,75110,2C,in,gemessen,N013
-U40-5,75110,2A,in,gemessen,N512
-U40-6,75110,2B,in,gemessen,N512
-U40-7,75110,GND,pwr,gemessen,N513
-U40-8,75110,2Y,oc,gemessen,N124
-U40-9,75110,2Z,oc,gemessen,N091
-U40-10,75110,D,in,gemessen,N013
-U40-11,75110,VCC-,pwr,gemessen,N514
-U40-12,75110,1Z,oc,gemessen,N125
-U40-13,75110,1Y,oc,gemessen,N093
-U40-14,75110,VCC+,pwr,gemessen,N515
-U41-1,74374,/OE,in,gemessen ueber Netz,N516
-U41-2,74374,Q1,tri,gemessen ueber Netz,N414
-U41-3,74374,D1,in,gemessen ueber Netz,N414
-U41-4,74374,D2,in,gemessen ueber Netz,N412
-U41-5,74374,Q2,tri,gemessen ueber Netz,N412
-U41-6,74374,Q3,tri,gemessen ueber Netz,N410
-U41-7,74374,D3,in,gemessen ueber Netz,N410
-U41-8,74374,D4,in,gemessen ueber Netz,N408
-U41-9,74374,Q4,tri,gemessen ueber Netz,N408
+U1-1,2521,/E_IN,in,gemessen,N207
+U1-2,2521,A0,in,gemessen,N208
+U1-3,2521,B0,in,gemessen,N182
+U1-4,2521,A1,in,gemessen,N209
+U1-5,2521,B1,in,gemessen,N181
+U1-6,2521,A2,in,gemessen,N210
+U1-7,2521,B2,in,gemessen,N180
+U1-8,2521,A3,in,gemessen,N211
+U1-9,2521,B3,in,gemessen,N179
+U1-10,2521,GND,pwr,gemessen,N212
+U1-11,2521,A4,in,gemessen,N213
+U1-12,2521,B4,in,gemessen,N178
+U1-13,2521,A5,in,gemessen,N214
+U1-14,2521,B5,in,gemessen,N177
+U1-15,2521,A6,in,gemessen,N215
+U1-16,2521,B6,in,gemessen,N176
+U1-17,2521,A7,in,gemessen,N216
+U1-18,2521,B7,in,gemessen,N175
+U1-19,2521,/E_OUT,out,gemessen,N217
+U1-20,2521,VCC,pwr,gemessen,N218
+U2-1,SHUNT16,E10,pas,gemessen,N182
+U2-2,SHUNT16,E11,pas,gemessen,N181
+U2-3,SHUNT16,E12,pas,gemessen,N180
+U2-4,SHUNT16,E13,pas,gemessen,N179
+U2-5,SHUNT16,E14,pas,gemessen,N178
+U2-6,SHUNT16,E15,pas,gemessen,N177
+U2-7,SHUNT16,E16,pas,gemessen,N176
+U2-8,SHUNT16,E17,pas,gemessen,N175
+U2-9,SHUNT16,E25,pas,gemessen,N219
+U2-10,SHUNT16,E24,pas,gemessen,N220
+U2-11,SHUNT16,E23,pas,gemessen,N221
+U2-12,SHUNT16,E22,pas,gemessen,N222
+U2-13,SHUNT16,E21,pas,gemessen,N223
+U2-14,SHUNT16,E20,pas,gemessen,N224
+U2-15,SHUNT16,E19,pas,gemessen,N225
+U2-16,SHUNT16,E18,pas,gemessen,N226
+U3-1,74138,A0,in,gemessen,N227
+U3-2,74138,A1,in,gemessen,N228
+U3-3,74138,A2,in,gemessen,N229
+U3-4,74138,/E1,in,gemessen,N230
+U3-5,74138,/E2,in,gemessen,N217
+U3-6,74138,E3,in,gemessen,N231
+U3-7,74138,/O7,out,"gemessen, frei",N232
+U3-8,74138,GND,pwr,gemessen,N233
+U3-9,74138,/O6,out,"gemessen, frei",N234
+U3-10,74138,/O5,out,"gemessen, frei",N235
+U3-11,74138,/O4,out,"gemessen, frei",N236
+U3-12,74138,/O3,out,"gemessen, frei",N237
+U3-13,74138,/O2,out,"gemessen, frei",N238
+U3-14,74138,/O1,out,gemessen,N239
+U3-15,74138,/O0,out,gemessen,N240
+U3-16,74138,VCC,pwr,gemessen,N241
+U4-1,7432,A1,in,gemessen,N242
+U4-2,7432,B1,in,gemessen,N240
+U4-3,7432,Y1,out,gemessen,N243
+U4-4,7432,A2,in,gemessen,N243
+U4-5,7432,B2,in,gemessen,N244
+U4-6,7432,Y2,out,gemessen,N245
+U4-7,7432,GND,pwr,gemessen,N246
+U4-8,7432,Y3,out,gemessen,N247
+U4-9,7432,A3,in,gemessen,N248
+U4-10,7432,B3,in,gemessen,N240
+U4-11,7432,Y4,out,gemessen,N249
+U4-12,7432,A4,in,gemessen,N250
+U4-13,7432,B4,in,gemessen,N239
+U4-14,7432,VCC,pwr,gemessen,N251
+U5-1,7432,A1,in,gemessen,N248
+U5-2,7432,B1,in,gemessen,N252
+U5-3,7432,Y1,out,gemessen,N253
+U5-4,7432,A2,in,gemessen,N242
+U5-5,7432,B2,in,gemessen,N252
+U5-6,7432,Y2,out,gemessen,N254
+U5-7,7432,GND,pwr,gemessen,N255
+U5-8,7432,Y3,out,gemessen,N256
+U5-9,7432,A3,in,gemessen,N247
+U5-10,7432,B3,in,gemessen,N250
+U5-11,7432,Y4,out,gemessen,N252
+U5-12,7432,A4,in,gemessen,N244
+U5-13,7432,B4,in,gemessen,N249
+U5-14,7432,VCC,pwr,gemessen,N257
+U6-1,74125,/OE1,in,gemessen,N258
+U6-2,74125,A1,in,gemessen,N259
+U6-3,74125,Y1,tri,gemessen,N109
+U6-4,74125,/OE2,in,gemessen,N258
+U6-5,74125,A2,in,gemessen,N260
+U6-6,74125,Y2,tri,gemessen,N077
+U6-7,74125,GND,pwr,gemessen,N261
+U6-8,74125,Y3,tri,"gemessen, frei",N262
+U6-9,74125,A3,in,"gemessen, frei",N263
+U6-10,74125,/OE3,in,"gemessen, frei",N264
+U6-11,74125,Y4,tri,gemessen,N265
+U6-12,74125,A4,in,gemessen,N266
+U6-13,74125,/OE4,in,gemessen,N254
+U6-14,74125,VCC,pwr,gemessen,N267
+U7-1,7408,A1,in,gemessen,N268
+U7-2,7408,B1,in,gemessen,N019
+U7-3,7408,Y1,out,gemessen,N259
+U7-4,7408,A2,in,gemessen,N269
+U7-5,7408,B2,in,gemessen,N018
+U7-6,7408,Y2,out,gemessen,N260
+U7-7,7408,GND,pwr,gemessen,N270
+U7-8,7408,Y3,out,gemessen,N271
+U7-9,7408,A3,in,gemessen,N085
+U7-10,7408,B3,in,gemessen,N118
+U7-11,7408,Y4,out,gemessen,N272
+U7-12,7408,A4,in,gemessen,N116
+U7-13,7408,B4,in,gemessen,N084
+U7-14,7408,VCC,pwr,gemessen,N273
+U8-1,74374,/OE,in,gemessen,N274
+U8-2,74374,Q1,tri,gemessen,N275
+U8-3,74374,D1,in,gemessen,N077
+U8-4,74374,D2,in,gemessen,N109
+U8-5,74374,Q2,tri,gemessen,N276
+U8-6,74374,Q3,tri,gemessen,N277
+U8-7,74374,D3,in,gemessen,N078
+U8-8,74374,D4,in,gemessen,N079
+U8-9,74374,Q4,tri,gemessen,N278
+U8-10,74374,GND,pwr,gemessen,N279
+U8-11,74374,CLK,in,gemessen,N116
+U8-12,74374,Q5,tri,gemessen,N280
+U8-13,74374,D5,in,gemessen,N111
+U8-14,74374,D6,in,gemessen,N080
+U8-15,74374,Q6,tri,gemessen,N281
+U8-16,74374,Q7,tri,gemessen,N282
+U8-17,74374,D7,in,gemessen,N081
+U8-18,74374,D8,in,gemessen,N113
+U8-19,74374,Q8,tri,gemessen,N283
+U8-20,74374,VCC,pwr,gemessen,N284
+U9-1,74374,/OE,in,gemessen,N285
+U9-2,74374,Q1,tri,gemessen,N286
+U9-3,74374,D1,in,gemessen,N287
+U9-4,74374,D2,in,gemessen,N288
+U9-5,74374,Q2,tri,gemessen,N289
+U9-6,74374,Q3,tri,gemessen,N290
+U9-7,74374,D3,in,gemessen,N291
+U9-8,74374,D4,in,gemessen,N292
+U9-9,74374,Q4,tri,gemessen,N293
+U9-10,74374,GND,pwr,gemessen,N294
+U9-11,74374,CLK,in,gemessen,N295
+U9-12,74374,Q5,tri,gemessen,N230
+U9-13,74374,D5,in,gemessen,N265
+U9-14,74374,D6,in,gemessen,N296
+U9-15,74374,Q6,tri,gemessen,N229
+U9-16,74374,Q7,tri,gemessen,N228
+U9-17,74374,D7,in,gemessen,N297
+U9-18,74374,D8,in,gemessen,N298
+U9-19,74374,Q8,tri,gemessen,N227
+U9-20,74374,VCC,pwr,gemessen,N299
+U10-1,74374,/OE,in,gemessen,N300
+U10-2,74374,Q1,tri,gemessen,N216
+U10-3,74374,D1,in,gemessen,N301
+U10-4,74374,D2,in,gemessen,N302
+U10-5,74374,Q2,tri,gemessen,N215
+U10-6,74374,Q3,tri,gemessen,N214
+U10-7,74374,D3,in,gemessen,N303
+U10-8,74374,D4,in,gemessen,N304
+U10-9,74374,Q4,tri,gemessen,N213
+U10-10,74374,GND,pwr,gemessen,N305
+U10-11,74374,CLK,in,gemessen,N295
+U10-12,74374,Q5,tri,gemessen,N208
+U10-13,74374,D5,in,gemessen,N306
+U10-14,74374,D6,in,gemessen,N307
+U10-15,74374,Q6,tri,gemessen,N209
+U10-16,74374,Q7,tri,gemessen,N210
+U10-17,74374,D7,in,gemessen,N308
+U10-18,74374,D8,in,gemessen,N309
+U10-19,74374,Q8,tri,gemessen,N211
+U10-20,74374,VCC,pwr,gemessen,N310
+U11-1,7432,A1,in,gemessen,N289
+U11-2,7432,B1,in,gemessen,N286
+U11-3,7432,Y1,out,gemessen,N311
+U11-4,7432,A2,in,gemessen,N290
+U11-5,7432,B2,in,gemessen,N293
+U11-6,7432,Y2,out,gemessen,N312
+U11-7,7432,GND,pwr,gemessen,N313
+U11-8,7432,Y3,out,gemessen,N314
+U11-9,7432,A3,in,gemessen,N315
+U11-10,7432,B3,in,gemessen,N282
+U11-11,7432,Y4,out,gemessen,N250
+U11-12,7432,A4,in,gemessen,N312
+U11-13,7432,B4,in,gemessen,N311
+U11-14,7432,VCC,pwr,gemessen,N316
+U12-1,7474,/CLR1,in,gemessen,N317
+U12-2,7474,D1,in,gemessen,N280
+U12-3,7474,CLK1,in,gemessen,N315
+U12-4,7474,/PR1,in,gemessen,N318
+U12-5,7474,Q1,out,gemessen,N319
+U12-6,7474,/Q1,out,"gemessen, frei",N320
+U12-7,7474,GND,pwr,gemessen,N321
+U12-8,7474,/Q2,out,"gemessen, frei",N322
+U12-9,7474,Q2,out,gemessen,N266
+U12-10,7474,/PR2,in,gemessen,N323
+U12-11,7474,CLK2,in,gemessen,N315
+U12-12,7474,D2,in,gemessen,N283
+U12-13,7474,/CLR2,in,gemessen,N317
+U12-14,7474,VCC,pwr,gemessen,N324
+U13-1,SOCKET16,leer,pas,"gemessen, frei",N325
+U13-2,SOCKET16,leer,pas,"gemessen, frei",N326
+U13-3,SOCKET16,leer,pas,"gemessen, frei",N327
+U13-4,SOCKET16,leer,pas,"gemessen, frei",N328
+U13-5,SOCKET16,leer,pas,"gemessen, frei",N329
+U13-6,SOCKET16,leer,pas,"gemessen, frei",N330
+U13-7,SOCKET16,leer,pas,"gemessen, frei",N331
+U13-8,SOCKET16,leer,pas,gemessen,N332
+U13-9,SOCKET16,leer,pas,"gemessen, frei",N333
+U13-10,SOCKET16,leer,pas,"gemessen, frei",N334
+U13-11,SOCKET16,leer,pas,"gemessen, frei",N335
+U13-12,SOCKET16,leer,pas,"gemessen, frei",N336
+U13-13,SOCKET16,leer,pas,"gemessen, frei",N337
+U13-14,SOCKET16,leer,pas,"gemessen, frei",N338
+U13-15,SOCKET16,leer,pas,"gemessen, frei",N339
+U13-16,SOCKET16,leer,pas,gemessen,N340
+U14-1,74161,/MR,in,gemessen,N341
+U14-2,74161,CP,in,gemessen,N205
+U14-3,74161,P0,in,gemessen,N342
+U14-4,74161,P1,in,gemessen,N343
+U14-5,74161,P2,in,gemessen,N344
+U14-6,74161,P3,in,gemessen,N345
+U14-7,74161,CEP,in,gemessen,N346
+U14-8,74161,GND,pwr,gemessen,N347
+U14-9,74161,/PE,in,gemessen,N348
+U14-10,74161,CET,in,gemessen,N349
+U14-11,74161,Q3,out,"gemessen, frei",N350
+U14-12,74161,Q2,out,"gemessen, frei",N351
+U14-13,74161,Q1,out,"gemessen, frei",N352
+U14-14,74161,Q0,out,gemessen,N353
+U14-15,74161,TC,out,"gemessen, frei",N354
+U14-16,74161,VCC,pwr,gemessen,N355
+U15-1,74374,/OE,in,gemessen,N258
+U15-2,74374,Q1,tri,gemessen,N269
+U15-3,74374,D1,in,gemessen,N275
+U15-4,74374,D2,in,gemessen,N276
+U15-5,74374,Q2,tri,gemessen,N268
+U15-6,74374,Q3,tri,gemessen,N078
+U15-7,74374,D3,in,gemessen,N277
+U15-8,74374,D4,in,gemessen,N278
+U15-9,74374,Q4,tri,gemessen,N079
+U15-10,74374,GND,pwr,gemessen,N356
+U15-11,74374,CLK,in,gemessen,N357
+U15-12,74374,Q5,tri,gemessen,N111
+U15-13,74374,D5,in,gemessen,N280
+U15-14,74374,D6,in,gemessen,N281
+U15-15,74374,Q6,tri,gemessen,N080
+U15-16,74374,Q7,tri,gemessen,N081
+U15-17,74374,D7,in,gemessen,N282
+U15-18,74374,D8,in,gemessen,N283
+U15-19,74374,Q8,tri,gemessen,N113
+U15-20,74374,VCC,pwr,gemessen,N358
+U16-1,74374,/OE,in,gemessen,N359
+U16-2,74374,Q1,tri,gemessen,N287
+U16-3,74374,D1,in,gemessen,N275
+U16-4,74374,D2,in,gemessen,N276
+U16-5,74374,Q2,tri,gemessen,N288
+U16-6,74374,Q3,tri,gemessen,N291
+U16-7,74374,D3,in,gemessen,N277
+U16-8,74374,D4,in,gemessen,N278
+U16-9,74374,Q4,tri,gemessen,N292
+U16-10,74374,GND,pwr,gemessen,N360
+U16-11,74374,CLK,in,gemessen,N361
+U16-12,74374,Q5,tri,gemessen,N265
+U16-13,74374,D5,in,gemessen,N283
+U16-14,74374,D6,in,gemessen,N282
+U16-15,74374,Q6,tri,gemessen,N296
+U16-16,74374,Q7,tri,gemessen,N297
+U16-17,74374,D7,in,gemessen,N281
+U16-18,74374,D8,in,gemessen,N280
+U16-19,74374,Q8,tri,gemessen,N298
+U16-20,74374,VCC,pwr,gemessen,N362
+U17-1,74374,/OE,in,gemessen,N359
+U17-2,74374,Q1,tri,gemessen,N301
+U17-3,74374,D1,in,gemessen,N275
+U17-4,74374,D2,in,gemessen,N276
+U17-5,74374,Q2,tri,gemessen,N302
+U17-6,74374,Q3,tri,gemessen,N303
+U17-7,74374,D3,in,gemessen,N277
+U17-8,74374,D4,in,gemessen,N278
+U17-9,74374,Q4,tri,gemessen,N304
+U17-10,74374,GND,pwr,gemessen,N363
+U17-11,74374,CLK,in,gemessen,N364
+U17-12,74374,Q5,tri,gemessen,N306
+U17-13,74374,D5,in,gemessen,N283
+U17-14,74374,D6,in,gemessen,N282
+U17-15,74374,Q6,tri,gemessen,N307
+U17-16,74374,Q7,tri,gemessen,N308
+U17-17,74374,D7,in,gemessen,N281
+U17-18,74374,D8,in,gemessen,N280
+U17-19,74374,Q8,tri,gemessen,N309
+U17-20,74374,VCC,pwr,gemessen,N365
+U18-1,29705,D1,in,gemessen,N288
+U18-2,29705,D0,in,gemessen,N287
+U18-3,29705,/WE1,in,gemessen,N244
+U18-4,29705,B0,in,gemessen,N286
+U18-5,29705,B1,in,gemessen,N289
+U18-6,29705,B2,in,gemessen,N290
+U18-7,29705,B3,in,gemessen,N293
+U18-8,29705,/A_LO,in,gemessen,N190
+U18-9,29705,LE,in,gemessen,N190
+U18-10,29705,YB0,tri,gemessen,N287
+U18-11,29705,YA0,tri,gemessen,N275
+U18-12,29705,YB1,tri,gemessen,N288
+U18-13,29705,YA1,tri,gemessen,N276
+U18-14,29705,GND,pwr,gemessen,N366
+U18-15,29705,YB2,tri,gemessen,N291
+U18-16,29705,YA2,tri,gemessen,N277
+U18-17,29705,YB3,tri,gemessen,N292
+U18-18,29705,YA3,tri,gemessen,N278
+U18-19,29705,/OE_B,in,gemessen,N245
+U18-20,29705,/OE_A,in,gemessen,N367
+U18-21,29705,A3,in,gemessen,N368
+U18-22,29705,A2,in,gemessen,N369
+U18-23,29705,A1,in,gemessen,N370
+U18-24,29705,A0,in,gemessen,N371
+U18-25,29705,/WE2,in,gemessen,N247
+U18-26,29705,D3,in,gemessen,N292
+U18-27,29705,D2,in,gemessen,N291
+U18-28,29705,VCC,pwr,gemessen,N372
+U19-1,29705,D1,in,gemessen,N297
+U19-2,29705,D0,in,gemessen,N298
+U19-3,29705,/WE1,in,gemessen,N244
+U19-4,29705,B0,in,gemessen,N286
+U19-5,29705,B1,in,gemessen,N289
+U19-6,29705,B2,in,gemessen,N290
+U19-7,29705,B3,in,gemessen,N293
+U19-8,29705,/A_LO,in,gemessen,N190
+U19-9,29705,LE,in,gemessen,N190
+U19-10,29705,YB0,tri,gemessen,N298
+U19-11,29705,YA0,tri,gemessen,N280
+U19-12,29705,YB1,tri,gemessen,N297
+U19-13,29705,YA1,tri,gemessen,N281
+U19-14,29705,GND,pwr,gemessen,N373
+U19-15,29705,YB2,tri,gemessen,N296
+U19-16,29705,YA2,tri,gemessen,N282
+U19-17,29705,YB3,tri,gemessen,N265
+U19-18,29705,YA3,tri,gemessen,N283
+U19-19,29705,/OE_B,in,gemessen,N245
+U19-20,29705,/OE_A,in,gemessen,N367
+U19-21,29705,A3,in,gemessen,N368
+U19-22,29705,A2,in,gemessen,N369
+U19-23,29705,A1,in,gemessen,N370
+U19-24,29705,A0,in,gemessen,N371
+U19-25,29705,/WE2,in,gemessen,N247
+U19-26,29705,D3,in,gemessen,N265
+U19-27,29705,D2,in,gemessen,N296
+U19-28,29705,VCC,pwr,gemessen,N374
+U20-1,74173,/M,in,gemessen,N254
+U20-2,74173,/N,in,gemessen,N254
+U20-3,74173,Q0,tri,gemessen,N291
+U20-4,74173,Q1,tri,gemessen,N292
+U20-5,74173,Q2,tri,gemessen,N287
+U20-6,74173,Q3,tri,gemessen,N288
+U20-7,74173,CLK,in,gemessen,N315
+U20-8,74173,GND,pwr,gemessen,N375
+U20-9,74173,/G1,in,gemessen,N376
+U20-10,74173,/G2,in,gemessen,N377
+U20-11,74173,D3,in,gemessen,N276
+U20-12,74173,D2,in,gemessen,N275
+U20-13,74173,D1,in,gemessen,N278
+U20-14,74173,D0,in,gemessen,N277
+U20-15,74173,CLR,in,gemessen,N378
+U20-16,74173,VCC,pwr,gemessen,N379
+U21-1,7474,/CLR1,in,gemessen,N380
+U21-2,7474,D1,in,gemessen,N200
+U21-3,7474,CLK1,in,gemessen,N205
+U21-4,7474,/PR1,in,gemessen,N381
+U21-5,7474,Q1,out,gemessen,N382
+U21-6,7474,/Q1,out,"gemessen, frei",N383
+U21-7,7474,GND,pwr,gemessen,N384
+U21-8,7474,/Q2,out,"gemessen, frei",N385
+U21-9,7474,Q2,out,gemessen,N386
+U21-10,7474,/PR2,in,gemessen,N387
+U21-11,7474,CLK2,in,gemessen,N253
+U21-12,7474,D2,in,gemessen,N296
+U21-13,7474,/CLR2,in,gemessen,N314
+U21-14,7474,VCC,pwr,gemessen,N388
+U22-1,6306,A6,in,gemessen,N389
+U22-2,6306,A5,in,gemessen,N390
+U22-3,6306,A4,in,gemessen,N023
+U22-4,6306,A3,in,gemessen,N024
+U22-5,6306,A0,in,gemessen,N391
+U22-6,6306,A1,in,gemessen,N392
+U22-7,6306,A2,in,gemessen,N393
+U22-8,6306,GND,pwr,gemessen,N394
+U22-9,6306,O3,tri,"gemessen, frei",N395
+U22-10,6306,O2,tri,gemessen,N188
+U22-11,6306,O1,tri,gemessen,N197
+U22-12,6306,O0,tri,gemessen,N196
+U22-13,6306,/CS,in,gemessen,N005
+U22-14,6306,A8,in,gemessen,N353
+U22-15,6306,A7,in,gemessen,N396
+U22-16,6306,VCC,pwr,gemessen,N397
+U23-1,74161,/MR,in,gemessen,N341
+U23-2,74161,CP,in,gemessen,N205
+U23-3,74161,P0,in,gemessen,N398
+U23-4,74161,P1,in,gemessen,N399
+U23-5,74161,P2,in,gemessen,N400
+U23-6,74161,P3,in,gemessen,N401
+U23-7,74161,CEP,in,gemessen,N346
+U23-8,74161,GND,pwr,gemessen,N402
+U23-9,74161,/PE,in,gemessen,N348
+U23-10,74161,CET,in,gemessen,N403
+U23-11,74161,Q3,out,gemessen,N396
+U23-12,74161,Q2,out,gemessen,N389
+U23-13,74161,Q1,out,gemessen,N390
+U23-14,74161,Q0,out,gemessen,N023
+U23-15,74161,TC,out,gemessen,N349
+U23-16,74161,VCC,pwr,gemessen,N404
+U24-1,MDP1405,T1,pas,gemessen,N084
+U24-2,MDP1405,T2,pas,gemessen,N090
+U24-3,MDP1405,T3,pas,gemessen,N118
+U24-4,MDP1405,T4,pas,gemessen,N092
+U24-5,MDP1405,T5,pas,gemessen,N125
+U24-6,MDP1405,T6,pas,gemessen,N085
+U24-7,MDP1405,GND,pwr,gemessen,N405
+U24-8,MDP1405,T7,pas,gemessen,N119
+U24-9,MDP1405,T8,pas,gemessen,N088
+U24-10,MDP1405,T9,pas,gemessen,N121
+U24-11,MDP1405,T10,pas,gemessen,N123
+U24-12,MDP1405,T11,pas,"gemessen, frei",N406
+U24-13,MDP1405,T12,pas,"gemessen, frei",N407
+U24-14,MDP1405,VCC,pwr,gemessen,N408
+U25-1,74245,DIR,in,gemessen,N409
+U25-2,74245,A1,io,gemessen,N280
+U25-3,74245,A2,io,gemessen,N275
+U25-4,74245,A3,io,gemessen,N281
+U25-5,74245,A4,io,gemessen,N276
+U25-6,74245,A5,io,gemessen,N282
+U25-7,74245,A6,io,gemessen,N277
+U25-8,74245,A7,io,gemessen,N283
+U25-9,74245,A8,io,gemessen,N278
+U25-10,74245,GND,pwr,gemessen,N410
+U25-11,74245,B8,io,gemessen,N411
+U25-12,74245,B7,io,gemessen,N412
+U25-13,74245,B6,io,gemessen,N413
+U25-14,74245,B5,io,gemessen,N414
+U25-15,74245,B4,io,gemessen,N415
+U25-16,74245,B3,io,gemessen,N416
+U25-17,74245,B2,io,gemessen,N417
+U25-18,74245,B1,io,gemessen,N418
+U25-19,74245,/OE,in,gemessen,N419
+U25-20,74245,VCC,pwr,gemessen,N420
+U26-1,74245,DIR,in,gemessen,N409
+U26-2,74245,A1,io,gemessen,N280
+U26-3,74245,A2,io,gemessen,N275
+U26-4,74245,A3,io,gemessen,N281
+U26-5,74245,A4,io,gemessen,N276
+U26-6,74245,A5,io,gemessen,N282
+U26-7,74245,A6,io,gemessen,N277
+U26-8,74245,A7,io,gemessen,N283
+U26-9,74245,A8,io,gemessen,N278
+U26-10,74245,GND,pwr,gemessen,N421
+U26-11,74245,B8,io,gemessen,N422
+U26-12,74245,B7,io,gemessen,N423
+U26-13,74245,B6,io,gemessen,N424
+U26-14,74245,B5,io,gemessen,N425
+U26-15,74245,B4,io,gemessen,N426
+U26-16,74245,B3,io,gemessen,N427
+U26-17,74245,B2,io,gemessen,N428
+U26-18,74245,B1,io,gemessen,N429
+U26-19,74245,/OE,in,gemessen,N430
+U26-20,74245,VCC,pwr,gemessen,N431
+U27-1,2732,A7,in,gemessen,N432
+U27-2,2732,A6,in,gemessen,N433
+U27-3,2732,A5,in,gemessen,N434
+U27-4,2732,A4,in,gemessen,N435
+U27-5,2732,A3,in,gemessen,N368
+U27-6,2732,A2,in,gemessen,N369
+U27-7,2732,A1,in,gemessen,N370
+U27-8,2732,A0,in,gemessen,N371
+U27-9,2732,D0,tri,gemessen,N275
+U27-10,2732,D1,tri,gemessen,N276
+U27-11,2732,D2,tri,gemessen,N277
+U27-12,2732,GND,pwr,gemessen,N436
+U27-13,2732,D3,tri,gemessen,N278
+U27-14,2732,D4,tri,gemessen,N280
+U27-15,2732,D5,tri,gemessen,N281
+U27-16,2732,D6,tri,gemessen,N282
+U27-17,2732,D7,tri,gemessen,N283
+U27-18,2732,/CE,in,gemessen,N009
+U27-19,2732,A10,in,gemessen,N437
+U27-20,2732,/OE_VPP,in,gemessen,N016
+U27-21,2732,A11,in,gemessen,N014
+U27-22,2732,A9,in,gemessen,N438
+U27-23,2732,A8,in,gemessen,N439
+U27-24,2732,VCC,pwr,gemessen,N440
+U28-1,2732,A7,in,gemessen,N432
+U28-2,2732,A6,in,gemessen,N433
+U28-3,2732,A5,in,gemessen,N434
+U28-4,2732,A4,in,gemessen,N435
+U28-5,2732,A3,in,gemessen,N368
+U28-6,2732,A2,in,gemessen,N369
+U28-7,2732,A1,in,gemessen,N370
+U28-8,2732,A0,in,gemessen,N371
+U28-9,2732,D0,tri,gemessen,N275
+U28-10,2732,D1,tri,gemessen,N276
+U28-11,2732,D2,tri,gemessen,N277
+U28-12,2732,GND,pwr,gemessen,N441
+U28-13,2732,D3,tri,gemessen,N278
+U28-14,2732,D4,tri,gemessen,N280
+U28-15,2732,D5,tri,gemessen,N281
+U28-16,2732,D6,tri,gemessen,N282
+U28-17,2732,D7,tri,gemessen,N283
+U28-18,2732,/CE,in,gemessen,N009
+U28-19,2732,A10,in,gemessen,N437
+U28-20,2732,/OE_VPP,in,gemessen,N442
+U28-21,2732,A11,in,gemessen,N014
+U28-22,2732,A9,in,gemessen,N438
+U28-23,2732,A8,in,gemessen,N439
+U28-24,2732,VCC,pwr,gemessen,N443
+U29-1,7400,A1,in,gemessen,N030
+U29-2,7400,B1,in,gemessen,N444
+U29-3,7400,/Y1,out,gemessen,N445
+U29-4,7400,A2,in,gemessen,N446
+U29-5,7400,B2,in,gemessen,N447
+U29-6,7400,/Y2,out,gemessen,N419
+U29-7,7400,GND,pwr,gemessen,N448
+U29-8,7400,/Y3,out,gemessen,N430
+U29-9,7400,A3,in,gemessen,N449
+U29-10,7400,B3,in,gemessen,N447
+U29-11,7400,/Y4,out,gemessen,N447
+U29-12,7400,A4,in,gemessen,N450
+U29-13,7400,B4,in,gemessen,N451
+U29-14,7400,VCC,pwr,gemessen,N452
+U30-1,7408,A1,in,gemessen,N453
+U30-2,7408,B1,in,gemessen,N454
+U30-3,7408,Y1,out,gemessen,N455
+U30-4,7408,A2,in,gemessen,N245
+U30-5,7408,B2,in,gemessen,N254
+U30-6,7408,Y2,out,gemessen,N456
+U30-7,7408,GND,pwr,gemessen,N457
+U30-8,7408,Y3,out,"gemessen, frei",N458
+U30-9,7408,A3,in,"gemessen, frei",N459
+U30-10,7408,B3,in,"gemessen, frei",N460
+U30-11,7408,Y4,out,gemessen,N317
+U30-12,7408,A4,in,gemessen,N461
+U30-13,7408,B4,in,gemessen,N462
+U30-14,7408,VCC,pwr,gemessen,N463
+U31-1,6306,A6,in,gemessen,N389
+U31-2,6306,A5,in,gemessen,N390
+U31-3,6306,A4,in,gemessen,N023
+U31-4,6306,A3,in,gemessen,N024
+U31-5,6306,A0,in,gemessen,N391
+U31-6,6306,A1,in,gemessen,N392
+U31-7,6306,A2,in,gemessen,N393
+U31-8,6306,GND,pwr,gemessen,N464
+U31-9,6306,O3,tri,gemessen,N201
+U31-10,6306,O2,tri,gemessen,N200
+U31-11,6306,O1,tri,gemessen,N199
+U31-12,6306,O0,tri,gemessen,N198
+U31-13,6306,/CS,in,gemessen,N007
+U31-14,6306,A8,in,gemessen,N353
+U31-15,6306,A7,in,gemessen,N396
+U31-16,6306,VCC,pwr,gemessen,N465
+U32-1,74161,/MR,in,gemessen,N341
+U32-2,74161,CP,in,gemessen,N205
+U32-3,74161,P0,in,gemessen,N466
+U32-4,74161,P1,in,gemessen,N467
+U32-5,74161,P2,in,gemessen,N468
+U32-6,74161,P3,in,gemessen,N469
+U32-7,74161,CEP,in,gemessen,N346
+U32-8,74161,GND,pwr,gemessen,N470
+U32-9,74161,/PE,in,gemessen,N348
+U32-10,74161,CET,in,gemessen,N346
+U32-11,74161,Q3,out,gemessen,N024
+U32-12,74161,Q2,out,gemessen,N393
+U32-13,74161,Q1,out,gemessen,N392
+U32-14,74161,Q0,out,gemessen,N391
+U32-15,74161,TC,out,gemessen,N403
+U32-16,74161,VCC,pwr,gemessen,N471
+U33-1,74244,/1G,in,gemessen,N472
+U33-2,74244,1A1,in,gemessen,N090
+U33-3,74244,2Y4,tri,gemessen,N283
+U33-4,74244,1A2,in,gemessen,N123
+U33-5,74244,2Y3,tri,gemessen,N282
+U33-6,74244,1A3,in,gemessen,N092
+U33-7,74244,2Y2,tri,gemessen,N281
+U33-8,74244,1A4,in,gemessen,N125
+U33-9,74244,2Y1,tri,gemessen,N280
+U33-10,74244,GND,pwr,gemessen,N473
+U33-11,74244,2A1,in,gemessen,N119
+U33-12,74244,1Y4,tri,gemessen,N278
+U33-13,74244,2A2,in,gemessen,N088
+U33-14,74244,1Y3,tri,gemessen,N277
+U33-15,74244,2A3,in,gemessen,N121
+U33-16,74244,1Y2,tri,gemessen,N276
+U33-17,74244,2A4,in,"gemessen, frei",N474
+U33-18,74244,1Y1,tri,gemessen,N275
+U33-19,74244,/2G,in,gemessen,N472
+U33-20,74244,VCC,pwr,gemessen,N475
+U34-1,74245,DIR,in,gemessen,N476
+U34-2,74245,A1,io,gemessen,N298
+U34-3,74245,A2,io,gemessen,N287
+U34-4,74245,A3,io,gemessen,N297
+U34-5,74245,A4,io,gemessen,N288
+U34-6,74245,A5,io,gemessen,N296
+U34-7,74245,A6,io,gemessen,N291
+U34-8,74245,A7,io,gemessen,N265
+U34-9,74245,A8,io,gemessen,N292
+U34-10,74245,GND,pwr,gemessen,N477
+U34-11,74245,B8,io,gemessen,N411
+U34-12,74245,B7,io,gemessen,N412
+U34-13,74245,B6,io,gemessen,N413
+U34-14,74245,B5,io,gemessen,N414
+U34-15,74245,B4,io,gemessen,N415
+U34-16,74245,B3,io,gemessen,N416
+U34-17,74245,B2,io,gemessen,N417
+U34-18,74245,B1,io,gemessen,N418
+U34-19,74245,/OE,in,gemessen,N478
+U34-20,74245,VCC,pwr,gemessen,N479
+U35-1,74245,DIR,in,gemessen,N476
+U35-2,74245,A1,io,gemessen,N309
+U35-3,74245,A2,io,gemessen,N301
+U35-4,74245,A3,io,gemessen,N308
+U35-5,74245,A4,io,gemessen,N302
+U35-6,74245,A5,io,gemessen,N307
+U35-7,74245,A6,io,gemessen,N303
+U35-8,74245,A7,io,gemessen,N306
+U35-9,74245,A8,io,gemessen,N304
+U35-10,74245,GND,pwr,gemessen,N480
+U35-11,74245,B8,io,gemessen,N422
+U35-12,74245,B7,io,gemessen,N423
+U35-13,74245,B6,io,gemessen,N424
+U35-14,74245,B5,io,gemessen,N425
+U35-15,74245,B4,io,gemessen,N426
+U35-16,74245,B3,io,gemessen,N427
+U35-17,74245,B2,io,gemessen,N428
+U35-18,74245,B1,io,gemessen,N429
+U35-19,74245,/OE,in,gemessen,N478
+U35-20,74245,VCC,pwr,gemessen,N481
+U36-1,7432,A1,in,gemessen,N371
+U36-2,7432,B1,in,gemessen,N482
+U36-3,7432,Y1,out,gemessen,N361
+U36-4,7432,A2,in,gemessen,N483
+U36-5,7432,B2,in,gemessen,N482
+U36-6,7432,Y2,out,gemessen,N364
+U36-7,7432,GND,pwr,gemessen,N484
+U36-8,7432,Y3,out,gemessen,N315
+U36-9,7432,A3,in,gemessen,N485
+U36-10,7432,B3,in,gemessen,N486
+U36-11,7432,Y4,out,gemessen,N367
+U36-12,7432,A4,in,gemessen,N487
+U36-13,7432,B4,in,gemessen,N488
+U36-14,7432,VCC,pwr,gemessen,N489
+U37-1,7432,A1,in,gemessen,N490
+U37-2,7432,B1,in,gemessen,N409
+U37-3,7432,Y1,out,gemessen,N453
+U37-4,7432,A2,in,gemessen,N491
+U37-5,7432,B2,in,gemessen,N485
+U37-6,7432,Y2,out,gemessen,N482
+U37-7,7432,GND,pwr,gemessen,N492
+U37-8,7432,Y3,out,gemessen,N461
+U37-9,7432,A3,in,gemessen,N256
+U37-10,7432,B3,in,gemessen,N244
+U37-11,7432,Y4,out,gemessen,N454
+U37-12,7432,A4,in,gemessen,N010
+U37-13,7432,B4,in,gemessen,N409
+U37-14,7432,VCC,pwr,gemessen,N493
+U38-1,7404,A1,in,gemessen,N248
+U38-2,7404,/Y1,out,gemessen,N242
+U38-3,7404,A2,in,gemessen,N346
+U38-4,7404,/Y2,out,gemessen,N494
+U38-5,7404,A3,in,gemessen,N205
+U38-6,7404,/Y3,out,gemessen,N495
+U38-7,7404,GND,pwr,gemessen,N496
+U38-8,7404,/Y4,out,gemessen,N497
+U38-9,7404,A4,in,gemessen,N348
+U38-10,7404,/Y5,out,"gemessen, frei",N498
+U38-11,7404,A5,in,"gemessen, frei",N499
+U38-12,7404,/Y6,out,gemessen,N500
+U38-13,7404,A6,in,gemessen,N186
+U38-14,7404,VCC,pwr,gemessen,N501
+U39-1,74161,/MR,in,gemessen,N341
+U39-2,74161,CP,in,gemessen,N205
+U39-3,74161,P0,in,gemessen,N502
+U39-4,74161,P1,in,gemessen,N503
+U39-5,74161,P2,in,gemessen,N504
+U39-6,74161,P3,in,gemessen,N505
+U39-7,74161,CEP,in,gemessen,N506
+U39-8,74161,GND,pwr,gemessen,N507
+U39-9,74161,/PE,in,gemessen,N348
+U39-10,74161,CET,in,gemessen,N508
+U39-11,74161,Q3,out,"gemessen, frei",N509
+U39-12,74161,Q2,out,"gemessen, frei",N510
+U39-13,74161,Q1,out,"gemessen, frei",N511
+U39-14,74161,Q0,out,"gemessen, frei",N512
+U39-15,74161,TC,out,gemessen,N346
+U39-16,74161,VCC,pwr,gemessen,N513
+U40-1,75110,1A,in,gemessen,N514
+U40-2,75110,1B,in,gemessen,N514
+U40-3,75110,1C,in,gemessen,N017
+U40-4,75110,2C,in,gemessen,N017
+U40-5,75110,2A,in,gemessen,N515
+U40-6,75110,2B,in,gemessen,N515
+U40-7,75110,GND,pwr,gemessen,N516
+U40-8,75110,2Y,oc,gemessen,N126
+U40-9,75110,2Z,oc,gemessen,N093
+U40-10,75110,D,in,gemessen,N017
+U40-11,75110,VCC-,pwr,gemessen,N517
+U40-12,75110,1Z,oc,gemessen,N127
+U40-13,75110,1Y,oc,gemessen,N095
+U40-14,75110,VCC+,pwr,gemessen,N518
+U41-1,74374,/OE,in,gemessen ueber Netz,N519
+U41-2,74374,Q1,tri,gemessen ueber Netz,N417
+U41-3,74374,D1,in,gemessen ueber Netz,N417
+U41-4,74374,D2,in,gemessen ueber Netz,N415
+U41-5,74374,Q2,tri,gemessen ueber Netz,N415
+U41-6,74374,Q3,tri,gemessen ueber Netz,N413
+U41-7,74374,D3,in,gemessen ueber Netz,N413
+U41-8,74374,D4,in,gemessen ueber Netz,N411
+U41-9,74374,Q4,tri,gemessen ueber Netz,N411
 U41-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U41-11,74374,CLK,in,gemessen ueber Netz,N452
-U41-12,74374,Q5,tri,gemessen ueber Netz,N409
-U41-13,74374,D5,in,gemessen ueber Netz,N409
-U41-14,74374,D6,in,gemessen ueber Netz,N411
-U41-15,74374,Q6,tri,gemessen ueber Netz,N411
-U41-16,74374,Q7,tri,gemessen ueber Netz,N413
-U41-17,74374,D7,in,gemessen ueber Netz,N413
-U41-18,74374,D8,in,gemessen ueber Netz,N415
-U41-19,74374,Q8,tri,gemessen ueber Netz,N415
+U41-11,74374,CLK,in,gemessen ueber Netz,N455
+U41-12,74374,Q5,tri,gemessen ueber Netz,N412
+U41-13,74374,D5,in,gemessen ueber Netz,N412
+U41-14,74374,D6,in,gemessen ueber Netz,N414
+U41-15,74374,Q6,tri,gemessen ueber Netz,N414
+U41-16,74374,Q7,tri,gemessen ueber Netz,N416
+U41-17,74374,D7,in,gemessen ueber Netz,N416
+U41-18,74374,D8,in,gemessen ueber Netz,N418
+U41-19,74374,Q8,tri,gemessen ueber Netz,N418
 U41-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U42-1,74374,/OE,in,gemessen ueber Netz,N516
-U42-2,74374,Q1,tri,gemessen ueber Netz,N425
-U42-3,74374,D1,in,gemessen ueber Netz,N425
-U42-4,74374,D2,in,gemessen ueber Netz,N423
-U42-5,74374,Q2,tri,gemessen ueber Netz,N423
-U42-6,74374,Q3,tri,gemessen ueber Netz,N421
-U42-7,74374,D3,in,gemessen ueber Netz,N421
-U42-8,74374,D4,in,gemessen ueber Netz,N419
-U42-9,74374,Q4,tri,gemessen ueber Netz,N419
+U42-1,74374,/OE,in,gemessen ueber Netz,N519
+U42-2,74374,Q1,tri,gemessen ueber Netz,N428
+U42-3,74374,D1,in,gemessen ueber Netz,N428
+U42-4,74374,D2,in,gemessen ueber Netz,N426
+U42-5,74374,Q2,tri,gemessen ueber Netz,N426
+U42-6,74374,Q3,tri,gemessen ueber Netz,N424
+U42-7,74374,D3,in,gemessen ueber Netz,N424
+U42-8,74374,D4,in,gemessen ueber Netz,N422
+U42-9,74374,Q4,tri,gemessen ueber Netz,N422
 U42-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U42-11,74374,CLK,in,gemessen ueber Netz,N452
-U42-12,74374,Q5,tri,gemessen ueber Netz,N420
-U42-13,74374,D5,in,gemessen ueber Netz,N420
-U42-14,74374,D6,in,gemessen ueber Netz,N422
-U42-15,74374,Q6,tri,gemessen ueber Netz,N422
-U42-16,74374,Q7,tri,gemessen ueber Netz,N424
-U42-17,74374,D7,in,gemessen ueber Netz,N424
-U42-18,74374,D8,in,gemessen ueber Netz,N426
-U42-19,74374,Q8,tri,gemessen ueber Netz,N426
+U42-11,74374,CLK,in,gemessen ueber Netz,N455
+U42-12,74374,Q5,tri,gemessen ueber Netz,N423
+U42-13,74374,D5,in,gemessen ueber Netz,N423
+U42-14,74374,D6,in,gemessen ueber Netz,N425
+U42-15,74374,Q6,tri,gemessen ueber Netz,N425
+U42-16,74374,Q7,tri,gemessen ueber Netz,N427
+U42-17,74374,D7,in,gemessen ueber Netz,N427
+U42-18,74374,D8,in,gemessen ueber Netz,N429
+U42-19,74374,Q8,tri,gemessen ueber Netz,N429
 U42-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U43-1,74164,A,in,gemessen ueber Netz,N517
-U43-2,74164,B,in,gemessen ueber Netz,N517
-U43-3,74164,Q0,out,gemessen ueber Netz,N518
-U43-4,74164,Q1,out,gemessen ueber Netz,N519
-U43-5,74164,Q2,out,gemessen ueber Netz,N520
-U43-6,74164,Q3,out,gemessen ueber Netz,N521
+U43-1,74164,A,in,gemessen ueber Netz,N520
+U43-2,74164,B,in,gemessen ueber Netz,N520
+U43-3,74164,Q0,out,gemessen ueber Netz,N521
+U43-4,74164,Q1,out,gemessen ueber Netz,N522
+U43-5,74164,Q2,out,gemessen ueber Netz,N523
+U43-6,74164,Q3,out,gemessen ueber Netz,N524
 U43-7,74164,GND,pwr,Versorgung laut Datenblatt,
-U43-8,74164,CLK,in,gemessen ueber Netz,N338
-U43-9,74164,/CLR,in,gemessen ueber Netz,N512
-U43-10,74164,Q4,out,gemessen ueber Netz,N522
-U43-11,74164,Q5,out,gemessen ueber Netz,N523
-U43-12,74164,Q6,out,gemessen ueber Netz,N524
-U43-13,74164,Q7,out,gemessen ueber Netz,N525
+U43-8,74164,CLK,in,gemessen ueber Netz,N205
+U43-9,74164,/CLR,in,gemessen ueber Netz,N515
+U43-10,74164,Q4,out,gemessen ueber Netz,N525
+U43-11,74164,Q5,out,gemessen ueber Netz,N526
+U43-12,74164,Q6,out,gemessen ueber Netz,N527
+U43-13,74164,Q7,out,gemessen ueber Netz,N528
 U43-14,74164,VCC,pwr,Versorgung laut Datenblatt,
-U44-1,74154,/O0,out,gemessen ueber Netz,N441
-U44-2,74154,/O1,out,gemessen ueber Netz,N526
-U44-3,74154,/O2,out,gemessen ueber Netz,N527
-U44-4,74154,/O3,out,gemessen ueber Netz,N528
-U44-5,74154,/O4,out,gemessen ueber Netz,N488
-U44-6,74154,/O5,out,gemessen ueber Netz,N529
-U44-7,74154,/O6,out,gemessen ueber Netz,N485
-U44-8,74154,/O7,out,gemessen ueber Netz,N483
-U44-9,74154,/O8,out,gemessen ueber Netz,N530
-U44-10,74154,/O9,out,gemessen ueber Netz,N531
+U44-1,74154,/O0,out,gemessen ueber Netz,N444
+U44-2,74154,/O1,out,gemessen ueber Netz,N529
+U44-3,74154,/O2,out,gemessen ueber Netz,N530
+U44-4,74154,/O3,out,gemessen ueber Netz,N531
+U44-5,74154,/O4,out,gemessen ueber Netz,N491
+U44-6,74154,/O5,out,gemessen ueber Netz,N532
+U44-7,74154,/O6,out,gemessen ueber Netz,N488
+U44-8,74154,/O7,out,gemessen ueber Netz,N486
+U44-9,74154,/O8,out,gemessen ueber Netz,N533
+U44-10,74154,/O9,out,gemessen ueber Netz,N534
 U44-11,74154,/O10,out,offen,
 U44-12,74154,GND,pwr,Versorgung laut Datenblatt,
 U44-13,74154,/O11,out,offen,
@@ -770,1682 +770,1682 @@ U44-14,74154,/O12,out,offen,
 U44-15,74154,/O13,out,offen,
 U44-16,74154,/O14,out,offen,
 U44-17,74154,/O15,out,offen,
-U44-18,74154,/G1,in,gemessen ueber Netz,N532
-U44-19,74154,/G2,in,gemessen ueber Netz,N533
-U44-20,74154,A3,in,gemessen ueber Netz,N429
-U44-21,74154,A2,in,gemessen ueber Netz,N430
-U44-22,74154,A1,in,gemessen ueber Netz,N431
-U44-23,74154,A0,in,gemessen ueber Netz,N432
+U44-18,74154,/G1,in,gemessen ueber Netz,N535
+U44-19,74154,/G2,in,gemessen ueber Netz,N536
+U44-20,74154,A3,in,gemessen ueber Netz,N432
+U44-21,74154,A2,in,gemessen ueber Netz,N433
+U44-22,74154,A1,in,gemessen ueber Netz,N434
+U44-23,74154,A0,in,gemessen ueber Netz,N435
 U44-24,74154,VCC,pwr,Versorgung laut Datenblatt,
-U45-1,7432,A1,in,gemessen ueber Netz,N534
-U45-2,7432,B1,in,gemessen ueber Netz,N535
-U45-3,7432,Y1,out,gemessen ueber Netz,N536
-U45-4,7432,A2,in,gemessen ueber Netz,N028
-U45-5,7432,B2,in,gemessen ueber Netz,N537
-U45-6,7432,Y2,out,gemessen ueber Netz,N538
+U45-1,7432,A1,in,gemessen ueber Netz,N537
+U45-2,7432,B1,in,gemessen ueber Netz,N538
+U45-3,7432,Y1,out,gemessen ueber Netz,N539
+U45-4,7432,A2,in,gemessen ueber Netz,N030
+U45-5,7432,B2,in,gemessen ueber Netz,N540
+U45-6,7432,Y2,out,gemessen ueber Netz,N541
 U45-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U45-8,7432,Y3,out,gemessen ueber Netz,N354
-U45-9,7432,A3,in,gemessen ueber Netz,N482
-U45-10,7432,B3,in,gemessen ueber Netz,N531
-U45-11,7432,Y4,out,gemessen ueber Netz,N270
-U45-12,7432,A4,in,gemessen ueber Netz,N484
-U45-13,7432,B4,in,gemessen ueber Netz,N531
+U45-8,7432,Y3,out,gemessen ueber Netz,N357
+U45-9,7432,A3,in,gemessen ueber Netz,N485
+U45-10,7432,B3,in,gemessen ueber Netz,N534
+U45-11,7432,Y4,out,gemessen ueber Netz,N274
+U45-12,7432,A4,in,gemessen ueber Netz,N487
+U45-13,7432,B4,in,gemessen ueber Netz,N534
 U45-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U46-1,7432,A1,in,offen,
-U46-2,7432,B1,in,gemessen ueber Netz,N539
-U46-3,7432,Y1,out,gemessen ueber Netz,N516
+U46-1,7432,A1,in,gemessen ueber Netz,N476
+U46-2,7432,B1,in,gemessen ueber Netz,N542
+U46-3,7432,Y1,out,gemessen ueber Netz,N519
 U46-4,7432,A2,in,offen,
 U46-5,7432,B2,in,offen,
 U46-6,7432,Y2,out,offen,
 U46-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U46-8,7432,Y3,out,gemessen ueber Netz,N254
-U46-9,7432,A3,in,gemessen ueber Netz,N020
-U46-10,7432,B3,in,gemessen ueber Netz,N268
+U46-8,7432,Y3,out,gemessen ueber Netz,N258
+U46-9,7432,A3,in,gemessen ueber Netz,N022
+U46-10,7432,B3,in,gemessen ueber Netz,N272
 U46-11,7432,Y4,out,offen,
 U46-12,7432,A4,in,offen,
 U46-13,7432,B4,in,offen,
 U46-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U47-1,74175,/CLR,in,gemessen ueber Netz,N013
-U47-2,74175,Q0,out,gemessen ueber Netz,N540
+U47-1,74175,/CLR,in,gemessen ueber Netz,N017
+U47-2,74175,Q0,out,gemessen ueber Netz,N543
 U47-3,74175,/Q0,out,offen,
-U47-4,74175,D0,in,gemessen ueber Netz,N491
-U47-5,74175,D1,in,gemessen ueber Netz,N540
+U47-4,74175,D0,in,gemessen ueber Netz,N494
+U47-5,74175,D1,in,gemessen ueber Netz,N543
 U47-6,74175,/Q1,out,offen,
-U47-7,74175,Q1,out,gemessen ueber Netz,N541
+U47-7,74175,Q1,out,gemessen ueber Netz,N544
 U47-8,74175,GND,pwr,Versorgung laut Datenblatt,
-U47-9,74175,CLK,in,gemessen ueber Netz,N492
-U47-10,74175,Q2,out,gemessen ueber Netz,N024
+U47-9,74175,CLK,in,gemessen ueber Netz,N495
+U47-10,74175,Q2,out,gemessen ueber Netz,N026
 U47-11,74175,/Q2,out,offen,
-U47-12,74175,D2,in,gemessen ueber Netz,N025
-U47-13,74175,D3,in,gemessen ueber Netz,N542
+U47-12,74175,D2,in,gemessen ueber Netz,N027
+U47-13,74175,D3,in,gemessen ueber Netz,N545
 U47-14,74175,/Q3,out,offen,
-U47-15,74175,Q3,out,gemessen ueber Netz,N543
+U47-15,74175,Q3,out,gemessen ueber Netz,N546
 U47-16,74175,VCC,pwr,Versorgung laut Datenblatt,
-U48-1,75107,1A,in,gemessen ueber Netz,N087
-U48-2,75107,1B,in,gemessen ueber Netz,N120
+U48-1,75107,1A,in,gemessen ueber Netz,N089
+U48-2,75107,1B,in,gemessen ueber Netz,N122
 U48-3,75107,NC,nc,NC laut Datenblatt,
-U48-4,75107,1Y,out,gemessen ueber Netz,N338
-U48-5,75107,1G,in,gemessen ueber Netz,N013
-U48-6,75107,S,in,gemessen ueber Netz,N013
+U48-4,75107,1Y,out,gemessen ueber Netz,N205
+U48-5,75107,1G,in,gemessen ueber Netz,N017
+U48-6,75107,S,in,gemessen ueber Netz,N017
 U48-7,75107,GND,pwr,Versorgung laut Datenblatt,
-U48-8,75107,2G,in,gemessen ueber Netz,N013
-U48-9,75107,2Y,out,gemessen ueber Netz,N517
+U48-8,75107,2G,in,gemessen ueber Netz,N017
+U48-9,75107,2Y,out,gemessen ueber Netz,N520
 U48-10,75107,NC,nc,NC laut Datenblatt,
-U48-11,75107,2B,in,gemessen ueber Netz,N544
-U48-12,75107,2A,in,gemessen ueber Netz,N545
+U48-11,75107,2B,in,gemessen ueber Netz,N547
+U48-12,75107,2A,in,gemessen ueber Netz,N548
 U48-13,75107,VCC-,pwr,Versorgung laut Datenblatt,
 U48-14,75107,VCC+,pwr,Versorgung laut Datenblatt,
-U49-1,75110,1A,in,gemessen ueber Netz,N338
-U49-2,75110,1B,in,gemessen ueber Netz,N338
-U49-3,75110,1C,in,gemessen ueber Netz,N511
-U49-4,75110,2C,in,gemessen ueber Netz,N511
-U49-5,75110,2A,in,gemessen ueber Netz,N026
-U49-6,75110,2B,in,gemessen ueber Netz,N026
+U49-1,75110,1A,in,gemessen ueber Netz,N205
+U49-2,75110,1B,in,gemessen ueber Netz,N205
+U49-3,75110,1C,in,gemessen ueber Netz,N514
+U49-4,75110,2C,in,gemessen ueber Netz,N514
+U49-5,75110,2A,in,gemessen ueber Netz,N028
+U49-6,75110,2B,in,gemessen ueber Netz,N028
 U49-7,75110,GND,pwr,Versorgung laut Datenblatt,
-U49-8,75110,2Y,oc,gemessen ueber Netz,N545
-U49-9,75110,2Z,oc,gemessen ueber Netz,N544
-U49-10,75110,D,in,gemessen ueber Netz,N511
+U49-8,75110,2Y,oc,gemessen ueber Netz,N548
+U49-9,75110,2Z,oc,gemessen ueber Netz,N547
+U49-10,75110,D,in,gemessen ueber Netz,N514
 U49-11,75110,VCC-,pwr,Versorgung laut Datenblatt,
-U49-12,75110,1Z,oc,gemessen ueber Netz,N085
+U49-12,75110,1Z,oc,gemessen ueber Netz,N087
 U49-13,75110,1Y,oc,offen,
 U49-14,75110,VCC+,pwr,Versorgung laut Datenblatt,
-U50-1,74374,/OE,in,gemessen ueber Netz,N546
-U50-2,74374,Q1,tri,gemessen ueber Netz,N414
-U50-3,74374,D1,in,gemessen ueber Netz,N518
-U50-4,74374,D2,in,gemessen ueber Netz,N519
-U50-5,74374,Q2,tri,gemessen ueber Netz,N412
-U50-6,74374,Q3,tri,gemessen ueber Netz,N410
-U50-7,74374,D3,in,gemessen ueber Netz,N520
-U50-8,74374,D4,in,gemessen ueber Netz,N521
-U50-9,74374,Q4,tri,gemessen ueber Netz,N408
+U50-1,74374,/OE,in,gemessen ueber Netz,N549
+U50-2,74374,Q1,tri,gemessen ueber Netz,N417
+U50-3,74374,D1,in,gemessen ueber Netz,N521
+U50-4,74374,D2,in,gemessen ueber Netz,N522
+U50-5,74374,Q2,tri,gemessen ueber Netz,N415
+U50-6,74374,Q3,tri,gemessen ueber Netz,N413
+U50-7,74374,D3,in,gemessen ueber Netz,N523
+U50-8,74374,D4,in,gemessen ueber Netz,N524
+U50-9,74374,Q4,tri,gemessen ueber Netz,N411
 U50-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U50-11,74374,CLK,in,gemessen ueber Netz,N547
-U50-12,74374,Q5,tri,gemessen ueber Netz,N409
-U50-13,74374,D5,in,gemessen ueber Netz,N525
-U50-14,74374,D6,in,gemessen ueber Netz,N524
-U50-15,74374,Q6,tri,gemessen ueber Netz,N411
-U50-16,74374,Q7,tri,gemessen ueber Netz,N413
-U50-17,74374,D7,in,gemessen ueber Netz,N523
-U50-18,74374,D8,in,gemessen ueber Netz,N522
-U50-19,74374,Q8,tri,gemessen ueber Netz,N415
+U50-11,74374,CLK,in,gemessen ueber Netz,N550
+U50-12,74374,Q5,tri,gemessen ueber Netz,N412
+U50-13,74374,D5,in,gemessen ueber Netz,N528
+U50-14,74374,D6,in,gemessen ueber Netz,N527
+U50-15,74374,Q6,tri,gemessen ueber Netz,N414
+U50-16,74374,Q7,tri,gemessen ueber Netz,N416
+U50-17,74374,D7,in,gemessen ueber Netz,N526
+U50-18,74374,D8,in,gemessen ueber Netz,N525
+U50-19,74374,Q8,tri,gemessen ueber Netz,N418
 U50-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U51-1,74374,/OE,in,gemessen ueber Netz,N546
-U51-2,74374,Q1,tri,gemessen ueber Netz,N425
-U51-3,74374,D1,in,gemessen ueber Netz,N548
-U51-4,74374,D2,in,gemessen ueber Netz,N549
-U51-5,74374,Q2,tri,gemessen ueber Netz,N423
-U51-6,74374,Q3,tri,gemessen ueber Netz,N421
-U51-7,74374,D3,in,gemessen ueber Netz,N550
-U51-8,74374,D4,in,gemessen ueber Netz,N551
-U51-9,74374,Q4,tri,gemessen ueber Netz,N419
+U51-1,74374,/OE,in,gemessen ueber Netz,N549
+U51-2,74374,Q1,tri,gemessen ueber Netz,N428
+U51-3,74374,D1,in,gemessen ueber Netz,N551
+U51-4,74374,D2,in,gemessen ueber Netz,N552
+U51-5,74374,Q2,tri,gemessen ueber Netz,N426
+U51-6,74374,Q3,tri,gemessen ueber Netz,N424
+U51-7,74374,D3,in,gemessen ueber Netz,N553
+U51-8,74374,D4,in,gemessen ueber Netz,N554
+U51-9,74374,Q4,tri,gemessen ueber Netz,N422
 U51-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U51-11,74374,CLK,in,gemessen ueber Netz,N547
-U51-12,74374,Q5,tri,gemessen ueber Netz,N420
-U51-13,74374,D5,in,gemessen ueber Netz,N552
-U51-14,74374,D6,in,gemessen ueber Netz,N553
-U51-15,74374,Q6,tri,gemessen ueber Netz,N422
-U51-16,74374,Q7,tri,gemessen ueber Netz,N424
-U51-17,74374,D7,in,gemessen ueber Netz,N554
-U51-18,74374,D8,in,gemessen ueber Netz,N555
-U51-19,74374,Q8,tri,gemessen ueber Netz,N426
+U51-11,74374,CLK,in,gemessen ueber Netz,N550
+U51-12,74374,Q5,tri,gemessen ueber Netz,N423
+U51-13,74374,D5,in,gemessen ueber Netz,N555
+U51-14,74374,D6,in,gemessen ueber Netz,N556
+U51-15,74374,Q6,tri,gemessen ueber Netz,N425
+U51-16,74374,Q7,tri,gemessen ueber Netz,N427
+U51-17,74374,D7,in,gemessen ueber Netz,N557
+U51-18,74374,D8,in,gemessen ueber Netz,N558
+U51-19,74374,Q8,tri,gemessen ueber Netz,N429
 U51-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U52-1,2521,/E_IN,in,gemessen ueber Netz,N556
-U52-2,2521,A0,in,gemessen ueber Netz,N548
-U52-3,2521,B0,in,gemessen ueber Netz,N188
-U52-4,2521,A1,in,gemessen ueber Netz,N549
-U52-5,2521,B1,in,gemessen ueber Netz,N557
-U52-6,2521,A2,in,gemessen ueber Netz,N550
-U52-7,2521,B2,in,gemessen ueber Netz,N558
-U52-8,2521,A3,in,gemessen ueber Netz,N551
-U52-9,2521,B3,in,gemessen ueber Netz,N188
+U52-1,2521,/E_IN,in,gemessen ueber Netz,N559
+U52-2,2521,A0,in,gemessen ueber Netz,N551
+U52-3,2521,B0,in,gemessen ueber Netz,N190
+U52-4,2521,A1,in,gemessen ueber Netz,N552
+U52-5,2521,B1,in,gemessen ueber Netz,N560
+U52-6,2521,A2,in,gemessen ueber Netz,N553
+U52-7,2521,B2,in,gemessen ueber Netz,N561
+U52-8,2521,A3,in,gemessen ueber Netz,N554
+U52-9,2521,B3,in,gemessen ueber Netz,N190
 U52-10,2521,GND,pwr,Versorgung laut Datenblatt,
-U52-11,2521,A4,in,gemessen ueber Netz,N555
-U52-12,2521,B4,in,gemessen ueber Netz,N188
-U52-13,2521,A5,in,gemessen ueber Netz,N554
-U52-14,2521,B5,in,gemessen ueber Netz,N559
-U52-15,2521,A6,in,gemessen ueber Netz,N553
-U52-16,2521,B6,in,gemessen ueber Netz,N560
-U52-17,2521,A7,in,gemessen ueber Netz,N552
-U52-18,2521,B7,in,gemessen ueber Netz,N561
-U52-19,2521,/E_OUT,out,gemessen ueber Netz,N562
+U52-11,2521,A4,in,gemessen ueber Netz,N558
+U52-12,2521,B4,in,gemessen ueber Netz,N190
+U52-13,2521,A5,in,gemessen ueber Netz,N557
+U52-14,2521,B5,in,gemessen ueber Netz,N562
+U52-15,2521,A6,in,gemessen ueber Netz,N556
+U52-16,2521,B6,in,gemessen ueber Netz,N563
+U52-17,2521,A7,in,gemessen ueber Netz,N555
+U52-18,2521,B7,in,gemessen ueber Netz,N564
+U52-19,2521,/E_OUT,out,gemessen ueber Netz,N565
 U52-20,2521,VCC,pwr,Versorgung laut Datenblatt,
-U53-1,74164,A,in,gemessen ueber Netz,N525
-U53-2,74164,B,in,gemessen ueber Netz,N525
-U53-3,74164,Q0,out,gemessen ueber Netz,N548
-U53-4,74164,Q1,out,gemessen ueber Netz,N549
-U53-5,74164,Q2,out,gemessen ueber Netz,N550
-U53-6,74164,Q3,out,gemessen ueber Netz,N551
+U53-1,74164,A,in,gemessen ueber Netz,N528
+U53-2,74164,B,in,gemessen ueber Netz,N528
+U53-3,74164,Q0,out,gemessen ueber Netz,N551
+U53-4,74164,Q1,out,gemessen ueber Netz,N552
+U53-5,74164,Q2,out,gemessen ueber Netz,N553
+U53-6,74164,Q3,out,gemessen ueber Netz,N554
 U53-7,74164,GND,pwr,Versorgung laut Datenblatt,
-U53-8,74164,CLK,in,gemessen ueber Netz,N338
-U53-9,74164,/CLR,in,gemessen ueber Netz,N512
-U53-10,74164,Q4,out,gemessen ueber Netz,N555
-U53-11,74164,Q5,out,gemessen ueber Netz,N554
-U53-12,74164,Q6,out,gemessen ueber Netz,N553
-U53-13,74164,Q7,out,gemessen ueber Netz,N552
+U53-8,74164,CLK,in,gemessen ueber Netz,N205
+U53-9,74164,/CLR,in,gemessen ueber Netz,N515
+U53-10,74164,Q4,out,gemessen ueber Netz,N558
+U53-11,74164,Q5,out,gemessen ueber Netz,N557
+U53-12,74164,Q6,out,gemessen ueber Netz,N556
+U53-13,74164,Q7,out,gemessen ueber Netz,N555
 U53-14,74164,VCC,pwr,Versorgung laut Datenblatt,
-U54-1,7404,A1,in,gemessen ueber Netz,N562
-U54-2,7404,/Y1,out,gemessen ueber Netz,N563
-U54-3,7404,A2,in,gemessen ueber Netz,N368
-U54-4,7404,/Y2,out,gemessen ueber Netz,N564
-U54-5,7404,A3,in,gemessen ueber Netz,N565
-U54-6,7404,/Y3,out,gemessen ueber Netz,N566
+U54-1,7404,A1,in,gemessen ueber Netz,N565
+U54-2,7404,/Y1,out,gemessen ueber Netz,N566
+U54-3,7404,A2,in,gemessen ueber Netz,N371
+U54-4,7404,/Y2,out,gemessen ueber Netz,N567
+U54-5,7404,A3,in,gemessen ueber Netz,N568
+U54-6,7404,/Y3,out,gemessen ueber Netz,N569
 U54-7,7404,GND,pwr,Versorgung laut Datenblatt,
-U54-8,7404,/Y4,out,gemessen ueber Netz,N532
-U54-9,7404,A4,in,gemessen ueber Netz,N567
-U54-10,7404,/Y5,out,gemessen ueber Netz,N439
-U54-11,7404,A5,in,gemessen ueber Netz,N012
-U54-12,7404,/Y6,out,gemessen ueber Netz,N480
-U54-13,7404,A6,in,gemessen ueber Netz,N368
+U54-8,7404,/Y4,out,gemessen ueber Netz,N535
+U54-9,7404,A4,in,gemessen ueber Netz,N570
+U54-10,7404,/Y5,out,gemessen ueber Netz,N442
+U54-11,7404,A5,in,gemessen ueber Netz,N016
+U54-12,7404,/Y6,out,gemessen ueber Netz,N483
+U54-13,7404,A6,in,gemessen ueber Netz,N371
 U54-14,7404,VCC,pwr,Versorgung laut Datenblatt,
-U55-1,74175,/CLR,in,gemessen ueber Netz,N442
-U55-2,74175,Q0,out,gemessen ueber Netz,N568
-U55-3,74175,/Q0,out,gemessen ueber Netz,N535
-U55-4,74175,D0,in,gemessen ueber Netz,N442
-U55-5,74175,D1,in,gemessen ueber Netz,N568
+U55-1,74175,/CLR,in,gemessen ueber Netz,N445
+U55-2,74175,Q0,out,gemessen ueber Netz,N571
+U55-3,74175,/Q0,out,gemessen ueber Netz,N538
+U55-4,74175,D0,in,gemessen ueber Netz,N445
+U55-5,74175,D1,in,gemessen ueber Netz,N571
 U55-6,74175,/Q1,out,offen,
-U55-7,74175,Q1,out,gemessen ueber Netz,N537
+U55-7,74175,Q1,out,gemessen ueber Netz,N540
 U55-8,74175,GND,pwr,Versorgung laut Datenblatt,
-U55-9,74175,CLK,in,gemessen ueber Netz,N569
-U55-10,74175,Q2,out,gemessen ueber Netz,N570
+U55-9,74175,CLK,in,gemessen ueber Netz,N572
+U55-10,74175,Q2,out,gemessen ueber Netz,N573
 U55-11,74175,/Q2,out,offen,
-U55-12,74175,D2,in,gemessen ueber Netz,N537
-U55-13,74175,D3,in,gemessen ueber Netz,N570
+U55-12,74175,D2,in,gemessen ueber Netz,N540
+U55-13,74175,D3,in,gemessen ueber Netz,N573
 U55-14,74175,/Q3,out,offen,
-U55-15,74175,Q3,out,gemessen ueber Netz,N534
+U55-15,74175,Q3,out,gemessen ueber Netz,N537
 U55-16,74175,VCC,pwr,Versorgung laut Datenblatt,
-U56-1,9401,/CP,in,gemessen ueber Netz,N492
-U56-2,9401,/P,in,gemessen ueber Netz,N013
-U56-3,9401,S0,in,gemessen ueber Netz,N571
-U56-4,9401,MR,in,gemessen ueber Netz,N494
-U56-5,9401,S1,in,gemessen ueber Netz,N572
+U56-1,9401,/CP,in,gemessen ueber Netz,N495
+U56-2,9401,/P,in,gemessen ueber Netz,N017
+U56-3,9401,S0,in,gemessen ueber Netz,N574
+U56-4,9401,MR,in,gemessen ueber Netz,N497
+U56-5,9401,S1,in,gemessen ueber Netz,N575
 U56-6,9401,NC,nc,NC laut Datenblatt,
 U56-7,9401,GND,pwr,Versorgung laut Datenblatt,
-U56-8,9401,S2,in,gemessen ueber Netz,N573
+U56-8,9401,S2,in,gemessen ueber Netz,N576
 U56-9,9401,NC,nc,NC laut Datenblatt,
-U56-10,9401,CWE,in,gemessen ueber Netz,N574
-U56-11,9401,D,in,gemessen ueber Netz,N575
-U56-12,9401,Q,out,gemessen ueber Netz,N576
-U56-13,9401,ER,out,gemessen ueber Netz,N577
+U56-10,9401,CWE,in,gemessen ueber Netz,N577
+U56-11,9401,D,in,gemessen ueber Netz,N578
+U56-12,9401,Q,out,gemessen ueber Netz,N579
+U56-13,9401,ER,out,gemessen ueber Netz,N580
 U56-14,9401,VCC,pwr,Versorgung laut Datenblatt,
-U57-1,7432,A1,in,gemessen ueber Netz,N578
-U57-2,7432,B1,in,gemessen ueber Netz,N579
-U57-3,7432,Y1,out,gemessen ueber Netz,N025
-U57-4,7432,A2,in,gemessen ueber Netz,N014
-U57-5,7432,B2,in,gemessen ueber Netz,N541
-U57-6,7432,Y2,out,gemessen ueber Netz,N580
+U57-1,7432,A1,in,gemessen ueber Netz,N581
+U57-2,7432,B1,in,gemessen ueber Netz,N582
+U57-3,7432,Y1,out,gemessen ueber Netz,N027
+U57-4,7432,A2,in,gemessen ueber Netz,N007
+U57-5,7432,B2,in,gemessen ueber Netz,N544
+U57-6,7432,Y2,out,gemessen ueber Netz,N583
 U57-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U57-8,7432,Y3,out,gemessen ueber Netz,N581
-U57-9,7432,A3,in,gemessen ueber Netz,N582
-U57-10,7432,B3,in,gemessen ueber Netz,N583
-U57-11,7432,Y4,out,gemessen ueber Netz,N575
-U57-12,7432,A4,in,gemessen ueber Netz,N584
-U57-13,7432,B4,in,offen,
+U57-8,7432,Y3,out,gemessen ueber Netz,N584
+U57-9,7432,A3,in,gemessen ueber Netz,N585
+U57-10,7432,B3,in,gemessen ueber Netz,N586
+U57-11,7432,Y4,out,gemessen ueber Netz,N578
+U57-12,7432,A4,in,gemessen ueber Netz,N587
+U57-13,7432,B4,in,gemessen ueber Netz,N588
 U57-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U58-1,74164,A,in,gemessen ueber Netz,N585
-U58-2,74164,B,in,gemessen ueber Netz,N586
+U58-1,74164,A,in,gemessen ueber Netz,N589
+U58-2,74164,B,in,gemessen ueber Netz,N590
 U58-3,74164,Q0,out,offen,
-U58-4,74164,Q1,out,gemessen ueber Netz,N587
-U58-5,74164,Q2,out,gemessen ueber Netz,N588
+U58-4,74164,Q1,out,gemessen ueber Netz,N591
+U58-5,74164,Q2,out,gemessen ueber Netz,N592
 U58-6,74164,Q3,out,offen,
 U58-7,74164,GND,pwr,Versorgung laut Datenblatt,
-U58-8,74164,CLK,in,gemessen ueber Netz,N569
-U58-9,74164,/CLR,in,gemessen ueber Netz,N589
-U58-10,74164,Q4,out,gemessen ueber Netz,N590
+U58-8,74164,CLK,in,gemessen ueber Netz,N572
+U58-9,74164,/CLR,in,gemessen ueber Netz,N593
+U58-10,74164,Q4,out,gemessen ueber Netz,N594
 U58-11,74164,Q5,out,offen,
 U58-12,74164,Q6,out,offen,
 U58-13,74164,Q7,out,offen,
 U58-14,74164,VCC,pwr,Versorgung laut Datenblatt,
-U59-1,74240,/1G,in,gemessen ueber Netz,N591
-U59-2,74240,1A1,in,gemessen ueber Netz,N592
-U59-3,74240,/2Y4,tri,gemessen ueber Netz,N569
-U59-4,74240,1A2,in,gemessen ueber Netz,N593
+U59-1,74240,/1G,in,gemessen ueber Netz,N595
+U59-2,74240,1A1,in,gemessen ueber Netz,N596
+U59-3,74240,/2Y4,tri,gemessen ueber Netz,N572
+U59-4,74240,1A2,in,gemessen ueber Netz,N597
 U59-5,74240,/2Y3,tri,"gemessen, frei",
-U59-6,74240,1A3,in,gemessen ueber Netz,N018
+U59-6,74240,1A3,in,gemessen ueber Netz,N020
 U59-7,74240,/2Y2,tri,gemessen ueber Netz,N003
-U59-8,74240,1A4,in,gemessen ueber Netz,N594
-U59-9,74240,/2Y1,tri,offen,
+U59-8,74240,1A4,in,gemessen ueber Netz,N598
+U59-9,74240,/2Y1,tri,gemessen ueber Netz,N599
 U59-10,74240,GND,pwr,Versorgung laut Datenblatt,
-U59-11,74240,2A1,in,gemessen ueber Netz,N064
-U59-12,74240,/1Y4,tri,gemessen ueber Netz,N114
-U59-13,74240,2A2,in,gemessen ueber Netz,N074
-U59-14,74240,/1Y3,tri,gemessen ueber Netz,N019
-U59-15,74240,2A3,in,offen,
-U59-16,74240,/1Y2,tri,gemessen ueber Netz,N113
+U59-11,74240,2A1,in,gemessen ueber Netz,N066
+U59-12,74240,/1Y4,tri,gemessen ueber Netz,N116
+U59-13,74240,2A2,in,gemessen ueber Netz,N076
+U59-14,74240,/1Y3,tri,gemessen ueber Netz,N021
+U59-15,74240,2A3,in,gemessen ueber Netz,N599
+U59-16,74240,/1Y2,tri,gemessen ueber Netz,N115
 U59-17,74240,2A4,in,gemessen ueber Netz,N003
-U59-18,74240,/1Y1,tri,gemessen ueber Netz,N080
-U59-19,74240,/2G,in,gemessen ueber Netz,N595
+U59-18,74240,/1Y1,tri,gemessen ueber Netz,N082
+U59-19,74240,/2G,in,gemessen ueber Netz,N600
 U59-20,74240,VCC,pwr,Versorgung laut Datenblatt,
-U60-1,74374,/OE,in,gemessen ueber Netz,N596
-U60-2,74374,Q1,tri,gemessen ueber Netz,N597
-U60-3,74374,D1,in,gemessen ueber Netz,N414
-U60-4,74374,D2,in,gemessen ueber Netz,N412
-U60-5,74374,Q2,tri,gemessen ueber Netz,N598
-U60-6,74374,Q3,tri,gemessen ueber Netz,N599
-U60-7,74374,D3,in,gemessen ueber Netz,N410
-U60-8,74374,D4,in,gemessen ueber Netz,N408
-U60-9,74374,Q4,tri,gemessen ueber Netz,N600
+U60-1,74374,/OE,in,gemessen ueber Netz,N601
+U60-2,74374,Q1,tri,gemessen ueber Netz,N602
+U60-3,74374,D1,in,gemessen ueber Netz,N417
+U60-4,74374,D2,in,gemessen ueber Netz,N415
+U60-5,74374,Q2,tri,gemessen ueber Netz,N603
+U60-6,74374,Q3,tri,gemessen ueber Netz,N604
+U60-7,74374,D3,in,gemessen ueber Netz,N413
+U60-8,74374,D4,in,gemessen ueber Netz,N411
+U60-9,74374,Q4,tri,gemessen ueber Netz,N605
 U60-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U60-11,74374,CLK,in,gemessen ueber Netz,N566
-U60-12,74374,Q5,tri,gemessen ueber Netz,N601
-U60-13,74374,D5,in,gemessen ueber Netz,N409
-U60-14,74374,D6,in,gemessen ueber Netz,N411
-U60-15,74374,Q6,tri,gemessen ueber Netz,N602
-U60-16,74374,Q7,tri,gemessen ueber Netz,N603
-U60-17,74374,D7,in,gemessen ueber Netz,N413
-U60-18,74374,D8,in,gemessen ueber Netz,N415
-U60-19,74374,Q8,tri,gemessen ueber Netz,N604
+U60-11,74374,CLK,in,gemessen ueber Netz,N569
+U60-12,74374,Q5,tri,gemessen ueber Netz,N606
+U60-13,74374,D5,in,gemessen ueber Netz,N412
+U60-14,74374,D6,in,gemessen ueber Netz,N414
+U60-15,74374,Q6,tri,gemessen ueber Netz,N607
+U60-16,74374,Q7,tri,gemessen ueber Netz,N608
+U60-17,74374,D7,in,gemessen ueber Netz,N416
+U60-18,74374,D8,in,gemessen ueber Netz,N418
+U60-19,74374,Q8,tri,gemessen ueber Netz,N609
 U60-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U61-1,74374,/OE,in,gemessen ueber Netz,N605
-U61-2,74374,Q1,tri,gemessen ueber Netz,N606
-U61-3,74374,D1,in,gemessen ueber Netz,N425
-U61-4,74374,D2,in,gemessen ueber Netz,N423
-U61-5,74374,Q2,tri,gemessen ueber Netz,N607
-U61-6,74374,Q3,tri,gemessen ueber Netz,N608
-U61-7,74374,D3,in,gemessen ueber Netz,N421
-U61-8,74374,D4,in,gemessen ueber Netz,N419
-U61-9,74374,Q4,tri,gemessen ueber Netz,N609
+U61-1,74374,/OE,in,gemessen ueber Netz,N610
+U61-2,74374,Q1,tri,gemessen ueber Netz,N611
+U61-3,74374,D1,in,gemessen ueber Netz,N428
+U61-4,74374,D2,in,gemessen ueber Netz,N426
+U61-5,74374,Q2,tri,gemessen ueber Netz,N612
+U61-6,74374,Q3,tri,gemessen ueber Netz,N613
+U61-7,74374,D3,in,gemessen ueber Netz,N424
+U61-8,74374,D4,in,gemessen ueber Netz,N422
+U61-9,74374,Q4,tri,gemessen ueber Netz,N614
 U61-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U61-11,74374,CLK,in,gemessen ueber Netz,N566
-U61-12,74374,Q5,tri,gemessen ueber Netz,N610
-U61-13,74374,D5,in,gemessen ueber Netz,N420
-U61-14,74374,D6,in,gemessen ueber Netz,N422
-U61-15,74374,Q6,tri,gemessen ueber Netz,N611
-U61-16,74374,Q7,tri,gemessen ueber Netz,N612
-U61-17,74374,D7,in,gemessen ueber Netz,N424
-U61-18,74374,D8,in,gemessen ueber Netz,N426
-U61-19,74374,Q8,tri,gemessen ueber Netz,N613
+U61-11,74374,CLK,in,gemessen ueber Netz,N569
+U61-12,74374,Q5,tri,gemessen ueber Netz,N615
+U61-13,74374,D5,in,gemessen ueber Netz,N423
+U61-14,74374,D6,in,gemessen ueber Netz,N425
+U61-15,74374,Q6,tri,gemessen ueber Netz,N616
+U61-16,74374,Q7,tri,gemessen ueber Netz,N617
+U61-17,74374,D7,in,gemessen ueber Netz,N427
+U61-18,74374,D8,in,gemessen ueber Netz,N429
+U61-19,74374,Q8,tri,gemessen ueber Netz,N618
 U61-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U62-1,74166,SER,in,gemessen ueber Netz,N614
-U62-2,74166,A,in,gemessen ueber Netz,N597
-U62-3,74166,B,in,gemessen ueber Netz,N598
-U62-4,74166,C,in,gemessen ueber Netz,N599
-U62-5,74166,D,in,gemessen ueber Netz,N600
-U62-6,74166,CLK_INH,in,gemessen ueber Netz,N615
-U62-7,74166,CLK,in,gemessen ueber Netz,N338
+U62-1,74166,SER,in,gemessen ueber Netz,N619
+U62-2,74166,A,in,gemessen ueber Netz,N602
+U62-3,74166,B,in,gemessen ueber Netz,N603
+U62-4,74166,C,in,gemessen ueber Netz,N604
+U62-5,74166,D,in,gemessen ueber Netz,N605
+U62-6,74166,CLK_INH,in,gemessen ueber Netz,N620
+U62-7,74166,CLK,in,gemessen ueber Netz,N205
 U62-8,74166,GND,pwr,Versorgung laut Datenblatt,
-U62-9,74166,/CLR,in,gemessen ueber Netz,N197
-U62-10,74166,E,in,gemessen ueber Netz,N604
-U62-11,74166,F,in,gemessen ueber Netz,N603
-U62-12,74166,G,in,gemessen ueber Netz,N602
-U62-13,74166,QH,out,gemessen ueber Netz,N616
-U62-14,74166,H,in,gemessen ueber Netz,N601
-U62-15,74166,SH//LD,in,gemessen ueber Netz,N580
+U62-9,74166,/CLR,in,gemessen ueber Netz,N199
+U62-10,74166,E,in,gemessen ueber Netz,N609
+U62-11,74166,F,in,gemessen ueber Netz,N608
+U62-12,74166,G,in,gemessen ueber Netz,N607
+U62-13,74166,QH,out,gemessen ueber Netz,N621
+U62-14,74166,H,in,gemessen ueber Netz,N606
+U62-15,74166,SH//LD,in,gemessen ueber Netz,N583
 U62-16,74166,VCC,pwr,Versorgung laut Datenblatt,
-U63-1,74166,SER,in,gemessen ueber Netz,N616
-U63-2,74166,A,in,gemessen ueber Netz,N606
-U63-3,74166,B,in,gemessen ueber Netz,N607
-U63-4,74166,C,in,gemessen ueber Netz,N608
-U63-5,74166,D,in,gemessen ueber Netz,N609
-U63-6,74166,CLK_INH,in,gemessen ueber Netz,N617
-U63-7,74166,CLK,in,gemessen ueber Netz,N338
+U63-1,74166,SER,in,gemessen ueber Netz,N621
+U63-2,74166,A,in,gemessen ueber Netz,N611
+U63-3,74166,B,in,gemessen ueber Netz,N612
+U63-4,74166,C,in,gemessen ueber Netz,N613
+U63-5,74166,D,in,gemessen ueber Netz,N614
+U63-6,74166,CLK_INH,in,gemessen ueber Netz,N622
+U63-7,74166,CLK,in,gemessen ueber Netz,N205
 U63-8,74166,GND,pwr,Versorgung laut Datenblatt,
-U63-9,74166,/CLR,in,gemessen ueber Netz,N197
-U63-10,74166,E,in,gemessen ueber Netz,N613
-U63-11,74166,F,in,gemessen ueber Netz,N612
-U63-12,74166,G,in,gemessen ueber Netz,N611
-U63-13,74166,QH,out,gemessen ueber Netz,N578
-U63-14,74166,H,in,gemessen ueber Netz,N610
-U63-15,74166,SH//LD,in,gemessen ueber Netz,N580
+U63-9,74166,/CLR,in,gemessen ueber Netz,N199
+U63-10,74166,E,in,gemessen ueber Netz,N618
+U63-11,74166,F,in,gemessen ueber Netz,N617
+U63-12,74166,G,in,gemessen ueber Netz,N616
+U63-13,74166,QH,out,gemessen ueber Netz,N581
+U63-14,74166,H,in,gemessen ueber Netz,N615
+U63-15,74166,SH//LD,in,gemessen ueber Netz,N583
 U63-16,74166,VCC,pwr,Versorgung laut Datenblatt,
-U64-1,7408,A1,in,gemessen ueber Netz,N539
-U64-2,7408,B1,in,gemessen ueber Netz,N564
-U64-3,7408,Y1,out,gemessen ueber Netz,N446
-U64-4,7408,A2,in,gemessen ueber Netz,N618
-U64-5,7408,B2,in,gemessen ueber Netz,N619
-U64-6,7408,Y2,out,gemessen ueber Netz,N620
+U64-1,7408,A1,in,gemessen ueber Netz,N542
+U64-2,7408,B1,in,gemessen ueber Netz,N567
+U64-3,7408,Y1,out,gemessen ueber Netz,N449
+U64-4,7408,A2,in,gemessen ueber Netz,N623
+U64-5,7408,B2,in,gemessen ueber Netz,N624
+U64-6,7408,Y2,out,gemessen ueber Netz,N625
 U64-7,7408,GND,pwr,Versorgung laut Datenblatt,
 U64-8,7408,Y3,out,offen,
-U64-9,7408,A3,in,gemessen ueber Netz,N538
-U64-10,7408,B3,in,gemessen ueber Netz,N621
-U64-11,7408,Y4,out,gemessen ueber Netz,N443
-U64-12,7408,A4,in,gemessen ueber Netz,N368
-U64-13,7408,B4,in,gemessen ueber Netz,N539
+U64-9,7408,A3,in,gemessen ueber Netz,N541
+U64-10,7408,B3,in,gemessen ueber Netz,N626
+U64-11,7408,Y4,out,gemessen ueber Netz,N446
+U64-12,7408,A4,in,gemessen ueber Netz,N371
+U64-13,7408,B4,in,gemessen ueber Netz,N542
 U64-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U65-1,74138,A0,in,gemessen ueber Netz,N622
-U65-2,74138,A1,in,gemessen ueber Netz,N623
-U65-3,74138,A2,in,gemessen ueber Netz,N624
-U65-4,74138,/E1,in,gemessen ueber Netz,N625
-U65-5,74138,/E2,in,gemessen ueber Netz,N626
-U65-6,74138,E3,in,gemessen ueber Netz,N182
-U65-7,74138,/O7,out,gemessen ueber Netz,N619
+U65-1,74138,A0,in,gemessen ueber Netz,N627
+U65-2,74138,A1,in,gemessen ueber Netz,N628
+U65-3,74138,A2,in,gemessen ueber Netz,N629
+U65-4,74138,/E1,in,gemessen ueber Netz,N630
+U65-5,74138,/E2,in,gemessen ueber Netz,N631
+U65-6,74138,E3,in,gemessen ueber Netz,N184
+U65-7,74138,/O7,out,gemessen ueber Netz,N624
 U65-8,74138,GND,pwr,Versorgung laut Datenblatt,
-U65-9,74138,/O6,out,gemessen ueber Netz,N618
+U65-9,74138,/O6,out,gemessen ueber Netz,N623
 U65-10,74138,/O5,out,offen,
 U65-11,74138,/O4,out,offen,
-U65-12,74138,/O3,out,gemessen ueber Netz,N447
-U65-13,74138,/O2,out,gemessen ueber Netz,N448
+U65-12,74138,/O3,out,gemessen ueber Netz,N450
+U65-13,74138,/O2,out,gemessen ueber Netz,N451
 U65-14,74138,/O1,out,offen,
-U65-15,74138,/O0,out,gemessen ueber Netz,N005
+U65-15,74138,/O0,out,gemessen ueber Netz,N009
 U65-16,74138,VCC,pwr,Versorgung laut Datenblatt,
-U66-1,7474,/CLR1,in,gemessen ueber Netz,N267
-U66-2,7474,D1,in,gemessen ueber Netz,N627
-U66-3,7474,CLK1,in,gemessen ueber Netz,N628
-U66-4,7474,/PR1,in,gemessen ueber Netz,N629
-U66-5,7474,Q1,out,gemessen ueber Netz,N582
-U66-6,7474,/Q1,out,gemessen ueber Netz,N630
+U66-1,7474,/CLR1,in,gemessen ueber Netz,N271
+U66-2,7474,D1,in,gemessen ueber Netz,N632
+U66-3,7474,CLK1,in,gemessen ueber Netz,N633
+U66-4,7474,/PR1,in,gemessen ueber Netz,N634
+U66-5,7474,Q1,out,gemessen ueber Netz,N585
+U66-6,7474,/Q1,out,gemessen ueber Netz,N635
 U66-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U66-8,7474,/Q2,out,offen,
-U66-9,7474,Q2,out,gemessen ueber Netz,N631
-U66-10,7474,/PR2,in,gemessen ueber Netz,N632
-U66-11,7474,CLK2,in,gemessen ueber Netz,N633
-U66-12,7474,D2,in,gemessen ueber Netz,N577
-U66-13,7474,/CLR2,in,gemessen ueber Netz,N634
+U66-9,7474,Q2,out,gemessen ueber Netz,N636
+U66-10,7474,/PR2,in,gemessen ueber Netz,N637
+U66-11,7474,CLK2,in,gemessen ueber Netz,N638
+U66-12,7474,D2,in,gemessen ueber Netz,N580
+U66-13,7474,/CLR2,in,gemessen ueber Netz,N639
 U66-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U67-1,7408,A1,in,gemessen ueber Netz,N576
-U67-2,7408,B1,in,gemessen ueber Netz,N379
-U67-3,7408,Y1,out,gemessen ueber Netz,N579
-U67-4,7408,A2,in,gemessen ueber Netz,N630
-U67-5,7408,B2,in,gemessen ueber Netz,N542
-U67-6,7408,Y2,out,gemessen ueber Netz,N635
+U67-1,7408,A1,in,gemessen ueber Netz,N579
+U67-2,7408,B1,in,gemessen ueber Netz,N382
+U67-3,7408,Y1,out,gemessen ueber Netz,N582
+U67-4,7408,A2,in,gemessen ueber Netz,N635
+U67-5,7408,B2,in,gemessen ueber Netz,N545
+U67-6,7408,Y2,out,gemessen ueber Netz,N640
 U67-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U67-8,7408,Y3,out,gemessen ueber Netz,N547
-U67-9,7408,A3,in,gemessen ueber Netz,N581
-U67-10,7408,B3,in,gemessen ueber Netz,N540
+U67-8,7408,Y3,out,gemessen ueber Netz,N550
+U67-9,7408,A3,in,gemessen ueber Netz,N584
+U67-10,7408,B3,in,gemessen ueber Netz,N543
 U67-11,7408,Y4,out,offen,
 U67-12,7408,A4,in,offen,
 U67-13,7408,B4,in,offen,
 U67-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U68-1,7400,A1,in,gemessen ueber Netz,N267
-U68-2,7400,B1,in,gemessen ueber Netz,N046
-U68-3,7400,/Y1,out,gemessen ueber Netz,N636
-U68-4,7400,A2,in,gemessen ueber Netz,N637
-U68-5,7400,B2,in,gemessen ueber Netz,N638
-U68-6,7400,/Y2,out,gemessen ueber Netz,N639
+U68-1,7400,A1,in,gemessen ueber Netz,N271
+U68-2,7400,B1,in,gemessen ueber Netz,N048
+U68-3,7400,/Y1,out,gemessen ueber Netz,N641
+U68-4,7400,A2,in,gemessen ueber Netz,N642
+U68-5,7400,B2,in,gemessen ueber Netz,N643
+U68-6,7400,/Y2,out,gemessen ueber Netz,N644
 U68-7,7400,GND,pwr,Versorgung laut Datenblatt,
-U68-8,7400,/Y3,out,gemessen ueber Netz,N640
-U68-9,7400,A3,in,gemessen ueber Netz,N497
-U68-10,7400,B3,in,gemessen ueber Netz,N590
-U68-11,7400,/Y4,out,gemessen ueber Netz,N641
-U68-12,7400,A4,in,gemessen ueber Netz,N588
-U68-13,7400,B4,in,gemessen ueber Netz,N587
+U68-8,7400,/Y3,out,gemessen ueber Netz,N645
+U68-9,7400,A3,in,gemessen ueber Netz,N500
+U68-10,7400,B3,in,gemessen ueber Netz,N594
+U68-11,7400,/Y4,out,gemessen ueber Netz,N646
+U68-12,7400,A4,in,gemessen ueber Netz,N592
+U68-13,7400,B4,in,gemessen ueber Netz,N591
 U68-14,7400,VCC,pwr,Versorgung laut Datenblatt,
-U69-1,74241,/1G,in,gemessen ueber Netz,N642
-U69-2,74241,1A1,in,gemessen ueber Netz,N643
+U69-1,74241,/1G,in,gemessen ueber Netz,N647
+U69-2,74241,1A1,in,gemessen ueber Netz,N648
 U69-3,74241,2Y4,tri,offen,
-U69-4,74241,1A2,in,gemessen ueber Netz,N487
-U69-5,74241,2Y3,tri,gemessen ueber Netz,N244
-U69-6,74241,1A3,in,gemessen ueber Netz,N473
-U69-7,74241,2Y2,tri,gemessen ueber Netz,N240
+U69-4,74241,1A2,in,gemessen ueber Netz,N490
+U69-5,74241,2Y3,tri,gemessen ueber Netz,N248
+U69-6,74241,1A3,in,gemessen ueber Netz,N476
+U69-7,74241,2Y2,tri,gemessen ueber Netz,N244
 U69-8,74241,1A4,in,offen,
-U69-9,74241,2Y1,tri,gemessen ueber Netz,N291
+U69-9,74241,2Y1,tri,gemessen ueber Netz,N295
 U69-10,74241,GND,pwr,Versorgung laut Datenblatt,
-U69-11,74241,2A1,in,gemessen ueber Netz,N054
+U69-11,74241,2A1,in,gemessen ueber Netz,N056
 U69-12,74241,1Y4,tri,offen,
-U69-13,74241,2A2,in,gemessen ueber Netz,N067
-U69-14,74241,1Y3,tri,gemessen ueber Netz,N033
-U69-15,74241,2A3,in,gemessen ueber Netz,N033
-U69-16,74241,1Y2,tri,gemessen ueber Netz,N067
+U69-13,74241,2A2,in,gemessen ueber Netz,N069
+U69-14,74241,1Y3,tri,gemessen ueber Netz,N035
+U69-15,74241,2A3,in,gemessen ueber Netz,N035
+U69-16,74241,1Y2,tri,gemessen ueber Netz,N069
 U69-17,74241,2A4,in,offen,
-U69-18,74241,1Y1,tri,gemessen ueber Netz,N054
-U69-19,74241,2G,in,gemessen ueber Netz,N642
+U69-18,74241,1Y1,tri,gemessen ueber Netz,N056
+U69-19,74241,2G,in,gemessen ueber Netz,N647
 U69-20,74241,VCC,pwr,Versorgung laut Datenblatt,
-U70-1,2114,A6,in,gemessen ueber Netz,N429
-U70-2,2114,A5,in,gemessen ueber Netz,N430
-U70-3,2114,A4,in,gemessen ueber Netz,N431
-U70-4,2114,A3,in,gemessen ueber Netz,N432
-U70-5,2114,A0,in,gemessen ueber Netz,N367
-U70-6,2114,A1,in,gemessen ueber Netz,N366
-U70-7,2114,A2,in,gemessen ueber Netz,N365
-U70-8,2114,/CS,in,gemessen ueber Netz,N644
+U70-1,2114,A6,in,gemessen ueber Netz,N432
+U70-2,2114,A5,in,gemessen ueber Netz,N433
+U70-3,2114,A4,in,gemessen ueber Netz,N434
+U70-4,2114,A3,in,gemessen ueber Netz,N435
+U70-5,2114,A0,in,gemessen ueber Netz,N370
+U70-6,2114,A1,in,gemessen ueber Netz,N369
+U70-7,2114,A2,in,gemessen ueber Netz,N368
+U70-8,2114,/CS,in,gemessen ueber Netz,N649
 U70-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U70-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U70-11,2114,IO4,io,gemessen ueber Netz,N408
-U70-12,2114,IO3,io,gemessen ueber Netz,N410
-U70-13,2114,IO2,io,gemessen ueber Netz,N412
-U70-14,2114,IO1,io,gemessen ueber Netz,N414
-U70-15,2114,A9,in,Hinweis: Altplan+Bild,
-U70-16,2114,A8,in,Hinweis: Altplan+Bild,
-U70-17,2114,A7,in,Hinweis: Altplan+Bild,
+U70-10,2114,/WE,in,gemessen ueber Netz,N476
+U70-11,2114,IO4,io,gemessen ueber Netz,N411
+U70-12,2114,IO3,io,gemessen ueber Netz,N413
+U70-13,2114,IO2,io,gemessen ueber Netz,N415
+U70-14,2114,IO1,io,gemessen ueber Netz,N417
+U70-15,2114,A9,in,gemessen ueber Netz,N437
+U70-16,2114,A8,in,gemessen ueber Netz,N438
+U70-17,2114,A7,in,gemessen ueber Netz,N439
 U70-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U71-1,2114,A6,in,gemessen ueber Netz,N429
-U71-2,2114,A5,in,gemessen ueber Netz,N430
-U71-3,2114,A4,in,gemessen ueber Netz,N431
-U71-4,2114,A3,in,gemessen ueber Netz,N432
-U71-5,2114,A0,in,gemessen ueber Netz,N367
-U71-6,2114,A1,in,gemessen ueber Netz,N366
-U71-7,2114,A2,in,gemessen ueber Netz,N365
-U71-8,2114,/CS,in,gemessen ueber Netz,N644
+U71-1,2114,A6,in,gemessen ueber Netz,N432
+U71-2,2114,A5,in,gemessen ueber Netz,N433
+U71-3,2114,A4,in,gemessen ueber Netz,N434
+U71-4,2114,A3,in,gemessen ueber Netz,N435
+U71-5,2114,A0,in,gemessen ueber Netz,N370
+U71-6,2114,A1,in,gemessen ueber Netz,N369
+U71-7,2114,A2,in,gemessen ueber Netz,N368
+U71-8,2114,/CS,in,gemessen ueber Netz,N649
 U71-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U71-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U71-11,2114,IO4,io,gemessen ueber Netz,N409
-U71-12,2114,IO3,io,gemessen ueber Netz,N411
-U71-13,2114,IO2,io,gemessen ueber Netz,N413
-U71-14,2114,IO1,io,gemessen ueber Netz,N415
-U71-15,2114,A9,in,Hinweis: Altplan,
-U71-16,2114,A8,in,Hinweis: Altplan+Bild,
-U71-17,2114,A7,in,Hinweis: Altplan+Bild,
+U71-10,2114,/WE,in,gemessen ueber Netz,N476
+U71-11,2114,IO4,io,gemessen ueber Netz,N412
+U71-12,2114,IO3,io,gemessen ueber Netz,N414
+U71-13,2114,IO2,io,gemessen ueber Netz,N416
+U71-14,2114,IO1,io,gemessen ueber Netz,N418
+U71-15,2114,A9,in,gemessen ueber Netz,N437
+U71-16,2114,A8,in,gemessen ueber Netz,N438
+U71-17,2114,A7,in,gemessen ueber Netz,N439
 U71-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U72-1,2114,A6,in,gemessen ueber Netz,N429
-U72-2,2114,A5,in,gemessen ueber Netz,N430
-U72-3,2114,A4,in,gemessen ueber Netz,N431
-U72-4,2114,A3,in,gemessen ueber Netz,N432
-U72-5,2114,A0,in,gemessen ueber Netz,N367
-U72-6,2114,A1,in,gemessen ueber Netz,N366
-U72-7,2114,A2,in,gemessen ueber Netz,N365
-U72-8,2114,/CS,in,gemessen ueber Netz,N645
+U72-1,2114,A6,in,gemessen ueber Netz,N432
+U72-2,2114,A5,in,gemessen ueber Netz,N433
+U72-3,2114,A4,in,gemessen ueber Netz,N434
+U72-4,2114,A3,in,gemessen ueber Netz,N435
+U72-5,2114,A0,in,gemessen ueber Netz,N370
+U72-6,2114,A1,in,gemessen ueber Netz,N369
+U72-7,2114,A2,in,gemessen ueber Netz,N368
+U72-8,2114,/CS,in,gemessen ueber Netz,N650
 U72-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U72-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U72-11,2114,IO4,io,gemessen ueber Netz,N419
-U72-12,2114,IO3,io,gemessen ueber Netz,N421
-U72-13,2114,IO2,io,gemessen ueber Netz,N423
-U72-14,2114,IO1,io,gemessen ueber Netz,N425
-U72-15,2114,A9,in,Hinweis: Altplan+Bild,
-U72-16,2114,A8,in,Hinweis: Altplan+Bild,
-U72-17,2114,A7,in,Hinweis: Altplan+Bild,
+U72-10,2114,/WE,in,gemessen ueber Netz,N476
+U72-11,2114,IO4,io,gemessen ueber Netz,N422
+U72-12,2114,IO3,io,gemessen ueber Netz,N424
+U72-13,2114,IO2,io,gemessen ueber Netz,N426
+U72-14,2114,IO1,io,gemessen ueber Netz,N428
+U72-15,2114,A9,in,gemessen ueber Netz,N437
+U72-16,2114,A8,in,gemessen ueber Netz,N438
+U72-17,2114,A7,in,gemessen ueber Netz,N439
 U72-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U73-1,2114,A6,in,gemessen ueber Netz,N429
-U73-2,2114,A5,in,gemessen ueber Netz,N430
-U73-3,2114,A4,in,gemessen ueber Netz,N431
-U73-4,2114,A3,in,gemessen ueber Netz,N432
-U73-5,2114,A0,in,gemessen ueber Netz,N367
-U73-6,2114,A1,in,gemessen ueber Netz,N366
-U73-7,2114,A2,in,gemessen ueber Netz,N365
-U73-8,2114,/CS,in,gemessen ueber Netz,N645
+U73-1,2114,A6,in,gemessen ueber Netz,N432
+U73-2,2114,A5,in,gemessen ueber Netz,N433
+U73-3,2114,A4,in,gemessen ueber Netz,N434
+U73-4,2114,A3,in,gemessen ueber Netz,N435
+U73-5,2114,A0,in,gemessen ueber Netz,N370
+U73-6,2114,A1,in,gemessen ueber Netz,N369
+U73-7,2114,A2,in,gemessen ueber Netz,N368
+U73-8,2114,/CS,in,gemessen ueber Netz,N650
 U73-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U73-10,2114,/WE,in,Hinweis: Altplan,
-U73-11,2114,IO4,io,gemessen ueber Netz,N420
-U73-12,2114,IO3,io,gemessen ueber Netz,N422
-U73-13,2114,IO2,io,gemessen ueber Netz,N424
-U73-14,2114,IO1,io,gemessen ueber Netz,N426
-U73-15,2114,A9,in,Hinweis: Altplan,
-U73-16,2114,A8,in,Hinweis: Altplan,
-U73-17,2114,A7,in,Hinweis: Altplan,
+U73-10,2114,/WE,in,gemessen ueber Netz,N476
+U73-11,2114,IO4,io,gemessen ueber Netz,N423
+U73-12,2114,IO3,io,gemessen ueber Netz,N425
+U73-13,2114,IO2,io,gemessen ueber Netz,N427
+U73-14,2114,IO1,io,gemessen ueber Netz,N429
+U73-15,2114,A9,in,gemessen ueber Netz,N437
+U73-16,2114,A8,in,gemessen ueber Netz,N438
+U73-17,2114,A7,in,gemessen ueber Netz,N439
 U73-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U74-1,74138,A0,in,gemessen ueber Netz,N009
-U74-2,74138,A1,in,gemessen ueber Netz,N011
-U74-3,74138,A2,in,gemessen ueber Netz,N448
-U74-4,74138,/E1,in,gemessen ueber Netz,N646
-U74-5,74138,/E2,in,gemessen ueber Netz,N446
-U74-6,74138,E3,in,gemessen ueber Netz,N444
+U74-1,74138,A0,in,gemessen ueber Netz,N013
+U74-2,74138,A1,in,gemessen ueber Netz,N015
+U74-3,74138,A2,in,gemessen ueber Netz,N451
+U74-4,74138,/E1,in,gemessen ueber Netz,N651
+U74-5,74138,/E2,in,gemessen ueber Netz,N449
+U74-6,74138,E3,in,gemessen ueber Netz,N447
 U74-7,74138,/O7,out,offen,
 U74-8,74138,GND,pwr,Versorgung laut Datenblatt,
-U74-9,74138,/O6,out,gemessen ueber Netz,N647
-U74-10,74138,/O5,out,gemessen ueber Netz,N648
-U74-11,74138,/O4,out,gemessen ueber Netz,N649
-U74-12,74138,/O3,out,gemessen ueber Netz,N650
-U74-13,74138,/O2,out,gemessen ueber Netz,N651
-U74-14,74138,/O1,out,gemessen ueber Netz,N652
-U74-15,74138,/O0,out,gemessen ueber Netz,N644
+U74-9,74138,/O6,out,gemessen ueber Netz,N652
+U74-10,74138,/O5,out,gemessen ueber Netz,N653
+U74-11,74138,/O4,out,gemessen ueber Netz,N654
+U74-12,74138,/O3,out,gemessen ueber Netz,N655
+U74-13,74138,/O2,out,gemessen ueber Netz,N656
+U74-14,74138,/O1,out,gemessen ueber Netz,N657
+U74-15,74138,/O0,out,gemessen ueber Netz,N649
 U74-16,74138,VCC,pwr,Versorgung laut Datenblatt,
-U75-1,7432,A1,in,gemessen ueber Netz,N487
-U75-2,7432,B1,in,gemessen ueber Netz,N047
-U75-3,7432,Y1,out,gemessen ueber Netz,N653
-U75-4,7432,A2,in,gemessen ueber Netz,N620
-U75-5,7432,B2,in,gemessen ueber Netz,N406
-U75-6,7432,Y2,out,gemessen ueber Netz,N546
+U75-1,7432,A1,in,gemessen ueber Netz,N490
+U75-2,7432,B1,in,gemessen ueber Netz,N049
+U75-3,7432,Y1,out,gemessen ueber Netz,N658
+U75-4,7432,A2,in,gemessen ueber Netz,N625
+U75-5,7432,B2,in,gemessen ueber Netz,N409
+U75-6,7432,Y2,out,gemessen ueber Netz,N549
 U75-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U75-8,7432,Y3,out,gemessen ueber Netz,N565
-U75-9,7432,A3,in,gemessen ueber Netz,N654
-U75-10,7432,B3,in,gemessen ueber Netz,N620
-U75-11,7432,Y4,out,gemessen ueber Netz,N621
-U75-12,7432,A4,in,gemessen ueber Netz,N536
-U75-13,7432,B4,in,gemessen ueber Netz,N441
+U75-8,7432,Y3,out,gemessen ueber Netz,N568
+U75-9,7432,A3,in,gemessen ueber Netz,N659
+U75-10,7432,B3,in,gemessen ueber Netz,N625
+U75-11,7432,Y4,out,gemessen ueber Netz,N626
+U75-12,7432,A4,in,gemessen ueber Netz,N539
+U75-13,7432,B4,in,gemessen ueber Netz,N444
 U75-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U76-1,7432,A1,in,gemessen ueber Netz,N023
-U76-2,7432,B1,in,gemessen ueber Netz,N511
-U76-3,7432,Y1,out,gemessen ueber Netz,N628
-U76-4,7432,A2,in,gemessen ueber Netz,N511
-U76-5,7432,B2,in,gemessen ueber Netz,N512
-U76-6,7432,Y2,out,gemessen ueber Netz,N345
+U76-1,7432,A1,in,gemessen ueber Netz,N025
+U76-2,7432,B1,in,gemessen ueber Netz,N514
+U76-3,7432,Y1,out,gemessen ueber Netz,N633
+U76-4,7432,A2,in,gemessen ueber Netz,N514
+U76-5,7432,B2,in,gemessen ueber Netz,N515
+U76-6,7432,Y2,out,gemessen ueber Netz,N348
 U76-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U76-8,7432,Y3,out,gemessen ueber Netz,N589
-U76-9,7432,A3,in,gemessen ueber Netz,N655
-U76-10,7432,B3,in,gemessen ueber Netz,N656
-U76-11,7432,Y4,out,gemessen ueber Netz,N657
-U76-12,7432,A4,in,gemessen ueber Netz,N638
-U76-13,7432,B4,in,gemessen ueber Netz,N641
+U76-8,7432,Y3,out,gemessen ueber Netz,N593
+U76-9,7432,A3,in,gemessen ueber Netz,N660
+U76-10,7432,B3,in,gemessen ueber Netz,N661
+U76-11,7432,Y4,out,gemessen ueber Netz,N662
+U76-12,7432,A4,in,gemessen ueber Netz,N643
+U76-13,7432,B4,in,gemessen ueber Netz,N646
 U76-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U77-1,7474,/CLR1,in,gemessen ueber Netz,N013
-U77-2,7474,D1,in,gemessen ueber Netz,N658
-U77-3,7474,CLK1,in,gemessen ueber Netz,N563
-U77-4,7474,/PR1,in,gemessen ueber Netz,N659
-U77-5,7474,Q1,out,gemessen ueber Netz,N542
-U77-6,7474,/Q1,out,gemessen ueber Netz,N583
+U77-1,7474,/CLR1,in,gemessen ueber Netz,N017
+U77-2,7474,D1,in,gemessen ueber Netz,N663
+U77-3,7474,CLK1,in,gemessen ueber Netz,N566
+U77-4,7474,/PR1,in,gemessen ueber Netz,N664
+U77-5,7474,Q1,out,gemessen ueber Netz,N545
+U77-6,7474,/Q1,out,gemessen ueber Netz,N586
 U77-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U77-8,7474,/Q2,out,offen,
-U77-9,7474,Q2,out,gemessen ueber Netz,N638
-U77-10,7474,/PR2,in,gemessen ueber Netz,N013
-U77-11,7474,CLK2,in,gemessen ueber Netz,N637
-U77-12,7474,D2,in,gemessen ueber Netz,N660
-U77-13,7474,/CLR2,in,gemessen ueber Netz,N345
+U77-9,7474,Q2,out,gemessen ueber Netz,N643
+U77-10,7474,/PR2,in,gemessen ueber Netz,N017
+U77-11,7474,CLK2,in,gemessen ueber Netz,N642
+U77-12,7474,D2,in,gemessen ueber Netz,N665
+U77-13,7474,/CLR2,in,gemessen ueber Netz,N348
 U77-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U78-1,7474,/CLR1,in,gemessen ueber Netz,N661
-U78-2,7474,D1,in,gemessen ueber Netz,N634
-U78-3,7474,CLK1,in,gemessen ueber Netz,N636
-U78-4,7474,/PR1,in,gemessen ueber Netz,N013
-U78-5,7474,Q1,out,gemessen ueber Netz,N512
-U78-6,7474,/Q1,out,gemessen ueber Netz,N016
+U78-1,7474,/CLR1,in,gemessen ueber Netz,N666
+U78-2,7474,D1,in,gemessen ueber Netz,N639
+U78-3,7474,CLK1,in,gemessen ueber Netz,N641
+U78-4,7474,/PR1,in,gemessen ueber Netz,N017
+U78-5,7474,Q1,out,gemessen ueber Netz,N515
+U78-6,7474,/Q1,out,gemessen ueber Netz,N005
 U78-7,7474,GND,pwr,Versorgung laut Datenblatt,
-U78-8,7474,/Q2,out,gemessen ueber Netz,N014
-U78-9,7474,Q2,out,gemessen ueber Netz,N511
-U78-10,7474,/PR2,in,gemessen ueber Netz,N013
-U78-11,7474,CLK2,in,gemessen ueber Netz,N636
-U78-12,7474,D2,in,gemessen ueber Netz,N662
-U78-13,7474,/CLR2,in,gemessen ueber Netz,N199
+U78-8,7474,/Q2,out,gemessen ueber Netz,N007
+U78-9,7474,Q2,out,gemessen ueber Netz,N514
+U78-10,7474,/PR2,in,gemessen ueber Netz,N017
+U78-11,7474,CLK2,in,gemessen ueber Netz,N641
+U78-12,7474,D2,in,gemessen ueber Netz,N667
+U78-13,7474,/CLR2,in,gemessen ueber Netz,N201
 U78-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U79-1,74138,A0,in,gemessen ueber Netz,N035
-U79-2,74138,A1,in,gemessen ueber Netz,N034
-U79-3,74138,A2,in,gemessen ueber Netz,N052
-U79-4,74138,/E1,in,gemessen ueber Netz,N066
-U79-5,74138,/E2,in,gemessen ueber Netz,N663
-U79-6,74138,E3,in,gemessen ueber Netz,N053
+U79-1,74138,A0,in,gemessen ueber Netz,N037
+U79-2,74138,A1,in,gemessen ueber Netz,N036
+U79-3,74138,A2,in,gemessen ueber Netz,N054
+U79-4,74138,/E1,in,gemessen ueber Netz,N068
+U79-5,74138,/E2,in,gemessen ueber Netz,N668
+U79-6,74138,E3,in,gemessen ueber Netz,N055
 U79-7,74138,/O7,out,offen,
 U79-8,74138,GND,pwr,Versorgung laut Datenblatt,
 U79-9,74138,/O6,out,offen,
 U79-10,74138,/O5,out,offen,
 U79-11,74138,/O4,out,offen,
-U79-12,74138,/O3,out,gemessen ueber Netz,N664
+U79-12,74138,/O3,out,gemessen ueber Netz,N669
 U79-13,74138,/O2,out,offen,
 U79-14,74138,/O1,out,offen,
-U79-15,74138,/O0,out,gemessen ueber Netz,N665
+U79-15,74138,/O0,out,gemessen ueber Netz,N670
 U79-16,74138,VCC,pwr,Versorgung laut Datenblatt,
-U80-1,2114,A6,in,gemessen ueber Netz,N429
-U80-2,2114,A5,in,gemessen ueber Netz,N430
-U80-3,2114,A4,in,gemessen ueber Netz,N431
-U80-4,2114,A3,in,gemessen ueber Netz,N432
-U80-5,2114,A0,in,gemessen ueber Netz,N367
-U80-6,2114,A1,in,gemessen ueber Netz,N366
-U80-7,2114,A2,in,gemessen ueber Netz,N365
-U80-8,2114,/CS,in,gemessen ueber Netz,N652
+U80-1,2114,A6,in,gemessen ueber Netz,N432
+U80-2,2114,A5,in,gemessen ueber Netz,N433
+U80-3,2114,A4,in,gemessen ueber Netz,N434
+U80-4,2114,A3,in,gemessen ueber Netz,N435
+U80-5,2114,A0,in,gemessen ueber Netz,N370
+U80-6,2114,A1,in,gemessen ueber Netz,N369
+U80-7,2114,A2,in,gemessen ueber Netz,N368
+U80-8,2114,/CS,in,gemessen ueber Netz,N657
 U80-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U80-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U80-11,2114,IO4,io,gemessen ueber Netz,N408
-U80-12,2114,IO3,io,gemessen ueber Netz,N410
-U80-13,2114,IO2,io,gemessen ueber Netz,N412
-U80-14,2114,IO1,io,gemessen ueber Netz,N414
-U80-15,2114,A9,in,Hinweis: Altplan+Bild,
-U80-16,2114,A8,in,Hinweis: Altplan+Bild,
-U80-17,2114,A7,in,Hinweis: Altplan+Bild,
+U80-10,2114,/WE,in,gemessen ueber Netz,N476
+U80-11,2114,IO4,io,gemessen ueber Netz,N411
+U80-12,2114,IO3,io,gemessen ueber Netz,N413
+U80-13,2114,IO2,io,gemessen ueber Netz,N415
+U80-14,2114,IO1,io,gemessen ueber Netz,N417
+U80-15,2114,A9,in,gemessen ueber Netz,N437
+U80-16,2114,A8,in,gemessen ueber Netz,N438
+U80-17,2114,A7,in,gemessen ueber Netz,N439
 U80-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U81-1,2114,A6,in,gemessen ueber Netz,N429
-U81-2,2114,A5,in,gemessen ueber Netz,N430
-U81-3,2114,A4,in,gemessen ueber Netz,N431
-U81-4,2114,A3,in,gemessen ueber Netz,N432
-U81-5,2114,A0,in,gemessen ueber Netz,N367
-U81-6,2114,A1,in,gemessen ueber Netz,N366
-U81-7,2114,A2,in,gemessen ueber Netz,N365
-U81-8,2114,/CS,in,gemessen ueber Netz,N652
+U81-1,2114,A6,in,gemessen ueber Netz,N432
+U81-2,2114,A5,in,gemessen ueber Netz,N433
+U81-3,2114,A4,in,gemessen ueber Netz,N434
+U81-4,2114,A3,in,gemessen ueber Netz,N435
+U81-5,2114,A0,in,gemessen ueber Netz,N370
+U81-6,2114,A1,in,gemessen ueber Netz,N369
+U81-7,2114,A2,in,gemessen ueber Netz,N368
+U81-8,2114,/CS,in,gemessen ueber Netz,N657
 U81-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U81-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U81-11,2114,IO4,io,gemessen ueber Netz,N409
-U81-12,2114,IO3,io,gemessen ueber Netz,N411
-U81-13,2114,IO2,io,gemessen ueber Netz,N413
-U81-14,2114,IO1,io,gemessen ueber Netz,N415
-U81-15,2114,A9,in,Hinweis: Altplan,
-U81-16,2114,A8,in,Hinweis: Altplan+Bild,
-U81-17,2114,A7,in,Hinweis: Altplan+Bild,
+U81-10,2114,/WE,in,gemessen ueber Netz,N476
+U81-11,2114,IO4,io,gemessen ueber Netz,N412
+U81-12,2114,IO3,io,gemessen ueber Netz,N414
+U81-13,2114,IO2,io,gemessen ueber Netz,N416
+U81-14,2114,IO1,io,gemessen ueber Netz,N418
+U81-15,2114,A9,in,gemessen ueber Netz,N437
+U81-16,2114,A8,in,gemessen ueber Netz,N438
+U81-17,2114,A7,in,gemessen ueber Netz,N439
 U81-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U82-1,2114,A6,in,gemessen ueber Netz,N429
-U82-2,2114,A5,in,gemessen ueber Netz,N430
-U82-3,2114,A4,in,gemessen ueber Netz,N431
-U82-4,2114,A3,in,gemessen ueber Netz,N432
-U82-5,2114,A0,in,gemessen ueber Netz,N367
-U82-6,2114,A1,in,gemessen ueber Netz,N366
-U82-7,2114,A2,in,gemessen ueber Netz,N365
-U82-8,2114,/CS,in,gemessen ueber Netz,N666
+U82-1,2114,A6,in,gemessen ueber Netz,N432
+U82-2,2114,A5,in,gemessen ueber Netz,N433
+U82-3,2114,A4,in,gemessen ueber Netz,N434
+U82-4,2114,A3,in,gemessen ueber Netz,N435
+U82-5,2114,A0,in,gemessen ueber Netz,N370
+U82-6,2114,A1,in,gemessen ueber Netz,N369
+U82-7,2114,A2,in,gemessen ueber Netz,N368
+U82-8,2114,/CS,in,gemessen ueber Netz,N671
 U82-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U82-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U82-11,2114,IO4,io,gemessen ueber Netz,N419
-U82-12,2114,IO3,io,gemessen ueber Netz,N421
-U82-13,2114,IO2,io,gemessen ueber Netz,N423
-U82-14,2114,IO1,io,gemessen ueber Netz,N425
-U82-15,2114,A9,in,Hinweis: Altplan+Bild,
-U82-16,2114,A8,in,Hinweis: Altplan+Bild,
-U82-17,2114,A7,in,Hinweis: Altplan+Bild,
+U82-10,2114,/WE,in,gemessen ueber Netz,N476
+U82-11,2114,IO4,io,gemessen ueber Netz,N422
+U82-12,2114,IO3,io,gemessen ueber Netz,N424
+U82-13,2114,IO2,io,gemessen ueber Netz,N426
+U82-14,2114,IO1,io,gemessen ueber Netz,N428
+U82-15,2114,A9,in,gemessen ueber Netz,N437
+U82-16,2114,A8,in,gemessen ueber Netz,N438
+U82-17,2114,A7,in,gemessen ueber Netz,N439
 U82-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U83-1,2114,A6,in,gemessen ueber Netz,N429
-U83-2,2114,A5,in,gemessen ueber Netz,N430
-U83-3,2114,A4,in,gemessen ueber Netz,N431
-U83-4,2114,A3,in,gemessen ueber Netz,N432
-U83-5,2114,A0,in,gemessen ueber Netz,N367
-U83-6,2114,A1,in,gemessen ueber Netz,N366
-U83-7,2114,A2,in,gemessen ueber Netz,N365
-U83-8,2114,/CS,in,gemessen ueber Netz,N666
+U83-1,2114,A6,in,gemessen ueber Netz,N432
+U83-2,2114,A5,in,gemessen ueber Netz,N433
+U83-3,2114,A4,in,gemessen ueber Netz,N434
+U83-4,2114,A3,in,gemessen ueber Netz,N435
+U83-5,2114,A0,in,gemessen ueber Netz,N370
+U83-6,2114,A1,in,gemessen ueber Netz,N369
+U83-7,2114,A2,in,gemessen ueber Netz,N368
+U83-8,2114,/CS,in,gemessen ueber Netz,N671
 U83-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U83-10,2114,/WE,in,Hinweis: Altplan,
-U83-11,2114,IO4,io,gemessen ueber Netz,N420
-U83-12,2114,IO3,io,gemessen ueber Netz,N422
-U83-13,2114,IO2,io,gemessen ueber Netz,N424
-U83-14,2114,IO1,io,gemessen ueber Netz,N426
-U83-15,2114,A9,in,Hinweis: Altplan,
-U83-16,2114,A8,in,Hinweis: Altplan,
-U83-17,2114,A7,in,Hinweis: Altplan,
+U83-10,2114,/WE,in,gemessen ueber Netz,N476
+U83-11,2114,IO4,io,gemessen ueber Netz,N423
+U83-12,2114,IO3,io,gemessen ueber Netz,N425
+U83-13,2114,IO2,io,gemessen ueber Netz,N427
+U83-14,2114,IO1,io,gemessen ueber Netz,N429
+U83-15,2114,A9,in,gemessen ueber Netz,N437
+U83-16,2114,A8,in,gemessen ueber Netz,N438
+U83-17,2114,A7,in,gemessen ueber Netz,N439
 U83-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U84-1,74138,A0,in,gemessen ueber Netz,N009
-U84-2,74138,A1,in,gemessen ueber Netz,N011
-U84-3,74138,A2,in,gemessen ueber Netz,N448
-U84-4,74138,/E1,in,gemessen ueber Netz,N667
-U84-5,74138,/E2,in,gemessen ueber Netz,N443
-U84-6,74138,E3,in,gemessen ueber Netz,N444
+U84-1,74138,A0,in,gemessen ueber Netz,N013
+U84-2,74138,A1,in,gemessen ueber Netz,N015
+U84-3,74138,A2,in,gemessen ueber Netz,N451
+U84-4,74138,/E1,in,gemessen ueber Netz,N672
+U84-5,74138,/E2,in,gemessen ueber Netz,N446
+U84-6,74138,E3,in,gemessen ueber Netz,N447
 U84-7,74138,/O7,out,offen,
 U84-8,74138,GND,pwr,Versorgung laut Datenblatt,
-U84-9,74138,/O6,out,gemessen ueber Netz,N668
-U84-10,74138,/O5,out,gemessen ueber Netz,N669
-U84-11,74138,/O4,out,gemessen ueber Netz,N670
-U84-12,74138,/O3,out,gemessen ueber Netz,N671
-U84-13,74138,/O2,out,gemessen ueber Netz,N672
-U84-14,74138,/O1,out,gemessen ueber Netz,N666
-U84-15,74138,/O0,out,gemessen ueber Netz,N645
+U84-9,74138,/O6,out,gemessen ueber Netz,N673
+U84-10,74138,/O5,out,gemessen ueber Netz,N674
+U84-11,74138,/O4,out,gemessen ueber Netz,N675
+U84-12,74138,/O3,out,gemessen ueber Netz,N676
+U84-13,74138,/O2,out,gemessen ueber Netz,N677
+U84-14,74138,/O1,out,gemessen ueber Netz,N671
+U84-15,74138,/O0,out,gemessen ueber Netz,N650
 U84-16,74138,VCC,pwr,Versorgung laut Datenblatt,
-U85-1,7432,A1,in,gemessen ueber Netz,N673
-U85-2,7432,B1,in,gemessen ueber Netz,N674
-U85-3,7432,Y1,out,gemessen ueber Netz,N660
-U85-4,7432,A2,in,gemessen ueber Netz,N249
-U85-5,7432,B2,in,gemessen ueber Netz,N293
-U85-6,7432,Y2,out,gemessen ueber Netz,N675
+U85-1,7432,A1,in,gemessen ueber Netz,N678
+U85-2,7432,B1,in,gemessen ueber Netz,N679
+U85-3,7432,Y1,out,gemessen ueber Netz,N665
+U85-4,7432,A2,in,gemessen ueber Netz,N253
+U85-5,7432,B2,in,gemessen ueber Netz,N297
+U85-6,7432,Y2,out,gemessen ueber Netz,N680
 U85-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U85-8,7432,Y3,out,gemessen ueber Netz,N676
-U85-9,7432,A3,in,gemessen ueber Netz,N547
-U85-10,7432,B3,in,gemessen ueber Netz,N186
-U85-11,7432,Y4,out,gemessen ueber Netz,N656
-U85-12,7432,A4,in,gemessen ueber Netz,N662
-U85-13,7432,B4,in,gemessen ueber Netz,N634
+U85-8,7432,Y3,out,gemessen ueber Netz,N681
+U85-9,7432,A3,in,gemessen ueber Netz,N550
+U85-10,7432,B3,in,gemessen ueber Netz,N188
+U85-11,7432,Y4,out,gemessen ueber Netz,N661
+U85-12,7432,A4,in,gemessen ueber Netz,N667
+U85-13,7432,B4,in,gemessen ueber Netz,N639
 U85-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U86-1,7408,A1,in,gemessen ueber Netz,N196
-U86-2,7408,B1,in,gemessen ueber Netz,N677
-U86-3,7408,Y1,out,gemessen ueber Netz,N674
-U86-4,7408,A2,in,offen,
-U86-5,7408,B2,in,gemessen ueber Netz,N678
-U86-6,7408,Y2,out,gemessen ueber Netz,N673
+U86-1,7408,A1,in,gemessen ueber Netz,N198
+U86-2,7408,B1,in,gemessen ueber Netz,N682
+U86-3,7408,Y1,out,gemessen ueber Netz,N679
+U86-4,7408,A2,in,gemessen ueber Netz,N584
+U86-5,7408,B2,in,gemessen ueber Netz,N683
+U86-6,7408,Y2,out,gemessen ueber Netz,N678
 U86-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U86-8,7408,Y3,out,gemessen ueber Netz,N661
-U86-9,7408,A3,in,gemessen ueber Netz,N634
-U86-10,7408,B3,in,gemessen ueber Netz,N194
-U86-11,7408,Y4,out,gemessen ueber Netz,N584
-U86-12,7408,A4,in,gemessen ueber Netz,N511
-U86-13,7408,B4,in,gemessen ueber Netz,N578
+U86-8,7408,Y3,out,gemessen ueber Netz,N666
+U86-9,7408,A3,in,gemessen ueber Netz,N639
+U86-10,7408,B3,in,gemessen ueber Netz,N196
+U86-11,7408,Y4,out,gemessen ueber Netz,N587
+U86-12,7408,A4,in,gemessen ueber Netz,N514
+U86-13,7408,B4,in,gemessen ueber Netz,N581
 U86-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U87-1,7474,/CLR1,in,gemessen ueber Netz,N511
-U87-2,7474,D1,in,gemessen ueber Netz,N679
-U87-3,7474,CLK1,in,gemessen ueber Netz,N639
-U87-4,7474,/PR1,in,gemessen ueber Netz,N580
-U87-5,7474,Q1,out,gemessen ueber Netz,N677
+U87-1,7474,/CLR1,in,gemessen ueber Netz,N514
+U87-2,7474,D1,in,gemessen ueber Netz,N684
+U87-3,7474,CLK1,in,gemessen ueber Netz,N644
+U87-4,7474,/PR1,in,gemessen ueber Netz,N583
+U87-5,7474,Q1,out,gemessen ueber Netz,N682
 U87-6,7474,/Q1,out,offen,
 U87-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U87-8,7474,/Q2,out,offen,
-U87-9,7474,Q2,out,gemessen ueber Netz,N678
-U87-10,7474,/PR2,in,gemessen ueber Netz,N676
-U87-11,7474,CLK2,in,gemessen ueber Netz,N639
-U87-12,7474,D2,in,gemessen ueber Netz,N680
-U87-13,7474,/CLR2,in,gemessen ueber Netz,N013
+U87-9,7474,Q2,out,gemessen ueber Netz,N683
+U87-10,7474,/PR2,in,gemessen ueber Netz,N681
+U87-11,7474,CLK2,in,gemessen ueber Netz,N644
+U87-12,7474,D2,in,gemessen ueber Netz,N685
+U87-13,7474,/CLR2,in,gemessen ueber Netz,N017
 U87-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U88-1,74374,/OE,in,gemessen ueber Netz,N642
-U88-2,74374,Q1,tri,gemessen ueber Netz,N035
-U88-3,74374,D1,in,gemessen ueber Netz,N271
-U88-4,74374,D2,in,gemessen ueber Netz,N272
-U88-5,74374,Q2,tri,gemessen ueber Netz,N053
-U88-6,74374,Q3,tri,gemessen ueber Netz,N034
-U88-7,74374,D3,in,gemessen ueber Netz,N273
-U88-8,74374,D4,in,gemessen ueber Netz,N274
-U88-9,74374,Q4,tri,gemessen ueber Netz,N052
+U88-1,74374,/OE,in,gemessen ueber Netz,N647
+U88-2,74374,Q1,tri,gemessen ueber Netz,N037
+U88-3,74374,D1,in,gemessen ueber Netz,N275
+U88-4,74374,D2,in,gemessen ueber Netz,N276
+U88-5,74374,Q2,tri,gemessen ueber Netz,N055
+U88-6,74374,Q3,tri,gemessen ueber Netz,N036
+U88-7,74374,D3,in,gemessen ueber Netz,N277
+U88-8,74374,D4,in,gemessen ueber Netz,N278
+U88-9,74374,Q4,tri,gemessen ueber Netz,N054
 U88-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U88-11,74374,CLK,in,offen,
-U88-12,74374,Q5,tri,gemessen ueber Netz,N066
-U88-13,74374,D5,in,gemessen ueber Netz,N276
-U88-14,74374,D6,in,gemessen ueber Netz,N277
-U88-15,74374,Q6,tri,gemessen ueber Netz,N051
+U88-11,74374,CLK,in,gemessen ueber Netz,N686
+U88-12,74374,Q5,tri,gemessen ueber Netz,N068
+U88-13,74374,D5,in,gemessen ueber Netz,N280
+U88-14,74374,D6,in,gemessen ueber Netz,N281
+U88-15,74374,Q6,tri,gemessen ueber Netz,N053
 U88-16,74374,Q7,tri,offen,
-U88-17,74374,D7,in,gemessen ueber Netz,N278
-U88-18,74374,D8,in,gemessen ueber Netz,N279
+U88-17,74374,D7,in,gemessen ueber Netz,N282
+U88-18,74374,D8,in,gemessen ueber Netz,N283
 U88-19,74374,Q8,tri,offen,
 U88-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U89-1,2114,A6,in,gemessen ueber Netz,N429
-U89-2,2114,A5,in,gemessen ueber Netz,N430
-U89-3,2114,A4,in,gemessen ueber Netz,N431
-U89-4,2114,A3,in,gemessen ueber Netz,N432
-U89-5,2114,A0,in,gemessen ueber Netz,N367
-U89-6,2114,A1,in,gemessen ueber Netz,N366
-U89-7,2114,A2,in,gemessen ueber Netz,N365
-U89-8,2114,/CS,in,gemessen ueber Netz,N651
+U89-1,2114,A6,in,gemessen ueber Netz,N432
+U89-2,2114,A5,in,gemessen ueber Netz,N433
+U89-3,2114,A4,in,gemessen ueber Netz,N434
+U89-4,2114,A3,in,gemessen ueber Netz,N435
+U89-5,2114,A0,in,gemessen ueber Netz,N370
+U89-6,2114,A1,in,gemessen ueber Netz,N369
+U89-7,2114,A2,in,gemessen ueber Netz,N368
+U89-8,2114,/CS,in,gemessen ueber Netz,N656
 U89-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U89-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U89-11,2114,IO4,io,gemessen ueber Netz,N408
-U89-12,2114,IO3,io,gemessen ueber Netz,N410
-U89-13,2114,IO2,io,gemessen ueber Netz,N412
-U89-14,2114,IO1,io,gemessen ueber Netz,N414
-U89-15,2114,A9,in,Hinweis: Altplan+Bild,
-U89-16,2114,A8,in,Hinweis: Altplan+Bild,
-U89-17,2114,A7,in,Hinweis: Altplan+Bild,
+U89-10,2114,/WE,in,gemessen ueber Netz,N476
+U89-11,2114,IO4,io,gemessen ueber Netz,N411
+U89-12,2114,IO3,io,gemessen ueber Netz,N413
+U89-13,2114,IO2,io,gemessen ueber Netz,N415
+U89-14,2114,IO1,io,gemessen ueber Netz,N417
+U89-15,2114,A9,in,gemessen ueber Netz,N437
+U89-16,2114,A8,in,gemessen ueber Netz,N438
+U89-17,2114,A7,in,gemessen ueber Netz,N439
 U89-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U90-1,2114,A6,in,gemessen ueber Netz,N429
-U90-2,2114,A5,in,gemessen ueber Netz,N430
-U90-3,2114,A4,in,gemessen ueber Netz,N431
-U90-4,2114,A3,in,gemessen ueber Netz,N432
-U90-5,2114,A0,in,gemessen ueber Netz,N367
-U90-6,2114,A1,in,gemessen ueber Netz,N366
-U90-7,2114,A2,in,gemessen ueber Netz,N365
-U90-8,2114,/CS,in,gemessen ueber Netz,N651
+U90-1,2114,A6,in,gemessen ueber Netz,N432
+U90-2,2114,A5,in,gemessen ueber Netz,N433
+U90-3,2114,A4,in,gemessen ueber Netz,N434
+U90-4,2114,A3,in,gemessen ueber Netz,N435
+U90-5,2114,A0,in,gemessen ueber Netz,N370
+U90-6,2114,A1,in,gemessen ueber Netz,N369
+U90-7,2114,A2,in,gemessen ueber Netz,N368
+U90-8,2114,/CS,in,gemessen ueber Netz,N656
 U90-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U90-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U90-11,2114,IO4,io,gemessen ueber Netz,N409
-U90-12,2114,IO3,io,gemessen ueber Netz,N411
-U90-13,2114,IO2,io,gemessen ueber Netz,N413
-U90-14,2114,IO1,io,gemessen ueber Netz,N415
-U90-15,2114,A9,in,Hinweis: Altplan,
-U90-16,2114,A8,in,Hinweis: Altplan+Bild,
-U90-17,2114,A7,in,Hinweis: Altplan+Bild,
+U90-10,2114,/WE,in,gemessen ueber Netz,N476
+U90-11,2114,IO4,io,gemessen ueber Netz,N412
+U90-12,2114,IO3,io,gemessen ueber Netz,N414
+U90-13,2114,IO2,io,gemessen ueber Netz,N416
+U90-14,2114,IO1,io,gemessen ueber Netz,N418
+U90-15,2114,A9,in,gemessen ueber Netz,N437
+U90-16,2114,A8,in,gemessen ueber Netz,N438
+U90-17,2114,A7,in,gemessen ueber Netz,N439
 U90-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U91-1,2114,A6,in,gemessen ueber Netz,N429
-U91-2,2114,A5,in,gemessen ueber Netz,N430
-U91-3,2114,A4,in,gemessen ueber Netz,N431
-U91-4,2114,A3,in,gemessen ueber Netz,N432
-U91-5,2114,A0,in,gemessen ueber Netz,N367
-U91-6,2114,A1,in,gemessen ueber Netz,N366
-U91-7,2114,A2,in,gemessen ueber Netz,N365
-U91-8,2114,/CS,in,gemessen ueber Netz,N672
+U91-1,2114,A6,in,gemessen ueber Netz,N432
+U91-2,2114,A5,in,gemessen ueber Netz,N433
+U91-3,2114,A4,in,gemessen ueber Netz,N434
+U91-4,2114,A3,in,gemessen ueber Netz,N435
+U91-5,2114,A0,in,gemessen ueber Netz,N370
+U91-6,2114,A1,in,gemessen ueber Netz,N369
+U91-7,2114,A2,in,gemessen ueber Netz,N368
+U91-8,2114,/CS,in,gemessen ueber Netz,N677
 U91-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U91-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U91-11,2114,IO4,io,gemessen ueber Netz,N419
-U91-12,2114,IO3,io,gemessen ueber Netz,N421
-U91-13,2114,IO2,io,gemessen ueber Netz,N423
-U91-14,2114,IO1,io,gemessen ueber Netz,N425
-U91-15,2114,A9,in,Hinweis: Altplan+Bild,
-U91-16,2114,A8,in,Hinweis: Altplan+Bild,
-U91-17,2114,A7,in,Hinweis: Altplan+Bild,
+U91-10,2114,/WE,in,gemessen ueber Netz,N476
+U91-11,2114,IO4,io,gemessen ueber Netz,N422
+U91-12,2114,IO3,io,gemessen ueber Netz,N424
+U91-13,2114,IO2,io,gemessen ueber Netz,N426
+U91-14,2114,IO1,io,gemessen ueber Netz,N428
+U91-15,2114,A9,in,gemessen ueber Netz,N437
+U91-16,2114,A8,in,gemessen ueber Netz,N438
+U91-17,2114,A7,in,gemessen ueber Netz,N439
 U91-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U92-1,2114,A6,in,gemessen ueber Netz,N429
-U92-2,2114,A5,in,gemessen ueber Netz,N430
-U92-3,2114,A4,in,gemessen ueber Netz,N431
-U92-4,2114,A3,in,gemessen ueber Netz,N432
-U92-5,2114,A0,in,gemessen ueber Netz,N367
-U92-6,2114,A1,in,gemessen ueber Netz,N366
-U92-7,2114,A2,in,gemessen ueber Netz,N365
-U92-8,2114,/CS,in,gemessen ueber Netz,N672
+U92-1,2114,A6,in,gemessen ueber Netz,N432
+U92-2,2114,A5,in,gemessen ueber Netz,N433
+U92-3,2114,A4,in,gemessen ueber Netz,N434
+U92-4,2114,A3,in,gemessen ueber Netz,N435
+U92-5,2114,A0,in,gemessen ueber Netz,N370
+U92-6,2114,A1,in,gemessen ueber Netz,N369
+U92-7,2114,A2,in,gemessen ueber Netz,N368
+U92-8,2114,/CS,in,gemessen ueber Netz,N677
 U92-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U92-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U92-11,2114,IO4,io,gemessen ueber Netz,N420
-U92-12,2114,IO3,io,gemessen ueber Netz,N422
-U92-13,2114,IO2,io,gemessen ueber Netz,N424
-U92-14,2114,IO1,io,gemessen ueber Netz,N426
-U92-15,2114,A9,in,Hinweis: Altplan,
-U92-16,2114,A8,in,Hinweis: Altplan,
-U92-17,2114,A7,in,Hinweis: Altplan,
+U92-10,2114,/WE,in,gemessen ueber Netz,N476
+U92-11,2114,IO4,io,gemessen ueber Netz,N423
+U92-12,2114,IO3,io,gemessen ueber Netz,N425
+U92-13,2114,IO2,io,gemessen ueber Netz,N427
+U92-14,2114,IO1,io,gemessen ueber Netz,N429
+U92-15,2114,A9,in,gemessen ueber Netz,N437
+U92-16,2114,A8,in,gemessen ueber Netz,N438
+U92-17,2114,A7,in,gemessen ueber Netz,N439
 U92-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U93-1,7474,/CLR1,in,gemessen ueber Netz,N189
-U93-2,7474,D1,in,gemessen ueber Netz,N654
-U93-3,7474,CLK1,in,gemessen ueber Netz,N569
-U93-4,7474,/PR1,in,gemessen ueber Netz,N189
-U93-5,7474,Q1,out,gemessen ueber Netz,N681
+U93-1,7474,/CLR1,in,gemessen ueber Netz,N191
+U93-2,7474,D1,in,gemessen ueber Netz,N659
+U93-3,7474,CLK1,in,gemessen ueber Netz,N572
+U93-4,7474,/PR1,in,gemessen ueber Netz,N191
+U93-5,7474,Q1,out,gemessen ueber Netz,N687
 U93-6,7474,/Q1,out,offen,
 U93-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U93-8,7474,/Q2,out,offen,
-U93-9,7474,Q2,out,gemessen ueber Netz,N682
-U93-10,7474,/PR2,in,gemessen ueber Netz,N663
+U93-9,7474,Q2,out,gemessen ueber Netz,N688
+U93-10,7474,/PR2,in,gemessen ueber Netz,N668
 U93-11,7474,CLK2,in,gemessen ueber Netz,N003
-U93-12,7474,D2,in,gemessen ueber Netz,N653
-U93-13,7474,/CLR2,in,gemessen ueber Netz,N189
+U93-12,7474,D2,in,gemessen ueber Netz,N658
+U93-13,7474,/CLR2,in,gemessen ueber Netz,N191
 U93-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U94-1,7408,A1,in,gemessen ueber Netz,N681
-U94-2,7408,B1,in,gemessen ueber Netz,N654
-U94-3,7408,Y1,out,gemessen ueber Netz,N473
+U94-1,7408,A1,in,gemessen ueber Netz,N687
+U94-2,7408,B1,in,gemessen ueber Netz,N659
+U94-3,7408,Y1,out,gemessen ueber Netz,N476
 U94-4,7408,A2,in,offen,
 U94-5,7408,B2,in,offen,
 U94-6,7408,Y2,out,offen,
 U94-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U94-8,7408,Y3,out,gemessen ueber Netz,N683
-U94-9,7408,A3,in,gemessen ueber Netz,N684
-U94-10,7408,B3,in,gemessen ueber Netz,N682
-U94-11,7408,Y4,out,offen,
-U94-12,7408,A4,in,offen,
-U94-13,7408,B4,in,gemessen ueber Netz,N512
+U94-8,7408,Y3,out,gemessen ueber Netz,N689
+U94-9,7408,A3,in,gemessen ueber Netz,N690
+U94-10,7408,B3,in,gemessen ueber Netz,N688
+U94-11,7408,Y4,out,gemessen ueber Netz,N588
+U94-12,7408,A4,in,gemessen ueber Netz,N555
+U94-13,7408,B4,in,gemessen ueber Netz,N515
 U94-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U95-1,7410,A1,in,gemessen ueber Netz,N685
-U95-2,7410,B1,in,gemessen ueber Netz,N626
-U95-3,7410,A2,in,gemessen ueber Netz,N686
-U95-4,7410,B2,in,gemessen ueber Netz,N031
-U95-5,7410,C2,in,gemessen ueber Netz,N687
-U95-6,7410,/Y2,out,gemessen ueber Netz,N688
+U95-1,7410,A1,in,gemessen ueber Netz,N691
+U95-2,7410,B1,in,gemessen ueber Netz,N631
+U95-3,7410,A2,in,gemessen ueber Netz,N692
+U95-4,7410,B2,in,gemessen ueber Netz,N033
+U95-5,7410,C2,in,gemessen ueber Netz,N693
+U95-6,7410,/Y2,out,gemessen ueber Netz,N694
 U95-7,7410,GND,pwr,Versorgung laut Datenblatt,
-U95-8,7410,/Y3,out,gemessen ueber Netz,N337
-U95-9,7410,A3,in,gemessen ueber Netz,N543
-U95-10,7410,B3,in,gemessen ueber Netz,N583
-U95-11,7410,C3,in,gemessen ueber Netz,N013
-U95-12,7410,/Y1,out,gemessen ueber Netz,N475
-U95-13,7410,C1,in,gemessen ueber Netz,N663
+U95-8,7410,/Y3,out,gemessen ueber Netz,N341
+U95-9,7410,A3,in,gemessen ueber Netz,N546
+U95-10,7410,B3,in,gemessen ueber Netz,N586
+U95-11,7410,C3,in,gemessen ueber Netz,N017
+U95-12,7410,/Y1,out,gemessen ueber Netz,N478
+U95-13,7410,C1,in,gemessen ueber Netz,N668
 U95-14,7410,VCC,pwr,Versorgung laut Datenblatt,
-U96-1,7402,/Y1,out,gemessen ueber Netz,N686
-U96-2,7402,A1,in,gemessen ueber Netz,N640
-U96-3,7402,B1,in,gemessen ueber Netz,N689
-U96-4,7402,/Y2,out,gemessen ueber Netz,N092
-U96-5,7402,A2,in,gemessen ueber Netz,N690
-U96-6,7402,B2,in,gemessen ueber Netz,N691
+U96-1,7402,/Y1,out,gemessen ueber Netz,N692
+U96-2,7402,A1,in,gemessen ueber Netz,N645
+U96-3,7402,B1,in,gemessen ueber Netz,N695
+U96-4,7402,/Y2,out,gemessen ueber Netz,N094
+U96-5,7402,A2,in,gemessen ueber Netz,N696
+U96-6,7402,B2,in,gemessen ueber Netz,N697
 U96-7,7402,GND,pwr,Versorgung laut Datenblatt,
-U96-8,7402,A3,in,gemessen ueber Netz,N541
-U96-9,7402,B3,in,gemessen ueber Netz,N195
-U96-10,7402,/Y3,out,gemessen ueber Netz,N633
-U96-11,7402,A4,in,gemessen ueber Netz,N640
-U96-12,7402,B4,in,gemessen ueber Netz,N692
-U96-13,7402,/Y4,out,gemessen ueber Netz,N693
+U96-8,7402,A3,in,gemessen ueber Netz,N544
+U96-9,7402,B3,in,gemessen ueber Netz,N197
+U96-10,7402,/Y3,out,gemessen ueber Netz,N638
+U96-11,7402,A4,in,gemessen ueber Netz,N645
+U96-12,7402,B4,in,gemessen ueber Netz,N698
+U96-13,7402,/Y4,out,gemessen ueber Netz,N699
 U96-14,7402,VCC,pwr,Versorgung laut Datenblatt,
-U97-1,7404,A1,in,gemessen ueber Netz,N036
-U97-2,7404,/Y1,out,gemessen ueber Netz,N694
-U97-3,7404,A2,in,gemessen ueber Netz,N065
-U97-4,7404,/Y2,out,gemessen ueber Netz,N695
-U97-5,7404,A3,in,gemessen ueber Netz,N695
-U97-6,7404,/Y3,out,gemessen ueber Netz,N687
+U97-1,7404,A1,in,gemessen ueber Netz,N038
+U97-2,7404,/Y1,out,gemessen ueber Netz,N700
+U97-3,7404,A2,in,gemessen ueber Netz,N067
+U97-4,7404,/Y2,out,gemessen ueber Netz,N701
+U97-5,7404,A3,in,gemessen ueber Netz,N701
+U97-6,7404,/Y3,out,gemessen ueber Netz,N693
 U97-7,7404,GND,pwr,Versorgung laut Datenblatt,
-U97-8,7404,/Y4,out,gemessen ueber Netz,N227
-U97-9,7404,A4,in,gemessen ueber Netz,N665
+U97-8,7404,/Y4,out,gemessen ueber Netz,N231
+U97-9,7404,A4,in,gemessen ueber Netz,N670
 U97-10,7404,/Y5,out,offen,
 U97-11,7404,A5,in,offen,
 U97-12,7404,/Y6,out,"gemessen, frei",
-U97-13,7404,A6,in,gemessen ueber Netz,N539
+U97-13,7404,A6,in,gemessen ueber Netz,N542
 U97-14,7404,VCC,pwr,Versorgung laut Datenblatt,
-U98-1,74374,/OE,in,gemessen ueber Netz,N642
-U98-2,74374,Q1,tri,gemessen ueber Netz,N069
-U98-3,74374,D1,in,gemessen ueber Netz,N271
-U98-4,74374,D2,in,gemessen ueber Netz,N272
-U98-5,74374,Q2,tri,gemessen ueber Netz,N039
-U98-6,74374,Q3,tri,gemessen ueber Netz,N057
-U98-7,74374,D3,in,gemessen ueber Netz,N273
-U98-8,74374,D4,in,gemessen ueber Netz,N274
-U98-9,74374,Q4,tri,gemessen ueber Netz,N068
+U98-1,74374,/OE,in,gemessen ueber Netz,N647
+U98-2,74374,Q1,tri,gemessen ueber Netz,N071
+U98-3,74374,D1,in,gemessen ueber Netz,N275
+U98-4,74374,D2,in,gemessen ueber Netz,N276
+U98-5,74374,Q2,tri,gemessen ueber Netz,N041
+U98-6,74374,Q3,tri,gemessen ueber Netz,N059
+U98-7,74374,D3,in,gemessen ueber Netz,N277
+U98-8,74374,D4,in,gemessen ueber Netz,N278
+U98-9,74374,Q4,tri,gemessen ueber Netz,N070
 U98-10,74374,GND,pwr,Versorgung laut Datenblatt,
-U98-11,74374,CLK,in,gemessen ueber Netz,N696
-U98-12,74374,Q5,tri,gemessen ueber Netz,N038
-U98-13,74374,D5,in,gemessen ueber Netz,N276
-U98-14,74374,D6,in,gemessen ueber Netz,N277
-U98-15,74374,Q6,tri,gemessen ueber Netz,N056
-U98-16,74374,Q7,tri,gemessen ueber Netz,N037
-U98-17,74374,D7,in,gemessen ueber Netz,N278
-U98-18,74374,D8,in,gemessen ueber Netz,N279
-U98-19,74374,Q8,tri,gemessen ueber Netz,N055
+U98-11,74374,CLK,in,gemessen ueber Netz,N702
+U98-12,74374,Q5,tri,gemessen ueber Netz,N040
+U98-13,74374,D5,in,gemessen ueber Netz,N280
+U98-14,74374,D6,in,gemessen ueber Netz,N281
+U98-15,74374,Q6,tri,gemessen ueber Netz,N058
+U98-16,74374,Q7,tri,gemessen ueber Netz,N039
+U98-17,74374,D7,in,gemessen ueber Netz,N282
+U98-18,74374,D8,in,gemessen ueber Netz,N283
+U98-19,74374,Q8,tri,gemessen ueber Netz,N057
 U98-20,74374,VCC,pwr,Versorgung laut Datenblatt,
-U99-1,2114,A6,in,gemessen ueber Netz,N429
-U99-2,2114,A5,in,gemessen ueber Netz,N430
-U99-3,2114,A4,in,gemessen ueber Netz,N431
-U99-4,2114,A3,in,gemessen ueber Netz,N432
-U99-5,2114,A0,in,gemessen ueber Netz,N367
-U99-6,2114,A1,in,gemessen ueber Netz,N366
-U99-7,2114,A2,in,gemessen ueber Netz,N365
-U99-8,2114,/CS,in,gemessen ueber Netz,N650
+U99-1,2114,A6,in,gemessen ueber Netz,N432
+U99-2,2114,A5,in,gemessen ueber Netz,N433
+U99-3,2114,A4,in,gemessen ueber Netz,N434
+U99-4,2114,A3,in,gemessen ueber Netz,N435
+U99-5,2114,A0,in,gemessen ueber Netz,N370
+U99-6,2114,A1,in,gemessen ueber Netz,N369
+U99-7,2114,A2,in,gemessen ueber Netz,N368
+U99-8,2114,/CS,in,gemessen ueber Netz,N655
 U99-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U99-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U99-11,2114,IO4,io,gemessen ueber Netz,N408
-U99-12,2114,IO3,io,gemessen ueber Netz,N410
-U99-13,2114,IO2,io,gemessen ueber Netz,N412
-U99-14,2114,IO1,io,gemessen ueber Netz,N414
-U99-15,2114,A9,in,Hinweis: Altplan+Bild,
-U99-16,2114,A8,in,Hinweis: Altplan+Bild,
-U99-17,2114,A7,in,Hinweis: Altplan,
+U99-10,2114,/WE,in,gemessen ueber Netz,N476
+U99-11,2114,IO4,io,gemessen ueber Netz,N411
+U99-12,2114,IO3,io,gemessen ueber Netz,N413
+U99-13,2114,IO2,io,gemessen ueber Netz,N415
+U99-14,2114,IO1,io,gemessen ueber Netz,N417
+U99-15,2114,A9,in,gemessen ueber Netz,N437
+U99-16,2114,A8,in,gemessen ueber Netz,N438
+U99-17,2114,A7,in,gemessen ueber Netz,N439
 U99-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U100-1,2114,A6,in,gemessen ueber Netz,N429
-U100-2,2114,A5,in,gemessen ueber Netz,N430
-U100-3,2114,A4,in,gemessen ueber Netz,N431
-U100-4,2114,A3,in,gemessen ueber Netz,N432
-U100-5,2114,A0,in,gemessen ueber Netz,N367
-U100-6,2114,A1,in,gemessen ueber Netz,N366
-U100-7,2114,A2,in,gemessen ueber Netz,N365
-U100-8,2114,/CS,in,gemessen ueber Netz,N650
+U100-1,2114,A6,in,gemessen ueber Netz,N432
+U100-2,2114,A5,in,gemessen ueber Netz,N433
+U100-3,2114,A4,in,gemessen ueber Netz,N434
+U100-4,2114,A3,in,gemessen ueber Netz,N435
+U100-5,2114,A0,in,gemessen ueber Netz,N370
+U100-6,2114,A1,in,gemessen ueber Netz,N369
+U100-7,2114,A2,in,gemessen ueber Netz,N368
+U100-8,2114,/CS,in,gemessen ueber Netz,N655
 U100-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U100-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U100-11,2114,IO4,io,gemessen ueber Netz,N409
-U100-12,2114,IO3,io,gemessen ueber Netz,N411
-U100-13,2114,IO2,io,gemessen ueber Netz,N413
-U100-14,2114,IO1,io,gemessen ueber Netz,N415
-U100-15,2114,A9,in,Hinweis: Altplan,
-U100-16,2114,A8,in,Hinweis: Altplan+Bild,
-U100-17,2114,A7,in,Hinweis: Altplan+Bild,
+U100-10,2114,/WE,in,gemessen ueber Netz,N476
+U100-11,2114,IO4,io,gemessen ueber Netz,N412
+U100-12,2114,IO3,io,gemessen ueber Netz,N414
+U100-13,2114,IO2,io,gemessen ueber Netz,N416
+U100-14,2114,IO1,io,gemessen ueber Netz,N418
+U100-15,2114,A9,in,gemessen ueber Netz,N437
+U100-16,2114,A8,in,gemessen ueber Netz,N438
+U100-17,2114,A7,in,gemessen ueber Netz,N439
 U100-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U101-1,2114,A6,in,gemessen ueber Netz,N429
-U101-2,2114,A5,in,gemessen ueber Netz,N430
-U101-3,2114,A4,in,gemessen ueber Netz,N431
-U101-4,2114,A3,in,gemessen ueber Netz,N432
-U101-5,2114,A0,in,gemessen ueber Netz,N367
-U101-6,2114,A1,in,gemessen ueber Netz,N366
-U101-7,2114,A2,in,gemessen ueber Netz,N365
-U101-8,2114,/CS,in,gemessen ueber Netz,N671
+U101-1,2114,A6,in,gemessen ueber Netz,N432
+U101-2,2114,A5,in,gemessen ueber Netz,N433
+U101-3,2114,A4,in,gemessen ueber Netz,N434
+U101-4,2114,A3,in,gemessen ueber Netz,N435
+U101-5,2114,A0,in,gemessen ueber Netz,N370
+U101-6,2114,A1,in,gemessen ueber Netz,N369
+U101-7,2114,A2,in,gemessen ueber Netz,N368
+U101-8,2114,/CS,in,gemessen ueber Netz,N676
 U101-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U101-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U101-11,2114,IO4,io,gemessen ueber Netz,N419
-U101-12,2114,IO3,io,gemessen ueber Netz,N421
-U101-13,2114,IO2,io,gemessen ueber Netz,N423
-U101-14,2114,IO1,io,gemessen ueber Netz,N425
-U101-15,2114,A9,in,Hinweis: Altplan+Bild,
-U101-16,2114,A8,in,Hinweis: Altplan+Bild,
-U101-17,2114,A7,in,Hinweis: Altplan+Bild,
+U101-10,2114,/WE,in,gemessen ueber Netz,N476
+U101-11,2114,IO4,io,gemessen ueber Netz,N422
+U101-12,2114,IO3,io,gemessen ueber Netz,N424
+U101-13,2114,IO2,io,gemessen ueber Netz,N426
+U101-14,2114,IO1,io,gemessen ueber Netz,N428
+U101-15,2114,A9,in,gemessen ueber Netz,N437
+U101-16,2114,A8,in,gemessen ueber Netz,N438
+U101-17,2114,A7,in,gemessen ueber Netz,N439
 U101-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U102-1,2114,A6,in,gemessen ueber Netz,N429
-U102-2,2114,A5,in,gemessen ueber Netz,N430
-U102-3,2114,A4,in,gemessen ueber Netz,N431
-U102-4,2114,A3,in,gemessen ueber Netz,N432
-U102-5,2114,A0,in,gemessen ueber Netz,N367
-U102-6,2114,A1,in,gemessen ueber Netz,N366
-U102-7,2114,A2,in,gemessen ueber Netz,N365
-U102-8,2114,/CS,in,gemessen ueber Netz,N671
+U102-1,2114,A6,in,gemessen ueber Netz,N432
+U102-2,2114,A5,in,gemessen ueber Netz,N433
+U102-3,2114,A4,in,gemessen ueber Netz,N434
+U102-4,2114,A3,in,gemessen ueber Netz,N435
+U102-5,2114,A0,in,gemessen ueber Netz,N370
+U102-6,2114,A1,in,gemessen ueber Netz,N369
+U102-7,2114,A2,in,gemessen ueber Netz,N368
+U102-8,2114,/CS,in,gemessen ueber Netz,N676
 U102-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U102-10,2114,/WE,in,Hinweis: Altplan,
-U102-11,2114,IO4,io,gemessen ueber Netz,N420
-U102-12,2114,IO3,io,gemessen ueber Netz,N422
-U102-13,2114,IO2,io,gemessen ueber Netz,N424
-U102-14,2114,IO1,io,gemessen ueber Netz,N426
-U102-15,2114,A9,in,Hinweis: Altplan,
-U102-16,2114,A8,in,Hinweis: Altplan,
-U102-17,2114,A7,in,Hinweis: Altplan,
+U102-10,2114,/WE,in,gemessen ueber Netz,N476
+U102-11,2114,IO4,io,gemessen ueber Netz,N423
+U102-12,2114,IO3,io,gemessen ueber Netz,N425
+U102-13,2114,IO2,io,gemessen ueber Netz,N427
+U102-14,2114,IO1,io,gemessen ueber Netz,N429
+U102-15,2114,A9,in,gemessen ueber Netz,N437
+U102-16,2114,A8,in,gemessen ueber Netz,N438
+U102-17,2114,A7,in,gemessen ueber Netz,N439
 U102-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U103-1,7474,/CLR1,in,gemessen ueber Netz,N626
-U103-2,7474,D1,in,gemessen ueber Netz,N697
-U103-3,7474,CLK1,in,gemessen ueber Netz,N698
-U103-4,7474,/PR1,in,gemessen ueber Netz,N189
+U103-1,7474,/CLR1,in,gemessen ueber Netz,N631
+U103-2,7474,D1,in,gemessen ueber Netz,N703
+U103-3,7474,CLK1,in,gemessen ueber Netz,N704
+U103-4,7474,/PR1,in,gemessen ueber Netz,N191
 U103-5,7474,Q1,out,offen,
-U103-6,7474,/Q1,out,gemessen ueber Netz,N685
+U103-6,7474,/Q1,out,gemessen ueber Netz,N691
 U103-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U103-8,7474,/Q2,out,gemessen ueber Netz,N001
-U103-9,7474,Q2,out,gemessen ueber Netz,N637
-U103-10,7474,/PR2,in,gemessen ueber Netz,N189
-U103-11,7474,CLK2,in,gemessen ueber Netz,N569
-U103-12,7474,D2,in,gemessen ueber Netz,N699
-U103-13,7474,/CLR2,in,gemessen ueber Netz,N189
+U103-9,7474,Q2,out,gemessen ueber Netz,N642
+U103-10,7474,/PR2,in,gemessen ueber Netz,N191
+U103-11,7474,CLK2,in,gemessen ueber Netz,N572
+U103-12,7474,D2,in,gemessen ueber Netz,N705
+U103-13,7474,/CLR2,in,gemessen ueber Netz,N191
 U103-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U104-1,7400,A1,in,gemessen ueber Netz,N626
-U104-2,7400,B1,in,offen,
-U104-3,7400,/Y1,out,gemessen ueber Netz,N700
-U104-4,7400,A2,in,gemessen ueber Netz,N473
-U104-5,7400,B2,in,gemessen ueber Netz,N685
-U104-6,7400,/Y2,out,offen,
+U104-1,7400,A1,in,gemessen ueber Netz,N631
+U104-2,7400,B1,in,gemessen ueber Netz,N706
+U104-3,7400,/Y1,out,gemessen ueber Netz,N707
+U104-4,7400,A2,in,gemessen ueber Netz,N476
+U104-5,7400,B2,in,gemessen ueber Netz,N691
+U104-6,7400,/Y2,out,gemessen ueber Netz,N706
 U104-7,7400,GND,pwr,Versorgung laut Datenblatt,
 U104-8,7400,/Y3,out,offen,
 U104-9,7400,A3,in,"gemessen, frei",
 U104-10,7400,B3,in,offen,
-U104-11,7400,/Y4,out,gemessen ueber Netz,N684
-U104-12,7400,A4,in,gemessen ueber Netz,N701
+U104-11,7400,/Y4,out,gemessen ueber Netz,N690
+U104-12,7400,A4,in,gemessen ueber Netz,N708
 U104-13,7400,B4,in,gemessen ueber Netz,N001
 U104-14,7400,VCC,pwr,Versorgung laut Datenblatt,
-U105-1,7474,/CLR1,in,gemessen ueber Netz,N702
-U105-2,7474,D1,in,gemessen ueber Netz,N279
-U105-3,7474,CLK1,in,gemessen ueber Netz,N703
-U105-4,7474,/PR1,in,gemessen ueber Netz,N704
-U105-5,7474,Q1,out,gemessen ueber Netz,N655
-U105-6,7474,/Q1,out,gemessen ueber Netz,N689
+U105-1,7474,/CLR1,in,gemessen ueber Netz,N709
+U105-2,7474,D1,in,gemessen ueber Netz,N283
+U105-3,7474,CLK1,in,gemessen ueber Netz,N686
+U105-4,7474,/PR1,in,gemessen ueber Netz,N710
+U105-5,7474,Q1,out,gemessen ueber Netz,N660
+U105-6,7474,/Q1,out,gemessen ueber Netz,N695
 U105-7,7474,GND,pwr,Versorgung laut Datenblatt,
-U105-8,7474,/Q2,out,gemessen ueber Netz,N705
-U105-9,7474,Q2,out,gemessen ueber Netz,N706
-U105-10,7474,/PR2,in,gemessen ueber Netz,N688
-U105-11,7474,CLK2,in,gemessen ueber Netz,N707
-U105-12,7474,D2,in,gemessen ueber Netz,N708
-U105-13,7474,/CLR2,in,gemessen ueber Netz,N686
+U105-8,7474,/Q2,out,gemessen ueber Netz,N711
+U105-9,7474,Q2,out,gemessen ueber Netz,N712
+U105-10,7474,/PR2,in,gemessen ueber Netz,N694
+U105-11,7474,CLK2,in,gemessen ueber Netz,N713
+U105-12,7474,D2,in,gemessen ueber Netz,N714
+U105-13,7474,/CLR2,in,gemessen ueber Netz,N692
 U105-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U106-1,74175,/CLR,in,gemessen ueber Netz,N029
-U106-2,74175,Q0,out,gemessen ueber Netz,N709
+U106-1,74175,/CLR,in,gemessen ueber Netz,N031
+U106-2,74175,Q0,out,gemessen ueber Netz,N715
 U106-3,74175,/Q0,out,offen,
-U106-4,74175,D0,in,gemessen ueber Netz,N710
-U106-5,74175,D1,in,gemessen ueber Netz,N709
+U106-4,74175,D0,in,gemessen ueber Netz,N716
+U106-5,74175,D1,in,gemessen ueber Netz,N715
 U106-6,74175,/Q1,out,offen,
-U106-7,74175,Q1,out,gemessen ueber Netz,N711
+U106-7,74175,Q1,out,gemessen ueber Netz,N717
 U106-8,74175,GND,pwr,Versorgung laut Datenblatt,
-U106-9,74175,CLK,in,gemessen ueber Netz,N712
-U106-10,74175,Q2,out,gemessen ueber Netz,N713
+U106-9,74175,CLK,in,gemessen ueber Netz,N718
+U106-10,74175,Q2,out,gemessen ueber Netz,N719
 U106-11,74175,/Q2,out,offen,
-U106-12,74175,D2,in,gemessen ueber Netz,N711
-U106-13,74175,D3,in,gemessen ueber Netz,N713
-U106-14,74175,/Q3,out,offen,
-U106-15,74175,Q3,out,gemessen ueber Netz,N702
+U106-12,74175,D2,in,gemessen ueber Netz,N717
+U106-13,74175,D3,in,gemessen ueber Netz,N719
+U106-14,74175,/Q3,out,gemessen ueber Netz,N720
+U106-15,74175,Q3,out,gemessen ueber Netz,N709
 U106-16,74175,VCC,pwr,Versorgung laut Datenblatt,
-U107-1,7432,A1,in,gemessen ueber Netz,N714
-U107-2,7432,B1,in,gemessen ueber Netz,N715
-U107-3,7432,Y1,out,gemessen ueber Netz,N716
-U107-4,7432,A2,in,gemessen ueber Netz,N567
-U107-5,7432,B2,in,gemessen ueber Netz,N717
-U107-6,7432,Y2,out,gemessen ueber Netz,N692
+U107-1,7432,A1,in,gemessen ueber Netz,N721
+U107-2,7432,B1,in,gemessen ueber Netz,N722
+U107-3,7432,Y1,out,gemessen ueber Netz,N723
+U107-4,7432,A2,in,gemessen ueber Netz,N570
+U107-5,7432,B2,in,gemessen ueber Netz,N724
+U107-6,7432,Y2,out,gemessen ueber Netz,N698
 U107-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U107-8,7432,Y3,out,gemessen ueber Netz,N048
-U107-9,7432,A3,in,gemessen ueber Netz,N706
-U107-10,7432,B3,in,gemessen ueber Netz,N031
-U107-11,7432,Y4,out,gemessen ueber Netz,N718
-U107-12,7432,A4,in,gemessen ueber Netz,N031
-U107-13,7432,B4,in,gemessen ueber Netz,N705
+U107-8,7432,Y3,out,gemessen ueber Netz,N050
+U107-9,7432,A3,in,gemessen ueber Netz,N712
+U107-10,7432,B3,in,gemessen ueber Netz,N033
+U107-11,7432,Y4,out,gemessen ueber Netz,N725
+U107-12,7432,A4,in,gemessen ueber Netz,N033
+U107-13,7432,B4,in,gemessen ueber Netz,N711
 U107-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U108-1,74244,/1G,in,gemessen ueber Netz,N719
-U108-2,74244,1A1,in,gemessen ueber Netz,N368
-U108-3,74244,2Y4,tri,gemessen ueber Netz,N284
-U108-4,74244,1A2,in,gemessen ueber Netz,N366
-U108-5,74244,2Y3,tri,gemessen ueber Netz,N288
-U108-6,74244,1A3,in,gemessen ueber Netz,N432
-U108-7,74244,2Y2,tri,gemessen ueber Netz,N293
-U108-8,74244,1A4,in,gemessen ueber Netz,N430
-U108-9,74244,2Y1,tri,gemessen ueber Netz,N261
+U108-1,74244,/1G,in,gemessen ueber Netz,N726
+U108-2,74244,1A1,in,gemessen ueber Netz,N371
+U108-3,74244,2Y4,tri,gemessen ueber Netz,N288
+U108-4,74244,1A2,in,gemessen ueber Netz,N369
+U108-5,74244,2Y3,tri,gemessen ueber Netz,N292
+U108-6,74244,1A3,in,gemessen ueber Netz,N435
+U108-7,74244,2Y2,tri,gemessen ueber Netz,N297
+U108-8,74244,1A4,in,gemessen ueber Netz,N433
+U108-9,74244,2Y1,tri,gemessen ueber Netz,N265
 U108-10,74244,GND,pwr,Versorgung laut Datenblatt,
-U108-11,74244,2A1,in,gemessen ueber Netz,N429
-U108-12,74244,1Y4,tri,gemessen ueber Netz,N292
-U108-13,74244,2A2,in,gemessen ueber Netz,N431
-U108-14,74244,1Y3,tri,gemessen ueber Netz,N294
-U108-15,74244,2A3,in,gemessen ueber Netz,N365
-U108-16,74244,1Y2,tri,gemessen ueber Netz,N287
-U108-17,74244,2A4,in,gemessen ueber Netz,N367
-U108-18,74244,1Y1,tri,gemessen ueber Netz,N283
-U108-19,74244,/2G,in,gemessen ueber Netz,N719
+U108-11,74244,2A1,in,gemessen ueber Netz,N432
+U108-12,74244,1Y4,tri,gemessen ueber Netz,N296
+U108-13,74244,2A2,in,gemessen ueber Netz,N434
+U108-14,74244,1Y3,tri,gemessen ueber Netz,N298
+U108-15,74244,2A3,in,gemessen ueber Netz,N368
+U108-16,74244,1Y2,tri,gemessen ueber Netz,N291
+U108-17,74244,2A4,in,gemessen ueber Netz,N370
+U108-18,74244,1Y1,tri,gemessen ueber Netz,N287
+U108-19,74244,/2G,in,gemessen ueber Netz,N726
 U108-20,74244,VCC,pwr,Versorgung laut Datenblatt,
-U109-1,2114,A6,in,gemessen ueber Netz,N429
-U109-2,2114,A5,in,gemessen ueber Netz,N430
-U109-3,2114,A4,in,gemessen ueber Netz,N431
-U109-4,2114,A3,in,gemessen ueber Netz,N432
-U109-5,2114,A0,in,gemessen ueber Netz,N367
-U109-6,2114,A1,in,gemessen ueber Netz,N366
-U109-7,2114,A2,in,gemessen ueber Netz,N365
-U109-8,2114,/CS,in,gemessen ueber Netz,N649
+U109-1,2114,A6,in,gemessen ueber Netz,N432
+U109-2,2114,A5,in,gemessen ueber Netz,N433
+U109-3,2114,A4,in,gemessen ueber Netz,N434
+U109-4,2114,A3,in,gemessen ueber Netz,N435
+U109-5,2114,A0,in,gemessen ueber Netz,N370
+U109-6,2114,A1,in,gemessen ueber Netz,N369
+U109-7,2114,A2,in,gemessen ueber Netz,N368
+U109-8,2114,/CS,in,gemessen ueber Netz,N654
 U109-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U109-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U109-11,2114,IO4,io,gemessen ueber Netz,N408
-U109-12,2114,IO3,io,gemessen ueber Netz,N410
-U109-13,2114,IO2,io,gemessen ueber Netz,N412
-U109-14,2114,IO1,io,gemessen ueber Netz,N414
-U109-15,2114,A9,in,Hinweis: Altplan,
-U109-16,2114,A8,in,Hinweis: Altplan+Bild,
-U109-17,2114,A7,in,Hinweis: Altplan,
+U109-10,2114,/WE,in,gemessen ueber Netz,N476
+U109-11,2114,IO4,io,gemessen ueber Netz,N411
+U109-12,2114,IO3,io,gemessen ueber Netz,N413
+U109-13,2114,IO2,io,gemessen ueber Netz,N415
+U109-14,2114,IO1,io,gemessen ueber Netz,N417
+U109-15,2114,A9,in,gemessen ueber Netz,N437
+U109-16,2114,A8,in,gemessen ueber Netz,N438
+U109-17,2114,A7,in,gemessen ueber Netz,N439
 U109-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U110-1,2114,A6,in,gemessen ueber Netz,N429
-U110-2,2114,A5,in,gemessen ueber Netz,N430
-U110-3,2114,A4,in,gemessen ueber Netz,N431
-U110-4,2114,A3,in,gemessen ueber Netz,N432
-U110-5,2114,A0,in,gemessen ueber Netz,N367
-U110-6,2114,A1,in,gemessen ueber Netz,N366
-U110-7,2114,A2,in,gemessen ueber Netz,N365
-U110-8,2114,/CS,in,gemessen ueber Netz,N649
+U110-1,2114,A6,in,gemessen ueber Netz,N432
+U110-2,2114,A5,in,gemessen ueber Netz,N433
+U110-3,2114,A4,in,gemessen ueber Netz,N434
+U110-4,2114,A3,in,gemessen ueber Netz,N435
+U110-5,2114,A0,in,gemessen ueber Netz,N370
+U110-6,2114,A1,in,gemessen ueber Netz,N369
+U110-7,2114,A2,in,gemessen ueber Netz,N368
+U110-8,2114,/CS,in,gemessen ueber Netz,N654
 U110-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U110-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U110-11,2114,IO4,io,gemessen ueber Netz,N409
-U110-12,2114,IO3,io,gemessen ueber Netz,N411
-U110-13,2114,IO2,io,gemessen ueber Netz,N413
-U110-14,2114,IO1,io,gemessen ueber Netz,N415
-U110-15,2114,A9,in,Hinweis: Altplan+Bild,
-U110-16,2114,A8,in,Hinweis: Altplan+Bild,
-U110-17,2114,A7,in,Hinweis: Altplan+Bild,
+U110-10,2114,/WE,in,gemessen ueber Netz,N476
+U110-11,2114,IO4,io,gemessen ueber Netz,N412
+U110-12,2114,IO3,io,gemessen ueber Netz,N414
+U110-13,2114,IO2,io,gemessen ueber Netz,N416
+U110-14,2114,IO1,io,gemessen ueber Netz,N418
+U110-15,2114,A9,in,gemessen ueber Netz,N437
+U110-16,2114,A8,in,gemessen ueber Netz,N438
+U110-17,2114,A7,in,gemessen ueber Netz,N439
 U110-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U111-1,2114,A6,in,gemessen ueber Netz,N429
-U111-2,2114,A5,in,gemessen ueber Netz,N430
-U111-3,2114,A4,in,gemessen ueber Netz,N431
-U111-4,2114,A3,in,gemessen ueber Netz,N432
-U111-5,2114,A0,in,gemessen ueber Netz,N367
-U111-6,2114,A1,in,gemessen ueber Netz,N366
-U111-7,2114,A2,in,gemessen ueber Netz,N365
-U111-8,2114,/CS,in,gemessen ueber Netz,N670
+U111-1,2114,A6,in,gemessen ueber Netz,N432
+U111-2,2114,A5,in,gemessen ueber Netz,N433
+U111-3,2114,A4,in,gemessen ueber Netz,N434
+U111-4,2114,A3,in,gemessen ueber Netz,N435
+U111-5,2114,A0,in,gemessen ueber Netz,N370
+U111-6,2114,A1,in,gemessen ueber Netz,N369
+U111-7,2114,A2,in,gemessen ueber Netz,N368
+U111-8,2114,/CS,in,gemessen ueber Netz,N675
 U111-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U111-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U111-11,2114,IO4,io,gemessen ueber Netz,N419
-U111-12,2114,IO3,io,gemessen ueber Netz,N421
-U111-13,2114,IO2,io,gemessen ueber Netz,N423
-U111-14,2114,IO1,io,gemessen ueber Netz,N425
-U111-15,2114,A9,in,Hinweis: Altplan,
-U111-16,2114,A8,in,Hinweis: Altplan+Bild,
-U111-17,2114,A7,in,Hinweis: Altplan+Bild,
+U111-10,2114,/WE,in,gemessen ueber Netz,N476
+U111-11,2114,IO4,io,gemessen ueber Netz,N422
+U111-12,2114,IO3,io,gemessen ueber Netz,N424
+U111-13,2114,IO2,io,gemessen ueber Netz,N426
+U111-14,2114,IO1,io,gemessen ueber Netz,N428
+U111-15,2114,A9,in,gemessen ueber Netz,N437
+U111-16,2114,A8,in,gemessen ueber Netz,N438
+U111-17,2114,A7,in,gemessen ueber Netz,N439
 U111-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U112-1,2114,A6,in,gemessen ueber Netz,N429
-U112-2,2114,A5,in,gemessen ueber Netz,N430
-U112-3,2114,A4,in,gemessen ueber Netz,N431
-U112-4,2114,A3,in,gemessen ueber Netz,N432
-U112-5,2114,A0,in,gemessen ueber Netz,N367
-U112-6,2114,A1,in,gemessen ueber Netz,N366
-U112-7,2114,A2,in,gemessen ueber Netz,N365
-U112-8,2114,/CS,in,gemessen ueber Netz,N670
+U112-1,2114,A6,in,gemessen ueber Netz,N432
+U112-2,2114,A5,in,gemessen ueber Netz,N433
+U112-3,2114,A4,in,gemessen ueber Netz,N434
+U112-4,2114,A3,in,gemessen ueber Netz,N435
+U112-5,2114,A0,in,gemessen ueber Netz,N370
+U112-6,2114,A1,in,gemessen ueber Netz,N369
+U112-7,2114,A2,in,gemessen ueber Netz,N368
+U112-8,2114,/CS,in,gemessen ueber Netz,N675
 U112-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U112-10,2114,/WE,in,Hinweis: Altplan,
-U112-11,2114,IO4,io,gemessen ueber Netz,N420
-U112-12,2114,IO3,io,gemessen ueber Netz,N422
-U112-13,2114,IO2,io,gemessen ueber Netz,N424
-U112-14,2114,IO1,io,gemessen ueber Netz,N426
-U112-15,2114,A9,in,Hinweis: Altplan,
-U112-16,2114,A8,in,Hinweis: Altplan,
-U112-17,2114,A7,in,Hinweis: Altplan,
+U112-10,2114,/WE,in,gemessen ueber Netz,N476
+U112-11,2114,IO4,io,gemessen ueber Netz,N423
+U112-12,2114,IO3,io,gemessen ueber Netz,N425
+U112-13,2114,IO2,io,gemessen ueber Netz,N427
+U112-14,2114,IO1,io,gemessen ueber Netz,N429
+U112-15,2114,A9,in,gemessen ueber Netz,N437
+U112-16,2114,A8,in,gemessen ueber Netz,N438
+U112-17,2114,A7,in,gemessen ueber Netz,N439
 U112-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U113-1,7474,/CLR1,in,gemessen ueber Netz,N626
-U113-2,7474,D1,in,gemessen ueber Netz,N626
-U113-3,7474,CLK1,in,gemessen ueber Netz,N569
-U113-4,7474,/PR1,in,gemessen ueber Netz,N189
-U113-5,7474,Q1,out,gemessen ueber Netz,N720
-U113-6,7474,/Q1,out,gemessen ueber Netz,N697
+U113-1,7474,/CLR1,in,gemessen ueber Netz,N631
+U113-2,7474,D1,in,gemessen ueber Netz,N631
+U113-3,7474,CLK1,in,gemessen ueber Netz,N572
+U113-4,7474,/PR1,in,gemessen ueber Netz,N191
+U113-5,7474,Q1,out,gemessen ueber Netz,N727
+U113-6,7474,/Q1,out,gemessen ueber Netz,N703
 U113-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U113-8,7474,/Q2,out,offen,
-U113-9,7474,Q2,out,gemessen ueber Netz,N721
-U113-10,7474,/PR2,in,gemessen ueber Netz,N189
-U113-11,7474,CLK2,in,offen,
-U113-12,7474,D2,in,gemessen ueber Netz,N697
-U113-13,7474,/CLR2,in,gemessen ueber Netz,N189
+U113-9,7474,Q2,out,gemessen ueber Netz,N728
+U113-10,7474,/PR2,in,gemessen ueber Netz,N191
+U113-11,7474,CLK2,in,gemessen ueber Netz,N729
+U113-12,7474,D2,in,gemessen ueber Netz,N703
+U113-13,7474,/CLR2,in,gemessen ueber Netz,N191
 U113-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U114-1,7408,A1,in,gemessen ueber Netz,N453
-U114-2,7408,B1,in,gemessen ueber Netz,N356
-U114-3,7408,Y1,out,gemessen ueber Netz,N722
-U114-4,7408,A2,in,gemessen ueber Netz,N722
-U114-5,7408,B2,in,gemessen ueber Netz,N723
-U114-6,7408,Y2,out,gemessen ueber Netz,N724
+U114-1,7408,A1,in,gemessen ueber Netz,N456
+U114-2,7408,B1,in,gemessen ueber Netz,N359
+U114-3,7408,Y1,out,gemessen ueber Netz,N730
+U114-4,7408,A2,in,gemessen ueber Netz,N730
+U114-5,7408,B2,in,gemessen ueber Netz,N731
+U114-6,7408,Y2,out,gemessen ueber Netz,N732
 U114-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U114-8,7408,Y3,out,gemessen ueber Netz,N701
-U114-9,7408,A3,in,offen,
+U114-8,7408,Y3,out,gemessen ueber Netz,N708
+U114-9,7408,A3,in,gemessen ueber Netz,N733
 U114-10,7408,B3,in,gemessen ueber Netz,N003
-U114-11,7408,Y4,out,gemessen ueber Netz,N699
-U114-12,7408,A4,in,gemessen ueber Netz,N682
+U114-11,7408,Y4,out,gemessen ueber Netz,N705
+U114-12,7408,A4,in,gemessen ueber Netz,N688
 U114-13,7408,B4,in,gemessen ueber Netz,N001
 U114-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U115-1,7408,A1,in,gemessen ueber Netz,N675
-U115-2,7408,B1,in,gemessen ueber Netz,N459
-U115-3,7408,Y1,out,gemessen ueber Netz,N725
+U115-1,7408,A1,in,gemessen ueber Netz,N680
+U115-2,7408,B1,in,gemessen ueber Netz,N462
+U115-3,7408,Y1,out,gemessen ueber Netz,N734
 U115-4,7408,A2,in,offen,
 U115-5,7408,B2,in,"gemessen, frei",
 U115-6,7408,Y2,out,offen,
 U115-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U115-8,7408,Y3,out,gemessen ueber Netz,N659
-U115-9,7408,A3,in,gemessen ueber Netz,N459
-U115-10,7408,B3,in,gemessen ueber Netz,N661
-U115-11,7408,Y4,out,gemessen ueber Netz,N726
-U115-12,7408,A4,in,gemessen ueber Netz,N459
-U115-13,7408,B4,in,offen,
+U115-8,7408,Y3,out,gemessen ueber Netz,N664
+U115-9,7408,A3,in,gemessen ueber Netz,N462
+U115-10,7408,B3,in,gemessen ueber Netz,N666
+U115-11,7408,Y4,out,gemessen ueber Netz,N735
+U115-12,7408,A4,in,gemessen ueber Netz,N462
+U115-13,7408,B4,in,gemessen ueber Netz,N736
 U115-14,7408,VCC,pwr,Versorgung laut Datenblatt,
 U116-1,7400,A1,in,offen,
 U116-2,7400,B1,in,offen,
 U116-3,7400,/Y1,out,"gemessen, frei",
-U116-4,7400,A2,in,gemessen ueber Netz,N727
-U116-5,7400,B2,in,gemessen ueber Netz,N693
-U116-6,7400,/Y2,out,gemessen ueber Netz,N539
+U116-4,7400,A2,in,gemessen ueber Netz,N737
+U116-5,7400,B2,in,gemessen ueber Netz,N699
+U116-6,7400,/Y2,out,gemessen ueber Netz,N542
 U116-7,7400,GND,pwr,Versorgung laut Datenblatt,
-U116-8,7400,/Y3,out,gemessen ueber Netz,N712
-U116-9,7400,A3,in,gemessen ueber Netz,N569
-U116-10,7400,B3,in,gemessen ueber Netz,N640
-U116-11,7400,/Y4,out,gemessen ueber Netz,N459
-U116-12,7400,A4,in,offen,
-U116-13,7400,B4,in,gemessen ueber Netz,N640
+U116-8,7400,/Y3,out,gemessen ueber Netz,N718
+U116-9,7400,A3,in,gemessen ueber Netz,N572
+U116-10,7400,B3,in,gemessen ueber Netz,N645
+U116-11,7400,/Y4,out,gemessen ueber Netz,N462
+U116-12,7400,A4,in,gemessen ueber Netz,N720
+U116-13,7400,B4,in,gemessen ueber Netz,N645
 U116-14,7400,VCC,pwr,Versorgung laut Datenblatt,
-U117-1,7408,A1,in,gemessen ueber Netz,N728
-U117-2,7408,B1,in,gemessen ueber Netz,N032
-U117-3,7408,Y1,out,gemessen ueber Netz,N049
-U117-4,7408,A2,in,gemessen ueber Netz,N729
-U117-5,7408,B2,in,gemessen ueber Netz,N032
-U117-6,7408,Y2,out,gemessen ueber Netz,N715
+U117-1,7408,A1,in,gemessen ueber Netz,N738
+U117-2,7408,B1,in,gemessen ueber Netz,N034
+U117-3,7408,Y1,out,gemessen ueber Netz,N051
+U117-4,7408,A2,in,gemessen ueber Netz,N739
+U117-5,7408,B2,in,gemessen ueber Netz,N034
+U117-6,7408,Y2,out,gemessen ueber Netz,N722
 U117-7,7408,GND,pwr,Versorgung laut Datenblatt,
-U117-8,7408,Y3,out,gemessen ueber Netz,N717
-U117-9,7408,A3,in,gemessen ueber Netz,N655
-U117-10,7408,B3,in,gemessen ueber Netz,N718
+U117-8,7408,Y3,out,gemessen ueber Netz,N724
+U117-9,7408,A3,in,gemessen ueber Netz,N660
+U117-10,7408,B3,in,gemessen ueber Netz,N725
 U117-11,7408,Y4,out,offen,
 U117-12,7408,A4,in,offen,
 U117-13,7408,B4,in,offen,
 U117-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U118-1,74244,/1G,in,gemessen ueber Netz,N719
-U118-2,74244,1A1,in,gemessen ueber Netz,N436
-U118-3,74244,2Y4,tri,gemessen ueber Netz,N298
-U118-4,74244,1A2,in,gemessen ueber Netz,N434
-U118-5,74244,2Y3,tri,gemessen ueber Netz,N300
-U118-6,74244,1A3,in,gemessen ueber Netz,N011
-U118-7,74244,2Y2,tri,gemessen ueber Netz,N304
-U118-8,74244,1A4,in,gemessen ueber Netz,N623
-U118-9,74244,2Y1,tri,gemessen ueber Netz,N302
+U118-1,74244,/1G,in,gemessen ueber Netz,N726
+U118-2,74244,1A1,in,gemessen ueber Netz,N439
+U118-3,74244,2Y4,tri,gemessen ueber Netz,N302
+U118-4,74244,1A2,in,gemessen ueber Netz,N437
+U118-5,74244,2Y3,tri,gemessen ueber Netz,N304
+U118-6,74244,1A3,in,gemessen ueber Netz,N015
+U118-7,74244,2Y2,tri,gemessen ueber Netz,N308
+U118-8,74244,1A4,in,gemessen ueber Netz,N628
+U118-9,74244,2Y1,tri,gemessen ueber Netz,N306
 U118-10,74244,GND,pwr,Versorgung laut Datenblatt,
-U118-11,74244,2A1,in,gemessen ueber Netz,N624
-U118-12,74244,1Y4,tri,gemessen ueber Netz,N303
-U118-13,74244,2A2,in,gemessen ueber Netz,N622
-U118-14,74244,1Y3,tri,gemessen ueber Netz,N305
-U118-15,74244,2A3,in,gemessen ueber Netz,N009
-U118-16,74244,1Y2,tri,gemessen ueber Netz,N299
-U118-17,74244,2A4,in,gemessen ueber Netz,N435
-U118-18,74244,1Y1,tri,gemessen ueber Netz,N297
-U118-19,74244,/2G,in,gemessen ueber Netz,N719
+U118-11,74244,2A1,in,gemessen ueber Netz,N629
+U118-12,74244,1Y4,tri,gemessen ueber Netz,N307
+U118-13,74244,2A2,in,gemessen ueber Netz,N627
+U118-14,74244,1Y3,tri,gemessen ueber Netz,N309
+U118-15,74244,2A3,in,gemessen ueber Netz,N013
+U118-16,74244,1Y2,tri,gemessen ueber Netz,N303
+U118-17,74244,2A4,in,gemessen ueber Netz,N438
+U118-18,74244,1Y1,tri,gemessen ueber Netz,N301
+U118-19,74244,/2G,in,gemessen ueber Netz,N726
 U118-20,74244,VCC,pwr,Versorgung laut Datenblatt,
-U119-1,2114,A6,in,gemessen ueber Netz,N429
-U119-2,2114,A5,in,gemessen ueber Netz,N430
-U119-3,2114,A4,in,gemessen ueber Netz,N431
-U119-4,2114,A3,in,gemessen ueber Netz,N432
-U119-5,2114,A0,in,gemessen ueber Netz,N367
-U119-6,2114,A1,in,gemessen ueber Netz,N366
-U119-7,2114,A2,in,gemessen ueber Netz,N365
-U119-8,2114,/CS,in,gemessen ueber Netz,N648
+U119-1,2114,A6,in,gemessen ueber Netz,N432
+U119-2,2114,A5,in,gemessen ueber Netz,N433
+U119-3,2114,A4,in,gemessen ueber Netz,N434
+U119-4,2114,A3,in,gemessen ueber Netz,N435
+U119-5,2114,A0,in,gemessen ueber Netz,N370
+U119-6,2114,A1,in,gemessen ueber Netz,N369
+U119-7,2114,A2,in,gemessen ueber Netz,N368
+U119-8,2114,/CS,in,gemessen ueber Netz,N653
 U119-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U119-10,2114,/WE,in,Hinweis: Altplan,
-U119-11,2114,IO4,io,gemessen ueber Netz,N408
-U119-12,2114,IO3,io,gemessen ueber Netz,N410
-U119-13,2114,IO2,io,gemessen ueber Netz,N412
-U119-14,2114,IO1,io,gemessen ueber Netz,N414
-U119-15,2114,A9,in,Hinweis: Altplan,
-U119-16,2114,A8,in,Hinweis: Altplan,
-U119-17,2114,A7,in,Hinweis: Altplan,
+U119-10,2114,/WE,in,gemessen ueber Netz,N476
+U119-11,2114,IO4,io,gemessen ueber Netz,N411
+U119-12,2114,IO3,io,gemessen ueber Netz,N413
+U119-13,2114,IO2,io,gemessen ueber Netz,N415
+U119-14,2114,IO1,io,gemessen ueber Netz,N417
+U119-15,2114,A9,in,gemessen ueber Netz,N437
+U119-16,2114,A8,in,gemessen ueber Netz,N438
+U119-17,2114,A7,in,gemessen ueber Netz,N439
 U119-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U120-1,2114,A6,in,gemessen ueber Netz,N429
-U120-2,2114,A5,in,gemessen ueber Netz,N430
-U120-3,2114,A4,in,gemessen ueber Netz,N431
-U120-4,2114,A3,in,gemessen ueber Netz,N432
-U120-5,2114,A0,in,gemessen ueber Netz,N367
-U120-6,2114,A1,in,gemessen ueber Netz,N366
-U120-7,2114,A2,in,gemessen ueber Netz,N365
-U120-8,2114,/CS,in,gemessen ueber Netz,N648
+U120-1,2114,A6,in,gemessen ueber Netz,N432
+U120-2,2114,A5,in,gemessen ueber Netz,N433
+U120-3,2114,A4,in,gemessen ueber Netz,N434
+U120-4,2114,A3,in,gemessen ueber Netz,N435
+U120-5,2114,A0,in,gemessen ueber Netz,N370
+U120-6,2114,A1,in,gemessen ueber Netz,N369
+U120-7,2114,A2,in,gemessen ueber Netz,N368
+U120-8,2114,/CS,in,gemessen ueber Netz,N653
 U120-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U120-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U120-11,2114,IO4,io,gemessen ueber Netz,N409
-U120-12,2114,IO3,io,gemessen ueber Netz,N411
-U120-13,2114,IO2,io,gemessen ueber Netz,N413
-U120-14,2114,IO1,io,gemessen ueber Netz,N415
-U120-15,2114,A9,in,Hinweis: Altplan+Bild,
-U120-16,2114,A8,in,Hinweis: Altplan+Bild,
-U120-17,2114,A7,in,Hinweis: Altplan+Bild,
+U120-10,2114,/WE,in,gemessen ueber Netz,N476
+U120-11,2114,IO4,io,gemessen ueber Netz,N412
+U120-12,2114,IO3,io,gemessen ueber Netz,N414
+U120-13,2114,IO2,io,gemessen ueber Netz,N416
+U120-14,2114,IO1,io,gemessen ueber Netz,N418
+U120-15,2114,A9,in,gemessen ueber Netz,N437
+U120-16,2114,A8,in,gemessen ueber Netz,N438
+U120-17,2114,A7,in,gemessen ueber Netz,N439
 U120-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U121-1,2114,A6,in,gemessen ueber Netz,N429
-U121-2,2114,A5,in,gemessen ueber Netz,N430
-U121-3,2114,A4,in,gemessen ueber Netz,N431
-U121-4,2114,A3,in,gemessen ueber Netz,N432
-U121-5,2114,A0,in,gemessen ueber Netz,N367
-U121-6,2114,A1,in,gemessen ueber Netz,N366
-U121-7,2114,A2,in,gemessen ueber Netz,N365
-U121-8,2114,/CS,in,gemessen ueber Netz,N669
+U121-1,2114,A6,in,gemessen ueber Netz,N432
+U121-2,2114,A5,in,gemessen ueber Netz,N433
+U121-3,2114,A4,in,gemessen ueber Netz,N434
+U121-4,2114,A3,in,gemessen ueber Netz,N435
+U121-5,2114,A0,in,gemessen ueber Netz,N370
+U121-6,2114,A1,in,gemessen ueber Netz,N369
+U121-7,2114,A2,in,gemessen ueber Netz,N368
+U121-8,2114,/CS,in,gemessen ueber Netz,N674
 U121-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U121-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U121-11,2114,IO4,io,gemessen ueber Netz,N419
-U121-12,2114,IO3,io,gemessen ueber Netz,N421
-U121-13,2114,IO2,io,gemessen ueber Netz,N423
-U121-14,2114,IO1,io,gemessen ueber Netz,N425
-U121-15,2114,A9,in,Hinweis: Altplan,
-U121-16,2114,A8,in,Hinweis: Altplan+Bild,
-U121-17,2114,A7,in,Hinweis: Altplan+Bild,
+U121-10,2114,/WE,in,gemessen ueber Netz,N476
+U121-11,2114,IO4,io,gemessen ueber Netz,N422
+U121-12,2114,IO3,io,gemessen ueber Netz,N424
+U121-13,2114,IO2,io,gemessen ueber Netz,N426
+U121-14,2114,IO1,io,gemessen ueber Netz,N428
+U121-15,2114,A9,in,gemessen ueber Netz,N437
+U121-16,2114,A8,in,gemessen ueber Netz,N438
+U121-17,2114,A7,in,gemessen ueber Netz,N439
 U121-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U122-1,2114,A6,in,gemessen ueber Netz,N429
-U122-2,2114,A5,in,gemessen ueber Netz,N430
-U122-3,2114,A4,in,gemessen ueber Netz,N431
-U122-4,2114,A3,in,gemessen ueber Netz,N432
-U122-5,2114,A0,in,gemessen ueber Netz,N367
-U122-6,2114,A1,in,gemessen ueber Netz,N366
-U122-7,2114,A2,in,gemessen ueber Netz,N365
-U122-8,2114,/CS,in,gemessen ueber Netz,N669
+U122-1,2114,A6,in,gemessen ueber Netz,N432
+U122-2,2114,A5,in,gemessen ueber Netz,N433
+U122-3,2114,A4,in,gemessen ueber Netz,N434
+U122-4,2114,A3,in,gemessen ueber Netz,N435
+U122-5,2114,A0,in,gemessen ueber Netz,N370
+U122-6,2114,A1,in,gemessen ueber Netz,N369
+U122-7,2114,A2,in,gemessen ueber Netz,N368
+U122-8,2114,/CS,in,gemessen ueber Netz,N674
 U122-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U122-10,2114,/WE,in,Hinweis: Altplan,
-U122-11,2114,IO4,io,gemessen ueber Netz,N420
-U122-12,2114,IO3,io,gemessen ueber Netz,N422
-U122-13,2114,IO2,io,gemessen ueber Netz,N424
-U122-14,2114,IO1,io,gemessen ueber Netz,N426
-U122-15,2114,A9,in,Hinweis: Altplan,
-U122-16,2114,A8,in,Hinweis: Altplan,
-U122-17,2114,A7,in,Hinweis: Altplan,
+U122-10,2114,/WE,in,gemessen ueber Netz,N476
+U122-11,2114,IO4,io,gemessen ueber Netz,N423
+U122-12,2114,IO3,io,gemessen ueber Netz,N425
+U122-13,2114,IO2,io,gemessen ueber Netz,N427
+U122-14,2114,IO1,io,gemessen ueber Netz,N429
+U122-15,2114,A9,in,gemessen ueber Netz,N437
+U122-16,2114,A8,in,gemessen ueber Netz,N438
+U122-17,2114,A7,in,gemessen ueber Netz,N439
 U122-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U123-1,7474,/CLR1,in,gemessen ueber Netz,N189
-U123-2,7474,D1,in,gemessen ueber Netz,N730
-U123-3,7474,CLK1,in,gemessen ueber Netz,N731
-U123-4,7474,/PR1,in,offen,
-U123-5,7474,Q1,out,offen,
-U123-6,7474,/Q1,out,gemessen ueber Netz,N732
+U123-1,7474,/CLR1,in,gemessen ueber Netz,N191
+U123-2,7474,D1,in,gemessen ueber Netz,N740
+U123-3,7474,CLK1,in,gemessen ueber Netz,N741
+U123-4,7474,/PR1,in,gemessen ueber Netz,N631
+U123-5,7474,Q1,out,gemessen ueber Netz,N742
+U123-6,7474,/Q1,out,gemessen ueber Netz,N743
 U123-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U123-8,7474,/Q2,out,offen,
-U123-9,7474,Q2,out,gemessen ueber Netz,N733
-U123-10,7474,/PR2,in,gemessen ueber Netz,N189
-U123-11,7474,CLK2,in,gemessen ueber Netz,N683
-U123-12,7474,D2,in,offen,
-U123-13,7474,/CLR2,in,gemessen ueber Netz,N189
+U123-9,7474,Q2,out,gemessen ueber Netz,N744
+U123-10,7474,/PR2,in,gemessen ueber Netz,N191
+U123-11,7474,CLK2,in,gemessen ueber Netz,N689
+U123-12,7474,D2,in,gemessen ueber Netz,N742
+U123-13,7474,/CLR2,in,gemessen ueber Netz,N191
 U123-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U124-1,7400,A1,in,gemessen ueber Netz,N569
-U124-2,7400,B1,in,gemessen ueber Netz,N637
-U124-3,7400,/Y1,out,gemessen ueber Netz,N731
-U124-4,7400,A2,in,gemessen ueber Netz,N732
-U124-5,7400,B2,in,gemessen ueber Netz,N733
-U124-6,7400,/Y2,out,gemessen ueber Netz,N487
+U124-1,7400,A1,in,gemessen ueber Netz,N572
+U124-2,7400,B1,in,gemessen ueber Netz,N642
+U124-3,7400,/Y1,out,gemessen ueber Netz,N741
+U124-4,7400,A2,in,gemessen ueber Netz,N743
+U124-5,7400,B2,in,gemessen ueber Netz,N744
+U124-6,7400,/Y2,out,gemessen ueber Netz,N490
 U124-7,7400,GND,pwr,Versorgung laut Datenblatt,
-U124-8,7400,/Y3,out,gemessen ueber Netz,N574
-U124-9,7400,A3,in,gemessen ueber Netz,N379
-U124-10,7400,B3,in,gemessen ueber Netz,N635
-U124-11,7400,/Y4,out,gemessen ueber Netz,N643
-U124-12,7400,A4,in,gemessen ueber Netz,N721
-U124-13,7400,B4,in,gemessen ueber Netz,N720
+U124-8,7400,/Y3,out,gemessen ueber Netz,N577
+U124-9,7400,A3,in,gemessen ueber Netz,N382
+U124-10,7400,B3,in,gemessen ueber Netz,N640
+U124-11,7400,/Y4,out,gemessen ueber Netz,N648
+U124-12,7400,A4,in,gemessen ueber Netz,N728
+U124-13,7400,B4,in,gemessen ueber Netz,N727
 U124-14,7400,VCC,pwr,Versorgung laut Datenblatt,
-U125-1,7474,/CLR1,in,gemessen ueber Netz,N725
-U125-2,7474,D1,in,gemessen ueber Netz,N716
-U125-3,7474,CLK1,in,gemessen ueber Netz,N734
-U125-4,7474,/PR1,in,gemessen ueber Netz,N735
-U125-5,7474,Q1,out,gemessen ueber Netz,N714
-U125-6,7474,/Q1,out,offen,
+U125-1,7474,/CLR1,in,gemessen ueber Netz,N734
+U125-2,7474,D1,in,gemessen ueber Netz,N723
+U125-3,7474,CLK1,in,gemessen ueber Netz,N745
+U125-4,7474,/PR1,in,gemessen ueber Netz,N746
+U125-5,7474,Q1,out,gemessen ueber Netz,N721
+U125-6,7474,/Q1,out,gemessen ueber Netz,N736
 U125-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U125-8,7474,/Q2,out,offen,
-U125-9,7474,Q2,out,gemessen ueber Netz,N729
-U125-10,7474,/PR2,in,gemessen ueber Netz,N736
-U125-11,7474,CLK2,in,gemessen ueber Netz,N737
-U125-12,7474,D2,in,gemessen ueber Netz,N738
-U125-13,7474,/CLR2,in,gemessen ueber Netz,N726
+U125-9,7474,Q2,out,gemessen ueber Netz,N739
+U125-10,7474,/PR2,in,gemessen ueber Netz,N747
+U125-11,7474,CLK2,in,gemessen ueber Netz,N748
+U125-12,7474,D2,in,gemessen ueber Netz,N749
+U125-13,7474,/CLR2,in,gemessen ueber Netz,N735
 U125-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U126-1,7432,A1,in,gemessen ueber Netz,N240
-U126-2,7432,B1,in,gemessen ueber Netz,N664
-U126-3,7432,Y1,out,gemessen ueber Netz,N734
-U126-4,7432,A2,in,gemessen ueber Netz,N714
-U126-5,7432,B2,in,gemessen ueber Netz,N729
-U126-6,7432,Y2,out,gemessen ueber Netz,N739
+U126-1,7432,A1,in,gemessen ueber Netz,N244
+U126-2,7432,B1,in,gemessen ueber Netz,N669
+U126-3,7432,Y1,out,gemessen ueber Netz,N745
+U126-4,7432,A2,in,gemessen ueber Netz,N721
+U126-5,7432,B2,in,gemessen ueber Netz,N739
+U126-6,7432,Y2,out,gemessen ueber Netz,N750
 U126-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U126-8,7432,Y3,out,gemessen ueber Netz,N356
-U126-9,7432,A3,in,gemessen ueber Netz,N740
-U126-10,7432,B3,in,gemessen ueber Netz,N734
-U126-11,7432,Y4,out,gemessen ueber Netz,N736
-U126-12,7432,A4,in,gemessen ueber Netz,N741
-U126-13,7432,B4,in,gemessen ueber Netz,N361
+U126-8,7432,Y3,out,gemessen ueber Netz,N359
+U126-9,7432,A3,in,gemessen ueber Netz,N751
+U126-10,7432,B3,in,gemessen ueber Netz,N745
+U126-11,7432,Y4,out,gemessen ueber Netz,N747
+U126-12,7432,A4,in,gemessen ueber Netz,N752
+U126-13,7432,B4,in,gemessen ueber Netz,N364
 U126-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U127-1,7438,A1,in,gemessen ueber Netz,N706
-U127-2,7438,B1,in,gemessen ueber Netz,N706
-U127-3,7438,/Y1,oc,gemessen ueber Netz,N065
+U127-1,7438,A1,in,gemessen ueber Netz,N712
+U127-2,7438,B1,in,gemessen ueber Netz,N712
+U127-3,7438,/Y1,oc,gemessen ueber Netz,N067
 U127-4,7438,A2,in,offen,
 U127-5,7438,B2,in,offen,
 U127-6,7438,/Y2,oc,offen,
 U127-7,7438,GND,pwr,Versorgung laut Datenblatt,
-U127-8,7438,/Y3,oc,gemessen ueber Netz,N050
-U127-9,7438,A3,in,gemessen ueber Netz,N715
-U127-10,7438,B3,in,gemessen ueber Netz,N715
-U127-11,7438,/Y4,oc,gemessen ueber Netz,N065
-U127-12,7438,A4,in,gemessen ueber Netz,N048
-U127-13,7438,B4,in,gemessen ueber Netz,N695
+U127-8,7438,/Y3,oc,gemessen ueber Netz,N052
+U127-9,7438,A3,in,gemessen ueber Netz,N722
+U127-10,7438,B3,in,gemessen ueber Netz,N722
+U127-11,7438,/Y4,oc,gemessen ueber Netz,N067
+U127-12,7438,A4,in,gemessen ueber Netz,N050
+U127-13,7438,B4,in,gemessen ueber Netz,N701
 U127-14,7438,VCC,pwr,Versorgung laut Datenblatt,
-U128-1,74245,DIR,in,gemessen ueber Netz,N724
-U128-2,74245,A1,io,gemessen ueber Netz,N071
-U128-3,74245,A2,io,gemessen ueber Netz,N042
-U128-4,74245,A3,io,gemessen ueber Netz,N060
-U128-5,74245,A4,io,gemessen ueber Netz,N041
-U128-6,74245,A5,io,gemessen ueber Netz,N059
-U128-7,74245,A6,io,gemessen ueber Netz,N070
-U128-8,74245,A7,io,gemessen ueber Netz,N040
-U128-9,74245,A8,io,gemessen ueber Netz,N058
+U128-1,74245,DIR,in,gemessen ueber Netz,N732
+U128-2,74245,A1,io,gemessen ueber Netz,N073
+U128-3,74245,A2,io,gemessen ueber Netz,N044
+U128-4,74245,A3,io,gemessen ueber Netz,N062
+U128-5,74245,A4,io,gemessen ueber Netz,N043
+U128-6,74245,A5,io,gemessen ueber Netz,N061
+U128-7,74245,A6,io,gemessen ueber Netz,N072
+U128-8,74245,A7,io,gemessen ueber Netz,N042
+U128-9,74245,A8,io,gemessen ueber Netz,N060
 U128-10,74245,GND,pwr,Versorgung laut Datenblatt,
-U128-11,74245,B8,io,gemessen ueber Netz,N302
-U128-12,74245,B7,io,gemessen ueber Netz,N303
-U128-13,74245,B6,io,gemessen ueber Netz,N304
-U128-14,74245,B5,io,gemessen ueber Netz,N305
-U128-15,74245,B4,io,gemessen ueber Netz,N300
-U128-16,74245,B3,io,gemessen ueber Netz,N299
-U128-17,74245,B2,io,gemessen ueber Netz,N298
-U128-18,74245,B1,io,gemessen ueber Netz,N297
-U128-19,74245,/OE,in,gemessen ueber Netz,N742
+U128-11,74245,B8,io,gemessen ueber Netz,N306
+U128-12,74245,B7,io,gemessen ueber Netz,N307
+U128-13,74245,B6,io,gemessen ueber Netz,N308
+U128-14,74245,B5,io,gemessen ueber Netz,N309
+U128-15,74245,B4,io,gemessen ueber Netz,N304
+U128-16,74245,B3,io,gemessen ueber Netz,N303
+U128-17,74245,B2,io,gemessen ueber Netz,N302
+U128-18,74245,B1,io,gemessen ueber Netz,N301
+U128-19,74245,/OE,in,gemessen ueber Netz,N753
 U128-20,74245,VCC,pwr,Versorgung laut Datenblatt,
-U129-1,2114,A6,in,gemessen ueber Netz,N429
-U129-2,2114,A5,in,gemessen ueber Netz,N430
-U129-3,2114,A4,in,gemessen ueber Netz,N431
-U129-4,2114,A3,in,gemessen ueber Netz,N432
-U129-5,2114,A0,in,gemessen ueber Netz,N367
-U129-6,2114,A1,in,gemessen ueber Netz,N366
-U129-7,2114,A2,in,gemessen ueber Netz,N365
-U129-8,2114,/CS,in,gemessen ueber Netz,N647
+U129-1,2114,A6,in,gemessen ueber Netz,N432
+U129-2,2114,A5,in,gemessen ueber Netz,N433
+U129-3,2114,A4,in,gemessen ueber Netz,N434
+U129-4,2114,A3,in,gemessen ueber Netz,N435
+U129-5,2114,A0,in,gemessen ueber Netz,N370
+U129-6,2114,A1,in,gemessen ueber Netz,N369
+U129-7,2114,A2,in,gemessen ueber Netz,N368
+U129-8,2114,/CS,in,gemessen ueber Netz,N652
 U129-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U129-10,2114,/WE,in,Hinweis: Altplan,
-U129-11,2114,IO4,io,gemessen ueber Netz,N408
-U129-12,2114,IO3,io,gemessen ueber Netz,N410
-U129-13,2114,IO2,io,gemessen ueber Netz,N412
-U129-14,2114,IO1,io,gemessen ueber Netz,N414
-U129-15,2114,A9,in,Hinweis: Altplan,
-U129-16,2114,A8,in,Hinweis: Altplan,
-U129-17,2114,A7,in,Hinweis: Altplan,
+U129-10,2114,/WE,in,gemessen ueber Netz,N476
+U129-11,2114,IO4,io,gemessen ueber Netz,N411
+U129-12,2114,IO3,io,gemessen ueber Netz,N413
+U129-13,2114,IO2,io,gemessen ueber Netz,N415
+U129-14,2114,IO1,io,gemessen ueber Netz,N417
+U129-15,2114,A9,in,gemessen ueber Netz,N437
+U129-16,2114,A8,in,gemessen ueber Netz,N438
+U129-17,2114,A7,in,gemessen ueber Netz,N439
 U129-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U130-1,2114,A6,in,gemessen ueber Netz,N429
-U130-2,2114,A5,in,gemessen ueber Netz,N430
-U130-3,2114,A4,in,gemessen ueber Netz,N431
-U130-4,2114,A3,in,gemessen ueber Netz,N432
-U130-5,2114,A0,in,gemessen ueber Netz,N367
-U130-6,2114,A1,in,gemessen ueber Netz,N366
-U130-7,2114,A2,in,gemessen ueber Netz,N365
-U130-8,2114,/CS,in,gemessen ueber Netz,N647
+U130-1,2114,A6,in,gemessen ueber Netz,N432
+U130-2,2114,A5,in,gemessen ueber Netz,N433
+U130-3,2114,A4,in,gemessen ueber Netz,N434
+U130-4,2114,A3,in,gemessen ueber Netz,N435
+U130-5,2114,A0,in,gemessen ueber Netz,N370
+U130-6,2114,A1,in,gemessen ueber Netz,N369
+U130-7,2114,A2,in,gemessen ueber Netz,N368
+U130-8,2114,/CS,in,gemessen ueber Netz,N652
 U130-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U130-10,2114,/WE,in,Hinweis: Altplan+Bild,
-U130-11,2114,IO4,io,gemessen ueber Netz,N409
-U130-12,2114,IO3,io,gemessen ueber Netz,N411
-U130-13,2114,IO2,io,gemessen ueber Netz,N413
-U130-14,2114,IO1,io,gemessen ueber Netz,N415
-U130-15,2114,A9,in,Hinweis: Altplan,
-U130-16,2114,A8,in,Hinweis: Altplan,
-U130-17,2114,A7,in,Hinweis: Altplan,
+U130-10,2114,/WE,in,gemessen ueber Netz,N476
+U130-11,2114,IO4,io,gemessen ueber Netz,N412
+U130-12,2114,IO3,io,gemessen ueber Netz,N414
+U130-13,2114,IO2,io,gemessen ueber Netz,N416
+U130-14,2114,IO1,io,gemessen ueber Netz,N418
+U130-15,2114,A9,in,gemessen ueber Netz,N437
+U130-16,2114,A8,in,gemessen ueber Netz,N438
+U130-17,2114,A7,in,gemessen ueber Netz,N439
 U130-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U131-1,2114,A6,in,gemessen ueber Netz,N429
-U131-2,2114,A5,in,gemessen ueber Netz,N430
-U131-3,2114,A4,in,gemessen ueber Netz,N431
-U131-4,2114,A3,in,gemessen ueber Netz,N432
-U131-5,2114,A0,in,gemessen ueber Netz,N367
-U131-6,2114,A1,in,gemessen ueber Netz,N366
-U131-7,2114,A2,in,gemessen ueber Netz,N365
-U131-8,2114,/CS,in,gemessen ueber Netz,N668
+U131-1,2114,A6,in,gemessen ueber Netz,N432
+U131-2,2114,A5,in,gemessen ueber Netz,N433
+U131-3,2114,A4,in,gemessen ueber Netz,N434
+U131-4,2114,A3,in,gemessen ueber Netz,N435
+U131-5,2114,A0,in,gemessen ueber Netz,N370
+U131-6,2114,A1,in,gemessen ueber Netz,N369
+U131-7,2114,A2,in,gemessen ueber Netz,N368
+U131-8,2114,/CS,in,gemessen ueber Netz,N673
 U131-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U131-10,2114,/WE,in,Hinweis: Altplan,
-U131-11,2114,IO4,io,gemessen ueber Netz,N419
-U131-12,2114,IO3,io,gemessen ueber Netz,N421
-U131-13,2114,IO2,io,gemessen ueber Netz,N423
-U131-14,2114,IO1,io,gemessen ueber Netz,N425
-U131-15,2114,A9,in,Hinweis: Altplan+Bild,
-U131-16,2114,A8,in,Hinweis: Altplan+Bild,
-U131-17,2114,A7,in,Hinweis: Altplan+Bild,
+U131-10,2114,/WE,in,gemessen ueber Netz,N476
+U131-11,2114,IO4,io,gemessen ueber Netz,N422
+U131-12,2114,IO3,io,gemessen ueber Netz,N424
+U131-13,2114,IO2,io,gemessen ueber Netz,N426
+U131-14,2114,IO1,io,gemessen ueber Netz,N428
+U131-15,2114,A9,in,gemessen ueber Netz,N437
+U131-16,2114,A8,in,gemessen ueber Netz,N438
+U131-17,2114,A7,in,gemessen ueber Netz,N439
 U131-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U132-1,2114,A6,in,gemessen ueber Netz,N429
-U132-2,2114,A5,in,gemessen ueber Netz,N430
-U132-3,2114,A4,in,gemessen ueber Netz,N431
-U132-4,2114,A3,in,gemessen ueber Netz,N432
-U132-5,2114,A0,in,gemessen ueber Netz,N367
-U132-6,2114,A1,in,gemessen ueber Netz,N366
-U132-7,2114,A2,in,gemessen ueber Netz,N365
-U132-8,2114,/CS,in,gemessen ueber Netz,N668
+U132-1,2114,A6,in,gemessen ueber Netz,N432
+U132-2,2114,A5,in,gemessen ueber Netz,N433
+U132-3,2114,A4,in,gemessen ueber Netz,N434
+U132-4,2114,A3,in,gemessen ueber Netz,N435
+U132-5,2114,A0,in,gemessen ueber Netz,N370
+U132-6,2114,A1,in,gemessen ueber Netz,N369
+U132-7,2114,A2,in,gemessen ueber Netz,N368
+U132-8,2114,/CS,in,gemessen ueber Netz,N673
 U132-9,2114,GND,pwr,Versorgung laut Datenblatt,
-U132-10,2114,/WE,in,Hinweis: Altplan,
-U132-11,2114,IO4,io,gemessen ueber Netz,N420
-U132-12,2114,IO3,io,gemessen ueber Netz,N422
-U132-13,2114,IO2,io,gemessen ueber Netz,N424
-U132-14,2114,IO1,io,gemessen ueber Netz,N426
-U132-15,2114,A9,in,Hinweis: Altplan,
-U132-16,2114,A8,in,Hinweis: Altplan,
-U132-17,2114,A7,in,Hinweis: Altplan,
+U132-10,2114,/WE,in,gemessen ueber Netz,N476
+U132-11,2114,IO4,io,gemessen ueber Netz,N423
+U132-12,2114,IO3,io,gemessen ueber Netz,N425
+U132-13,2114,IO2,io,gemessen ueber Netz,N427
+U132-14,2114,IO1,io,gemessen ueber Netz,N429
+U132-15,2114,A9,in,gemessen ueber Netz,N437
+U132-16,2114,A8,in,gemessen ueber Netz,N438
+U132-17,2114,A7,in,gemessen ueber Netz,N439
 U132-18,2114,VCC,pwr,Versorgung laut Datenblatt,
-U133-1,7432,A1,in,gemessen ueber Netz,N654
-U133-2,7432,B1,in,gemessen ueber Netz,N533
-U133-3,7432,Y1,out,gemessen ueber Netz,N482
-U133-4,7432,A2,in,gemessen ueber Netz,N533
-U133-5,7432,B2,in,gemessen ueber Netz,N406
-U133-6,7432,Y2,out,gemessen ueber Netz,N484
+U133-1,7432,A1,in,gemessen ueber Netz,N659
+U133-2,7432,B1,in,gemessen ueber Netz,N536
+U133-3,7432,Y1,out,gemessen ueber Netz,N485
+U133-4,7432,A2,in,gemessen ueber Netz,N536
+U133-5,7432,B2,in,gemessen ueber Netz,N409
+U133-6,7432,Y2,out,gemessen ueber Netz,N487
 U133-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U133-8,7432,Y3,out,gemessen ueber Netz,N469
-U133-9,7432,A3,in,gemessen ueber Netz,N484
-U133-10,7432,B3,in,gemessen ueber Netz,N530
-U133-11,7432,Y4,out,gemessen ueber Netz,N696
-U133-12,7432,A4,in,gemessen ueber Netz,N482
-U133-13,7432,B4,in,gemessen ueber Netz,N528
+U133-8,7432,Y3,out,gemessen ueber Netz,N472
+U133-9,7432,A3,in,gemessen ueber Netz,N487
+U133-10,7432,B3,in,gemessen ueber Netz,N533
+U133-11,7432,Y4,out,gemessen ueber Netz,N702
+U133-12,7432,A4,in,gemessen ueber Netz,N485
+U133-13,7432,B4,in,gemessen ueber Netz,N531
 U133-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U134-1,7408,A1,in,gemessen ueber Netz,N743
-U134-2,7408,B1,in,gemessen ueber Netz,N459
-U134-3,7408,Y1,out,gemessen ueber Netz,N744
-U134-4,7408,A2,in,gemessen ueber Netz,N744
-U134-5,7408,B2,in,gemessen ueber Netz,N006
-U134-6,7408,Y2,out,gemessen ueber Netz,N625
+U134-1,7408,A1,in,gemessen ueber Netz,N754
+U134-2,7408,B1,in,gemessen ueber Netz,N462
+U134-3,7408,Y1,out,gemessen ueber Netz,N755
+U134-4,7408,A2,in,gemessen ueber Netz,N755
+U134-5,7408,B2,in,gemessen ueber Netz,N010
+U134-6,7408,Y2,out,gemessen ueber Netz,N630
 U134-7,7408,GND,pwr,Versorgung laut Datenblatt,
 U134-8,7408,Y3,out,offen,
 U134-9,7408,A3,in,offen,
 U134-10,7408,B3,in,offen,
-U134-11,7408,Y4,out,gemessen ueber Netz,N730
-U134-12,7408,A4,in,gemessen ueber Netz,N482
-U134-13,7408,B4,in,gemessen ueber Netz,N484
+U134-11,7408,Y4,out,gemessen ueber Netz,N740
+U134-12,7408,A4,in,gemessen ueber Netz,N485
+U134-13,7408,B4,in,gemessen ueber Netz,N487
 U134-14,7408,VCC,pwr,Versorgung laut Datenblatt,
-U135-1,7432,A1,in,gemessen ueber Netz,N642
-U135-2,7432,B1,in,gemessen ueber Netz,N700
-U135-3,7432,Y1,out,gemessen ueber Netz,N723
-U135-4,7432,A2,in,gemessen ueber Netz,N539
-U135-5,7432,B2,in,gemessen ueber Netz,N689
-U135-6,7432,Y2,out,gemessen ueber Netz,N642
+U135-1,7432,A1,in,gemessen ueber Netz,N647
+U135-2,7432,B1,in,gemessen ueber Netz,N707
+U135-3,7432,Y1,out,gemessen ueber Netz,N731
+U135-4,7432,A2,in,gemessen ueber Netz,N542
+U135-5,7432,B2,in,gemessen ueber Netz,N695
+U135-6,7432,Y2,out,gemessen ueber Netz,N647
 U135-7,7432,GND,pwr,Versorgung laut Datenblatt,
-U135-8,7432,Y3,out,gemessen ueber Netz,N703
-U135-9,7432,A3,in,gemessen ueber Netz,N529
-U135-10,7432,B3,in,gemessen ueber Netz,N482
-U135-11,7432,Y4,out,gemessen ueber Netz,N719
-U135-12,7432,A4,in,gemessen ueber Netz,N642
-U135-13,7432,B4,in,gemessen ueber Netz,N685
+U135-8,7432,Y3,out,gemessen ueber Netz,N686
+U135-9,7432,A3,in,gemessen ueber Netz,N532
+U135-10,7432,B3,in,gemessen ueber Netz,N485
+U135-11,7432,Y4,out,gemessen ueber Netz,N726
+U135-12,7432,A4,in,gemessen ueber Netz,N647
+U135-13,7432,B4,in,gemessen ueber Netz,N691
 U135-14,7432,VCC,pwr,Versorgung laut Datenblatt,
-U136-1,7404,A1,in,gemessen ueber Netz,N642
-U136-2,7404,/Y1,out,gemessen ueber Netz,N663
-U136-3,7404,A2,in,gemessen ueber Netz,N533
-U136-4,7404,/Y2,out,gemessen ueber Netz,N626
-U136-5,7404,A3,in,gemessen ueber Netz,N739
-U136-6,7404,/Y3,out,gemessen ueber Netz,N728
+U136-1,7404,A1,in,gemessen ueber Netz,N647
+U136-2,7404,/Y1,out,gemessen ueber Netz,N668
+U136-3,7404,A2,in,gemessen ueber Netz,N536
+U136-4,7404,/Y2,out,gemessen ueber Netz,N631
+U136-5,7404,A3,in,gemessen ueber Netz,N750
+U136-6,7404,/Y3,out,gemessen ueber Netz,N738
 U136-7,7404,GND,pwr,Versorgung laut Datenblatt,
-U136-8,7404,/Y4,out,gemessen ueber Netz,N740
-U136-9,7404,A4,in,gemessen ueber Netz,N715
-U136-10,7404,/Y5,out,gemessen ueber Netz,N690
-U136-11,7404,A5,in,gemessen ueber Netz,N459
-U136-12,7404,/Y6,out,gemessen ueber Netz,N741
-U136-13,7404,A6,in,gemessen ueber Netz,N664
+U136-8,7404,/Y4,out,gemessen ueber Netz,N751
+U136-9,7404,A4,in,gemessen ueber Netz,N722
+U136-10,7404,/Y5,out,gemessen ueber Netz,N696
+U136-11,7404,A5,in,gemessen ueber Netz,N462
+U136-12,7404,/Y6,out,gemessen ueber Netz,N752
+U136-13,7404,A6,in,gemessen ueber Netz,N669
 U136-14,7404,VCC,pwr,Versorgung laut Datenblatt,
-U137-1,7474,/CLR1,in,gemessen ueber Netz,N189
+U137-1,7474,/CLR1,in,gemessen ueber Netz,N191
 U137-2,7474,D1,in,gemessen ueber Netz,N003
-U137-3,7474,CLK1,in,offen,
-U137-4,7474,/PR1,in,gemessen ueber Netz,N189
-U137-5,7474,Q1,out,offen,
-U137-6,7474,/Q1,out,offen,
+U137-3,7474,CLK1,in,gemessen ueber Netz,N599
+U137-4,7474,/PR1,in,gemessen ueber Netz,N191
+U137-5,7474,Q1,out,gemessen ueber Netz,N729
+U137-6,7474,/Q1,out,gemessen ueber Netz,N733
 U137-7,7474,GND,pwr,Versorgung laut Datenblatt,
 U137-8,7474,/Q2,out,offen,
-U137-9,7474,Q2,out,gemessen ueber Netz,N698
-U137-10,7474,/PR2,in,gemessen ueber Netz,N189
-U137-11,7474,CLK2,in,offen,
-U137-12,7474,D2,in,offen,
-U137-13,7474,/CLR2,in,gemessen ueber Netz,N189
+U137-9,7474,Q2,out,gemessen ueber Netz,N704
+U137-10,7474,/PR2,in,gemessen ueber Netz,N191
+U137-11,7474,CLK2,in,gemessen ueber Netz,N599
+U137-12,7474,D2,in,gemessen ueber Netz,N729
+U137-13,7474,/CLR2,in,gemessen ueber Netz,N191
 U137-14,7474,VCC,pwr,Versorgung laut Datenblatt,
-U138-1,74245,DIR,in,gemessen ueber Netz,N724
-U138-2,74245,A1,io,gemessen ueber Netz,N045
-U138-3,74245,A2,io,gemessen ueber Netz,N063
-U138-4,74245,A3,io,gemessen ueber Netz,N073
-U138-5,74245,A4,io,gemessen ueber Netz,N044
-U138-6,74245,A5,io,gemessen ueber Netz,N062
-U138-7,74245,A6,io,gemessen ueber Netz,N072
-U138-8,74245,A7,io,gemessen ueber Netz,N043
-U138-9,74245,A8,io,gemessen ueber Netz,N061
+U138-1,74245,DIR,in,gemessen ueber Netz,N732
+U138-2,74245,A1,io,gemessen ueber Netz,N047
+U138-3,74245,A2,io,gemessen ueber Netz,N065
+U138-4,74245,A3,io,gemessen ueber Netz,N075
+U138-5,74245,A4,io,gemessen ueber Netz,N046
+U138-6,74245,A5,io,gemessen ueber Netz,N064
+U138-7,74245,A6,io,gemessen ueber Netz,N074
+U138-8,74245,A7,io,gemessen ueber Netz,N045
+U138-9,74245,A8,io,gemessen ueber Netz,N063
 U138-10,74245,GND,pwr,Versorgung laut Datenblatt,
-U138-11,74245,B8,io,gemessen ueber Netz,N261
-U138-12,74245,B7,io,gemessen ueber Netz,N292
-U138-13,74245,B6,io,gemessen ueber Netz,N293
-U138-14,74245,B5,io,gemessen ueber Netz,N294
-U138-15,74245,B4,io,gemessen ueber Netz,N288
-U138-16,74245,B3,io,gemessen ueber Netz,N287
-U138-17,74245,B2,io,gemessen ueber Netz,N284
-U138-18,74245,B1,io,gemessen ueber Netz,N283
-U138-19,74245,/OE,in,gemessen ueber Netz,N745
+U138-11,74245,B8,io,gemessen ueber Netz,N265
+U138-12,74245,B7,io,gemessen ueber Netz,N296
+U138-13,74245,B6,io,gemessen ueber Netz,N297
+U138-14,74245,B5,io,gemessen ueber Netz,N298
+U138-15,74245,B4,io,gemessen ueber Netz,N292
+U138-16,74245,B3,io,gemessen ueber Netz,N291
+U138-17,74245,B2,io,gemessen ueber Netz,N288
+U138-18,74245,B1,io,gemessen ueber Netz,N287
+U138-19,74245,/OE,in,gemessen ueber Netz,N756
 U138-20,74245,VCC,pwr,Versorgung laut Datenblatt,
-U139-1,Z80DMA,A5,tri,gemessen ueber Netz,N430
-U139-2,Z80DMA,A4,tri,gemessen ueber Netz,N431
-U139-3,Z80DMA,A3,tri,gemessen ueber Netz,N432
-U139-4,Z80DMA,A2,tri,gemessen ueber Netz,N365
-U139-5,Z80DMA,A1,tri,gemessen ueber Netz,N366
-U139-6,Z80DMA,A0,tri,gemessen ueber Netz,N367
+U139-1,Z80DMA,A5,tri,gemessen ueber Netz,N433
+U139-2,Z80DMA,A4,tri,gemessen ueber Netz,N434
+U139-3,Z80DMA,A3,tri,gemessen ueber Netz,N435
+U139-4,Z80DMA,A2,tri,gemessen ueber Netz,N368
+U139-5,Z80DMA,A1,tri,gemessen ueber Netz,N369
+U139-6,Z80DMA,A0,tri,gemessen ueber Netz,N370
 U139-7,Z80DMA,CLK,in,gemessen ueber Netz,N002
-U139-8,Z80DMA,/WR,io,gemessen ueber Netz,N654
-U139-9,Z80DMA,/RD,io,gemessen ueber Netz,N406
-U139-10,Z80DMA,/IORQ,io,gemessen ueber Netz,N533
+U139-8,Z80DMA,/WR,io,gemessen ueber Netz,N659
+U139-9,Z80DMA,/RD,io,gemessen ueber Netz,N409
+U139-10,Z80DMA,/IORQ,io,gemessen ueber Netz,N536
 U139-11,Z80DMA,VCC,pwr,Versorgung laut Datenblatt,
-U139-12,Z80DMA,/MREQ,tri,gemessen ueber Netz,N006
-U139-13,Z80DMA,/BAO,out,gemessen ueber Netz,N727
-U139-14,Z80DMA,/BAI,in,gemessen ueber Netz,N692
-U139-15,Z80DMA,/BUSREQ,oc,gemessen ueber Netz,N184
-U139-16,Z80DMA,/CE//WAIT,in,gemessen ueber Netz,N441
+U139-12,Z80DMA,/MREQ,tri,gemessen ueber Netz,N010
+U139-13,Z80DMA,/BAO,out,gemessen ueber Netz,N737
+U139-14,Z80DMA,/BAI,in,gemessen ueber Netz,N698
+U139-15,Z80DMA,/BUSREQ,oc,gemessen ueber Netz,N186
+U139-16,Z80DMA,/CE//WAIT,in,gemessen ueber Netz,N444
 U139-17,Z80DMA,A15,tri,offen,
-U139-18,Z80DMA,A14,tri,gemessen ueber Netz,N624
-U139-19,Z80DMA,A13,tri,gemessen ueber Netz,N623
-U139-20,Z80DMA,A12,tri,gemessen ueber Netz,N622
-U139-21,Z80DMA,A11,tri,gemessen ueber Netz,N011
-U139-22,Z80DMA,A10,tri,gemessen ueber Netz,N009
-U139-23,Z80DMA,A9,tri,gemessen ueber Netz,N434
-U139-24,Z80DMA,A8,tri,gemessen ueber Netz,N435
-U139-25,Z80DMA,RDY,in,gemessen ueber Netz,N657
-U139-26,Z80DMA,/M1,in,gemessen ueber Netz,N744
-U139-27,Z80DMA,D7,io,gemessen ueber Netz,N279
-U139-28,Z80DMA,D6,io,gemessen ueber Netz,N278
-U139-29,Z80DMA,D5,io,gemessen ueber Netz,N277
+U139-18,Z80DMA,A14,tri,gemessen ueber Netz,N629
+U139-19,Z80DMA,A13,tri,gemessen ueber Netz,N628
+U139-20,Z80DMA,A12,tri,gemessen ueber Netz,N627
+U139-21,Z80DMA,A11,tri,gemessen ueber Netz,N015
+U139-22,Z80DMA,A10,tri,gemessen ueber Netz,N013
+U139-23,Z80DMA,A9,tri,gemessen ueber Netz,N437
+U139-24,Z80DMA,A8,tri,gemessen ueber Netz,N438
+U139-25,Z80DMA,RDY,in,gemessen ueber Netz,N662
+U139-26,Z80DMA,/M1,in,gemessen ueber Netz,N755
+U139-27,Z80DMA,D7,io,gemessen ueber Netz,N283
+U139-28,Z80DMA,D6,io,gemessen ueber Netz,N282
+U139-29,Z80DMA,D5,io,gemessen ueber Netz,N281
 U139-30,Z80DMA,GND,pwr,Versorgung laut Datenblatt,
-U139-31,Z80DMA,D4,io,gemessen ueber Netz,N276
-U139-32,Z80DMA,D3,io,gemessen ueber Netz,N274
-U139-33,Z80DMA,D2,io,gemessen ueber Netz,N273
-U139-34,Z80DMA,D1,io,gemessen ueber Netz,N272
-U139-35,Z80DMA,D0,io,gemessen ueber Netz,N271
+U139-31,Z80DMA,D4,io,gemessen ueber Netz,N280
+U139-32,Z80DMA,D3,io,gemessen ueber Netz,N278
+U139-33,Z80DMA,D2,io,gemessen ueber Netz,N277
+U139-34,Z80DMA,D1,io,gemessen ueber Netz,N276
+U139-35,Z80DMA,D0,io,gemessen ueber Netz,N275
 U139-36,Z80DMA,IEO,out,offen,
-U139-37,Z80DMA,/INT//PULSE,oc,gemessen ueber Netz,N185
-U139-38,Z80DMA,IEI,in,gemessen ueber Netz,N746
-U139-39,Z80DMA,A7,tri,gemessen ueber Netz,N436
-U139-40,Z80DMA,A6,tri,gemessen ueber Netz,N429
-U140-1,Z80CPU,A11,tri,gemessen ueber Netz,N009
-U140-2,Z80CPU,A12,tri,gemessen ueber Netz,N011
-U140-3,Z80CPU,A13,tri,gemessen ueber Netz,N622
-U140-4,Z80CPU,A14,tri,gemessen ueber Netz,N623
-U140-5,Z80CPU,A15,tri,gemessen ueber Netz,N624
+U139-37,Z80DMA,/INT//PULSE,oc,gemessen ueber Netz,N187
+U139-38,Z80DMA,IEI,in,gemessen ueber Netz,N757
+U139-39,Z80DMA,A7,tri,gemessen ueber Netz,N439
+U139-40,Z80DMA,A6,tri,gemessen ueber Netz,N432
+U140-1,Z80CPU,A11,tri,gemessen ueber Netz,N013
+U140-2,Z80CPU,A12,tri,gemessen ueber Netz,N015
+U140-3,Z80CPU,A13,tri,gemessen ueber Netz,N627
+U140-4,Z80CPU,A14,tri,gemessen ueber Netz,N628
+U140-5,Z80CPU,A15,tri,gemessen ueber Netz,N629
 U140-6,Z80CPU,CLK,in,gemessen ueber Netz,N004
-U140-7,Z80CPU,D4,io,gemessen ueber Netz,N276
-U140-8,Z80CPU,D3,io,gemessen ueber Netz,N274
-U140-9,Z80CPU,D5,io,gemessen ueber Netz,N277
-U140-10,Z80CPU,D6,io,gemessen ueber Netz,N278
+U140-7,Z80CPU,D4,io,gemessen ueber Netz,N280
+U140-8,Z80CPU,D3,io,gemessen ueber Netz,N278
+U140-9,Z80CPU,D5,io,gemessen ueber Netz,N281
+U140-10,Z80CPU,D6,io,gemessen ueber Netz,N282
 U140-11,Z80CPU,VCC,pwr,Versorgung laut Datenblatt,
-U140-12,Z80CPU,D2,io,gemessen ueber Netz,N273
-U140-13,Z80CPU,D7,io,gemessen ueber Netz,N279
-U140-14,Z80CPU,D0,io,gemessen ueber Netz,N271
-U140-15,Z80CPU,D1,io,gemessen ueber Netz,N272
-U140-16,Z80CPU,/INT,in,gemessen ueber Netz,N185
-U140-17,Z80CPU,/NMI,in,gemessen ueber Netz,N189
+U140-12,Z80CPU,D2,io,gemessen ueber Netz,N277
+U140-13,Z80CPU,D7,io,gemessen ueber Netz,N283
+U140-14,Z80CPU,D0,io,gemessen ueber Netz,N275
+U140-15,Z80CPU,D1,io,gemessen ueber Netz,N276
+U140-16,Z80CPU,/INT,in,gemessen ueber Netz,N187
+U140-17,Z80CPU,/NMI,in,gemessen ueber Netz,N191
 U140-18,Z80CPU,/HALT,out,offen,
-U140-19,Z80CPU,/MREQ,tri,gemessen ueber Netz,N006
-U140-20,Z80CPU,/IORQ,tri,gemessen ueber Netz,N533
-U140-21,Z80CPU,/RD,tri,gemessen ueber Netz,N406
-U140-22,Z80CPU,/WR,tri,gemessen ueber Netz,N654
-U140-23,Z80CPU,/BUSACK,out,gemessen ueber Netz,N567
-U140-24,Z80CPU,/WAIT,in,gemessen ueber Netz,N183
-U140-25,Z80CPU,/BUSREQ,in,gemessen ueber Netz,N640
-U140-26,Z80CPU,/RESET,in,gemessen ueber Netz,N459
-U140-27,Z80CPU,/M1,out,gemessen ueber Netz,N743
-U140-28,Z80CPU,/RFSH,out,gemessen ueber Netz,N182
+U140-19,Z80CPU,/MREQ,tri,gemessen ueber Netz,N010
+U140-20,Z80CPU,/IORQ,tri,gemessen ueber Netz,N536
+U140-21,Z80CPU,/RD,tri,gemessen ueber Netz,N409
+U140-22,Z80CPU,/WR,tri,gemessen ueber Netz,N659
+U140-23,Z80CPU,/BUSACK,out,gemessen ueber Netz,N570
+U140-24,Z80CPU,/WAIT,in,gemessen ueber Netz,N185
+U140-25,Z80CPU,/BUSREQ,in,gemessen ueber Netz,N645
+U140-26,Z80CPU,/RESET,in,gemessen ueber Netz,N462
+U140-27,Z80CPU,/M1,out,gemessen ueber Netz,N754
+U140-28,Z80CPU,/RFSH,out,gemessen ueber Netz,N184
 U140-29,Z80CPU,GND,pwr,Versorgung laut Datenblatt,
-U140-30,Z80CPU,A0,tri,gemessen ueber Netz,N368
-U140-31,Z80CPU,A1,tri,gemessen ueber Netz,N367
-U140-32,Z80CPU,A2,tri,gemessen ueber Netz,N366
-U140-33,Z80CPU,A3,tri,gemessen ueber Netz,N365
-U140-34,Z80CPU,A4,tri,gemessen ueber Netz,N432
-U140-35,Z80CPU,A5,tri,gemessen ueber Netz,N431
-U140-36,Z80CPU,A6,tri,gemessen ueber Netz,N430
-U140-37,Z80CPU,A7,tri,gemessen ueber Netz,N429
-U140-38,Z80CPU,A8,tri,gemessen ueber Netz,N436
-U140-39,Z80CPU,A9,tri,gemessen ueber Netz,N435
-U140-40,Z80CPU,A10,tri,gemessen ueber Netz,N434
-U141-1,Z80CTC,D4,io,gemessen ueber Netz,N276
-U141-2,Z80CTC,D5,io,gemessen ueber Netz,N277
-U141-3,Z80CTC,D6,io,gemessen ueber Netz,N278
-U141-4,Z80CTC,D7,io,gemessen ueber Netz,N279
+U140-30,Z80CPU,A0,tri,gemessen ueber Netz,N371
+U140-31,Z80CPU,A1,tri,gemessen ueber Netz,N370
+U140-32,Z80CPU,A2,tri,gemessen ueber Netz,N369
+U140-33,Z80CPU,A3,tri,gemessen ueber Netz,N368
+U140-34,Z80CPU,A4,tri,gemessen ueber Netz,N435
+U140-35,Z80CPU,A5,tri,gemessen ueber Netz,N434
+U140-36,Z80CPU,A6,tri,gemessen ueber Netz,N433
+U140-37,Z80CPU,A7,tri,gemessen ueber Netz,N432
+U140-38,Z80CPU,A8,tri,gemessen ueber Netz,N439
+U140-39,Z80CPU,A9,tri,gemessen ueber Netz,N438
+U140-40,Z80CPU,A10,tri,gemessen ueber Netz,N437
+U141-1,Z80CTC,D4,io,gemessen ueber Netz,N280
+U141-2,Z80CTC,D5,io,gemessen ueber Netz,N281
+U141-3,Z80CTC,D6,io,gemessen ueber Netz,N282
+U141-4,Z80CTC,D7,io,gemessen ueber Netz,N283
 U141-5,Z80CTC,GND,pwr,Versorgung laut Datenblatt,
-U141-6,Z80CTC,/RD,in,gemessen ueber Netz,N406
+U141-6,Z80CTC,/RD,in,gemessen ueber Netz,N409
 U141-7,Z80CTC,ZC/TO0,out,offen,
 U141-8,Z80CTC,ZC/TO1,out,offen,
 U141-9,Z80CTC,ZC/TO2,out,offen,
-U141-10,Z80CTC,/IORQ,in,gemessen ueber Netz,N533
-U141-11,Z80CTC,IEO,out,gemessen ueber Netz,N747
-U141-12,Z80CTC,/INT,oc,gemessen ueber Netz,N185
-U141-13,Z80CTC,IEI,in,gemessen ueber Netz,N189
-U141-14,Z80CTC,/M1,in,gemessen ueber Netz,N744
+U141-10,Z80CTC,/IORQ,in,gemessen ueber Netz,N536
+U141-11,Z80CTC,IEO,out,gemessen ueber Netz,N758
+U141-12,Z80CTC,/INT,oc,gemessen ueber Netz,N187
+U141-13,Z80CTC,IEI,in,gemessen ueber Netz,N191
+U141-14,Z80CTC,/M1,in,gemessen ueber Netz,N755
 U141-15,Z80CTC,CLK,in,gemessen ueber Netz,N004
-U141-16,Z80CTC,/CE,in,gemessen ueber Netz,N526
-U141-17,Z80CTC,/RESET,in,gemessen ueber Netz,N459
-U141-18,Z80CTC,CS0,in,gemessen ueber Netz,N368
-U141-19,Z80CTC,CS1,in,gemessen ueber Netz,N367
-U141-20,Z80CTC,CLK/TRG3,in,offen,
-U141-21,Z80CTC,CLK/TRG2,in,gemessen ueber Netz,N267
-U141-22,Z80CTC,CLK/TRG1,in,gemessen ueber Netz,N083
-U141-23,Z80CTC,CLK/TRG0,in,gemessen ueber Netz,N267
+U141-16,Z80CTC,/CE,in,gemessen ueber Netz,N529
+U141-17,Z80CTC,/RESET,in,gemessen ueber Netz,N462
+U141-18,Z80CTC,CS0,in,gemessen ueber Netz,N371
+U141-19,Z80CTC,CS1,in,gemessen ueber Netz,N370
+U141-20,Z80CTC,CLK/TRG3,in,"gemessen, frei",
+U141-21,Z80CTC,CLK/TRG2,in,gemessen ueber Netz,N271
+U141-22,Z80CTC,CLK/TRG1,in,gemessen ueber Netz,N085
+U141-23,Z80CTC,CLK/TRG0,in,gemessen ueber Netz,N271
 U141-24,Z80CTC,VCC,pwr,Versorgung laut Datenblatt,
-U141-25,Z80CTC,D0,io,gemessen ueber Netz,N271
-U141-26,Z80CTC,D1,io,gemessen ueber Netz,N272
-U141-27,Z80CTC,D2,io,gemessen ueber Netz,N273
-U141-28,Z80CTC,D3,io,gemessen ueber Netz,N274
-U142-1,Z80PIO,D2,io,gemessen ueber Netz,N273
-U142-2,Z80PIO,D7,io,gemessen ueber Netz,N279
-U142-3,Z80PIO,D6,io,gemessen ueber Netz,N278
-U142-4,Z80PIO,/CE,in,gemessen ueber Netz,N527
-U142-5,Z80PIO,C//D,in,gemessen ueber Netz,N367
-U142-6,Z80PIO,B//A,in,gemessen ueber Netz,N368
-U142-7,Z80PIO,PA7,io,gemessen ueber Netz,N631
-U142-8,Z80PIO,PA6,io,gemessen ueber Netz,N082
-U142-9,Z80PIO,PA5,io,gemessen ueber Netz,N662
-U142-10,Z80PIO,PA4,io,gemessen ueber Netz,N634
+U141-25,Z80CTC,D0,io,gemessen ueber Netz,N275
+U141-26,Z80CTC,D1,io,gemessen ueber Netz,N276
+U141-27,Z80CTC,D2,io,gemessen ueber Netz,N277
+U141-28,Z80CTC,D3,io,gemessen ueber Netz,N278
+U142-1,Z80PIO,D2,io,gemessen ueber Netz,N277
+U142-2,Z80PIO,D7,io,gemessen ueber Netz,N283
+U142-3,Z80PIO,D6,io,gemessen ueber Netz,N282
+U142-4,Z80PIO,/CE,in,gemessen ueber Netz,N530
+U142-5,Z80PIO,C//D,in,gemessen ueber Netz,N370
+U142-6,Z80PIO,B//A,in,gemessen ueber Netz,N371
+U142-7,Z80PIO,PA7,io,gemessen ueber Netz,N636
+U142-8,Z80PIO,PA6,io,gemessen ueber Netz,N084
+U142-9,Z80PIO,PA5,io,gemessen ueber Netz,N667
+U142-10,Z80PIO,PA4,io,gemessen ueber Netz,N639
 U142-11,Z80PIO,GND,pwr,Versorgung laut Datenblatt,
-U142-12,Z80PIO,PA3,io,gemessen ueber Netz,N594
-U142-13,Z80PIO,PA2,io,gemessen ueber Netz,N018
-U142-14,Z80PIO,PA1,io,gemessen ueber Netz,N593
-U142-15,Z80PIO,PA0,io,gemessen ueber Netz,N592
-U142-16,Z80PIO,/ASTB,in,gemessen ueber Netz,N748
-U142-17,Z80PIO,/BSTB,in,gemessen ueber Netz,N749
+U142-12,Z80PIO,PA3,io,gemessen ueber Netz,N598
+U142-13,Z80PIO,PA2,io,gemessen ueber Netz,N020
+U142-14,Z80PIO,PA1,io,gemessen ueber Netz,N597
+U142-15,Z80PIO,PA0,io,gemessen ueber Netz,N596
+U142-16,Z80PIO,/ASTB,in,gemessen ueber Netz,N759
+U142-17,Z80PIO,/BSTB,in,gemessen ueber Netz,N760
 U142-18,Z80PIO,ARDY,out,offen,
-U142-19,Z80PIO,D0,io,gemessen ueber Netz,N271
-U142-20,Z80PIO,D1,io,gemessen ueber Netz,N272
+U142-19,Z80PIO,D0,io,gemessen ueber Netz,N275
+U142-20,Z80PIO,D1,io,gemessen ueber Netz,N276
 U142-21,Z80PIO,BRDY,out,offen,
-U142-22,Z80PIO,IEO,out,gemessen ueber Netz,N746
-U142-23,Z80PIO,/INT,oc,gemessen ueber Netz,N185
-U142-24,Z80PIO,IEI,in,gemessen ueber Netz,N747
+U142-22,Z80PIO,IEO,out,gemessen ueber Netz,N757
+U142-23,Z80PIO,/INT,oc,gemessen ueber Netz,N187
+U142-24,Z80PIO,IEI,in,gemessen ueber Netz,N758
 U142-25,Z80PIO,CLK,in,gemessen ueber Netz,N004
 U142-26,Z80PIO,VCC,pwr,Versorgung laut Datenblatt,
-U142-27,Z80PIO,PB0,io,gemessen ueber Netz,N691
+U142-27,Z80PIO,PB0,io,gemessen ueber Netz,N697
 U142-28,Z80PIO,PB1,io,offen,
 U142-29,Z80PIO,PB2,io,offen,
 U142-30,Z80PIO,PB3,io,offen,
-U142-31,Z80PIO,PB4,io,gemessen ueber Netz,N315
-U142-32,Z80PIO,PB5,io,gemessen ueber Netz,N739
-U142-33,Z80PIO,PB6,io,gemessen ueber Netz,N383
-U142-34,Z80PIO,PB7,io,gemessen ueber Netz,N694
-U142-35,Z80PIO,/RD,in,gemessen ueber Netz,N406
-U142-36,Z80PIO,/IORQ,in,gemessen ueber Netz,N533
-U142-37,Z80PIO,/M1,in,gemessen ueber Netz,N744
-U142-38,Z80PIO,D5,io,gemessen ueber Netz,N277
-U142-39,Z80PIO,D4,io,gemessen ueber Netz,N276
-U142-40,Z80PIO,D3,io,gemessen ueber Netz,N274
+U142-31,Z80PIO,PB4,io,gemessen ueber Netz,N319
+U142-32,Z80PIO,PB5,io,gemessen ueber Netz,N750
+U142-33,Z80PIO,PB6,io,gemessen ueber Netz,N386
+U142-34,Z80PIO,PB7,io,gemessen ueber Netz,N700
+U142-35,Z80PIO,/RD,in,gemessen ueber Netz,N409
+U142-36,Z80PIO,/IORQ,in,gemessen ueber Netz,N536
+U142-37,Z80PIO,/M1,in,gemessen ueber Netz,N755
+U142-38,Z80PIO,D5,io,gemessen ueber Netz,N281
+U142-39,Z80PIO,D4,io,gemessen ueber Netz,N280
+U142-40,Z80PIO,D3,io,gemessen ueber Netz,N278
