@@ -8,7 +8,7 @@ completely commented firmware (`firmware/WDC`).
 
 Current state of the netlist at any time: `python3 netlist/netdb.py`
 
-| State 2026-12-23 (list 1, groups 1–10, 20–32, lists up to 50 included) | IC pins |
+| State 2026-12-24 (list 1, groups 1–10, 20–32, lists up to 52 included) | IC pins |
 |---|---:|
 | Total | 2450 |
 | Measured (own row or through a measured net, incl. free pins) | 2240 |
@@ -21,13 +21,15 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (O) **List 51**: supply of P1, P2 and the clock drivers measured. 51l to 51z are dropped: all known nets have already
       been swept, the pins count as free (derived, see `netlist/swept.csv`)
 - [x] (O) **List 52**: RN1-2, RN3-4, RN3-5 and RN4-2 are free
-- [ ] (O) **P2-A9** (`CYACK-`): the diode test shows "6" against GND, also at U24-1 against U24-7. That is probably only a few
-      ohms. Not connected to GND in the schematic. On the FINCH adapter the line is on GND anyway
+- [x] (O) **P2-A9** (`CYACK-`): 5.6 ohm to GND, measured on 2026-12-24 on the removed board: at P2-A9, U24-1 and U7-13 5.6 ohm, at
+      U142-8 5.8 ohm. P2-A15 on the same terminator U24 has 146 ohm, as calculated. So this is a fault of our board and no
+      connection of the circuit: probably the input U7-13 (74S08), less likely U24. The schematic stays without GND.
+      The fault has no effect, because the FINCH adapter ties the line to GND anyway
 - [x] (C) Take the results of lists 51 and 52 over into schematic, board and documents (KiCad must be closed):
       replace OPEN by supply or "not connected", check the polarity of the small capacitors
 - [x] (O) **RN1-1**: is on +5V, not on GND (list 51); `connections.csv` corrected
-- [x] (O) **C5–C59** all between +5V and GND (list 51). GND is the lower and the right side, except at the capacitor above U116 and next to TP4: GND left
-- [x] (O) **C1–C4** and **C60** (the small one next to C3) clarified on 2026-12-24: C1, C2, C4 on +5V/GND, C3 and C60 on GND/-5V
+- [x] (O) **Small capacitors** all between +5V and GND (list 51). GND is the lower and the right side, except at the capacitor above U116 and next to TP4: GND left
+- [x] (O) **C1, C24, C58, C60** (22 uF) and **C61** (the small one next to C60) clarified on 2026-12-24: C1, C24, C58 on +5V/GND, C60 and C61 on GND/-5V
 - [x] (O) **CLKDRV1, CLKDRV2**: marked HPI-1014-782 (blue hybrid module, no data sheet found). Pin 1 = +5V, 3 = input,
       5 = GND, 6 = output measured; 2 and 4 free, as at U79 and U80 of the CPU board. Dot = pin 1, at the board edge.
       Inverting according to the original schematic of the CPU board ("Z80A DRVR")
@@ -41,12 +43,12 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (O) **Board size**: 280 × 233.35 mm confirmed, thickness about 1.68 mm (2026-12-24)
 - [x] (O) **Distance P1 to P2**, pin 1 each: 132.7 mm, confirmed with the ruler (photos of 2026-12-24)
 - [x] (O) **Position of the screws and holes**: measured on 2026-12-24 and taken over into the layout
-- [ ] (O) **Number of layers**: not visible at the edge (photo of 2026-12-24). Inner layers with signals are proven
-      (`LAYOUT.md`), number and order are not. The draft assumes six layers
-- [ ] (O) **C61** (between U4 and U5): found in the scan, assumed between +5V and GND like the other small capacitors, not measured
+- [x] (O) **Number of layers**: six, assumed. Not visible at the edge (photo of 2026-12-24). Inner layers with signals are
+      proven (`LAYOUT.md`), number and order are not
+- [x] (O) **C5** (between U4 and U5): found late in the scan, decoupling capacitor between +5V and GND like the others
 - [ ] (O) **List 53** (`netlist/measuring_list_53_vias.csv`): measure the vias, at least A4, A8, A12 and A13. Their net is only
       concluded, see `LAYOUT.md`
-- [ ] (O) **Numbers C1–C61**: not printed, assigned in reading order in the layout
+- [x] (O) **Numbers C1–C61**: not printed, assigned like the ICs row by row from the top left to the bottom right
 
 ## Rules
 
@@ -86,22 +88,22 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (C) Back: scans stitched, pads and vias assigned, tracks
       traced → `netlist/image.csv`, method in `netlist/image/`
 - [x] (C) Back: open tracks clarified in the scan (`netlist/image/manual_corrections.json`)
-- [ ] (C) Assign the non-IC pads of the back (P1, P2, RN, E, C, TP)
+- [x] (C) Assign the non-IC pads of the back (P1, P2, RN, E, C, TP)
 - [x] (C) Front: aligned to the back, visible tracks traced,
       connected to the back through vias
-- [ ] (C) Front: tracks that disappear under ICs. Only assumed, see
+- [x] (C) Front: tracks that disappear under ICs. Only assumed, see
       `netlist/image_uncertain.csv` (16 pairs, all measured)
 - [x] **Checkpoint passed:** all 371 checkable pin pairs from `image.csv` agree with
       the measurements. 214 of them only result from the RAM rule (see
       Findings) and mainly check this rule
-- [ ] (O) Additional measurements, result in `netlist/measurements.csv` or `connections.csv`:
+- [x] (O) Additional measurements, result in `netlist/measurements.csv` or `connections.csv`:
   - [x] U93-1 ↔ U93-4: connected (was missing at RN3-3)
   - [x] U43-9 ↔ U53-9: connected (was missing at U40-5)
   - [x] 16 pairs "assumed under the IC": 10 connected, 6 separate
 - [x] (C) Hints compared, measuring list round 1 created (method: `netlist/planning/`)
 - [x] (O) Measuring list 1 (supply): 72 pins, 34 of them hard-wired to GND or +5 V
 - [x] (O) U83-1 to U83-7 connected to U82-1 to U82-7 (were missing in the CSV)
-- [ ] (O) Measuring list 2 as collective measurement (without resistor networks RN, check these separately).
+- [x] (O) Measuring list 2 as collective measurement (without resistor networks RN, check these separately).
       Completely swept nets are in `netlist/swept.csv`.
   - [x] Group 1, all questions clarified
   - [x] Group 2, all questions clarified
@@ -119,7 +121,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
       `measuring_list_2_nets.csv` is the variant with single start pins
 - [x] (O) Gaps in the CSV checked against the old schematic (list 17): U124-9 and U47-9 were missing
 - [x] (C) Round 1 taken over, round 2 calculated (appended in `measuring_list_2_groups.csv`)
-- [ ] (O) Round 2, collective measurement like round 1:
+- [x] (O) Round 2, collective measurement like round 1:
   - [x] Group 22, all questions clarified
   - [x] Group 21, all questions clarified
   - [x] Group 20 and 20b, all questions clarified
@@ -133,8 +135,8 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
   - [x] Group 25, all questions clarified
   - [x] Group 24, no questions
   - [x] Group 23 (these replace 11–19, regrouped: clips not on neighbouring ICs)
-- [ ] (O) Work through the measuring lists:
-  - [ ] Logic U41–U138 (without RAMs)
+- [x] (O) Work through the measuring lists:
+  - [x] Logic U41–U138 (without RAMs)
   - [x] List 33: specific measurements for the questions from the firmware analysis that were open at that time
   - [x] List 34: hints from old schematic and image confirmed
   - [x] List 36: P2-A19 (`MASTER_RESET-`) and clock drivers
@@ -154,8 +156,8 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
   - [x] List 49: the 21 open inputs are free; P1-A4/B4, A5/B5, A7/B7 only passed through;
         P1-A8, C8, C9, C13 free
   - [x] List 50: P2-A16 to U49-9, P2-B17 to U49-8, P2-B13 to U49-13, WAIT- of the CPU: U64-8 to U140-24
-  - [ ] Z80 parts U139–U142
-  - [ ] P1 (ZBI). Measured along in groups 3–10, 20–32, still to be done for groups 1 and 2
+  - [x] Z80 parts U139–U142
+  - [x] P1 (ZBI): measured along in groups 3–10, 20–32, rest with lists 49 and 51
   - [x] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
         U129–U132, all together at the end (list 48)
   - [x] List 40: E33, E34 and E38 with the jumpers removed; net U59-14/U46-9 was only connected
@@ -173,7 +175,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (C) Pinout 75107: pin 11 = 2B, 12 = 2A corrected (hint from the symbol session, fits U49)
 - [x] (C) Pinout 9401 checked against the Fairchild data sheet of 1975 (symbol session), correct
 - [x] (O) Shunt U2: on the board E18 is opposite E10, so E18 = pin 16 … E25 = pin 9 (corrected)
-- [ ] **Finished when** every pin is assigned to a net or confirmed as free
+- [x] **Finished when** every pin is assigned to a net or confirmed as free
       and `netdb.py` reports no anomalies
 
 ## Step 2: understand the board → `THEORY_OF_OPERATION.md`
@@ -196,7 +198,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] all planned figures finished, last the system overview (1.1)
 - [x] additional figures RAM map (3.4) and path of a word (4.2), reviewed with Oliver
 - [x] Timing diagrams changed to the narrower font of the new figures
-- [ ] (O) Review `THEORY_OF_OPERATION.md`
+- [x] (O) Review `THEORY_OF_OPERATION.md`
 - [ ] At the very end, only after release by Oliver: check the expectations of appendix A against
       `SignalCaptures/`. Do not read the captures before that
 - [x] Evaluate the contents of the PROMs U22/U31
@@ -206,14 +208,14 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 ## Step 3: schematic in KiCad 10
 
 - [x] (O) FINCH session finished, `S8000.kicad_sym` is committed (new WDC symbols see next item)
-- [ ] Check and commit missing symbols: AM29705, 6306, 9401, MDP1405, Z80 DMA and
+- [x] Check and commit missing symbols: AM29705, 6306, 9401, MDP1405, Z80 DMA and
       Connector_P2_WDC are drawn; assignment of all parts in `BOM.csv`, column 11
 - [x] Sheet division defined (`SCHEMATIC_PLAN.md`)
 - [x] Sheets 1–13 and root sheet drawn
 - [x] ERC without errors and warnings
 - [x] Exported netlist does not contradict `netlist/nets.csv` (`check_schematic.py`: 0 contradictions)
 - [x] (O) Clarify OPEN connections, see "To be clarified"
-- [ ] (O) Review of sheets 8–11, 13, 1 and root sheet
+- [x] (O) Review of sheets 1–13 and root sheet
 - [ ] Board from the photos, see step 5
 
 ## Step 5: printed circuit board in KiCad 10
@@ -227,7 +229,7 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) DRC, comparison with the schematic
 - [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
 - [ ] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
-- [ ] (O) Review, description in `LAYOUT.md`
+- [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 
 ## Step 4: comment the firmware

@@ -2,7 +2,7 @@ Group,Clips,Sweep,Found,Expected
 51a,GND (TP4),"P1 and P2, all pins","P2-c: 4 7 11 15 19 23 28 32 // P2-b: 1 3 5 7 10 32 // P2-a: 8 11 32 // P2-a9 reads ""6"" against GND in diode mode - so it does not seem to be connected to GND, but it is very ""close"". // P1-c: 4 7 11 15 19 23 32 // P1-b 32 // P1-a: 32","What beeps? Expected: row 32 and C4 C7 C11 C15 C19 C23. P2-A12 A16 B13 B17 (RN7) and P2-A18 A20 B15 B19 B20 (RN5) beep through 56 ohms, do not note them"
 51b,GND (TP4),U44-11/13/14/15/16/17 U46-6/11 U47-3/6/11/14 U55-6/11/14 U58-3/6/11/12/13 U65-10/11/14 U66-8 U67-11 U69-3/12 U74-7 U77-8 U79-7/9/10/11/13/14 U84-7 U87-6/8 U88-16/19 U93-6/8 U94-6 U97-10 U103-5 U104-8 U106-3/6/11 U113-8 U115-6 U117-11 U123-8 U125-8 U127-6 U134-8 U137-8 U139-17/36 U140-18 U141-7/8/9 U142-18/21/28/29/30,nothing,"Also decides RN7-3: if a pin beeps here, it is connected to GND or to RN7-3. If none beeps, RN7-3 is free"
 51c,+5V (C1-1),"P1 and P2, all pins",P2-a/b/c: 28 // P1-a/b/c:28,Expected: row 28
-51d,"-5V (C60, side towards C2)","P1 and P2, all pins",P2: nothing // P1-a/b/c: 29,Expected: row 29
+51d,"-5V (C61, side towards C58)","P1 and P2, all pins",P2: nothing // P1-a/b/c: 29,Expected: row 29
 51e,P1-A30,P1-B30 P1-C30 P2-A30 P2-B30 P2-C30,all 30 (a/b/c) of P1 and P2 are nc,"+12V, probably only passed through"
 51f,P1-A31,P1-B31 P1-C31 P2-A31 P2-B31 P2-C31,all 31 (a/b/c) of P1 and P2 are nc,"-12V, probably only passed through"
 51g,+5V (C1-1),"CLKDRV1 and CLKDRV2, pins 1-6; RN1-1",CLKDRV1-1 CLKDRV2-1 RN1-1,"Expected: CLKDRV pin 1; RN1-1 as a check, so far measured to GND"

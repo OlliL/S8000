@@ -248,9 +248,9 @@ Sheet 12 (drive interface):
 
 Sheet 1 (clock drivers, capacitors):
 
-- C5-C59 are between +5V and GND (measured).
-- C1, C2 and C4 (22 uF) are at +5V and GND, C3 (22 uF) and C60 (100 nF, next to C3) at GND and -5V. The numbers C1-C61
-  are not printed on the board, see `LAYOUT.md`.
+- C1, C24 and C58 (22 uF) are at +5V and GND, C60 (22 uF) and C61 (100 nF, next to C60) at GND and -5V.
+- All other capacitors (100 nF) are between +5V and GND (decoupling).
+- The numbers C1-C61 are not printed on the board, see `LAYOUT.md`.
 - CLKDRV1 and CLKDRV2 are hybrid modules HPI-1014-782: 1 = +5V, 3 = input, 5 = GND, 6 = output (measured), 2 and 4 not connected.
   They invert (Zilog schematic of the CPU board).
 

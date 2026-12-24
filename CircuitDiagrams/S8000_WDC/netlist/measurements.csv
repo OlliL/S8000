@@ -1249,14 +1249,14 @@ RN7-6,U49-8,yes,2026-12-24,"Track in the scan of the back, confirmed by Oliver"
 RN7-1,GND,yes,2026-12-24,"derived: U49-9 has 63 ohms to GND through RN7, RN7-1 is the common pin"
 C1-1,5V+,yes,2026-12-24,Capacitors
 C1-2,GND,yes,2026-12-24,Capacitors
-C2-1,5V+,yes,2026-12-24,Capacitors
-C2-2,GND,yes,2026-12-24,Capacitors
-C3-1,GND,yes,2026-12-24,Capacitors
-C3-2,5V-,yes,2026-12-24,Capacitors
-C4-1,5V+,yes,2026-12-24,Capacitors
-C4-2,GND,yes,2026-12-24,Capacitors
-C60-1,5V-,yes,2026-12-24,"Capacitors, C60 = the small one next to C3"
-C60-2,GND,yes,2026-12-24,"Capacitors, C60 = the small one next to C3"
+C58-1,5V+,yes,2026-12-24,Capacitors
+C58-2,GND,yes,2026-12-24,Capacitors
+C60-1,GND,yes,2026-12-24,Capacitors
+C60-2,5V-,yes,2026-12-24,Capacitors
+C24-1,5V+,yes,2026-12-24,Capacitors
+C24-2,GND,yes,2026-12-24,Capacitors
+C61-1,5V-,yes,2026-12-24,"Capacitors, C61 = the small one next to C60"
+C61-2,GND,yes,2026-12-24,"Capacitors, C61 = the small one next to C60"
 RN7-2,U49-13,yes,2026-12-24,Specific measurement of RN7
 P2-C4,GND,yes,2026-12-24,List 51
 P2-C7,GND,yes,2026-12-24,List 51

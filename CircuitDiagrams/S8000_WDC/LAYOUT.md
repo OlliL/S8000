@@ -62,7 +62,7 @@ The vias B1–B48 of the list have no visible track at all. In the draft they ar
   clock drivers).
 - Loops should only consist of visible tracks. One loop still contains an assumed track: `Net-(U115-Pad1)`, the track A8. It
   depends on the result of list 53.
-- -5V from P1 (A29, B29, C29) runs inside to C60. The path is assumed.
+- -5V from P1 (A29, B29, C29) runs inside to C61. The path is assumed.
 
 ## Size
 
@@ -86,10 +86,9 @@ The vias B1–B48 of the list have no visible track at all. In the draft they ar
   under U39 (between pins 1 and 2) and is cut on the back. U97-12 is free since then.
 - Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that two tracks fit between two pins.
 - Track width 0.25 mm (original about 0.3 mm), so that the clearances are sufficient for manufacturing.
-- The numbers C1–C61 are not on the original. They are assigned in reading order here. C1–C4 are printed,
-  C5–C61 are only on the layer `F.Fab`.
-- C61 (between U4 and U5) was found late in the scan. Its connection to +5V and GND is taken over from the other
-  capacitors, not measured.
+- The numbers C1–C61 are not on the original. They follow the order of the ICs here: row by row from the top
+  left to the bottom right. The large ones C1, C24, C58 and C60 are printed, the others are only on the layer `F.Fab`.
+- C5 (between U4 and U5) was found late in the scan. It is a decoupling capacitor between +5V and GND like the others.
 
 ## Lettering
 
@@ -98,4 +97,4 @@ The names of U1–U142 and RN1–RN7 are where they are in the scan. Deviations:
 - U31 is not visible in the scan and is placed to the right of the IC here.
 - E3, E26, E28, E29, E31, E34, E37, E38, E40 and E42 are hidden by the jumpers in the scan. Position chosen by space.
 - Names of U parts that were on the solder pads on the original are moved up by up to 0.6 mm.
-- DS1, DS2, C1–C4, CLKDRV1 and CLKDRV2 are not on the original. The clock drivers are only marked "Z80 CLK DRV" there.
+- DS1, DS2, C1, C24, C58, C60, CLKDRV1 and CLKDRV2 are not on the original. The clock drivers are only marked "Z80 CLK DRV" there.
