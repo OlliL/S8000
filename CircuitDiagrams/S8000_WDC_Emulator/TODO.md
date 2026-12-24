@@ -17,7 +17,7 @@
 
 - [x] (C) Documents, firmware, CPU boot code and CPU schematic studied
 - [x] (C) Directory and working documents created
-- [ ] (O) Review the documents
+- [x] (O) Review the documents
 
 ## Step 1: ATmega1284P
 
@@ -26,7 +26,7 @@
 - [x] (C) Timing checked against the data sheets; the only weak point is the write pulse at the RAM
 - [x] (C) Schematic, version 0.3 with drawn wires and buses
 - [x] (C) Bill of materials [BOM.md](BOM.md)
-- [ ] (O) Review the schematic
+- [x] (O) Review the schematic
 - [x] (C) Placement plan [ASSEMBLY.pdf](ASSEMBLY.pdf) and wiring list [WIRING.md](WIRING.md)
 - [x] (C) Simulation of board, ATmega and firmware ([simulation](simulation/README.md))
 - [x] (C) Self test firmware for the finished board, runs in the simulation ([firmware/selftest](firmware/selftest/README.md))
@@ -37,7 +37,7 @@
 
 ### Before assembly (O)
 
-- [ ] Review the schematic [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) and compare samples with [WIRING.md](WIRING.md)
+- [x] Review the schematic [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) and compare samples with [WIRING.md](WIRING.md)
 - [ ] Enough wiring wire? About 18 m including waste, and thick wire (at least 0.5 mm) for the supply
 - [ ] **C945:** measure the pin order. The plan expects E-C-B; if yours differs, turn or bend the legs
 - [ ] **Resistor networks:** pin 1 is the common pin (often marked with a dot): 4.7 kohms from there to each other pin
