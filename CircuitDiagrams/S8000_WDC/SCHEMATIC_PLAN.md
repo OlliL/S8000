@@ -9,8 +9,8 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 | Item | Rule |
 |---|---|
 | Files | `S8000_WDC.kicad_sch` (root) and `S8000_WDC_01.kicad_sch` ... `_13.kicad_sch`; sheet names `S8000 WDC 01` ... |
-| Root sheet | A4 in the CPU project. Sheet symbols 15.24 x 29.21 mm in one row, without sheet pins. Below them the spare gates with no-connects and the power units of all multi-gate ICs between +5V and GND. |
-| Paper | A3 where the logic fits (sheets 2, 3, 5 and 6), otherwise A2 |
+| Root sheet | A3 (A4 in the CPU project). Sheet symbols 15.24 x 29.21 mm in one row, without sheet pins. Below them the spare gates with no-connects and the power units of all multi-gate ICs between +5V and GND. |
+| Paper | A3 where the logic fits (root and sheets 1, 2, 3, 5, 6, 9 and 13), otherwise A2 |
 | Grid | 1.27 mm; symbols and wires mostly on 2.54 mm. All text 1.27 mm. |
 | Connections on a sheet | always drawn, no loose labels in the middle of a sheet. Local connections are wires. Many parallel lines to one connector or data path are drawn as a bus; every line has its name at each bus entry (sheet 12: bus `{P2_DRIVE}` with all P2 signals, defined as bus alias in the project). |
 | Gates | A gate is mirrored (pin 10 above pin 9, for example) if this saves a crossing of its input wires. Reference and value stay above the gate. |
@@ -21,7 +21,7 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 | Comments | short notes in blue (`0 0 194`, 1.27 mm). `0 = ...`, `1 = ...` or `rising edge ...` describes the **output** and stands right of the gate, directly at the output wire. A note without a level describes the **whole gate** and stands centred above or below it, at flip-flops directly above the body on the left. No wire runs between a note and its symbol. Group titles in bold, 2 mm |
 | Buses | drawn as bus with a global bus label such as `IAD[0..15]`, local labels at the entries |
 | Connectors | on the last sheet as units A, B, C with global labels at the pins, without `(Sh. n)`. On logic sheets a text such as `P1 - 12C` above the wire. |
-| Supply | symbols +5V and GND directly at ICs with one unit. PWR_FLAGs and supply test points on the last sheet. |
+| Supply | symbols +5V and GND directly at ICs with one unit. PWR_FLAGs stand where the supply has real pins on the same sheet, otherwise ERC calls the flag unconnected: +5V and GND on the root sheet, -5V on sheet 12. |
 | Decoupling | all capacitors on sheet 01 |
 | Jumpers | terminals in a dashed blue box, a blue line shows the setting. The line is only graphic; an invisible label (size 0.01) on both sides makes the connection for ERC and netlist. |
 | Values | short type, for example `7432`, `74374` |
@@ -30,10 +30,10 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 Differences for the WDC:
 
 - P2 is on the drive interface sheet (12), not on the last sheet.
-- The root sheet probably needs A3, because 52 power units and 13 sheet symbols have to fit.
+- The root sheet is A3, because 53 power units and 13 sheet symbols have to fit.
 - **Unconnected pins** get a no-connect flag (blue X) if the measurements found no partner for them, or if they are NC in the data sheet.
-- **Pins that were never measured** get a visible red text `OPEN` at the pin end and no flag, so ERC reports them. These are
-  only P2 pins without a name and RN7 on sheet 12.
+- **Pins that were never measured** get a visible red text `OPEN` at the pin end and no flag, so ERC reports them. Section 6 lists
+  them.
 - **Active low labels:** no wire may run 2.54 mm above the text, it would hide the bar of the name.
 - Pins known only from a hint (old plan, photo) are open pins too; the text is `OPEN (hint)`.
 
@@ -44,7 +44,7 @@ have pins on another sheet, without the supply.
 
 | Sheet | Content | Paper | Units | Global nets |
 |---|---|---|---|---|
-| root | sheet symbols, spare gates, power units | A3 | 14 + 52 power units | - |
+| root | sheet symbols, spare gates, power units | A3 | 16 + 53 power units | - |
 | 01 | Supply, clock drivers, decoupling | A3 | 64 | - |
 | 02 | Z80 CPU, EPROMs, I/O decoder | A3 | 22 | 59 |
 | 03 | Z80 DMA, CTC, PIO | A3 | 5 | 58 |
@@ -167,7 +167,7 @@ P2 with line drivers, line receivers, terminators, control bus latches and drive
 
 ### 13 ZBI connector P1
 
-P1 (units A, B, C), PWR_FLAGs, GND test point.
+P1 (units A, B, C), GND test point.
 
 - Other: P1, TP4
 
@@ -245,11 +245,38 @@ Sheet 12 (drive interface):
   a name: not measured.
 - RN7: no pin measured.
 
-The root sheet holds only the symbols of the drawn sheets so far. ERC therefore still reports missing
-power units (planned on the root sheet), undriven supplies (PWR_FLAGs on sheet 13) and global
-labels and inputs whose partners are on sheets that are not drawn.
-`P2_~{CYACK}` and `P2_~{INDEX}` have the same name as bus line and as global label; they are
-one net, the ERC warning about it is harmless.
+Sheet 1 (clock drivers, capacitors):
+
+- C5-C60 are drawn between +5V and GND. This is an assumption, they were not measured.
+- C1-C4 (22 uF) are OPEN: it is not known which of them belongs to +5V and which to -5V.
+- The supply of CLKDRV1 and CLKDRV2 follows the symbol, it was not measured.
+
+Sheet 8: RN1-2 is OPEN. RN1-1 was measured at GND. The shunt U2 pulls the same lines to GND, so a closed and
+an open position would give the same level. RN1-1 has to be checked again; +5V is expected.
+
+Sheet 10 (disk sequencer):
+
+- RN4-2 is OPEN. U22-9 (O3 of the read table) is unconnected.
+- U13 is the empty socket, only its supply is connected.
+- Names shared with sheet 11: `SEARCHING` = the mark is not found yet, `MARK_SEARCH` = the same, but 0 after the timeout,
+  `~{LAST_BIT}` = last bit of a word; `_DLY` = one bit later.
+
+Sheet 11: `RD_BIT` and `WR_BIT` have the numbers of the memory bus (`RD_BIT5` goes to `MEM_D5`).
+
+Sheet 13 (P1):
+
+- Supply pins (28, 29, 32 and the GND pins of row C) are known only from an old plan: `OPEN (hint)`.
+- OPEN: A15-A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16-C18, C30, C31.
+- A2-B2, A4-B4, A5-B5 and A7-B7 are only passed through to the next board.
+
+**ERC:** the complete project has 111 messages (39 errors, 72 warnings), and every one of them is at an OPEN pin:
+P1, P2, C1-C4, RN1-2, RN3-4/5, RN4-2, RN7. Nothing is excluded or switched off. Pins without a name have the type
+"no connect" in the symbol of P2, so ERC does not report them although they are OPEN too.
+
+Two symbols were added to `../S8000.kicad_sym` for a clean ERC:
+
+- `Connector_P1_WDC`: pin directions seen from this board. `Connector_P1_ZBI` has those of the CPU board.
+- `Terminal_Pin_Passive`: jumper terminal with a passive pin. `Terminal_Pin` (bidirectional) conflicts with the supply.
 
 ## 7. Check against the measurements
 

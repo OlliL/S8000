@@ -158,13 +158,13 @@ RN7,"RES NET 56 OHM 5 RESISTORS BUSSED 6-SIP TH, MSP06C01-560G",,,,,,,,,Device:R
 "E15,E23",Causes bit 10 of address to be either a high or low level,,closed,,,,,,,
 "E16,E24",Causes bit 09 of address to be either a high or low level,,closed,,,,,,,
 "E17,E25",Causes bit 08 of address to be either a high or low level,,closed,,,,,,,
-"E1,E2,E3 + E41,E42,E43",Permit inserting one wait state whenever any on-board memory is accessed or whenever only on-board EPROMs are accessed,E2 to E3 and E42 to E43: Inserts one wait state during access of any on-board memory; E1 to E3 and E42 to 43: Inserts one wait state during access of EPROM only; E41 to E43: No wait states for controller on-board RAM or EPROM,"E2,E3 + E42,E43",,,,,,,S8000:Terminal_Pin
-"E4,E5,E6 + E7,E8,E9",Permit selecting either 2716 or 2732 EPROMs,E4 to E6 and E7 to E9: Use 2716 EPROMs; E5 to E6 and E8 to E9: Use 2732 EPROMs,,,,,,,,S8000:Terminal_Pin
-"E26,E27,E28",E26 to E28: Select BASF drive; E27 to E28: Select IMI drive,,"E26,E28",,,,,,,S8000:Terminal_Pin
-"E29,E30,E31",E29 to E31: Select BASF drive; E30 to E31: Select IMI drive,,"E29,E31",,,,,,,S8000:Terminal_Pin
-"E32,E33,E34",E33 to E34: Select BASF drive; E32 to E34: Select IMI drive,,"E33,E34",,,,,,,S8000:Terminal_Pin
-"E35,E36,E37",E36 to E37: Select BASF drive; E35 to E37: Select IMI drive,,"E36,E37",,,,,,,S8000:Terminal_Pin
-"E38,E39,E40",E38 to E40: Select BASF drive; E39 to E40: Select IMI drive,,"E38,E40",,,,,,,S8000:Terminal_Pin
+"E1,E2,E3 + E41,E42,E43",Permit inserting one wait state whenever any on-board memory is accessed or whenever only on-board EPROMs are accessed,E2 to E3 and E42 to E43: Inserts one wait state during access of any on-board memory; E1 to E3 and E42 to 43: Inserts one wait state during access of EPROM only; E41 to E43: No wait states for controller on-board RAM or EPROM,"E2,E3 + E42,E43",,,,,,,S8000:Terminal_Pin_Passive
+"E4,E5,E6 + E7,E8,E9",Permit selecting either 2716 or 2732 EPROMs,E4 to E6 and E7 to E9: Use 2716 EPROMs; E5 to E6 and E8 to E9: Use 2732 EPROMs,,,,,,,,S8000:Terminal_Pin_Passive
+"E26,E27,E28",E26 to E28: Select BASF drive; E27 to E28: Select IMI drive,,"E26,E28",,,,,,,S8000:Terminal_Pin_Passive
+"E29,E30,E31",E29 to E31: Select BASF drive; E30 to E31: Select IMI drive,,"E29,E31",,,,,,,S8000:Terminal_Pin_Passive
+"E32,E33,E34",E33 to E34: Select BASF drive; E32 to E34: Select IMI drive,,"E33,E34",,,,,,,S8000:Terminal_Pin_Passive
+"E35,E36,E37",E36 to E37: Select BASF drive; E35 to E37: Select IMI drive,,"E36,E37",,,,,,,S8000:Terminal_Pin_Passive
+"E38,E39,E40",E38 to E40: Select BASF drive; E39 to E40: Select IMI drive,,"E38,E40",,,,,,,S8000:Terminal_Pin_Passive
 ,,note: E30 connected with: U78-6,,,,,,,,
 C1,CAP TANT 22UF 20V 20% AXIAL HERMETIC,,,,,,,,,Device:C_Polarized_Small_US
 C2,CAP TANT 22UF 20V 20% AXIAL HERMETIC,,,,,,,,,Device:C_Polarized_Small_US

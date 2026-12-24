@@ -6430,7 +6430,7 @@
 			)
 		)
 		(embedded_fonts no)
-	) (symbol "S8000:Terminal_Pin"
+	) (symbol "S8000:Terminal_Pin_Passive"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -6489,7 +6489,7 @@
 				)
 			)
 		)
-		(symbol "Terminal_Pin_0_1"
+		(symbol "Terminal_Pin_Passive_0_1"
 			(circle
 				(center -0.635 -1.27)
 				(radius 0.635)
@@ -6502,8 +6502,8 @@
 				)
 			)
 		)
-		(symbol "Terminal_Pin_1_1"
-			(pin bidirectional line
+		(symbol "Terminal_Pin_Passive_1_1"
+			(pin passive line
 				(at -8.89 -1.27 0)
 				(length 7.62)
 				(name ""
@@ -8738,11 +8738,11 @@
 (global_label "SEARCHING" (shape output) (at 533.4 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "0d820824-9e2a-5033-b834-52cbf3a89f87") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 533.4 228.6 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))))
 (text "(Sh. 11)" (exclude_from_sim no) (at 558.8 228.6 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e97b2452-a406-566a-b64f-34343930be15"))
 (wire (pts (xy 335.28 228.6) (xy 533.4 228.6)) (stroke (width 0) (type default)) (uuid "75cc4124-0b17-56da-aa0f-65ea0d0ff559"))
-(symbol (lib_id "S8000:Terminal_Pin") (at 181.61 240.03 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "3d80e6fe-d451-5d4c-aa9b-fe80ad9764d6")
+(symbol (lib_id "S8000:Terminal_Pin_Passive") (at 181.61 240.03 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "3d80e6fe-d451-5d4c-aa9b-fe80ad9764d6")
 (property "Reference" "E35" (at 180.975 238.76 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Value" "" (at 181.61 240.03 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Footprint" "" (at 181.61 240.03 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 181.61 240.03 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Description" "" (at 181.61 240.03 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(pin "" (uuid "2b0a19eb-1703-50ca-995b-07992f0d7b26"))(instances (project "S8000_WDC" (path "/84743098-b125-59af-bec3-9f85abba02ad/41ce3e89-49f9-56f1-8843-2c047ed69e53" (reference "E35") (unit 1)))))
-(symbol (lib_id "S8000:Terminal_Pin") (at 181.61 250.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d52e3735-977e-527d-bc59-9ba5e4cc1a3a")
+(symbol (lib_id "S8000:Terminal_Pin_Passive") (at 181.61 250.19 0) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "d52e3735-977e-527d-bc59-9ba5e4cc1a3a")
 (property "Reference" "E36" (at 180.975 248.92 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Value" "" (at 181.61 250.19 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Footprint" "" (at 181.61 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 181.61 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Description" "" (at 181.61 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(pin "" (uuid "9bc3e233-010b-5598-a9e4-78bebd453cd4"))(instances (project "S8000_WDC" (path "/84743098-b125-59af-bec3-9f85abba02ad/41ce3e89-49f9-56f1-8843-2c047ed69e53" (reference "E36") (unit 1)))))
-(symbol (lib_id "S8000:Terminal_Pin") (at 199.39 250.19 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "16391531-fe2b-5f7b-be90-5a62be9477e2")
+(symbol (lib_id "S8000:Terminal_Pin_Passive") (at 199.39 250.19 0) (mirror y) (unit 1) (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no) (uuid "16391531-fe2b-5f7b-be90-5a62be9477e2")
 (property "Reference" "E37" (at 200.025 248.92 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Value" "" (at 199.39 250.19 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Footprint" "" (at 199.39 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Datasheet" "" (at 199.39 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(property "Description" "" (at 199.39 250.19 0) (hide yes) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))(pin "" (uuid "5773d987-bf3c-5fbf-822d-2ef2459be4ab"))(instances (project "S8000_WDC" (path "/84743098-b125-59af-bec3-9f85abba02ad/41ce3e89-49f9-56f1-8843-2c047ed69e53" (reference "E37") (unit 1)))))
 (rectangle (start 177.8 234.95) (end 203.2 256.54) (stroke (width 0) (type dash) (color 0 0 194 1)) (fill (type none)) (uuid "52e26eac-4b57-5dc7-9bda-f4baf099333a"))
 (bus_entry (at 157.48 238.76) (size 2.54 2.54) (stroke (width 0) (type default)) (uuid "97e3cffb-2b48-5fd9-b917-29ed4189b2df"))

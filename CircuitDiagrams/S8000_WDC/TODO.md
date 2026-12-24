@@ -132,7 +132,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
   - [x] LEDs Dialco 555-2003 (rot, 5 V, Vorwiderstand eingebaut), Anoden an +5 V.
         DS1 (READ, bei U9): Kathode an E30, U22-13, U78-6. DS2 (bei U25): Kathode an
         E27, U31-13, U57-4, U78-8. Der Name DS2 fehlt auf unserem Board, steht aber auf
-        einer anderen Revision (DSCF0467.JPG). Im SCHEMATIC_PLAN und Schaltplan fehlen beide noch
+        einer anderen Revision (DSCF0467.JPG). Beide sind auf Blatt 10
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
 - [ ] (O) Fehlende BOM-Werte: Typ der Taktreiber
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
@@ -167,18 +167,21 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
       `SignalCaptures/` prüfen. Bis dahin die Aufzeichnungen nicht lesen
 - [x] Inhalt der PROMs U22/U31 auswerten
 - [x] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware (`FIRMWARE_MANUAL.md`, 7 und 8)
-- [ ] Netze sinnvoll benennen
+- [x] Netze sinnvoll benannt
 
 ## Schritt 3: Schaltplan in KiCad 10
 
 - [x] (O) FINCH-Sitzung fertig, `S8000.kicad_sym` ist committet (neue WDC-Symbole siehe nächster Punkt)
 - [ ] Fehlende Symbole prüfen und committen: gezeichnet sind AM29705, 6306, 9401, MDP1405, Z80 DMA und
       Connector_P2_WDC; Zuordnung aller Bauteile in `BOM.csv`, Spalte 11
-- [ ] Blattaufteilung festlegen (etwa 10–13 Blätter)
-- [ ] Blätter zeichnen, Stil wie `S8000_CPU` (A2/A3, globale Labels, „(Sh. n)“)
-- [ ] ERC ohne Fehler und Warnungen
-- [ ] Exportierte Netzliste stimmt exakt mit `netlist/netze.csv` überein
-- [ ] (O) Review der Blätter
+- [x] Blattaufteilung festgelegt (`SCHEMATIC_PLAN.md`)
+- [x] Blätter 1–13 und Hauptblatt gezeichnet
+- [ ] ERC ohne Fehler und Warnungen: es bleiben 111 Meldungen, alle an OPEN-Pins
+- [x] Exportierte Netzliste widerspricht `netlist/netze.csv` nicht (`check_schematic.py`: 0 Widersprüche)
+- [ ] (O) OPEN-Verbindungen klären: P1, P2, C1–C4, RN1-2, RN3-4/5, RN4-2, RN7; dazu RN1-1 (an GND gemessen,
+      +5V erwartet) und ob C5–C60 alle an +5V liegen
+- [ ] (O) Review der Blätter 8–11, 13, 1 und Hauptblatt
+- [ ] Leiterplatte nach den Fotos, erst wenn alle OPEN geklärt sind
 
 ## Schritt 4: Firmware kommentieren
 
