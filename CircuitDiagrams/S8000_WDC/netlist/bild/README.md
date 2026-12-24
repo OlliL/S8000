@@ -9,7 +9,7 @@ Ergebnis:
 - `verbindungen.json`: Koordinaten aller Pads und Vias, Netze beider Seiten
 - `handkorrekturen.json`: von Hand am Scan entschiedene Stellen
 
-Python aus `AI/.venv` (numpy, scipy, cv2), Zwischendateien in `WDC_TMP`:
+Python mit den Paketen numpy, scipy und opencv-python, Zwischendateien in `WDC_TMP`:
 
     export WDC_TMP=/pfad/zum/arbeitsordner
 

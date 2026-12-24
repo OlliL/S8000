@@ -32,3 +32,14 @@ Type MMI 6306-1 (AM27S13 compatible), 512 x 4 bit, the same for both versions.
 | `u22.bin` | 34-0214 / 00 |
 | `u31.bin` | 34-0215 / 00 |
 | `u23.bin` | empty socket, no file |
+
+## Handbook texts
+
+OCR texts of the pages about the WDC, in [handbook](handbook):
+
+| File | Source |
+|---|---|
+| [Section 4.5.2](handbook/03_3237_04__4_5_2_Winchester_Disk_Controller.txt) | hardware reference manual 03-3237-04, Winchester disk controller |
+| [Appendix B](handbook/03_3237_04__Appendix_B.txt) | hardware reference manual 03-3237-04, WDC commands |
+| [Appendix E](handbook/03-3198-01__Appendix_E_SADIE_WDC_TEST_DESCRIPTIONS.txt) | hardware reference manual 03-3198-01, SADIE tests of the WDC |
+| [Page 3-13](handbook/03_3246_04__page_3_13.txt) | ZEUS administration manual 03-3246-04, disk table |

@@ -637,14 +637,14 @@ The numbers are the same in all documents about the WDC.
 |---|---|
 | S1 | `firmware/CPU/1.2/p.disk.s`, CPU disk firmware |
 | S2 | `firmware/CPU/1.2/p.testothr.s`, CPU controller tests |
-| S5 | `AI/ocr/03_3237_04__4_5_2_Winchester_Disk_Controller.txt`, hardware reference manual, section 4.5.2 |
-| S6 | `AI/ocr/03_3237_04__Appendix_B.txt`, WDC commands |
+| S5 | [`03_3237_04__4_5_2_Winchester_Disk_Controller.txt`](handbook/03_3237_04__4_5_2_Winchester_Disk_Controller.txt), hardware reference manual, section 4.5.2 |
+| S6 | [`03_3237_04__Appendix_B.txt`](handbook/03_3237_04__Appendix_B.txt), WDC commands |
 | S8 | `ZEUS/usr/sys/dev/zd.4` |
 | S9 | `ZEUS/usr/sys/dev/zd.asm` |
 | S10 | `ZEUS/usr/sys/dev/zd.nm` |
 | S11 | `ZEUS/usr/sys/conf/conf2.icp.o`, `conf2.nicp.o`; `_zdioaddr` = `8000h` |
 | S12-S14 | `SignalCaptures/CPU_1.2_WDC_TEST_ENTRY_Part01.csv` to `Part03.csv` |
-| S15 | `AI/ocr/03_3246_04__page_3_13.txt`, ZEUS administration manual, disk table |
+| S15 | [`03_3246_04__page_3_13.txt`](handbook/03_3246_04__page_3_13.txt), ZEUS administration manual, disk table |
 | S17 | SADIE 3.5 tape, standalone programs WDCFMT, WDCMEDIA, WDCTEST, WDCMON, WDCCRC (tests 12-16); disassembled with load address `9000h` |
 | S25 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-3F, 77653332 rev. C, March 1982, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/finch/77653332C_Finch_9410-3F_Product_Specification_Mar1982.pdf). **The main source for the drive**: Dash 3 interface; more documents in the [same directory](https://bitsavers.org/pdf/cdc/discs/finch/) |
 | S26 | EPROM images 34-0611-00A and 34-0612-00A and photos of the board, [bitsavers](https://bitsavers.org/pdf/zilog/s8000/s8000/boards/Disk/) |
