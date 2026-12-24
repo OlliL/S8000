@@ -556,19 +556,25 @@ accepted. There are no DMA cycles and no interrupts. The full comparison is in
 
 ## 11. The ZEUS driver as a user
 
-`zd` [S8-S11] uses the same base `8000h`, stored in `_zdioaddr`.
+`zd` [S8-S11] uses the same base `8000h`, stored in `_zdioaddr`. The details below come from the C source, which was
+reconstructed and compiles to the identical bytes [S28]. They are read from the code, not tested on the machine.
 
-- `zdopen` sends command `16h`; the 6-byte records are the Read Extended ID reply.
+- The first `zdopen` sends command `16h`; the 6-byte records are the Read Extended ID reply. Only heads and sectors per
+  track are used. Then it sets the interrupt identifier with `0Ch`.
 - `zdstart` computes cylinder, head and sector like the CPU firmware and sends `21h`
-  (read) or `22h` (write).
+  (read) or `22h` (write). One command moves up to `FC00h` bytes (126 blocks), across tracks and cylinders.
+- The block number on the drive has 16 bits, so a drive can have at most 65,536 blocks (32 MB).
 - `zdint` receives the interrupt identifier and tests bit 8, the "unrecoverable
-  error" bit of the ending status.
+  error" bit of the ending status. It looks at no other bit: a **rejected** command (`8`, bit 11) counts as good and
+  leaves the buffer unchanged, a **recovered** one (`4`, bit 10) is not reported.
 - On an error it reads the detailed status. If the map error bit is set in byte 5, it
-  sends command `13h` (rebuild defect table) by itself, reads the status again and
-  prints a message if the bad disk bit is set. It then sends a restore (`04h`) and
-  repeats the request, up to 4 times.
-- `zdint` ends with a write of 0 to `8010h`, see 2.2.
-- `polled_command` waits for bits 7, 1 and 3 like the CPU firmware.
+  sends command `13h` (rebuild defect table) by itself and reads the status again. If the bad disk bit is set then, the
+  kernel stops with a panic. Otherwise it sends a restore (`04h`) and repeats the request, 4 attempts in all.
+- The first failed attempt of a request gives no message, only the second and later ones do. Together with the
+  unreported "recovered", a drive that is getting worse is noticed late.
+- `zdint` starts the next request first and writes the 0 to `8010h` after that, see 2.2. On the original board this is
+  harmless, because "requested" and "under service" are two flip-flops.
+- `polled_command` waits for bits 7, 1 and 3 like the CPU firmware, also without a timeout.
 
 This confirms the meaning of the ending status and of the media error bits. SADIE uses
 the same tests: bit 0 = hard error, bit 2 = soft error, bit 3 = invalid command.
@@ -652,3 +658,4 @@ The numbers are the same in all documents about the WDC.
 | S25 | Control Data (Magnetic Peripherals), Product Specification Finch Disk Drive Model 9410-3F, 77653332 rev. C, March 1982, [PDF at bitsavers](https://bitsavers.org/pdf/cdc/discs/finch/77653332C_Finch_9410-3F_Product_Specification_Mar1982.pdf). **The main source for the drive**: Dash 3 interface; more documents in the [same directory](https://bitsavers.org/pdf/cdc/discs/finch/) |
 | S26 | EPROM images 34-0611-00A and 34-0612-00A and photos of the board, [bitsavers](https://bitsavers.org/pdf/zilog/s8000/s8000/boards/Disk/) |
 | S27 | EPROM images 34-0611-01 and 34-0612-01 and photos of the board, [bitsavers](https://bitsavers.org/pdf/zilog/s8000/s8000_sys_w_fpu/Zilog_Winchester_Disk_Controller/) |
+| S28 | `src/zeus/uts/dev/zd.c` of the ZEUS reconstruction (separate repository ZEUS-WEGA), driver revision 4.7 of 06/14/84 |

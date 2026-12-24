@@ -9,15 +9,22 @@ The interface to copy is described in [FIRMWARE_MANUAL.md](FIRMWARE_MANUAL.md).
   register.
 - A write to register 0 clears bit 7. Then show `F1h`, and `F9h` or `FDh` at the end, or
   `FAh` for a rejected command.
-- The minimum for booting is `16h`, `01h`, `04h` and `03h`; ZEUS also needs `21h`, `22h`
+- The minimum for booting is `16h`, `01h`, `04h` and `03h`; ZEUS also needs `0Ch`, `21h`, `22h`
   and interrupts, which it acknowledges with a write of 0 to `8010h`. `12h` and `13h` can simply succeed.
+- ZEUS writes the next command **before** it acknowledges the interrupt of the last one. Keep "requested" and "under
+  service" apart like the original: the acknowledge must not clear a new request, and a new interrupt has to wait for it.
+- Update the C/S register before the interrupt, so that the handler never sees the old value.
+- End a failed `21h` or `22h` with "error" (`1`), never with "rejected" (`8`): ZEUS takes "rejected" for success.
+- Do not report a map error: ZEUS then sends `13h`, and stops with a panic if the bad disk bit is set after it.
+- One command can move up to 126 blocks, across cylinders.
 - Answer `16h` with 600 cylinders, 3 heads, 24 sectors, 605 cylinders for unit 0 and
   zeros for the units that do not exist.
-- The image needs 43,200 blocks. Headers, defect table and spare cylinders stay
+- The image needs 43,200 blocks. The limit of the ZEUS driver is 65,536 blocks (32 MB) for each of the 4 units; it takes
+  heads and sectors per track from the reply to `16h`. Headers, defect table and spare cylinders stay
   invisible unless `0bh`, `0fh` or `17h` are to be supported.
 - Host memory is accessed by DMA with a 24-bit byte address, one word per cycle. The
   address must carry over the 64 KB boundary.
-- The CPU firmware has no timeout: a missing status bit hangs the machine.
+- The CPU firmware and the ZEUS driver have no timeout: a missing status bit hangs the machine.
 
 ## 2. Alternative: emulate the drive
 

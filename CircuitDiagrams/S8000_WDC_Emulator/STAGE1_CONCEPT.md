@@ -141,6 +141,9 @@ Notes for stage 2 (estimate, no schematic yet):
 - In TTL like the original: about 5 to 6 ICs (two registers for the identifier, a dual flip-flop, 2 to 3 gate ICs) and a transistor for `INT2-`.
 - With the identifier from the processor: about 2 to 3 ICs. The chain `IEI2`/`IEO2` must work during its reset too, and the write to `8010h` that ends
   the interrupt needs a latch, because `DS-` is only 56 to 64 ns low.
+- "Requested" and "under service" must be two separate states: ZEUS writes the next command before it acknowledges the last
+  interrupt. If the acknowledge cleared a new request, ZEUS would hang. More rules for ZEUS are in
+  [EMULATOR_NOTES.md](../../firmware/WDC/EMULATOR_NOTES.md#1-emulate-the-controller).
 - The ATmega of stage 1 has no free pin for it.
 - Open: how long the CPU waits for the identifier in the acknowledge cycle, and whether `WAIT-` works there.
 
