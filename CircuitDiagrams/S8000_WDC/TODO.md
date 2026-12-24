@@ -226,7 +226,7 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) Take over visible tracks, complete hidden ones
 - [x] (C) DRC, comparison with the schematic
 - [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
-- [ ] (C) Take the results of list 53 over into the layout, remove the last short loops of estimated tracks
+- [ ] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
 - [ ] (O) Review, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 

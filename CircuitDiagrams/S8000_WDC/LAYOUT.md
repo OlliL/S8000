@@ -14,6 +14,7 @@ the back (`netlist/image/scans/`). **Draft, not ready for ordering yet:** first 
 | Inner layers `GND`, `+5V` | assumed as full planes; which one is on top is unknown |
 
 Every visible track and every via has a net and leads somewhere: there are no loose ends and no copper without a net.
+At every signal via the tracks change the layer.
 
 The groups can be clicked in KiCad and are then selected as a whole.
 
@@ -31,8 +32,8 @@ These nets can only run inside. In the second RAM column (U71, U81 … U130) the
 visible path outside. The scans do not show how many inner layers there are and where the tracks run on them. No copper
 can be seen at the edge of the board either. The replica has six layers.
 
-Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 8.9 m estimated. Inner layers
-26.7 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 7.9 m estimated. Inner layers
+27.8 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
 
 ### Where the assignment is still open
 
@@ -53,12 +54,14 @@ The vias B1–B48 of the list have no visible track at all. In the draft they ar
 
 - All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
 - No loose track ends, no vias with fewer than two connections, no copper without a net.
-- Rules: clearance at least 0.1 mm. With 0.127 mm there are 56 violations, with 0.15 mm 499.
-- DRC: no errors. 41 warnings: 19 vias of the original whose tracks arrive and leave on the same layer in the draft (the
-  scans do not show where they change the layer), 12 parts overlap closely as on the original, 10 texts are smaller than
-  0.8 mm (jumpers and clock drivers).
-- Loops should only consist of visible tracks. Five nets still have a short estimated piece that closes a loop: `IN_~{DS}`,
-  `~{IOWR}`, `MEM_D11`, `Z80_D2` and the track A8. They are revised together with the results of list 53.
+- Rules: clearance at least 0.1 mm. With 0.127 mm there are 49 violations, with 0.15 mm at least 499
+  (KiCad stops counting there).
+- Every signal via connects tracks on at least two layers. A via in the original has a purpose: where only one layer is
+  visible, the connection continues on a hidden layer.
+- DRC: no errors. 22 warnings: 12 parts overlap closely as on the original, 10 texts are smaller than 0.8 mm (jumpers and
+  clock drivers).
+- Loops should only consist of visible tracks. One loop still contains an assumed track: `Net-(U115-Pad1)`, the track A8. It
+  depends on the result of list 53.
 - -5V from P1 (A29, B29, C29) runs inside to C60. The path is assumed.
 
 ## Size
