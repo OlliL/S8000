@@ -40,10 +40,13 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (O) **P2, supply and all pins without a name**: supply measured, rest free (list 51)
 - [x] (O) **Board size**: 280 × 233.35 mm confirmed, thickness about 1.68 mm (2026-12-24)
 - [x] (O) **Distance P1 to P2**, pin 1 each: 132.7 mm, confirmed with the ruler (photos of 2026-12-24)
-- [x] (O) **Position of the screws and holes**: measured on 2026-12-24, still to be taken over into the layout
+- [x] (O) **Position of the screws and holes**: measured on 2026-12-24 and taken over into the layout
 - [ ] (O) **Number of layers**: not visible at the edge (photo of 2026-12-24). Inner layers with signals are proven
       (`LAYOUT.md`), number and order are not. The draft assumes six layers
-- [ ] (O) **Numbers C1–C60**: not printed, assigned in reading order in the layout
+- [ ] (O) **C61** (between U4 and U5): found in the scan, assumed between +5V and GND like the other small capacitors, not measured
+- [ ] (O) **List 53** (`netlist/measuring_list_53_vias.csv`): measure the vias, at least A4, A8, A12 and A13. Their net is only
+      concluded, see `LAYOUT.md`
+- [ ] (O) **Numbers C1–C61**: not printed, assigned in reading order in the layout
 
 ## Rules
 
@@ -222,7 +225,8 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) Place the parts
 - [x] (C) Take over visible tracks, complete hidden ones
 - [x] (C) DRC, comparison with the schematic
-- [ ] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
+- [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
+- [ ] (C) Take the results of list 53 over into the layout, remove the last short loops of estimated tracks
 - [ ] (O) Review, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 

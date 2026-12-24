@@ -9,10 +9,11 @@ the back (`netlist/image/scans/`). **Draft, not ready for ordering yet:** first 
 |---|---|
 | Back (`B.Cu`) | all tracks from the scan; connected straight under adhesive tape and blue wires |
 | Front between the ICs (`F.Cu`) | from the scan |
-| Front under the ICs | guessed: shortest matching connection. Group "added (not visible in the scan)" |
+| Front under the ICs | estimated: every visible track is continued to a matching partner. Group "added (not visible in the scan)" |
 | `Signal.inner1`, `Signal.inner2` | assumed. Group "inner (assumed)", with their own small vias (0.6 mm) |
 | Inner layers `GND`, `+5V` | assumed as full planes; which one is on top is unknown |
-| `Loose.front`, `Loose.back` | pieces that are visible in the scan but not assigned to a net, only drawn, no copper |
+
+Every visible track and every via has a net and leads somewhere: there are no loose ends and no copper without a net.
 
 The groups can be clicked in KiCad and are then selected as a whole.
 
@@ -30,16 +31,34 @@ These nets can only run inside. In the second RAM column (U71, U81 … U130) the
 visible path outside. The scans do not show how many inner layers there are and where the tracks run on them. No copper
 can be seen at the edge of the board either. The replica has six layers.
 
-Track lengths in the draft: back 21.4 m seen. Front 9.3 m seen and 8.9 m guessed. Inner layers 32.8 m assumed.
-Another 1.6 m are visible on the front, but could not be assigned to a net (`Loose.front`). The tracks on the front were
-moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 8.9 m estimated. Inner layers
+26.7 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+
+### Where the assignment is still open
+
+Some tracks between two vias are visible, but both ends disappear under ICs or into inner layers. Their net is concluded
+from the position and the schematic, not measured. `netlist/measuring_list_53_vias.csv` (picture with the same name) lists
+them. Several nets are possible for these:
+
+| No. | Vias near | In the draft | Also possible |
+|---|---|---|---|
+| A4 | U86-6, U85-2 | `RD_START` | `MARK_SEARCH` |
+| A8 | U136-14, U125-2 | U115-1 / U85-6 | `RESET`, U125-3 / U126-10 |
+| A12 | U142-4, U140-27 | `SEL_CTC` | `SEL_PIO` |
+| A13 | U140-17, U141-13 | `SEL_PIO` | `SEL_CTC` |
+
+The vias B1–B48 of the list have no visible track at all. In the draft they are used by connections on hidden layers.
 
 ## Check
 
 - All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
-- Rules: clearance at least 0.1 mm. With 0.127 mm there are 3 violations, with 0.15 mm 339.
-- DRC: no errors. 254 warnings: 232 tracks and vias end in the scan without a visible partner, 12 parts overlap closely
-  as on the original, 10 texts are smaller than 0.8 mm (jumpers and clock drivers).
+- No loose track ends, no vias with fewer than two connections, no copper without a net.
+- Rules: clearance at least 0.1 mm. With 0.127 mm there are 56 violations, with 0.15 mm 499.
+- DRC: no errors. 41 warnings: 19 vias of the original whose tracks arrive and leave on the same layer in the draft (the
+  scans do not show where they change the layer), 12 parts overlap closely as on the original, 10 texts are smaller than
+  0.8 mm (jumpers and clock drivers).
+- Loops should only consist of visible tracks. Five nets still have a short estimated piece that closes a loop: `IN_~{DS}`,
+  `~{IOWR}`, `MEM_D11`, `Z80_D2` and the track A8. They are revised together with the results of list 53.
 - -5V from P1 (A29, B29, C29) runs inside to C60. The path is assumed.
 
 ## Size
@@ -53,15 +72,21 @@ moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
 - The scan is not exactly 800 dpi: 798 dpi in feed direction, 783 dpi across, because the parts kept the board
   from lying flat. This is why the pin grid is the scale and not the image size.
 - Distance P1 to P2 (pin 1 each): 52.25 × 2.54 mm = 132.7 mm, confirmed with the ruler. 133.35 mm is usual.
-- The holes for handle and connector screws and the chamfers are estimated from the scan.
+- The holes for the handle and connector screws and the hole next to P2 are measured by Oliver. The chamfers are estimated
+  from the scan.
 
 ## Deviations from the original
 
-- The blue wires are tracks of their own. The cut track at U44-18 remains as a piece without a net.
+- The three blue wires are tracks: U54-8 to U44-18 and U24-10 to U33-15 from pin to pin on an inner layer. U54-9 to
+  U140-23 joins the original track of the same net on the way, so that there is no double connection.
+- The old connection to U44-18 is left out. On the original it runs from U97-12 under U87, U78, U68, U58 and U48 to a via
+  under U39 (between pins 1 and 2) and is cut on the back. U97-12 is free since then.
 - Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that two tracks fit between two pins.
 - Track width 0.25 mm (original about 0.3 mm), so that the clearances are sufficient for manufacturing.
-- The numbers C1–C60 are not on the original. They are assigned in reading order here. C1–C4 are printed,
-  C5–C60 are only on the layer `F.Fab`.
+- The numbers C1–C61 are not on the original. They are assigned in reading order here. C1–C4 are printed,
+  C5–C61 are only on the layer `F.Fab`.
+- C61 (between U4 and U5) was found late in the scan. Its connection to +5V and GND is taken over from the other
+  capacitors, not measured.
 
 ## Lettering
 

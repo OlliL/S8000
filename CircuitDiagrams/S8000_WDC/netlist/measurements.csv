@@ -1300,3 +1300,4 @@ P1-C29,5V-,yes,2026-12-24,List 51
 P2-A29,5V-,no,2026-12-24,List 51
 P2-B29,5V-,no,2026-12-24,List 51
 P2-C29,5V-,no,2026-12-24,List 51
+U124-1,U141-20,no,2026-12-24,"Single measurement; U124-1 is not connected to any pin of U141"

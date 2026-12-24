@@ -79,7 +79,7 @@ None of these units has a partner on any input. All used inputs of the board hav
 All capacitors between the rails, the two Z80 clock drivers and the test points of the CPU and
 DMA clock.
 
-- Other: C1-C60, CLKDRV1, CLKDRV2, TP1, TP2
+- Other: C1-C61, CLKDRV1, CLKDRV2, TP1, TP2
 
 ### 02 Z80 CPU, EPROMs, I/O decoder
 
@@ -249,7 +249,7 @@ Sheet 12 (drive interface):
 Sheet 1 (clock drivers, capacitors):
 
 - C5-C59 are between +5V and GND (measured).
-- C1, C2 and C4 (22 uF) are at +5V and GND, C3 (22 uF) and C60 (100 nF, next to C3) at GND and -5V. The numbers C1-C60
+- C1, C2 and C4 (22 uF) are at +5V and GND, C3 (22 uF) and C60 (100 nF, next to C3) at GND and -5V. The numbers C1-C61
   are not printed on the board, see `LAYOUT.md`.
 - CLKDRV1 and CLKDRV2 are hybrid modules HPI-1014-782: 1 = +5V, 3 = input, 5 = GND, 6 = output (measured), 2 and 4 not connected.
   They invert (Zilog schematic of the CPU board).
