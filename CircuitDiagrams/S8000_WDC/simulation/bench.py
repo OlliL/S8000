@@ -326,22 +326,34 @@ class Bench:
 
     # --- ZBI: transactions of the Z8000 CPU ---
     def host_io(self, addr, data=None, status=2, out=None):
-        """I/O or interrupt acknowledge transaction: T1, T2, TWA, T3."""
+        """I/O or interrupt acknowledge transaction: T1, T2, TWA, T3.
+
+        Delays from the signal captures of the real CPU board (8 ns resolution, shortest values): AS- low for 176 ns,
+        address valid 36 ns before and 8 ns after AS- high, DS- low for 328 ns in reads but only 56 ns in writes, write
+        data gone 8 ns after DS-. Times in the comments count from AS- high. Interrupt acknowledge is not in the
+        captures, it gets the timing of a read.
+        """
         s, b = self.s, 'P1.BCLK'
-        yield (b, 1)
-        self.put(self.ST, status, 20, 'cpu')
-        s.drive('P1.R/W-', 1 if data is None else 0, 20, 'cpu')
-        s.drive('P1.B/W-', 1, 20, 'cpu')
-        s.drive('P1.AS-', 0, 20, 'cpu')
-        self.put(self.AD, addr, 30, 'cpu')
         yield (b, 0)
-        s.drive('P1.AS-', 1, 20, 'cpu')
+        s.drive('P1.AS-', 0, 24, 'cpu')         # -176
+        s.drive('P1.R/W-', 1 if data is None else 0, 24, 'cpu')
+        s.drive('P1.B/W-', 1, 24, 'cpu')
+        self.put(self.ST, status, 32, 'cpu')
         yield (b, 1)
-        self.put(self.AD, None if data is None else data << 8 | data, 25, 'cpu')
+        self.put(self.AD, addr, 74, 'cpu')      # -36
         yield (b, 0)
-        s.drive('P1.DS-', 0, 20, 'cpu')
+        s.drive('P1.AS-', 1, 20, 'cpu')         # 0
+        self.put(self.AD, None, 28, 'cpu')      # 8
+        yield (b, 1)
+        if data is not None:
+            self.put(self.AD, data << 8 | data, 25, 'cpu')
+        yield (b, 0)
+        if data is None:
+            s.drive('P1.DS-', 0, 40, 'cpu')     # 200
         yield (b, 1)
         yield (b, 1)
+        if data is not None:
+            s.drive('P1.DS-', 0, 34, 'cpu')     # 464
         yield (b, 0)
         if data is None:
             v = self.read(self.AD)
@@ -350,12 +362,12 @@ class Bench:
                 out.append(v)
         else:
             self.host_log.append((s.t, 'out', addr, data))
-        s.drive('P1.DS-', 1, 20, 'cpu')
+        s.drive('P1.DS-', 1, 8 if data is None else 0, 'cpu')
+        self.put(self.AD, None, 8, 'cpu')
+        s.drive('P1.R/W-', None, 16, 'cpu')
+        s.drive('P1.B/W-', None, 16, 'cpu')
+        self.put(self.ST, None, 24, 'cpu')
         yield (b, 1)
-        self.put(self.AD, None, 25, 'cpu')
-        s.drive('P1.R/W-', None, 25, 'cpu')
-        s.drive('P1.B/W-', None, 25, 'cpu')
-        self.put(self.ST, None, 25, 'cpu')
 
     # --- drive with adapter ---
     BITS = 560 * 8                              # one sector on the track

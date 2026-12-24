@@ -100,7 +100,7 @@
 - **IDT7130SA100P:** fits, only the length of the write pulse has no reserve (55 ns needed, 56 to 64 ns available). Use a socket; the
   55 ns version needs only 30 ns and is pin compatible.
 - **Write cycles of the CPU** have a `DS-` of only 56 to 64 ns, and the data disappears 8 ns later. Take the data over with the falling
-  edge. The CPU model of the WDC simulation (`bench.py`, `host_io`) assumes about 360 ns: keep this in mind for the later comparison.
+  edge. The CPU model of the WDC simulation (`bench.py`, `host_io`) uses the same times.
 - **`WAIT-` has no effect on I/O** (net list of the CPU board): register accesses cannot be slowed down, so the ATmega alone is not enough.
 - **First status after a command:** the CPU can read it 1.6 us after the end of the write (calculated from the cycles; 5.2 us in the captures). Polling in the
   main loop was too slow, the CPU saw the old "done". Bit 7 is now cleared by the interrupt INT0 at `RAMINT-`, in time down to 0.7 us.

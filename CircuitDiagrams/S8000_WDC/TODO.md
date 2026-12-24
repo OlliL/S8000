@@ -201,7 +201,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (O) Review `THEORY_OF_OPERATION.md`
 - [x] Expectations of appendix A checked against `SignalCaptures/` (released by Oliver on 2026-12-24); result in appendix A.
       The captures contain no DMA and no interrupt, so 5 to 17 stay unchecked
-- [ ] Simulation: give the CPU model (`bench.py`, `host_io`) the real write cycle, `DS-` low for only 56 to 64 ns, and redraw the figures
+- [x] Simulation: the CPU model (`bench.py`, `host_io`) has the real cycles, `DS-` low for only 56 ns in writes; figures redrawn
 - [x] Evaluate the contents of the PROMs U22/U31
 - [x] Memory and I/O port table, compared with the firmware (`FIRMWARE_MANUAL.md`, 7 and 8)
 - [x] Nets named in a meaningful way

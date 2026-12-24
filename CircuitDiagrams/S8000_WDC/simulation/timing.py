@@ -128,8 +128,8 @@ class Diagram:
                 merged[-1][1] = t2
             else:
                 merged.append([t1, t2, v])
-        o = []
-        for t1, t2, v in merged:
+        o, late = [], []
+        for i, (t1, t2, v) in enumerate(merged):
             x1, x2 = self.x(t1), self.x(t2)
             if v is None:
                 o.append(f'<path d="M{x1:.1f} {mid}H{x2:.1f}" stroke="{SOFT}" stroke-dasharray="2 2"/>')
@@ -139,4 +139,13 @@ class Diagram:
                      f'H{x1 + s:.1f}Z" fill="#eef3f8" stroke="{INK}"/>')
             if x2 - x1 > 7 * len(v) + 4:
                 o.append(self.text((x1 + x2) / 2, mid + 4, v, 11, anchor='middle'))
-        return o
+            elif x2 - x1 >= 4:                  # too narrow: write the value beside it, where the bus is floating
+                w = 7 * len(v) + 3
+
+                def free(k):
+                    return 0 <= k < len(merged) and merged[k][2] is None and self.x(merged[k][1]) - self.x(merged[k][0]) > w + 3
+                if free(i + 1) or free(i - 1):
+                    left = x2 + 1 if free(i + 1) else x1 - 1 - w
+                    late.append(f'<rect x="{left:.1f}" y="{hi + 2}" width="{w}" height="13" fill="#ffffff"/>')
+                    late.append(self.text(left + w / 2, mid + 4, v, 11, anchor='middle'))
+        return o + late

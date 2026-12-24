@@ -24,8 +24,8 @@ die Tabellen zur Hardware in den Anhängen dieser Datei. Die verlinkten Dokument
 die typischen Abläufe darauf laufen. Der Z80, seine DMA, der Host und das Laufwerk sind Modelle nach
 Datenblatt. Jeder Ablauf wird auch geprüft: Ein von der simulierten Platine geschriebener Sektor hat die richtige
 Marke, die richtigen Daten und CRC-Wörter und lässt sich wieder lesen. Die Grenzen stehen in [Anhang B](#anhang-b-wie-weit-man-der-simulation-trauen-kann).
-[Anhang A](#anhang-a-was-wir-in-den-signalaufzeichnungen-erwarten) sammelt Vorhersagen für den abschließenden
-Vergleich mit den Signalaufzeichnungen, die für dieses Dokument nicht benutzt wurden.
+[Anhang A](#anhang-a-was-wir-in-den-signalaufzeichnungen-erwarten) vergleicht Vorhersagen
+aus diesem Dokument mit Signalaufzeichnungen der echten Maschine; danach wurden nur die Zyklen der Host-CPU an die Aufzeichnungen angepasst.
 
 ## Inhalt
 
@@ -840,9 +840,10 @@ Was die Aufzeichnungen sonst zeigen:
 
 Zwei Abweichungen, beide auf der Seite der CPU oder der Aufzeichnung, nicht des WDC:
 
-- **Schreibzyklen.** Die simulierte CPU hält `DS-` 360 ns lang auf Low. Die echte CPU-Karte zieht es erst 464 ns nach `AS-`, für 56 bis
-  64 ns; die Daten sind lange vorher gültig. Das Bild in Abschnitt 2.1 ist in diesem Punkt also falsch. Für die Platine macht es keinen
-  Unterschied: Sie übernimmt die Daten mit diesem Impuls, und `A5h` wurde richtig gespeichert.
+- **Schreibzyklen.** Das Modell der CPU hielt `DS-` 360 ns lang auf Low. Die echte CPU-Karte zieht es erst 464 ns nach `AS-`, für 56 bis
+  64 ns, und die Daten verschwinden 8 ns danach; gültig sind sie lange vorher. Das Modell benutzt jetzt diese Zeiten mit den kürzesten
+  Werten, und die Bilder zeigen sie. Alle Prüfungen laufen weiterhin durch. Die Register U18 und U19 schreiben nur, solange ihre beiden
+  Schreibeingänge Low sind; der zweite (`WE1-`) endet mit `DS-`, bevor die Daten verschwinden.
 - **Lesedaten.** In der Simulation stehen die Daten 55 ns nach `DS-` auf dem Bus, die Aufzeichnungen zeigen sie nach 256 bis 264 ns. Das
   liegt wahrscheinlich am Aufzeichnungsgerät: Nach zwei Änderungen direkt hintereinander zeigt es praktisch nie eine weitere in den nächsten
   14 Abtastungen, und halb fertige Werte stehen darin 128 oder 256 ns lang still. Die 264 ns sind also nur eine Obergrenze.
@@ -863,7 +864,7 @@ Mit der Option `--de` zeichnen beide Programme die deutschen Bilder dieser Fassu
 | Gatterlaufzeiten | typische Werte für LS- und S-Typen, ohne Streuung | Reihenfolge der Wirkungen verlässlich, einzelne Nanosekunden nicht |
 | Z80, DMA | Buszyklen aus den Datenblättern; die Zykluslänge der DMA ist die von der Firmware programmierte | gut; der genaue Start der DMA nach `RDY` kann um einen Takt abweichen |
 | Phase des Z80-Takts | invertierende Taktreiber, siehe Abschnitt 8.1 | durch den Zilog-Schaltplan der CPU-Karte bestätigt |
-| Host-CPU, Host-Speicher | allgemeine Z8000-Transaktionen | nur die Reaktion der Platine zählt |
+| Host-CPU, Host-Speicher | Registerzugriffe mit den Zeiten der Signalaufzeichnungen, sonst allgemeine Z8000-Transaktionen | nur die Reaktion der Platine zählt |
 | Laufwerk | idealer Takt und ideale Daten, kein Rauschen, keine Anlaufzeit des Leseverstärkers | die Logik ist getestet, nicht die Reserven |
 
 Nicht simuliert: die Firmware selbst, das Innere von CTC und PIO, Seeks, das Einschalten und analoge Effekte.

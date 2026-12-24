@@ -83,10 +83,10 @@ def host_register():
         yield from b.host_io(0x9001, out=r)
     s.spawn(host())
     s.run(9000)
-    a = first(s, 'P1.BCLK', 1, t[0])
-    d = Diagram(s, 'Host writes A5h to register 8001h and reads it back', a, -60, 1850)
+    a = first(s, 'P1.BCLK', 1, first(s, 'P1.AS-', 0, t[0]))
+    d = Diagram(s, 'Host writes A5h to register 8001h and reads it back', a, -120, 1850)
     bus_signals(d).sig('U3./O0', 'register select', 'U3-15').sig('U5-3', 'C/S write strobe', 'U5-3') \
-        .sig('U4-8', 'WE- of U18, U19', 'U4-8').sig('U4-6', 'OE- of U18, U19', 'U4-6') \
+        .sig('U4-8', 'WE2- of U18, U19', 'U4-8').sig('U4-5', 'WE1- of U18, U19', 'U4-5').sig('U4-6', 'OE- of U18, U19', 'U4-6') \
         .sig('U114-6', 'transceiver direction', 'U114-6').save(f'{OUT}/host_register.svg')
     return [check('A5h read back', r[0] & 0xff == 0xA5, hex(r[0])), check('other base address: no answer', r[1] == 0xffff)]
 
@@ -112,7 +112,7 @@ def command():
         yield from b.host_io(0x8010, out=r)
     s.spawn(host())
     s.run(18000)
-    a = first(s, 'P1.BCLK', 1, t[0])
+    a = first(s, 'P1.BCLK', 1, first(s, 'P1.AS-', 0, t[0]))
     Diagram(s, 'Command handshake: 8000h written, seen by the Z80, answered with 91h', a, -200, 7000) \
         .gap('Host').sig('P1.AS-', 'AS-', 'P1-B12').sig('P1.DS-', 'DS-', 'P1-C12').sig('P1.R/W-', 'R/W-', 'P1-A9') \
         .bus(AD[:8], 'AD0-AD7', 'P1').gap('Flip-flops') \

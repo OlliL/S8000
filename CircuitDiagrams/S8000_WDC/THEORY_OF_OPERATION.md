@@ -24,8 +24,8 @@ tables of the hardware are in the appendices of this file.
 the typical sequences on them. The Z80, its DMA, the host and the drive are models made from
 data sheets. Every sequence is also checked: a sector written by the simulated board has the right
 mark, data and CRC words, and it can be read back. The limits are listed in [appendix B](#appendix-b-how-far-the-simulation-can-be-trusted).
-[Appendix A](#appendix-a-what-we-expect-to-see-in-the-signal-captures) collects predictions for the final
-comparison with the signal captures, which were not used for this document.
+[Appendix A](#appendix-a-what-we-expect-to-see-in-the-signal-captures) compares predictions
+from this document with signal captures of the real machine; after that only the cycles of the host CPU were adapted to the captures.
 
 ## Contents
 
@@ -839,9 +839,10 @@ What else the captures show:
 
 Two deviations, both on the side of the CPU or of the recording, not of the WDC:
 
-- **Write cycles.** The simulated CPU holds `DS-` low for 360 ns. The real CPU board pulls it only 464 ns after `AS-`, for 56 to
-  64 ns; the data is valid long before. The figure in section 2.1 is therefore wrong in this point. For the board it makes no
-  difference: it takes the data with this pulse, and `A5h` was stored correctly.
+- **Write cycles.** The model of the CPU held `DS-` low for 360 ns. The real CPU board pulls it only 464 ns after `AS-`, for 56 to
+  64 ns, and the data disappears 8 ns later; it is valid long before. The model now uses these times with the shortest values, and the
+  figures show them. All checks still pass. The registers U18 and U19 write only while both of their write inputs are low; the
+  second one (`WE1-`) ends with `DS-`, before the data is gone.
 - **Read data.** The simulation has the data on the bus 55 ns after `DS-`, the captures show it after 256 to 264 ns. This is probably the
   recorder: after two changes in a row it practically never shows another one within the next 14 samples, and it shows
   half-finished values standing still for 128 or 256 ns. The 264 ns are therefore only an upper limit.
@@ -863,7 +864,7 @@ of a text in a picture the translation there has to follow.
 | gate delays | typical values for LS and S types, no variation | order of effects reliable, single nanoseconds not |
 | Z80, DMA | bus cycles from the data sheets; the DMA cycle length is the one programmed by the firmware | good; the exact start of the DMA after `RDY` can differ by a clock |
 | Z80 clock phase | inverting clock drivers, see section 8.1 | confirmed by the Zilog schematic of the CPU board |
-| host CPU, host memory | generic Z8000 transactions | only the reaction of the board counts |
+| host CPU, host memory | register accesses with the times of the signal captures, the rest generic Z8000 transactions | only the reaction of the board counts |
 | drive | ideal clock and data, no noise, no start-up time of the read amplifier | the logic is tested, not the margins |
 
 Not simulated: the firmware itself, CTC and PIO inside, seeks, power-up, and analogue effects.
