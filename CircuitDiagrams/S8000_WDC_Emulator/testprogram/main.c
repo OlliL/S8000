@@ -3,7 +3,7 @@
 
 static unsigned seed = 1;
 static unsigned rnd() { seed = seed * 25173 + 13849; return seed >> 8 ^ seed << 8; }
-static int segments;			/* of 64 KB that have memory */
+int segments;
 
 /* ---- registers ---- */
 static check_registers(value, first) char *value; int first;
@@ -274,8 +274,13 @@ main()
 	if (segments < 3) { puts_("At least 192 KB are needed\n"); return; }
 	for (endless = 0;;) {
 		round();
-		if (!endless) puts_("\nR: run again   E: endless, any key stops\n");
-		for (;;) { k = key(); if (endless) { if (k) { endless = 0; puts_("\nstopped\n\nR: run again   E: endless\n"); k = 0; } else break; } if (k == 'R' || k == 'r') break; if (k == 'E' || k == 'e') { endless = 1; break; } }
-		puts_("\n"); if (!endless) errors = 0;
+		if (endless && !key()) { puts_("\n"); continue; }
+		if (endless) puts_("\nstopped\n");
+		for (endless = 0;;) {
+			puts_("\nR: run again   E: endless, any key stops   T: bus timing   L: bus timing, long\n");
+			while (!(k = key())) ;
+			k |= 0x20; if (k == 't') timing(10); else if (k == 'l') timing(1000); else if (k == 'r' || k == 'e') break;
+		}
+		endless = k == 'e'; errors = 0; puts_("\n");
 	}
 }

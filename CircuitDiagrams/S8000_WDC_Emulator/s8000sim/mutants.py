@@ -1,5 +1,6 @@
 """Does the test program find errors? Runs it on boards with one wiring fault and on emulator firmware with one bug each.
-   Every line must say "found". Needs avr-gcc. Takes about 1 minute on 8 processors."""
+   Every line must say "found". Needs avr-gcc. Takes about half a minute on 8 processors.
+   "mutants.py timing" tests the menu "bus timing" instead, with memories that need more time than the board gives (1 minute)."""
 import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); FIRMWARE = os.path.join(HERE, '..', 'firmware')
@@ -35,7 +36,15 @@ def bug(entry):
         subprocess.run(['make', '-s', '-C', d + '/firmware/emulator', 'emulator.elf'], check=True, capture_output=True)
         return ('firmware: ' + name, *simulate([d + '/firmware/emulator/emulator.elf']))
 HEX = FIRMWARE + '/emulator/emulator.hex'
-jobs = [lambda e=e: bug(e) for e in BUGS] + [lambda p=p: ('open pin ' + p, *simulate(['--open', p, HEX])) for p in OPENS] \
+NEEDS = [('as', 80, ['AS- low +50 ']), ('hold', 80, ['address after AS- +200 .*to memory ok', 'address after AS- +50 .*not tested']),
+         ('data', 80, ['data before DS- +50 ']), ('ds', 380, ['DS- low +350 ']), ('after', 80, ['data after DS- +50 '])]
+def slow_memory(parameter, ns, expected):                  # the normal timing must pass, the lines with errors must be the expected ones
+    r = subprocess.run([SIM[0], '--limit', '60', '--type', r'~Z D\r~boot\rt', '--until', 'END OF TIMING', '--expect', '20 of 20', '--needs', parameter, str(ns), HEX],
+                       capture_output=True, text=True, errors='replace').stdout.replace('\r', '')
+    wrong = [l for l in r.split('\n') if 'WRONG' in l]
+    good = 'END OF TEST: 0 errors' in r and len(wrong) == len(expected) and all(re.match(e, w) for e, w in zip(expected, wrong))
+    return 'memory needs %s %d ns' % (parameter, ns), 'found' if good else 'NOT FOUND', wrong[0] if wrong else ''
+jobs = [lambda n=n: slow_memory(*n) for n in NEEDS] if sys.argv[1:] == ['timing'] else [lambda e=e: bug(e) for e in BUGS] + [lambda p=p: ('open pin ' + p, *simulate(['--open', p, HEX])) for p in OPENS] \
      + [lambda s=s: ('short %s %s' % s, *simulate(['--short', *s, HEX])) for s in SHORTS]
 with ThreadPoolExecutor(os.cpu_count()) as pool: results = list(pool.map(lambda j: j(), jobs))
 for name, state, where in results: print('%-52s %-10s %s' % (name, state, where))

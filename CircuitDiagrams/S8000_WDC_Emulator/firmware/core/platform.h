@@ -22,6 +22,11 @@ void host_interrupt(uint16_t identifier);
 bool host_write_memory(uint32_t address, const uint8_t *data, uint16_t words);
 bool host_read_memory(uint32_t address, uint8_t *data, uint16_t words);
 
+// Timings of the bus master for the test of its margins. Info fills BUS_TIMING_WORDS words, high byte first, and returns
+// false if there is no timing with this number; a board without this test always returns false.
+bool host_timing_info(uint8_t number, uint8_t *info);
+void host_select_timing(uint8_t number);           // 0: normal
+
 // ---- drives ---------------------------------------------------------------------------------------
 typedef struct {
   uint16_t logical_cylinders, physical_cylinders;

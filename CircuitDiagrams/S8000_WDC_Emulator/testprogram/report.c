@@ -4,6 +4,7 @@
 #define CONTROL	0xFF87
 
 unsigned errors;			/* of the whole run */
+int quiet;
 static unsigned here;			/* of the current test */
 static int number;
 
@@ -27,7 +28,7 @@ test(name) char *name;
 	putch(' ');
 }
 /* Returns 1 if the details shall be printed: only the first 3 errors of a test */
-int show() { ++errors; if (++here > 3) return 0; puts_("\n    "); return 1; }
+int show() { ++errors; if (quiet || ++here > 3) return 0; puts_("\n    "); return 1; }
 failed(what, is, expected, digits) char *what; unsigned is, expected; int digits;
 {
 	if (!show()) return;

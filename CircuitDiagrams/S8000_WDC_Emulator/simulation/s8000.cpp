@@ -1,5 +1,6 @@
 // CPU with the disk routines of its firmware 1.2, written in C++ after the source. Tests the emulator firmware.
 #include "host.h"
+#include <cmath>
 #include <cstring>
 
 static std::vector<uint8_t> image;
@@ -111,4 +112,30 @@ void test_emulator(const std::string &serial) {
   printf("  memory cycles: AS- low %.0f ns, address before the end of AS- %.0f ns, DS- low %.0f ns, longest cycle %.0f ns, %d cycles\n", ram->min_as, ram->min_setup, ram->min_ds, ram->longest, ram->cycles);
   int lost = c.messages["RAM write lost by arbitration"]; printf("  status writes repeated because the CPU was reading: %d\n", lost);
   check("No timing violation, no bus conflict", problems() == lost); for (auto &m : c.messages) if (m.second) printf("  Model: %s %d\n", m.first.c_str(), m.second);
+}
+
+// The timings of the command Bus Timing: are the lengths at P1 those that the firmware reports?
+void test_timing() {
+  static const char *names[] = {"AS- low", "address after AS-", "data before DS-", "DS- low", "data after DS-"};
+  host_connect(); for (Time start = c.now; in(0x8010) != 0xF1 && c.now - start < Time(200e6) * NS;) {}
+  c.messages.clear(); int count = 1;
+  printf("   n  parameter           reported    write     read   longest cycle\n");
+  for (int n = 0; n < count; ++n) {
+    if (request(0x0A, 0, n, 0, 0, 0xA55A, 0x8000) != 0xF9) { check("Bus Timing", false); return; }
+    unsigned p = word(0x8000), ns = word(0x8002), normal = word(0x8004), kind = word(0x8006); count = word(0x8008);
+    bool ok = p < 5 && (kind == 0 ? ns == normal : kind == 1 ? ns < normal : ns > normal);
+    ok &= read_pattern(20000 + n, 0x300000, 256) && window(0x310000, 256);
+    auto measured = [&] { double all[] = {ram->min_as, ram->min_hold, ram->min_data, ram->min_ds, ram->min_after}; return all[p < 5 ? p : 0]; };
+    ram->forget(); read_block(4312, 0x450000); double w = measured(), longest = ram->longest;            // the board writes to the memory
+    ram->forget(); read_block(4312, 0x310000, 256, 2); double r = measured(); longest = std::max(longest, ram->longest);
+    auto near = [](double v, double expected) { return v > 1e8 || fabs(v - expected) <= 40; };
+    // reads: the address leaves 150 ns earlier, because the drivers turn round, and DS- is 150 ns longer
+    bool fits = near(w, ns) && near(r, p == 1 ? std::max(50.0, ns - 150.0) : p == 3 ? ns + 150.0 : ns);
+    char text[80]; snprintf(text, sizeof text, "%2d  %-18s %8u %8.0f", n, names[p < 5 ? p : 0], ns, w); std::string line = text;
+    snprintf(text, sizeof text, r > 1e8 ? "        -" : " %8.0f", r); line += text; snprintf(text, sizeof text, " %8.0f", longest); line += text;
+    check(line, ok && fits);
+  }
+  check("More than one timing", count > 1);
+  check("Without the key: rejected", request(0x0A, 0, 1, 0, 0, 1, 0x8000) == 0xFA);
+  int lost = c.messages["RAM write lost by arbitration"]; check("No timing violation, no bus conflict", problems() == lost); for (auto &m : c.messages) if (m.second) printf("  Model: %s %d\n", m.first.c_str(), m.second);
 }

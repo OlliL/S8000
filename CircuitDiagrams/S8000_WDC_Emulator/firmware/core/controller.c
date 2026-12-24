@@ -113,6 +113,15 @@ static result format_write(request *q) {
   return OK;
 }
 
+// Always answers with the normal timing
+static result bus_timing(const request *q) {
+  host_select_timing(0);
+  if (q->words != BUS_TIMING_KEY || !host_timing_info(q->at.head, buffer)) return REJECTED;
+  result r = reply(q, 2 * BUS_TIMING_WORDS);
+  host_select_timing(q->at.head);
+  return r;
+}
+
 static result execute(request *q) {
   switch (q->command & CMD_CODE_MASK) {
     case CMD_NULL:            return OK;
@@ -127,6 +136,7 @@ static result execute(request *q) {
     case CMD_EXIT_CE:         ce_mode = false; return OK;
     case CMD_FIRMWARE_ID:     return firmware_id(q);
     case CMD_EXTENDED_ID:     return extended_id(q);
+    case CMD_BUS_TIMING:      return bus_timing(q);
 
     case CMD_SEEK:
       if (!address_cylinder_valid(&q->at, &q->d->geometry, ce_mode)) return REJECTED;
@@ -145,7 +155,7 @@ static result execute(request *q) {
       }
       return OK;
 
-    default:                  return REJECTED;     // 08h-0Ah, 0Dh, 10h, 11h, 18h-1Fh as on the original
+    default:                  return REJECTED;     // 08h, 09h, 0Dh, 10h, 11h, 18h-1Fh as on the original
   }
 }
 
@@ -165,6 +175,7 @@ void controller_init(void) {
   memset(drives, 0, sizeof drives);
   for (uint8_t unit = 0; unit < WDC_UNITS; ++unit) disk_geometry(unit, &drives[unit].geometry);
   ce_mode = false;
+  host_select_timing(0);
   host_end_command(CS_IDLE);
 }
 

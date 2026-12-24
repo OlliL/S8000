@@ -8,6 +8,7 @@ make                                                   # needs g++ and libsimavr
 make -C ../firmware/selftest selftest.hex quick.elf
 make -C ../firmware/emulator
 ./sim emulator ../firmware/emulator/emulator.elf        # emulator firmware in a simulated S8000
+./sim timing ../firmware/emulator/emulator.elf          # lengths of the memory cycles for each "bus timing", measured at P1
 ./sim slave                                            # bus cycles of the CPU, ATmega blank
 ./sim selftest ../firmware/selftest/selftest.elf       # self test with test plug
 python3 coverage.py                                    # which wiring faults does the self test find? (about 45 s)

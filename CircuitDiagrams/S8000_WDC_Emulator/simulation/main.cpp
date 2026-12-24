@@ -62,9 +62,9 @@ int main(int n, char **v) {
     else printf("%s\n", ok ? "OK" : "ERROR");
     return ok ? 0 : 1;
   }
-  if (mode == "emulator" && elf) {
+  if ((mode == "emulator" || mode == "timing") && elf) {
     terminate(); avr_start(elf); build(c); bus_idle(); avr_connect();
-    echo = false; test_emulator(serial); printf("%s\n", bad ? "ERROR" : "all ok"); return bad != 0;
+    echo = false; if (mode == "timing") test_timing(); else test_emulator(serial); printf("%s\n", bad ? "ERROR" : "all ok"); return bad != 0;
   }
-  fprintf(stderr, "usage: sim slave | emulator emulator.elf | selftest firmware.elf [--no-plug] [--min|--max] [--pulse ns] [--low ns] [--open U1-3] [--short NET NET] [--quiet]\n"); return 2;
+  fprintf(stderr, "usage: sim slave | emulator emulator.elf | timing emulator.elf | selftest firmware.elf [--no-plug] [--min|--max] [--pulse ns] [--low ns] [--open U1-3] [--short NET NET] [--quiet]\n"); return 2;
 }

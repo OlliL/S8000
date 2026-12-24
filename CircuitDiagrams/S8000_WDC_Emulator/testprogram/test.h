@@ -8,6 +8,7 @@ extern outb(), out(), outregs(), farcopy(), fill();
 extern puts_(), hex(), dec(), item(), show(), failed(), test(), finish();
 extern int key();
 extern unsigned errors;
+extern int quiet;			/* count errors, print nothing */
 
 /* wdc.c */
 #define WDC		0x8000
@@ -30,6 +31,11 @@ extern struct request rq;
 extern setup(), at_block(), send();
 extern int run(), transfer(), detail(), read_ok();
 extern unsigned pattern();
+
+/* main.c */
+extern int segments;			/* of 64 KB that have memory */
+/* timing.c */
+extern timing();
 
 /* memory: the program lies below 8000h, the loader below E000h is no longer needed */
 #define A		((unsigned *) 0x8000)	/* 8 KB and 16 guard words on each side */

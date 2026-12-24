@@ -132,9 +132,17 @@ The TCC in slot 4 is a bus master too and gets its grant through our slot. The A
 high it requests with interrupts switched off. If the TCC requests at the same moment, we are in front of it in the chain and it waits.
 Steps 1 to 3 need no bus master: until then E13B can stay fitted and `BAO-` is not connected.
 
-### Not in the first version
+### Not in stage 1
 
 Interrupts. The CPU firmware and the test program work without them, ZEUS needs them. E13D stays fitted, `IEI2`/`IEO2` stay open on the board.
+
+Notes for stage 2 (estimate, no schematic yet):
+
+- In TTL like the original: about 5 to 6 ICs (two registers for the identifier, a dual flip-flop, 2 to 3 gate ICs) and a transistor for `INT2-`.
+- With the identifier from the processor: about 2 to 3 ICs. The chain `IEI2`/`IEO2` must work during its reset too, and the write to `8010h` that ends
+  the interrupt needs a latch, because `DS-` is only 56 to 64 ns low.
+- The ATmega of stage 1 has no free pin for it.
+- Open: how long the CPU waits for the identifier in the acknowledge cycle, and whether `WAIT-` works there.
 
 **Bus master speed** (simulated): about 2.5 µs per word, the original needs 1.44 µs. A bus grant therefore ends after 32 words instead of 64.
 
@@ -182,9 +190,9 @@ Each step needs the one before.
 | 4 | arbitration, bus master | command `15h`, then `16h` with the monitor, look at the memory with `D` | right data at the right address, neighbours unchanged |
 | 5 | as 4 | boot | the test program reports on the terminal |
 | 6 | as 4 | test program, polled | see below |
-| 7 | interrupt logic, later version | test program with interrupts | right identifier, no lost or additional interrupt |
+| 7 | interrupt logic, stage 2 | test program with interrupts | right identifier, no lost or additional interrupt |
 
-What the test program shall cover ([testprogram](testprogram/README.md) lists what it does; "recovered" and the test mode are still missing):
+What the test program shall cover ([testprogram](testprogram/README.md) lists what it does; "recovered" is still missing):
 
 - every command code `00h` to `1Fh`, also those that must be rejected, and unit numbers that do not exist
 - status sequence: bit 7 low directly after the write, then accepted, then done
@@ -207,7 +215,7 @@ Nobody can put a probe on the bus while the board is in the cage. So the test pr
 | transceiver conflicts, crosstalk | patterns with all bits changing (`0000h`/`FFFFh`, `5555h`/`AAAAh`, walking bit) |
 | rare errors | endurance run |
 
-The test mode needs a command that no normal driver sends, for example `0Ah` or `0Dh`, which the original rejects.
+The test mode uses command `0Ah`, which the original rejects, with a key in the word count: [testprogram](testprogram/README.md#bus-timing).
 
 **Limits:** the program sees only wrong results, no wave forms. It cannot show how much reserve the *slave* side has, because that timing is
 fixed by the hardware. This part is calculated from data sheets and the captured cycles. The layout leaves room for a pin header with

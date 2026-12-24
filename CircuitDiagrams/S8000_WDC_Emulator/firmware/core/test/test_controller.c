@@ -18,6 +18,9 @@ void host_end_command(uint8_t s) { status = s; }
 void host_interrupt(uint16_t id) { identifier = id; ++interrupts; }
 bool host_write_memory(uint32_t a, const uint8_t *d, uint16_t w) { if (!bus_ok || (a & 1)) return false; while (w--) { memory[a++ & 0xFFFFFF] = *d++; memory[a++ & 0xFFFFFF] = *d++; } return true; }
 bool host_read_memory(uint32_t a, uint8_t *d, uint16_t w) { if (!bus_ok || (a & 1)) return false; while (w--) { *d++ = memory[a++ & 0xFFFFFF]; *d++ = memory[a++ & 0xFFFFFF]; } return true; }
+static uint8_t timing;
+bool host_timing_info(uint8_t n, uint8_t *info) { if (n >= 5) return false; for (int i = 0; i < 2 * BUS_TIMING_WORDS; ++i) info[i] = n * 16 + i; return true; }
+void host_select_timing(uint8_t n) { timing = n; }
 void disk_geometry(uint8_t u, drive_geometry *g) { drive_geometry f = {600, 605, 3, 24}; if (u) memset(g, 0, sizeof *g); else *g = f; }
 uint8_t disk_read(uint8_t u, uint32_t b, uint8_t *d) { if (u || b >= BLOCKS) abort(); if (disk_error) return disk_error; memcpy(d, disk[b], 512); return 0; }
 uint8_t disk_write(uint8_t u, uint32_t b, const uint8_t *d) { if (u || b >= BLOCKS) abort(); if (disk_error) return disk_error; memcpy(disk[b], d, 512); return 0; }
@@ -47,6 +50,14 @@ int main(void) {
   run(0x14, 0, 0, 0, 0, 0, 0);
   expect("self test", run(0x0E, 0, 0, 0, 0, 0, 0), 0xF1);
   for (int unit = 4; unit < 256; unit += 9) { expect("unit 4+", run(4, unit, 0, 0, 0, 0, 0), 0xFA); expect("not accepted", seen_running, 0); expect("ignores unit", run(0, unit, 0, 0, 0, 0, 0), 0xF9); }
+
+  // Bus Timing: only with the key, an error leaves the normal timing
+  for (int n = 0; n < 8; ++n) {
+    timing = 9; memset(memory + 0x8000, 0xEE, 16); expect("timing", run(0x0A, 0, n, 0, 0, BUS_TIMING_KEY, 0x8000), n < 5 ? 0xF9 : 0xFA);
+    expect("timing selected", timing, n < 5 ? n : 0); expect("timing info", memory[0x8009], n < 5 ? n * 16 + 9 : 0xEE); expect("timing guard", memory[0x800A], 0xEE);
+  }
+  run(0x0A, 0, 3, 0, 0, BUS_TIMING_KEY, 0x8000); expect("without key", run(0x0A, 0, 2, 0, 0, 1, 0x8000), 0xFA); expect("normal again", timing, 0);
+  run(0x0A, 0, 3, 0, 0, BUS_TIMING_KEY, 0x8000); controller_init(); expect("normal after start", timing, 0);
 
   expect("15h", run(0x15, 0, 0, 0, 0, 0, 0xFEB4), 0xF9); expect("id", !memcmp(memory + 0xFEB4, "\x61\x11\x00\x0C", 4), 1);
   memset(memory + 0xFE00, 0xEE, 512); expect("16h", run(0x16, 0, 0, 0, 0, 0, 0xFEB4), 0xF9);

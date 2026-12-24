@@ -49,7 +49,7 @@ because the commands came faster than the interface can print.
 
 Reference is the [firmware manual](../../../firmware/WDC/FIRMWARE_MANUAL.md).
 
-- No interrupt to the host yet (command bit 5): the logic is missing on the board of stage 1.
+- No interrupt to the host (command bit 5): the board of stage 1 has no logic for it, it comes with stage 2.
 - No start-up delay of 32 s, and Self Test (`0Eh`) is only a restart without tests.
 - Errors are reported at once, without retries; the ending status "recovered" does not occur.
 - Format (`05h`) clears the RAM blocks only; Rebuild Defect Table (`13h`) does nothing. There are no defects, and Format Write (`17h`) with the defect

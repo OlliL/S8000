@@ -19,6 +19,7 @@ timing violation.
 | `--log FILE` | serial output of the ATmega, `-` for the screen |
 | `--min`, `--max` | all parts of the board at their fastest or slowest limits |
 | `--wait NS` | memory answers later and uses `WAIT-` |
+| `--needs hold 80` | the memory needs at least this time (`as`, `hold`, `data`, `ds`, `after`) and otherwise fails without a message |
 | `--tape` | the tape controller is a second bus master, a transfer about every 20 us |
 | `--open U5-15`, `--short AD3 AD4` | wiring faults |
 | `--type`, `--until`, `--expect`, `--limit` | other programs: what is typed, when the run ends, what makes it good |
@@ -44,6 +45,12 @@ writes registers such as `8005h` that way.
 
 `python3 mutants.py` puts one fault at a time into the firmware or the wiring and starts the test program; every line must say `found` (about 25 s on
 8 processors).
+`python3 mutants.py timing` does the same for the menu "bus timing", with memories that need more time than one of the values gives (about 1 minute).
+The menu itself runs with
+
+```sh
+./s8000sim --type '~Z D\r~boot\rt' --until 'END OF TIMING' --expect '20 of 20' ../firmware/emulator/emulator.hex
+```
 
 ## Limits
 

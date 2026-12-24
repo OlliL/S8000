@@ -31,9 +31,16 @@ enum {
 #define CMD_NO_SEEK       0x80
 enum {
   CMD_NULL = 0x00, CMD_READ, CMD_WRITE, CMD_READ_STATUS, CMD_RESTORE, CMD_FORMAT, CMD_SEEK, CMD_SET_STROBE,
+  CMD_BUS_TIMING = 0x0A,                           // ours, unused on the original
   CMD_FORMAT_READ = 0x0B, CMD_SET_INT_ADDRESS, CMD_SELF_TEST = 0x0E, CMD_ENTER_CE,
   CMD_READ_DEFECT_TABLE = 0x12, CMD_REBUILD_DEFECT_TABLE, CMD_EXIT_CE, CMD_FIRMWARE_ID, CMD_EXTENDED_ID, CMD_FORMAT_WRITE
 };
+
+// Bus Timing is rejected like on the original unless the word count is this key. Head: number of the timing, 0 is the normal
+// one. Sends 5 words: parameter, its value in ns, its normal value in ns, 0 normal 1 shorter 2 longer, number of timings.
+// The new timing is used after that, until the next Bus Timing or a restart.
+#define BUS_TIMING_KEY    0xA55A
+#define BUS_TIMING_WORDS  5
 
 // Ending status, high byte of the interrupt identifier
 #define END_OK            0

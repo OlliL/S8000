@@ -11,6 +11,11 @@ struct Memory : Part {
   int address = -1, cycles = 0; bool reading = false; Time as_low = 0, as_high = 0, ds_low = 0, ready = 0;
   double access = 350, slow = 0;                           // ns after AS-; additional time signalled with WAIT-
   double min_as = 1e9, min_ds = 1e9, min_setup = 1e9, longest = 0;
+  // of the bus master: address after AS-, data before and after DS- in writes; as seen at P1
+  double min_hold = 1e9, min_data = 1e9, min_after = 1e9; bool holding = false, kept = false; Time ds_high = 0; int written = 0;
+  void forget() { min_as = min_ds = min_setup = min_hold = min_data = min_after = 1e9; longest = 0; holding = kept = false; }
+  // what this memory needs, 0: nothing special; otherwise it takes a wrong address or wrong data without a message
+  double need_as = 0, need_hold = 0, need_data = 0, need_ds = 0, need_after = 0;
   int line(const std::string &s) { Net *n = c.at(p1.at(s)); in.push_back(n); names.push_back(s); n->readers.push_back({this, int(in.size()) - 1}); return in.size() - 1; }
   int as, ds, rw, bw, s[5], ad[24];
   Memory() : Part(::c, "memory", X) {
@@ -27,7 +32,11 @@ struct Memory : Part {
     if (int(last.size()) < int(in.size())) last.resize(in.size(), H);
     Val now = get(i); if (i <= ds && now == last[i]) return;   // a change of the driver is no edge
     last[i] = now;
-    if (i == as && get(as) == L) as_low = c.now;
+    if (i >= ad[0] && i <= ad[15]) {
+      if (holding) { double hold = (c.now - as_high) / 1e3; min_hold = std::min(min_hold, hold); holding = false; if (hold < need_hold && address >= 0) address ^= 2; }
+      if (kept) { double after = (c.now - ds_high) / 1e3; min_after = std::min(min_after, after); kept = false; if (after < need_after) for (int k : {0, 1}) *at(written + k) ^= 0xFF; }
+    }
+    if (i == as && get(as) == L) as_low = c.now, kept = false;
     if (i == as && get(as) == H) {
       address = -1; if (!memory_status()) return;
       Time t = 0; address = value(0, 24, &t);
@@ -35,12 +44,12 @@ struct Memory : Part {
       if (uint32_t(address) >= memory_size) { c.report("memory", "no memory at this address"); address = -1; return; }
       min_setup = std::min(min_setup, (c.now - t) / 1e3); min_as = std::min(min_as, (c.now - as_low) / 1e3);
       if (get(bw) != L) c.report("memory", "B/W- is not word");
-      as_high = c.now; ready = as_high + Time((access + slow) * NS); ++cycles;
+      as_high = c.now; ready = as_high + Time((access + slow) * NS); ++cycles; holding = true; if ((c.now - as_low) / 1e3 < need_as) address ^= 2;
       if (slow > 0) { c.schedule(wait_line, drive(L), 50 * NS); c.call(Time((access + slow) * NS), [this] { c.schedule(wait_line, OFF, 0); }); }
     }
     if (i >= ad[0] && address >= 0 && as_high && c.now - as_high < 20 * NS) c.report("memory", "address changed " + std::to_string((c.now - as_high) / 1000) + " ns after AS-");
     if (i == ds && get(ds) == L && address >= 0) {
-      ds_low = c.now; reading = get(rw) == H;
+      ds_low = c.now; reading = get(rw) == H; holding = false;
       if (reading) for (int k = 0; k < 16; ++k) { int v = at(address + (k < 8))[0] >> (k & 7) & 1; c.schedule(data[k], drive(X), 15 * NS); Time d = std::max<Time>(ready - c.now, 60 * NS); int a = address; c.call(d, [=] { if (reading && address == a && get(ds) == L) c.schedule(data[k], drive(v), 0); }); }
     }
     if (i == ds && get(ds) == H && address >= 0) {
@@ -49,8 +58,9 @@ struct Memory : Part {
       if (reading) for (auto &d : data) c.schedule(d, OFF, 15 * NS);
       else {
         Time t = 0; int v = value(0, 16, &t);
+        min_data = std::min(min_data, (ds_low - t) / 1e3); ds_high = c.now; kept = true;
         if (v < 0 || t > ds_low) c.report("memory", "write data not stable during DS-");
-        if (v >= 0) { *at(address) = v >> 8; *at(address + 1) = v; }
+        if (v >= 0) { if ((ds_low - t) / 1e3 < need_data || low < need_ds) v ^= 0xFFFF; *at(address) = v >> 8; *at(address + 1) = v; written = address; }
       }
       reading = false; address = -1;
     }

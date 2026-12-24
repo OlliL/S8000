@@ -17,6 +17,7 @@ static const char *usage =
   "  --io                  show all port accesses at P1\n"
   "  --trace               show every instruction of the Z8001\n"
   "  --min, --max          all parts of the board at their fastest or slowest limits\n"
+  "  --needs PARAMETER NS  the memory needs at least this time and fails silently below it: as, hold, data, ds, after\n"
   "  --wait NS             the memory answers later, with WAIT-\n"
   "  --tape                the tape controller uses the bus too, about every 20 us\n"
   "  --ram KB              main memory (default 1024)\n"
@@ -30,14 +31,14 @@ static std::string directory(const char *program) { std::string s = program; aut
 
 int main(int n, char **v) {
   std::string here = directory(v[0]), rom = here + "firmware/cpu-1.2.rom", net = here + "../simulation/S8000_WDC_Emulator.net", type, expect = " 0 errors", log;
-  std::vector<std::string> opens, ends; std::vector<std::pair<std::string, std::string>> shorts;
+  std::vector<std::string> opens, ends; std::vector<std::pair<std::string, double>> needs; std::vector<std::pair<std::string, std::string>> shorts;
   const char *firmware = nullptr; bool interactive = false, typed = false; double limit = 60, slow = 0; unsigned seed = 1; memory_size = 1 << 20;
   for (int i = 1; i < n; ++i) {
     std::string a = v[i];
     auto value = [&]() -> const char * { if (++i >= n) { fputs(usage, stderr); exit(2); } return v[i]; };
     if (a == "-i" || a == "--interactive") interactive = true; else if (a == "--type") { type = value(); typed = true; } else if (a == "--until") ends.push_back(value()); else if (a == "--expect") expect = value();
     else if (a == "--limit") limit = atof(value()); else if (a == "--log") log = value(); else if (a == "--io") options.io = true; else if (a == "--trace") options.trace = true;
-    else if (a == "--min") c.speed = MIN; else if (a == "--max") c.speed = MAX; else if (a == "--wait") slow = atof(value()); else if (a == "--tape") tcc_on = true, tcc_pause = 500;
+    else if (a == "--min") c.speed = MIN; else if (a == "--max") c.speed = MAX; else if (a == "--wait") slow = atof(value()); else if (a == "--needs") { needs.push_back({value(), 0}); needs.back().second = atof(value()); } else if (a == "--tape") tcc_on = true, tcc_pause = 500;
     else if (a == "--ram") memory_size = std::min(8192, std::max(64, atoi(value()))) * 1024; else if (a == "--seed") seed = atoi(value()); else if (a == "--open") opens.push_back(value()); else if (a == "--short") { std::string x = value(); shorts.push_back({x, value()}); } else if (a == "--rom") rom = value(); else if (a == "--net") net = value();
     else if (a[0] == '-' || firmware) { fputs(usage, stderr); return 2; } else firmware = v[i];
   }
@@ -49,6 +50,10 @@ int main(int n, char **v) {
   for (auto &s : shorts) c.join(s.first, s.second);
   for (auto &o : opens) { if (!c.pin_net.count(o)) { fprintf(stderr, "no pin %s\n", o.c_str()); return 2; } c.pin_net[o] = "open:" + o; }
   terminate(); avr_start(firmware); build(c); bus_idle(); avr_connect(); host_connect(); ram->slow = slow;
+  for (auto &q : needs) {
+    std::map<std::string, double *> known = {{"as", &ram->need_as}, {"hold", &ram->need_hold}, {"data", &ram->need_data}, {"ds", &ram->need_ds}, {"after", &ram->need_after}};
+    if (!known.count(q.first)) { fputs(usage, stderr); return 2; } *known[q.first] = q.second;
+  }
   machine_start(rom);
 
   if (interactive && isatty(0)) { tcgetattr(0, &saved); atexit(restore); termios t = saved; cfmakeraw(&t); t.c_oflag |= OPOST; tcsetattr(0, TCSANOW, &t); }

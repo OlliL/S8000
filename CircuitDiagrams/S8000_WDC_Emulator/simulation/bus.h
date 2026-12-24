@@ -23,3 +23,4 @@ void avr_connect();                                        // after build()
 void bus_pins();
 void terminate();
 void test_emulator(const std::string &serial);
+void test_timing();                                        // lengths of the cycles for each Bus Timing

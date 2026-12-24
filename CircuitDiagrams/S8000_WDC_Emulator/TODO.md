@@ -36,13 +36,14 @@
 - [ ] Build the slave part, test levels 1 to 3
 - [ ] Bus master, test level 4
 - [ ] Boot and test program on the real machine, test levels 5 and 6
-- [ ] Interrupt, test level 7
-- [ ] Check the timing with the test program (edge cases, test mode with changed timing)
+- [x] (C) Test mode with changed bus timing, checked in the simulation ([testprogram](testprogram/README.md#bus-timing))
+- [ ] Check the timing with the test program on the real machine: menu `T`, then `L`
 - [ ] **Checkpoint:** all tests passed, only then step 2
 
 ## Step 2: board with SD card
 
 - [ ] Choose the processor (probably an STM32 with SDIO)
+- [ ] Interrupt logic, from the start of the design (notes in [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md#not-in-stage-1)), and its test on the real machine
 - [ ] Plan the rest after step 1
 
 ## Decisions
@@ -64,6 +65,7 @@
 - Installed in the machine: TCC, ECC memory controller, 1 MB RAM (Oliver)
 
 - 2026-12-24: The test runs as a tool of its own in this tree; the ATmega firmware is its argument. Z8001 core from the MAME branch of Oliver
+- 2026-12-24: No interrupts in stage 1, the board has no logic for them. They come with stage 2 (Oliver)
 
 ## Findings
 
