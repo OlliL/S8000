@@ -46,8 +46,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] (O) **Number of layers**: six, assumed. Not visible at the edge (photo of 2026-12-24). Inner layers with signals are
       proven (`LAYOUT.md`), number and order are not
 - [x] (O) **C5** (between U4 and U5): found late in the scan, decoupling capacitor between +5V and GND like the others
-- [ ] (O) **List 53** (`netlist/measuring_list_53_vias.csv`): measure the vias, at least A4, A8, A12 and A13. Their net is only
-      concluded, see `LAYOUT.md`
+- [x] (O) **List 53** (`netlist/measuring_list_53_vias.csv`): all vias measured on 2026-12-24, results in `LAYOUT.md`
 - [x] (O) **Numbers C1–C61**: not printed, assigned like the ICs row by row from the top left to the bottom right
 
 ## Rules
@@ -229,7 +228,7 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) Take over visible tracks, complete hidden ones
 - [x] (C) DRC, comparison with the schematic
 - [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
-- [ ] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
+- [x] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
 - [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 

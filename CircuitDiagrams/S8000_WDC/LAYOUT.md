@@ -25,44 +25,38 @@ bottom (grid line x = 22.9, 24.0 at the bottom). It is visible on the front and 
 sides has to cross it, no matter under which ICs it runs.
 
 - 133 signal nets have pins on both sides.
-- For 65 of them a crossing track is visible, almost all on the back.
-- For 68 there is none, among them Z80_D0–D7, IAD0–IAD3, IAD8–IAD15, RD_BIT0–7 and WR_BIT0–15.
+- For 70 of them a crossing track is visible, almost all on the back.
+- For 63 there is none, among them Z80_D0–D7, IAD0–IAD3, IAD8–IAD15, RD_BIT0–7 and WR_BIT0–15.
 
 These nets can only run inside. In the second RAM column (U71, U81 … U130) there are also many connections without a
 visible path outside. The scans do not show how many inner layers there are and where the tracks run on them. No copper
 can be seen at the edge of the board either. The replica has six layers.
 
-Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 7.9 m estimated. Inner layers
-27.8 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 8.1 m estimated. Inner layers
+26.9 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
 
-### Where the assignment is still open
+### Measured vias
 
-Some tracks between two vias are visible, but both ends disappear under ICs or into inner layers. Their net is concluded
-from the position and the schematic, not measured. `netlist/measuring_list_53_vias.csv` (picture with the same name) lists
-them. Several nets are possible for these:
+Some tracks between two vias are visible, but both ends disappear under ICs or into inner layers. Other vias have no visible
+track at all. Their nets cannot be read from the scan, so they were measured: `netlist/measuring_list_53_vias.csv` (picture with
+the same name). All 75 vias of the 62 rows have the measured net in the layout.
 
-| No. | Vias near | In the draft | Also possible |
-|---|---|---|---|
-| A4 | U86-6, U85-2 | `RD_START` | `MARK_SEARCH` |
-| A8 | U136-14, U125-2 | U115-1 / U85-6 | `RESET`, U125-3 / U126-10 |
-| A12 | U142-4, U140-27 | `SEL_CTC` | `SEL_PIO` |
-| A13 | U140-17, U141-13 | `SEL_PIO` | `SEL_CTC` |
-
-The vias B1–B48 of the list have no visible track at all. In the draft they are used by connections on hidden layers.
+- Three visible tracks belonged to other nets than concluded before: A8 goes to U125-2, A12 is `SEL_PIO` and A13 is `SEL_CTC`.
+- The vias B1–B48 have no visible track. Their net is measured, the tracks to them on the hidden layers are assumed.
+- B21 (+5V) and B28 (GND) are used only by the supply layer. Nothing else is visible at them.
 
 ## Check
 
 - All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
-- No loose track ends, no vias with fewer than two connections, no copper without a net.
-- Rules: clearance at least 0.1 mm. With 0.127 mm there are 49 violations, with 0.15 mm at least 499
-  (KiCad stops counting there).
+- No loose track ends, no signal vias with fewer than two connections, no copper without a net.
+- Rules: clearance at least 0.1 mm. With 0.127 mm there are 41 violations, with 0.15 mm 480.
 - Every signal via connects tracks on at least two layers. A via in the original has a purpose: where only one layer is
   visible, the connection continues on a hidden layer.
-- DRC: no errors. 22 warnings: 12 parts overlap closely as on the original, 10 texts are smaller than 0.8 mm (jumpers and
-  clock drivers).
-- Loops should only consist of visible tracks. One loop still contains an assumed track: `Net-(U115-Pad1)`, the track A8. It
-  depends on the result of list 53.
-- -5V from P1 (A29, B29, C29) runs inside to C61. The path is assumed.
+- DRC: no errors. 24 warnings: 12 parts overlap closely as on the original, 10 texts are smaller than 0.8 mm (jumpers and
+  clock drivers), 2 vias only reach the supply layer (B21 and B28, see above).
+- Loops consist only of visible tracks, none contains an assumed one.
+- -5V from P1 (A29, B29, C29) runs inside to C61. The path is assumed, only the vias B13 and B24 on it are
+  measured.
 
 ## Size
 
