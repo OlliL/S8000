@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "a81e5737-76d4-5cdc-b5f9-dac6a649fbd5") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-23") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Drive control bus: register U15, read back U8 (CB0-CB7)") (comment 2 "Drive status buffer U33, terminators U24, RN5-RN7, R1") (comment 3 "Line drivers U40, U49, line receiver U48") (comment 4 "Pins marked OPEN are not measured yet"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-23") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Drive interface"))
 (lib_symbols (symbol "power:PWR_FLAG"
 		(power global)
 		(pin_numbers

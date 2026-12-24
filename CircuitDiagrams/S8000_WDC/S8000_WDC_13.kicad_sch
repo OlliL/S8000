@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "37b6c615-b5d1-540f-ade1-21f6de4540c6") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "ZBI connector P1, rows A, B, C") (comment 2 "Test point TP4 (GND)") (comment 3 "") (comment 4 ""))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "ZBI connector"))
 (lib_symbols (symbol "power:-5V"
 			(power global)
 			(pin_numbers

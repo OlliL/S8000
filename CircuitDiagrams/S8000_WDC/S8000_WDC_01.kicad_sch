@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "3370965b-1924-587f-b2d2-cff57b249668") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Clock drivers of the Z80 bus") (comment 2 "Test points TP1 (CPU clock), TP2 (DMA clock)") (comment 3 "Decoupling C5-C61, supply filter C1-C4") (comment 4 ""))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Clock and power supply"))
 (lib_symbols (symbol "S8000:Z80_CLK_DRV"
 		(exclude_from_sim no)
 		(in_bom yes)

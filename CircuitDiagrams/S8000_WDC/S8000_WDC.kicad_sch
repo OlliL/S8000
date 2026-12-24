@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "84743098-b125-59af-bec3-9f85abba02ad") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Overview of the sheets") (comment 2 "Supply of the gates") (comment 3 "Spare gates (not connected)") (comment 4 ""))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Overview, supply, spare gates"))
 (lib_symbols (symbol "74xx:74LS32"
 		(body_styles demorgan)
 		(pin_names

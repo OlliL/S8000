@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "f8138389-a5a7-5323-8983-02a7cb625400") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Read: shift registers U43, U53, latches U50, U51") (comment 2 "Write: latches U60, U61, shift registers U62, U63") (comment 3 "Mark comparator U52 (19h), CRC generator U56") (comment 4 "Delays U47"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Serial data path and CRC"))
 (lib_symbols (symbol "74xx:74HC164"
 		(exclude_from_sim no)
 		(in_bom yes)

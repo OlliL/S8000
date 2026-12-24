@@ -25,7 +25,7 @@ nets (`netlist/nets.csv`, all measuring lists up to 48), the blocks in `TODO.md`
 | Decoupling | all capacitors on sheet 01 |
 | Jumpers | terminals in a dashed blue box, a blue line shows the setting. The line is only graphic; an invisible label (size 0.01) on both sides makes the connection for ERC and netlist. |
 | Values | short type, for example `7432`, `74374` |
-| Title block | title `Zilog S8000 WDC`, date, revision, company line as in the CPU project; comments 1-4 name the functions of the sheet with their IC numbers |
+| Title block | title `Zilog S8000 WDC`, date, revision, company line as in the CPU project; comment 1 names the purpose of the sheet in a few words, without IC numbers |
 
 Differences for the WDC:
 

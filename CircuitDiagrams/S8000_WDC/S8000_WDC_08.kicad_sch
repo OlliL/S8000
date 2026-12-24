@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "9ee044a9-6cea-5a92-a706-6cde89109cae") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Address latches U9, U10, board address U1, U2") (comment 2 "Register decoder U3, gates U4, U5, U11") (comment 3 "Register file U18, U19 (16 x 8 bit)") (comment 4 "Command and status register U12, U20, U21"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Host registers"))
 (lib_symbols (symbol "74xx:74LS374"
 		(exclude_from_sim no)
 		(in_bom yes)

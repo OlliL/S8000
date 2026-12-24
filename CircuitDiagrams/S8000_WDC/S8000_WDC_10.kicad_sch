@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "616beecb-7639-507f-9f01-296d8ec29baa") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Start and stop U78, bit counter U39, word counter U32, U23, U14") (comment 2 "Sequencer PROMs U22 (read) and U31 (write)") (comment 3 "Search for the mark U77A, timeout U66A") (comment 4 "Word request U87, U77B, start of the DMA U58"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Disk sequencer"))
 (lib_symbols (symbol "74xx:74LS00"
 		(body_styles demorgan)
 		(pin_names

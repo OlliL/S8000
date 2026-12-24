@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "ce36a365-d271-55d7-b406-8cd829580d93") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Track buffer: 7 banks of 1 K x 16 bit") (comment 2 "LO: odd addresses, lower byte") (comment 3 "HI: even addresses, upper byte") (comment 4 "Bank decoders U74, U84"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Track buffer"))
 (lib_symbols (symbol "74xx:74LS138"
 			(pin_names
 				(offset 1.016)

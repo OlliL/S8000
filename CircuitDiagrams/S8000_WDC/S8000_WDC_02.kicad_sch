@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "0e8e4aae-b55d-537a-83d0-4c1b248d2400") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-23") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Z80 CPU U140, EPROMs U27, U28") (comment 2 "I/O decoder U44, U54, U133") (comment 3 "Memory decoder U65, U134") (comment 4 "Pull-ups RN2, reset U106, U116"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-23") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Z80 CPU, EPROMs, address decoding"))
 (lib_symbols (symbol "S8000:Terminal_Pin_Passive"
 		(pin_numbers (hide yes))
 			(exclude_from_sim no)

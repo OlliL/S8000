@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "9cdd917c-af40-5c2c-9171-276adbb4c312") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Data between buffer and host bus U34, U35") (comment 2 "Host address U108, U118, bits 16-23 U98") (comment 3 "Transceivers of the host bus U128, U138") (comment 4 "Enables and direction U30, U95, U114, U135"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "ZBI address and data"))
 (lib_symbols (symbol "74xx:74LS04"
 			(exclude_from_sim no)
 			(in_bom yes)

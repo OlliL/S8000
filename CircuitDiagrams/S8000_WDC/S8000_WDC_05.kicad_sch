@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "021182c1-8376-507b-86dd-abf12fac23e1") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Bus transceivers U25, U26, word latch U41, U42") (comment 2 "Byte and RAM selection U29, U64") (comment 3 "Strobes of the disk converter U64, U75") (comment 4 "Wait states of the Z80 U55"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Data path between Z80, buffer and disk"))
 (lib_symbols (symbol "74xx:74LS04"
 			(exclude_from_sim no)
 			(in_bom yes)

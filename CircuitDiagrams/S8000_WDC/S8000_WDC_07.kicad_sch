@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "7bcfee93-c266-5c07-a795-3e7d32792ed5") (paper "A2")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Bus request and grant U105, U107, U127") (comment 2 "Status register U88, status decoder U79") (comment 3 "DMA clock and wait states U93, U103") (comment 4 "Strobes and bus drivers U113, U123, U137, U69"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "ZBI bus master control"))
 (lib_symbols (symbol "74xx:74LS04"
 			(exclude_from_sim no)
 			(in_bom yes)

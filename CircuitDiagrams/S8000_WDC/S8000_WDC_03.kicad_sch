@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "0719a99f-8312-5af1-bb02-3758245220fc") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Z80 DMA U139") (comment 2 "Z80 CTC U141") (comment 3 "Z80 PIO U142") (comment 4 "Bus request of the DMA U38, U68"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Z80 DMA, CTC and PIO"))
 (lib_symbols (symbol "74xx:74LS04"
 			(exclude_from_sim no)
 			(in_bom yes)

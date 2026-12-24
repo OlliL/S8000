@@ -1,5 +1,5 @@
 (kicad_sch (version 20260306) (generator "eeschema") (generator_version "10.0") (uuid "f1ee4e67-84c9-51d7-b0e5-0f2c7cdecbdb") (paper "A3")
-(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Interrupt identifier U16, U17 (ports 40h, 41h)") (comment 2 "Request flip-flop U125B, under service U125A") (comment 3 "Acknowledge U126, U136") (comment 4 "Interrupt chain IEI2, IEO2: U117, U127"))
+(title_block (title "Zilog S8000 WDC") (date "2026-12-24") (rev "0.1") (company "Author: Oliver Lehmann <lehmann@ans-netz.de>") (comment 1 "Host interrupt"))
 (lib_symbols (symbol "74xx:74LS374"
 		(exclude_from_sim no)
 		(in_bom yes)
