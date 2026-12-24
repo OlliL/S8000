@@ -302,10 +302,12 @@ include the wait states.
 
 - One timeout period is 46 x 256 x 255 CPU clocks: 0.54 s.
 - The start-up delay is 60 periods, about 32 s.
-- The CPU firmware fits these values: its delay loop `TEST_DELAY` takes 3087 x 18 = 55,566 clocks [S2], which is 10.0 ms at 5.56 MHz. The
-  power-up test therefore waits at most 40 s for the WDC, enough for the 32 s, but not for the 45 s of a 4 MHz clock.
+- The CPU firmware fits these values: its delay loop `TEST_DELAY` takes 3087 x 20 = 61,740 clocks [S2] with
+  the wait states of the CPU EPROM, which is 11.1 ms at 5.56 MHz. The power-up test therefore waits at most 44.5 s for the WDC.
+- After the start-up delay the firmware restores the four units, 4 periods each, ready or not. It takes the first command about 41 s after
+  the reset. This fits into the 44.5 s; with a 4 MHz clock it would take 57 s.
 
-The clock follows from the nets and the schematic of the CPU board; it has not been measured on the running machine.
+The clock follows from the nets and the schematic of the CPU board, and the signal captures confirm it: 180.0 ns per clock.
 
 ## 6. Disk format and defect handling
 
@@ -537,7 +539,7 @@ so that the wanted byte is in the low half.
 | bits 0 and 1 of the C/S register both set | `1001h`: self test error |
 | command `04h` for unit 0, wait for bit 7 and bit 3 | `1002h`: timeout, rejected or error |
 
-It polls the status up to 4000 times, 10 ms apart (40 s). If the restore fails, it sends command `03h`
+It polls the status up to 4000 times, 11.1 ms apart (44.5 s). If the restore fails, it sends command `03h`
 with host address `008000h`, reads the reply from *memory* at `8000h`, `8001h`, `8004h`
 and `8005h` and prints it. These are status bytes 0, 1, 4 and 5, so the third and
 fourth error parameter are the operation error and the media error. (The source
@@ -546,10 +548,11 @@ instructions are memory loads.)
 
 ### 10.3 Signal captures
 
-The captures [S12-S14] were taken without a drive. They show byte accesses with bus
-status 2 (I/O), the `A5h` probe, then `F1h` and later `FDh` followed by `F1h`. This is
-the expected sequence: accepted, restore times out, "ended with error", next command
-accepted. They contain no address lines and no DMA cycles.
+The captures [S12-S14] show the test of 10.2 with a drive that was not ready or not connected; the two cases look the same. They contain the
+`A5h` probe, command `04h` (`F1h`, `71h`, later `F1h`), its end with `FDh` and command `03h` (`7Dh`, `F1h`). This is the expected
+sequence: the command waits for the end of the start-up, is accepted, the restore times out, "ended with error", next command
+accepted. There are no DMA cycles and no interrupts. The full comparison is in
+[THEORY_OF_OPERATION.md](../../CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md), appendix A.
 
 ## 11. The ZEUS driver as a user
 

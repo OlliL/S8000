@@ -811,6 +811,42 @@ ausgewertet werden. Zwei Ergebnisse der Aufzeichnungen waren schon bekannt und s
 Trifft eine Vorhersage nicht zu, sind die Verdächtigen in dieser Reihenfolge: die Modelle von Z80 und DMA, die Taktphase,
 ein Messfehler in der Netzliste, ein Fehler in diesem Text.
 
+### Ergebnis des Vergleichs
+
+Durchgeführt im Dezember 2026; die Vorhersagen oben wurden nicht verändert. Die Aufzeichnungen stammen vom Januar 2016 aus dem
+Einschalttest der CPU (Firmware 1.2): drei Teile zu etwa 37 ms, Auflösung 8 ns, mit `S0-S4`, `AD0-AD15`, `R/W-`, `B/W-`, `AS-`,
+`DS-`, `BAI-`, `IEI2`, `ME-` und `BUSREQ-`. Die Zeit zwischen den Teilen ist unbekannt.
+
+| # | Ergebnis |
+|---|---|
+| 1 | **bestätigt**: gelesen wird `FFA5h`, das obere Byte bleibt High |
+| 2 | **bestätigt**: `F1h`; die Bits 4 bis 6 sind bei allen 17 Statuszugriffen 1 |
+| 3 | **bestätigt**: aus `F1h` wird nach Kommando `04h` `71h`, aus `FDh` nach Kommando `03h` `7Dh`, beides 10 µs nach dem Schreiben gelesen |
+| 4 | **bestätigt, soweit sichtbar**: `7Dh`, dann `F1h`. Die Wechsel von `71h` auf `F1h` und von `F1h` auf `FDh` liegen zwischen den Teilen |
+| 5-15 | **nicht enthalten**: `BUSREQ-` und `BAI-` sind immer High, der Controller war nie Busmaster |
+| 16, 17 | **nicht enthalten**: der Test benutzt keine Interrupts, `INT2-` wurde nicht aufgezeichnet |
+
+Was die Aufzeichnungen sonst zeigen:
+
+- **Bustakt.** Die Warteschleife der CPU-Firmware braucht 3600,3 ns für 20 Takte (18 der Befehle und 2 Wartezyklen
+  des EPROMs, einer je Lesezugriff). Das sind 180,0 ns oder 5,56 MHz, wie aus den Schaltplänen abgeleitet.
+- **Ein Kommando während des Anlaufs wartet.** Nach Kommando `04h` stand der Status noch 22 ms später auf `71h`. In seiner Hauptschleife
+  nimmt der Controller ein Kommando innerhalb von etwa 0,2 ms an, er war also noch in der Anlaufzeit der Laufwerke (Abschnitt 2.2).
+- **Das Laufwerk war nicht bereit.** Das Restore endete mit `FDh`. Die Firmware meldet hier nur dann einen Fehler, wenn `READY` von
+  Einheit 0 zweimal 2,2 s lang ausbleibt. Kommando `03h` lief nach 33 ms immer noch, ohne Busanforderung; bei einem bereiten Laufwerk
+  würde es seine 3 Wörter sofort senden. Das passt zu einem fehlenden Laufwerk genauso wie zu einem angeschlossenen, das nicht bereit
+  wird. Die Aufzeichnungen können beides nicht unterscheiden, und auch der Detailstatus könnte es nicht: Die Firmware meldet in beiden
+  Fällen denselben Fehler `10h`.
+
+Zwei Abweichungen, beide auf der Seite der CPU oder der Aufzeichnung, nicht des WDC:
+
+- **Schreibzyklen.** Die simulierte CPU hält `DS-` 360 ns lang auf Low. Die echte CPU-Karte zieht es erst 464 ns nach `AS-`, für 56 bis
+  64 ns; die Daten sind lange vorher gültig. Das Bild in Abschnitt 2.1 ist in diesem Punkt also falsch. Für die Platine macht es keinen
+  Unterschied: Sie übernimmt die Daten mit diesem Impuls, und `A5h` wurde richtig gespeichert.
+- **Lesedaten.** In der Simulation stehen die Daten 55 ns nach `DS-` auf dem Bus, die Aufzeichnungen zeigen sie nach 256 bis 264 ns. Das
+  liegt wahrscheinlich am Aufzeichnungsgerät: Nach zwei Änderungen direkt hintereinander zeigt es praktisch nie eine weitere in den nächsten
+  14 Abtastungen, und halb fertige Werte stehen darin 128 oder 256 ns lang still. Die 264 ns sind also nur eine Obergrenze.
+
 ## Anhang B: Wie weit man der Simulation trauen kann
 
     cd simulation

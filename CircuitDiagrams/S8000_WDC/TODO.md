@@ -199,8 +199,9 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] additional figures RAM map (3.4) and path of a word (4.2), reviewed with Oliver
 - [x] Timing diagrams changed to the narrower font of the new figures
 - [x] (O) Review `THEORY_OF_OPERATION.md`
-- [ ] At the very end, only after release by Oliver: check the expectations of appendix A against
-      `SignalCaptures/`. Do not read the captures before that
+- [x] Expectations of appendix A checked against `SignalCaptures/` (released by Oliver on 2026-12-24); result in appendix A.
+      The captures contain no DMA and no interrupt, so 5 to 17 stay unchecked
+- [ ] Simulation: give the CPU model (`bench.py`, `host_io`) the real write cycle, `DS-` low for only 56 to 64 ns, and redraw the figures
 - [x] Evaluate the contents of the PROMs U22/U31
 - [x] Memory and I/O port table, compared with the firmware (`FIRMWARE_MANUAL.md`, 7 and 8)
 - [x] Nets named in a meaningful way

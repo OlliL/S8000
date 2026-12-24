@@ -811,6 +811,41 @@ evaluated. Two results of the captures were already known, and are marked `known
 If a prediction fails, the suspects are, in this order: the models of Z80 and DMA, the clock phase,
 a measuring error in the net list, a mistake in this text.
 
+### Result of the comparison
+
+Done in December 2026; the predictions above were not changed. The captures were recorded in January 2016 during the power-up
+test of the CPU (firmware 1.2): three parts of about 37 ms, 8 ns resolution, with `S0-S4`, `AD0-AD15`, `R/W-`, `B/W-`, `AS-`,
+`DS-`, `BAI-`, `IEI2`, `ME-` and `BUSREQ-`. The time between the parts is unknown.
+
+| # | Result |
+|---|---|
+| 1 | **confirmed**: reads `FFA5h`, the upper byte stays high |
+| 2 | **confirmed**: `F1h`; bits 4 to 6 are 1 in all 17 status reads |
+| 3 | **confirmed**: `F1h` turns into `71h` after command `04h`, `FDh` into `7Dh` after command `03h`, both read 10 µs after the write |
+| 4 | **confirmed as far as visible**: `7Dh`, then `F1h`. The changes from `71h` to `F1h` and from `F1h` to `FDh` lie between the parts |
+| 5-15 | **not in the captures**: `BUSREQ-` and `BAI-` are high all the time, the controller never was bus master |
+| 16, 17 | **not in the captures**: the test uses no interrupts, `INT2-` was not recorded |
+
+What else the captures show:
+
+- **Bus clock.** The delay loop of the CPU firmware takes 3600.3 ns for 20 clocks (18 of the instructions and 2 wait states
+  of the EPROM, one per fetch). That is 180.0 ns or 5.56 MHz, as derived from the schematics.
+- **A command during the start-up waits.** After command `04h` the status was still `71h` 22 ms later. A controller in its main loop
+  takes a command within about 0.2 ms, so the drives were still in their spin-up time (section 2.2).
+- **The drive was not ready.** The restore ended with `FDh`. The firmware reports an error here only if `READY` of unit 0 stays away for
+  two times 2.2 s. Command `03h` was still running after 33 ms without a bus request; with a ready drive it would send its
+  3 words at once. This fits a missing drive as well as a connected drive that does not get ready. The captures cannot separate the
+  two cases, and the detailed status could not either: the firmware reports the same error `10h` for both.
+
+Two deviations, both on the side of the CPU or of the recording, not of the WDC:
+
+- **Write cycles.** The simulated CPU holds `DS-` low for 360 ns. The real CPU board pulls it only 464 ns after `AS-`, for 56 to
+  64 ns; the data is valid long before. The figure in section 2.1 is therefore wrong in this point. For the board it makes no
+  difference: it takes the data with this pulse, and `A5h` was stored correctly.
+- **Read data.** The simulation has the data on the bus 55 ns after `DS-`, the captures show it after 256 to 264 ns. This is probably the
+  recorder: after two changes in a row it practically never shows another one within the next 14 samples, and it shows
+  half-finished values standing still for 128 or 256 ns. The 264 ns are therefore only an upper limit.
+
 ## Appendix B: How far the simulation can be trusted
 
     cd simulation
