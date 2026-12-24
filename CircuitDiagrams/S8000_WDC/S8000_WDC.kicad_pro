@@ -440,7 +440,7 @@
       "intersheets_ref_show": false,
       "intersheets_ref_suffix": "",
       "junction_size_choice": 3,
-      "label_size_ratio": 0.375,
+      "label_size_ratio": 0.6,
       "operating_point_overlay_i_precision": 3,
       "operating_point_overlay_i_range": "~A",
       "operating_point_overlay_v_precision": 3,
@@ -501,6 +501,10 @@
     [
       "d7a99298-a052-5363-a3b8-d358f7c9a7bd",
       "S8000 WDC 06"
+    ],
+    [
+      "da71e596-0340-589b-a01d-3bbebc663c43",
+      "S8000 WDC 07"
     ],
     [
       "49fd8b23-12b8-5183-b0e0-7c8e36ffe274",

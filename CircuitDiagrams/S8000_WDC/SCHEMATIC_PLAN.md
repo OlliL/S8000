@@ -1,6 +1,6 @@
 # S8000 WDC schematic plan
 
-Status: sheet division approved 2026-12-23; sheets 2 to 6 and 12 finished 2026-12-24, sheet 7 is next. The sheet assignment was made from the measured
+Status: sheet division approved 2026-12-23; sheets 2 to 7 and 12 finished 2026-12-24, sheet 8 is next. The sheet assignment was made from the measured
 nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
@@ -17,6 +17,7 @@ nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md
 | Links between sheets | global labels only, always at the left or right edge, never in the middle of a sheet. Inputs in one column at the left edge (x = 59.69 mm), outputs at the right edge (x = 533.4 mm on A2, 359.41 mm on A3). |
 | Sheet references | text `(Sh. n)` or `(Sh. 10,11)` outside each global label (x = 34.29 mm left; right 558.8 mm on A2, 384.81 mm on A3). The margin outside the label columns is reserved for these references; nothing else is placed there, and no reference is placed anywhere else. |
 | Net names | capitals, active low as `~{NAME}`, prefixes `BUS_` for P1 and `P2_` for P2. Names say what the signal is for, not its number: `~{SEL_HOST_CS}`, not `~{PORT70}`. `SEL_` = select signal of a decoder, `Z80_` = bus and control lines of the Z80. `MEM_` = the 16-bit memory bus between RAM, word latch, converter and host transceivers; `MEM_D0-7` is the lower byte (odd addresses). `HIGH_1` to `HIGH_3` = inputs that are always 1, tied to +5V through one resistor of RN3 each. A pull-up on a real signal gets the name of the signal. Names follow the constants in `firmware.asm` where possible. The port numbers stand as text at U44. P2 lines keep the names of the handbook; their real meaning stands as text at the connector. |
+| Frames of global labels | `label_size_ratio` 0.6 in the project (KiCad default 0.375, as in the CPU project), so that the negation bar does not lie on the frame |
 | Buses | drawn as bus with a global bus label such as `IAD[0..15]`, local labels at the entries |
 | Connectors | on the last sheet as units A, B, C with global labels at the pins, without `(Sh. n)`. On logic sheets a text such as `P1 - 12C` above the wire. |
 | Supply | symbols +5V and GND directly at ICs with one unit. PWR_FLAGs and supply test points on the last sheet. |
@@ -49,7 +50,7 @@ have pins on another sheet, without the supply.
 | 04 | Buffer RAM array, bank decoders | A2 | 30 | 33 |
 | 05 | RAM control and data path | A3 | 31 | 44 |
 | 06 | ZBI address and data path | A3 | 14 | 92 |
-| 07 | ZBI control and bus master logic | A2 | 48 | 57 |
+| 07 | ZBI control and bus master logic | A2 | 53 | 57 |
 | 08 | Host registers and address selection | A2 | 31 | 43 |
 | 09 | Interrupt logic | A3 | 22 | 36 |
 | 10 | Disk sequencer | A2 | 44 | 31 |
@@ -60,14 +61,15 @@ have pins on another sheet, without the supply.
 ## 3. Assignment
 
 Every part of `BOM.csv` and every unit is on exactly one sheet; P1 and P2, which are not in
-`BOM.csv`, are added. Units are named by letter as in KiCad (U59 as `74LS240_Split`, see section
-5). A `?` marks an uncertain assignment, see section 4. E10-E25 are the DIP shunt U2.
+`BOM.csv`, are added. Units are named by letter as in KiCad (U59 as `74LS240_Split`, U69 as
+`74LS241_Split`, see section 5). A `?` marks an uncertain assignment, see section 4. E10-E25 are the DIP shunt U2.
 
 ### Root sheet
 
 - Spare, confirmed unconnected: U6 C, U30 C, U38 E
 - Spare too, measured free with list 49: U46 B/D, U67 D, U94 B, U97 E, U104 C, U115 B, U116 A, U117 D, U127 B, U134 C
-- Power units: U4, U5, U6, U7, U11, U12, U21, U29, U30, U36, U37, U38, U45, U46, U54, U57, U59, U64, U66, U67, U68, U75, U76, U77, U78, U85, U86, U87, U93, U94, U95, U96, U97, U103, U104, U105, U107, U113, U114, U115, U116, U117, U123, U124, U125, U126, U127, U133, U134, U135, U136, U137
+- Spare buffers of U69: D (8/12) and H (17/3), inputs measured free
+- Power units: U4, U5, U6, U7, U11, U12, U21, U29, U30, U36, U37, U38, U45, U46, U54, U57, U59, U64, U66, U67, U68, U69, U75, U76, U77, U78, U85, U86, U87, U93, U94, U95, U96, U97, U103, U104, U105, U107, U113, U114, U115, U116, U117, U123, U124, U125, U126, U127, U133, U134, U135, U136, U137
 
 None of these units has a partner on any input. All used inputs of the board have a source.
 
@@ -119,9 +121,9 @@ Address latches and drivers, data transceivers between the bus, the internal wor
 
 Status decoder U79, status register U88 (port 50h), control drivers U69, clock receiver U59, bus request, synchronizers and transfer timing. Largest sheet, but nearly all symbols are gates and flip-flops.
 
-- ICs: U69, U79, U88
-- Gates: U59 E/F/G/H, U75 A, U93 A/B, U94 A/C, U95 B, U96 A/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B, U137 A/B
-- Other: RN3?
+- ICs: U79, U88
+- Gates: U59 E/F/G/H, U69 A/B/C/E/F/G, U75 A, U93 A/B, U94 A/C, U95 B, U96 A/D, U97 A/B/C, U103 A/B, U104 A/B/D, U105 A/B, U107 B/C/D, U113 A/B, U114 C/D, U116 B, U117 C, U123 A/B, U124 A/B/D, U127 A/D, U134 D, U135 C, U136 A/B, U137 A/B
+- Other: RN3
 
 ### 08 Host registers and address selection
 
@@ -172,9 +174,7 @@ P1 (units A, B, C), PWR_FLAGs, GND test point.
 
 | Unit | Reason |
 |---|---|
-| RN3 | `HIGH_1` (pin 6), `HIGH_2` (pin 3) and `HIGH_3` (pin 2) for sheets 2, 3, 7, 8 and 10-12; drawn once, connected by labels |
 | U59G | input on the inverted `MCLK` (U59-9), output confirmed unconnected; spare |
-| U69 | the buffers 8/12 and 17/3 have no measured partner |
 | U97F | output confirmed unconnected; spare gate with its input tied to a signal |
 | U13 | empty 16-pin socket; only the supply is connected. Probably the third PROM position (`u23.bin` in the firmware notes) |
 
@@ -201,6 +201,7 @@ The rule for sheets 10 and 11: sheet 10 decides, sheet 11 moves the bits.
 2. **U59 (74S240) is split** into its gates (`74xx:74LS240_Split`), because they belong to
    different sheets: A-D (pins 2/18, 4/16, 6/14, 8/12) to the drive interface on sheet 12, the
    others to the bus clocks on sheet 7. `BOM.csv` has the symbol. Approved 2026-12-23.
+   U69 (74S241) is split in the same way (`74xx:74LS241_Split`): driver and receiver of each bus line stand next to each other.
 3. The spare gates stay on the root sheet.
 4. Open pins are marked as described in section 1.
 
@@ -229,6 +230,12 @@ Sheet 6 (ZBI address and data path):
 
 - `IAD[0..15]` is the internal address and data bus between the bus transceivers U128, U138 and all sources (sheets 6, 8 and 9).
 - U128 and U138 are always enabled (pin 19 at GND); only their direction changes. 0 at pin 1 = the WDC drives the bus.
+
+Sheet 7 (ZBI control and bus master logic):
+
+- RN3 (1 k) makes `HIGH_1` (pin 6), `HIGH_2` (pin 3) and `HIGH_3` (pin 2) for all sheets.
+- RN3-4 and RN3-5 were never measured for certain and are marked OPEN. U79-7/9/10/11/13/14, U88-16/19 and the unused outputs of U93, U103, U113, U123 and U137 are open; U59G is spare.
+- `BUS_~{BAI}` and `BUS_~{BAO}` are the bus acknowledge chain of the ZBI, `BUS_ST0`-`BUS_ST4` its status lines `S0`-`S4`.
 
 Sheet 12 (drive interface):
 
