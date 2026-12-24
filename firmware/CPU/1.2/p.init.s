@@ -392,7 +392,8 @@ ITAB_SIO0_B ARRAY [* BYTE] := [COMM3
                                SIO_R5
                                XENABLE + T8 + DTR + RTS
                                SIO_R1 + COMM2
-                               PDAVCT + SAVECT]
+                               PDAVCT + SAVECT
+                               %00]			!fill byte, not sent!
 ITAB_SIO0_A ARRAY [* BYTE] := [COMM3
                                SIO_R4 + COMM2
                                C64 + S2
@@ -401,7 +402,8 @@ ITAB_SIO0_A ARRAY [* BYTE] := [COMM3
                                SIO_R5
                                XENABLE + T8 + DTR + RTS
                                SIO_R1 + COMM2
-                               PDAVCT]
+                               PDAVCT
+                               %00]			!fill byte, not sent!
 
 !++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 PROCEDURE VI_ERR
