@@ -2,12 +2,14 @@
 """Draws the block and sequence diagrams of ../THEORY_OF_OPERATION.md (based on SysML).
 
     python3 figures.py
+    python3 figures.py --de     German pictures in de/, texts from lang.py
 """
 import os
 import re
 from html import escape
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+from lang import OUT as DIRECTORY, tr
+
 INK, SOFT, DATA, ADDR, CTRL = '#1f2933', '#5f6b78', '#1f6fb2', '#c0392b', '#1f2933'
 HOST, CORE, DISK, OUT = '#e3eefa', '#fdf1d8', '#e2f3e6', '#f1f3f5'
 
@@ -19,13 +21,14 @@ def bold_part(m):
 
 class Svg:
     def __init__(self, w, h, title):
-        self.w, self.h = w, h
+        self.w, self.h, self.title = w, h, title
         self.behind = None                              # where the text backgrounds go, if not in place
         self.o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
                   'font-family="Arial, Helvetica, Liberation Sans, sans-serif">', f'<rect width="{w}" height="{h}" fill="#ffffff"/>']
         self.text(20, 28, title, 16, bold=True)
 
     def text(self, x, y, s, size=12, color=INK, anchor='start', bold=False, back=False, italic=False):
+        s = tr(s, self.title)
         if back:                                        # white background, so that lines do not cross the text
             w = len(s) * size * 0.62
             x0 = {'start': x, 'middle': x - w / 2, 'end': x - w}[anchor]
@@ -70,7 +73,7 @@ class Svg:
     def block(self, x, y, w, h, fill, name, lines, parts):
         self.rect(x, y, w, h, fill, r=4)
         ty = y + h / 2 - (len(lines) + 1) * 8.5 + 4
-        self.text(x + w / 2, ty, name, 14 if len(name) * 8 < w + 10 else 12.5, anchor='middle', bold=True)
+        self.text(x + w / 2, ty, name, 14 if len(tr(name)) * 8 < w + 10 else 12.5, anchor='middle', bold=True)
         for k, s in enumerate(lines):
             self.text(x + w / 2, ty + 18 + 16 * k, s, 11.5, anchor='middle')
         self.text(x + w / 2, ty + 20 + 16 * len(lines), parts, 10, SOFT, 'middle')
@@ -79,7 +82,7 @@ class Svg:
         if self.behind is not None:
             k = self.o.index('<!-- behind -->')
             self.o[k:k + 1] = self.behind
-        with open(os.path.join(HERE, name), 'w') as f:
+        with open(os.path.join(DIRECTORY, name), 'w') as f:
             f.write('\n'.join(self.o + ['</svg>']) + '\n')
 
 
@@ -196,7 +199,7 @@ def sequence(g, right):
         g.text((a + b) / 2 + dx, y - (9 if data else 6), t, 11, DATA if data else INK, 'middle', back=True)
 
     def note(x, y, *t):
-        w = max(len(s) for s in t) * 6.3 + 14
+        w = max(len(tr(s)) for s in t) * 6.3 + 14
         g.rect(x, y, w, 15 * len(t) + 8, '#fffbe6', SOFT, 1)
         for k, s in enumerate(t):
             g.text(x + 7, y + 16 + 15 * k, s, 10.5)
@@ -1029,7 +1032,8 @@ def sector():
 
     def span(a, b, y, s, back):
         g.o.append(f'<path d="M{a} {y - 6}V{y + 6}M{b} {y - 6}V{y + 6}M{a} {y}H{b}" stroke="{INK}" stroke-width="1.2" fill="none"/>')
-        g.rect((a + b) / 2 - len(s) * 2.9, y - 8, len(s) * 5.8, 16, back, 'none')
+        n = len(tr(s))
+        g.rect((a + b) / 2 - n * 2.9, y - 8, n * 5.8, 16, back, 'none')
         g.text((a + b) / 2, y + 4, s, 11, anchor='middle')
     g.line([(X, 262), (X, 283)])
     g.text(X - 8, 272, 'sector pulse', 10.5, anchor='end')

@@ -1,5 +1,10 @@
 """Draws timing diagrams of simulated signals as SVG."""
+import os
+import sys
 from html import escape
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'theory'))
+from lang import tr  # noqa: E402
 
 LEFT, RIGHT, ROW, HEAD = 200, 20, 30, 46
 INK, GRID, SOFT, MARK = '#1f2933', '#d9dee4', '#6b7785', '#b4441c'
@@ -54,7 +59,7 @@ class Diagram:
 
     def text(self, x, y, s, size=12, color=INK, anchor='start', extra=''):
         return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{color}" '
-                f'text-anchor="{anchor}"{extra}>{escape(s)}</text>')
+                f'text-anchor="{anchor}"{extra}>{escape(tr(s))}</text>')
 
     def save(self, path):
         h = HEAD + ROW * len(self.rows) + 34

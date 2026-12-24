@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="520" viewBox="0 0 1300 520" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1300" height="520" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Wie ein Wort von der Platte in den Spurpuffer kommt</text>
+<rect x="500" y="60" width="370" height="90" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="685.0" y="83.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80 DMA</text>
+<text x="685.0" y="101.5" font-size="11.5" fill="#1f2933" text-anchor="middle">ruft erst den Wandler, dann den Spurpuffer;</text>
+<text x="685.0" y="117.5" font-size="11.5" fill="#1f2933" text-anchor="middle">das Wort selbst läuft nicht durch die DMA</text>
+<text x="685.0" y="135.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M500 105L355 105L355 236" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M355 250L348 236L362 236Z" fill="#c0392b"/>
+<path d="M870 105L1080 105L1080 236" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M1080 250L1073 236L1087 236Z" fill="#c0392b"/>
+<text x="343" y="180" font-size="11" fill="#c0392b" text-anchor="end" font-weight="bold">„gib dein Wort“</text>
+<text x="343" y="194" font-size="11" fill="#c0392b" text-anchor="end" font-weight="bold">Adresse C000h</text>
+<text x="343" y="208" font-size="11" fill="#c0392b" text-anchor="end" font-weight="bold">(Adresszähler 1)</text>
+<text x="1092" y="180" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">„speichere das Wort“</text>
+<text x="1092" y="194" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">Adresse 4240h</text>
+<text x="1092" y="208" font-size="11" fill="#c0392b" text-anchor="start" font-weight="bold">(Adresszähler 2)</text>
+<path d="M160 300L250 300" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M260 300L250 295L250 305Z" fill="#1f6fb2"/>
+<text x="210" y="288" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">Bits</text>
+<path d="M450 300L586 300" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M600 300L586 293L586 307Z" fill="#1f6fb2"/>
+<text x="525" y="284" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">Wort</text>
+<path d="M770 300L966 300" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M980 300L966 293L966 307Z" fill="#1f6fb2"/>
+<text x="875" y="284" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">dasselbe Wort</text>
+<rect x="40" y="250" width="120" height="100" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="100.0" y="287.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Platte</text>
+<text x="100.0" y="305.0" font-size="11.5" fill="#1f2933" text-anchor="middle">hält nie an</text>
+<text x="100.0" y="323.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="260" y="250" width="190" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="355.0" y="270.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Wandler</text>
+<text x="355.0" y="288.0" font-size="11.5" fill="#1f2933" text-anchor="middle">sammelt 16 Bits und</text>
+<text x="355.0" y="304.0" font-size="11.5" fill="#1f2933" text-anchor="middle">hält das fertige Wort</text>
+<text x="355.0" y="320.0" font-size="11.5" fill="#1f2933" text-anchor="middle">für 2,48 µs</text>
+<text x="355.0" y="338.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="600" y="250" width="170" height="100" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="685.0" y="270.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Wort-Latch</text>
+<text x="685.0" y="288.0" font-size="11.5" fill="#1f2933" text-anchor="middle">behält das Wort</text>
+<text x="685.0" y="304.0" font-size="11.5" fill="#1f2933" text-anchor="middle">zwischen den Hälften</text>
+<text x="685.0" y="320.0" font-size="11.5" fill="#1f2933" text-anchor="middle">U41, U42</text>
+<text x="685.0" y="338.0" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<rect x="980" y="250" width="200" height="100" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1080.0" y="278.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Spurpuffer</text>
+<text x="1080.0" y="296.5" font-size="11.5" fill="#1f2933" text-anchor="middle">RAM: behält das Wort, bis</text>
+<text x="1080.0" y="312.5" font-size="11.5" fill="#1f2933" text-anchor="middle">der ganze Teil gelesen ist</text>
+<text x="1080.0" y="330.5" font-size="10" fill="#5f6b78" text-anchor="middle"></text>
+<path d="M270 372V384H680V372" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+<circle cx="475.0" cy="384" r="10" fill="#1f2933"/>
+<text x="475.0" y="388" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="475.0" y="412" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Erste Hälfte: Lesezyklus der DMA</text>
+<text x="475.0" y="430" font-size="11" fill="#1f2933" text-anchor="middle">der Wandler legt sein Wort auf den Speicherbus,</text>
+<text x="475.0" y="445" font-size="11" fill="#1f2933" text-anchor="middle">am Ende speichert es das Latch</text>
+<path d="M690 372V384H1170V372" fill="none" stroke="#1f2933" stroke-width="1.3"/>
+<circle cx="930.0" cy="384" r="10" fill="#1f2933"/>
+<text x="930.0" y="388" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="930.0" y="412" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold">Zweite Hälfte: Schreibzyklus der DMA</text>
+<text x="930.0" y="430" font-size="11" fill="#1f2933" text-anchor="middle">das Latch legt das Wort auf den Speicherbus,</text>
+<text x="930.0" y="445" font-size="11" fill="#1f2933" text-anchor="middle">das RAM speichert es</text>
+<text x="650" y="482" font-size="11.5" fill="#1f2933" text-anchor="middle">Dann dasselbe mit dem nächsten Wort und den nächsten Adressen: C002h und 4242h, C004h und 4244h ...</text>
+<path d="M330 507L366 507" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M380 507L366 500L366 514Z" fill="#1f6fb2"/>
+<text x="390" y="511" font-size="11" fill="#1f2933" text-anchor="start">Daten, 16 Bit</text>
+<path d="M500 507L540 507" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M550 507L540 502L540 512Z" fill="#1f6fb2"/>
+<text x="560" y="511" font-size="11" fill="#1f2933" text-anchor="start">Daten, Bit für Bit</text>
+<path d="M690 507L726 507" fill="none" stroke="#c0392b" stroke-width="5"/>
+<path d="M740 507L726 500L726 514Z" fill="#c0392b"/>
+<text x="750" y="511" font-size="11" fill="#1f2933" text-anchor="start">Adresse und Strobes</text>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1040" height="470" fill="#ffffff"/>
+<text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Host-DMA, Puffer zum Host-Speicher: ein Wort (ohne WAIT-)</text>
+<path d="M230.4 42V442" stroke="#d9dee4"/>
+<text x="230.4" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M331.6 42V442" stroke="#d9dee4"/>
+<text x="331.6" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">200</text>
+<path d="M432.8 42V442" stroke="#d9dee4"/>
+<text x="432.8" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">400</text>
+<path d="M534.1 42V442" stroke="#d9dee4"/>
+<text x="534.1" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">600</text>
+<path d="M635.3 42V442" stroke="#d9dee4"/>
+<text x="635.3" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">800</text>
+<path d="M736.5 42V442" stroke="#d9dee4"/>
+<text x="736.5" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">1000</text>
+<path d="M837.8 42V442" stroke="#d9dee4"/>
+<text x="837.8" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">1200</text>
+<path d="M939.0 42V442" stroke="#d9dee4"/>
+<text x="939.0" y="456.0" font-size="11" fill="#6b7785" text-anchor="middle">1400</text>
+<text x="12.0" y="456.0" font-size="11" fill="#6b7785" text-anchor="start">Zeit in ns</text>
+<text x="12.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="start">BCLK</text>
+<text x="190.0" y="65.0" font-size="10" fill="#6b7785" text-anchor="end">P1-C27</text>
+<path d="M200 69H215.7V52H261.2V69H306.8V52H352.4V69H397.9V52H443.5V69H489.0V52H534.6V69H580.1V52H625.7V69H671.2V52H716.8V69H762.4V52H807.9V69H853.5V52H899.0V69H944.6V52H990.1V69H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="start">DMA-Takt</text>
+<text x="190.0" y="95.0" font-size="10" fill="#6b7785" text-anchor="end">TP2</text>
+<path d="M200 99H230.4V82H321.5V99H412.6V82H503.7V99H594.8V82H685.9V99H777.0V82H868.1V99H959.3V82H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="126.0" font-size="12" fill="#6b7785" text-anchor="start" font-style="italic">DMA-Zyklen</text>
+<text x="12.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="start">MREQ-</text>
+<text x="190.0" y="155.0" font-size="10" fill="#6b7785" text-anchor="end">U139-12</text>
+<path d="M200 142H346.8V159H524.0V142H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start">IORQ-</text>
+<text x="190.0" y="185.0" font-size="10" fill="#6b7785" text-anchor="end">U139-10</text>
+<path d="M200 172H620.1V189H979.5V172H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start">RD-</text>
+<text x="190.0" y="215.0" font-size="10" fill="#6b7785" text-anchor="end">U139-9</text>
+<path d="M200 202H346.8V219H524.0V202H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="245.0" font-size="12" fill="#1f2933" text-anchor="start">WR-</text>
+<text x="190.0" y="245.0" font-size="10" fill="#6b7785" text-anchor="end">U139-8</text>
+<path d="M200 232H711.2V249H979.5V232H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="276.0" font-size="12" fill="#6b7785" text-anchor="start" font-style="italic">ZBI</text>
+<text x="12.0" y="305.0" font-size="12" fill="#1f2933" text-anchor="start">AS-</text>
+<text x="190.0" y="305.0" font-size="10" fill="#6b7785" text-anchor="end">P1-B12</text>
+<path d="M200 292H685.9V309H743.4V292H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="335.0" font-size="12" fill="#1f2933" text-anchor="start">DS-</text>
+<text x="190.0" y="335.0" font-size="10" fill="#6b7785" text-anchor="end">P1-C12</text>
+<path d="M200 322H824.6V339H931.7V322H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="365.0" font-size="12" fill="#1f2933" text-anchor="start">R/W-</text>
+<text x="190.0" y="365.0" font-size="10" fill="#6b7785" text-anchor="end">P1-A9</text>
+<path d="M200 352H716.3V369H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="395.0" font-size="12" fill="#1f2933" text-anchor="start">AD0-AD15</text>
+<text x="190.0" y="395.0" font-size="10" fill="#6b7785" text-anchor="end">P1</text>
+<path d="M200.0 390.5H684.2" stroke="#6b7785" stroke-dasharray="2 2"/>
+<path d="M684.2 390.5L687.2 382H772.3L775.3 390.5L772.3 399H687.2Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="729.7" y="394.5" font-size="11" fill="#1f2933" text-anchor="middle">FA01</text>
+<path d="M775.3 390.5L778.3 382H993.7L996.7 390.5L993.7 399H778.3Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="886.0" y="394.5" font-size="11" fill="#1f2933" text-anchor="middle">1122</text>
+<path d="M996.7 390.5H1020.0" stroke="#6b7785" stroke-dasharray="2 2"/>
+<text x="12.0" y="425.0" font-size="12" fill="#1f2933" text-anchor="start">Adressphase</text>
+<text x="190.0" y="425.0" font-size="10" fill="#6b7785" text-anchor="end">U103-6</text>
+<path d="M200 412H670.0V429H761.1V412H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M685.9 310v6M685.9 313H743.4m0 -3v6" fill="none" stroke="#b4441c"/>
+<text x="747.4" y="317.0" font-size="10" fill="#b4441c" text-anchor="start">114 ns</text>
+<path d="M824.6 340v6M824.6 343H931.7m0 -3v6" fill="none" stroke="#b4441c"/>
+<text x="935.7" y="347.0" font-size="10" fill="#b4441c" text-anchor="start">212 ns</text>
+</svg>

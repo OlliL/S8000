@@ -4,6 +4,7 @@ the timing diagrams of ../THEORY_OF_OPERATION.md.
 
     python3 scenarios.py            all scenarios
     python3 scenarios.py host_dma   only this one
+    python3 scenarios.py --de       German pictures in ../theory/de, texts from ../theory/lang.py
 """
 import multiprocessing
 import os
@@ -12,8 +13,8 @@ import sys
 
 from bench import BCLK, DRIVE_CLOCK, Bench
 from timing import Diagram
+from lang import OUT  # found through timing
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'theory')
 BUFFER = 0x4240                             # track_buffer
 SECTOR_WORDS = 261
 AD, D = Bench.AD, Bench.D
@@ -423,7 +424,7 @@ def job(name):
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
-    names = sys.argv[1:] or [f.__name__ for f in ALL]
+    names = [a for a in sys.argv[1:] if a != '--de'] or [f.__name__ for f in ALL]
     with multiprocessing.Pool(min(4, os.cpu_count() or 1)) as pool:
         results = pool.map(job, names, chunksize=1)
     for name, ok, text in results:

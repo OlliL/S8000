@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="320" viewBox="0 0 1040 320" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1040" height="320" fill="#ffffff"/>
+<text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Start einer Plattenübertragung: Die DMA übernimmt den Bus vor dem Sektorimpuls</text>
+<path d="M200.0 42V292" stroke="#d9dee4"/>
+<text x="200.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-6</text>
+<path d="M282.0 42V292" stroke="#d9dee4"/>
+<text x="282.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-5</text>
+<path d="M364.0 42V292" stroke="#d9dee4"/>
+<text x="364.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-4</text>
+<path d="M446.0 42V292" stroke="#d9dee4"/>
+<text x="446.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-3</text>
+<path d="M528.0 42V292" stroke="#d9dee4"/>
+<text x="528.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-2</text>
+<path d="M610.0 42V292" stroke="#d9dee4"/>
+<text x="610.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">-1</text>
+<path d="M692.0 42V292" stroke="#d9dee4"/>
+<text x="692.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M774.0 42V292" stroke="#d9dee4"/>
+<text x="774.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">1</text>
+<path d="M856.0 42V292" stroke="#d9dee4"/>
+<text x="856.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">2</text>
+<path d="M938.0 42V292" stroke="#d9dee4"/>
+<text x="938.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">3</text>
+<path d="M1020.0 42V292" stroke="#d9dee4"/>
+<text x="1020.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="middle">4</text>
+<text x="12.0" y="306.0" font-size="11" fill="#6b7785" text-anchor="start">Zeit in µs</text>
+<text x="12.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="start">WR-</text>
+<text x="190.0" y="65.0" font-size="10" fill="#6b7785" text-anchor="end">U140-22</text>
+<path d="M200 52H273.0V69H354.2V52H642.0V69H678.9V52H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="start">A0-A7</text>
+<text x="190.0" y="95.0" font-size="10" fill="#6b7785" text-anchor="end">U140</text>
+<path d="M200.0 90.5L203.0 82H256.0L259.0 90.5L256.0 99H203.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="229.5" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">03</text>
+<path d="M259.0 90.5L262.0 82H433.2L436.2 90.5L433.2 99H262.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="347.6" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">00</text>
+<path d="M436.2 90.5L439.2 82H492.2L495.2 90.5L492.2 99H439.2Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="465.7" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">01</text>
+<path d="M495.2 90.5L498.2 82H537.3L540.3 90.5L537.3 99H498.2Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="517.8" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">02</text>
+<path d="M540.3 90.5L543.3 82H566.0L569.0 90.5L566.0 99H543.3Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="554.6" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">00</text>
+<path d="M569.0 90.5L572.0 82H625.0L628.0 90.5L625.0 99H572.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="598.5" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">03</text>
+<path d="M628.0 90.5L631.0 82H684.1L687.1 90.5L684.1 99H631.0Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="657.6" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">20</text>
+<path d="M687.1 90.5L690.1 82H757.9L760.9 90.5L757.9 99H690.1Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="724.0" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">00</text>
+<path d="M760.9 90.5L763.9 82H816.1L819.1 90.5L816.1 99H763.9Z" fill="#eef3f8" stroke="#1f2933"/>
+<text x="790.0" y="94.5" font-size="11" fill="#1f2933" text-anchor="middle">01</text>
+<path d="M819.1 90.5H1020.0" stroke="#6b7785" stroke-dasharray="2 2"/>
+<text x="12.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="start">Start Lesen (PA4)</text>
+<text x="190.0" y="125.0" font-size="10" fill="#6b7785" text-anchor="end">U142-10</text>
+<path d="M200 129H692.0V112H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="start">DMA BUSREQ-</text>
+<text x="190.0" y="155.0" font-size="10" fill="#6b7785" text-anchor="end">U139-15</text>
+<path d="M200 142H408.5V159H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start">Verzögerung Q4</text>
+<text x="190.0" y="185.0" font-size="10" fill="#6b7785" text-anchor="end">U58-10</text>
+<path d="M200 189H758.1V172H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start">Z80 BUSREQ-</text>
+<text x="190.0" y="215.0" font-size="10" fill="#6b7785" text-anchor="end">U140-25</text>
+<path d="M200 202H758.4V219H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="245.0" font-size="12" fill="#1f2933" text-anchor="start">Z80 BUSACK-</text>
+<text x="190.0" y="245.0" font-size="10" fill="#6b7785" text-anchor="end">U140-23</text>
+<path d="M200 232H819.9V249H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="start">RDY</text>
+<text x="190.0" y="275.0" font-size="10" fill="#6b7785" text-anchor="end">U139-25</text>
+<path d="M200 262H729.7V279H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+</svg>

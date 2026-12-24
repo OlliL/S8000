@@ -1,5 +1,7 @@
 # S8000 WDC: theory of operation
 
+German translation: [THEORY_OF_OPERATION.de.md](THEORY_OF_OPERATION.de.md). This English version is authoritative.
+
 This document explains **how the board works**: what each circuit does, why it is there, and how
 the circuits play together in time. It goes
 from the outside to the inside: first the host side, then the core and its buffer, then the disk side. Each
@@ -814,6 +816,9 @@ a measuring error in the net list, a mistake in this text.
     cd simulation
     python3 scenarios.py                  # all checks and timing diagrams, about a minute
     python3 ../theory/figures.py        # block, sequence and format diagrams
+
+With the option `--de` both programs draw the pictures of the German version into `theory/de`. Their texts are in `theory/lang.py`; after a change
+of a text in a picture the translation there has to follow.
 
 | Part | Source | Trust |
 |---|---|---|

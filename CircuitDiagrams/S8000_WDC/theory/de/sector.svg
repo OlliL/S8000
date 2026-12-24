@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="575" viewBox="0 0 1240 575" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1240" height="575" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Spur- und Sektorformat</text>
+<text x="20" y="88" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Eine Spur</text>
+<text x="20" y="104" font-size="10.5" fill="#5f6b78" text-anchor="start">1 Umdrehung, 16,7 ms</text>
+<path d="M430.0 110L170 285H1210L473.33333333333337 110Z" fill="#f4f7fa" stroke="#5f6b78" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="170.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="191.66666666666666" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">0</text>
+<rect x="213.33333333333334" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="235.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">1</text>
+<rect x="256.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="278.33333333333337" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">2</text>
+<rect x="300.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="321.6666666666667" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">3</text>
+<rect x="343.33333333333337" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="365.00000000000006" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">4</text>
+<rect x="386.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="408.33333333333337" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">5</text>
+<rect x="430.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="451.6666666666667" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">6</text>
+<rect x="473.33333333333337" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="495.00000000000006" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">7</text>
+<rect x="516.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="538.3333333333334" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">8</text>
+<rect x="560.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="581.6666666666666" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">9</text>
+<rect x="603.3333333333334" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="625.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">10</text>
+<rect x="646.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="668.3333333333334" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">11</text>
+<rect x="690.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="711.6666666666666" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">12</text>
+<rect x="733.3333333333334" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="755.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">13</text>
+<rect x="776.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="798.3333333333334" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">14</text>
+<rect x="820.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="841.6666666666666" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">15</text>
+<rect x="863.3333333333334" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="885.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">16</text>
+<rect x="906.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="928.3333333333334" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">17</text>
+<rect x="950.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="971.6666666666666" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">18</text>
+<rect x="993.3333333333334" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1015.0" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">19</text>
+<rect x="1036.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1058.3333333333335" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">20</text>
+<rect x="1080.0" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1101.6666666666667" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">21</text>
+<rect x="1123.3333333333335" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1145.0000000000002" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">22</text>
+<rect x="1166.6666666666667" y="74" width="43.333333333333336" height="36" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1188.3333333333335" y="96.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">23</text>
+<text x="170" y="64" font-size="10.5" fill="#1f2933" text-anchor="start">Indeximpuls</text>
+<text x="451.6666666666667" y="64" font-size="10.5" fill="#1f2933" text-anchor="start">jeden weiteren startet ein Sektorimpuls</text>
+<text x="20" y="306" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Ein Abschnitt</text>
+<text x="20" y="322" font-size="10.5" fill="#5f6b78" text-anchor="start">560 Bytes, 0,69 ms</text>
+<path d="M290 335L170 410H930L440 335Z" fill="#f4f7fa" stroke="#5f6b78" stroke-width="0.8" stroke-dasharray="4 3"/>
+<rect x="170" y="285" width="120" height="50" rx="0" fill="#e9ecef" stroke="#1f2933" stroke-width="1.1"/>
+<text x="230.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Nullen</text>
+<text x="230.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">12 Bytes</text>
+<rect x="290" y="285" width="150" height="50" rx="0" fill="#f7d9a8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="365.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Header</text>
+<text x="365.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">8 Bytes</text>
+<rect x="440" y="285" width="470" height="50" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="675.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Daten</text>
+<text x="675.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">512 Bytes</text>
+<rect x="910" y="285" width="90" height="50" rx="0" fill="#f7d9a8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="955.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">CRC</text>
+<text x="955.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">2 Bytes</text>
+<rect x="1000" y="285" width="70" height="50" rx="0" fill="#e9ecef" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1035.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Nullen</text>
+<text x="1035.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">2 Bytes</text>
+<rect x="1070" y="285" width="140" height="50" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.1"/>
+<text x="1140.0" y="306.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">unbeschrieben</text>
+<text x="1140.0" y="321.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">24 Bytes</text>
+<path d="M170 262L170 275" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M170 283L166 275L174 275Z" fill="#1f2933"/>
+<text x="162" y="272" font-size="10.5" fill="#1f2933" text-anchor="end">Sektorimpuls</text>
+<path d="M440 212V224M910 212V224M440 218H910" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<rect x="559.0" y="210" width="232.0" height="16" rx="0" fill="#f4f7fa" stroke="none" stroke-width="1.3"/>
+<text x="675.0" y="222" font-size="11" fill="#1f2933" text-anchor="middle">der Host bekommt: 512 Bytes = 256 Wörter</text>
+<path d="M290 244V256M1000 244V256M290 250H1000" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<rect x="523.2" y="242" width="243.6" height="16" rx="0" fill="#f4f7fa" stroke="none" stroke-width="1.3"/>
+<text x="645.0" y="254" font-size="11" fill="#1f2933" text-anchor="middle">der Puffer enthält: 522 Bytes = 261 Wörter</text>
+<text x="20" y="436" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Der Header</text>
+<text x="20" y="452" font-size="10.5" fill="#5f6b78" text-anchor="start">8 Bytes = 4 Wörter</text>
+<rect x="170" y="410" width="95" height="50" rx="0" fill="#f7d9a8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="217.5" y="431.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">19h</text>
+<text x="217.5" y="446.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">Marke</text>
+<rect x="265" y="410" width="95" height="50" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="312.5" y="431.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Sektor, Kopf</text>
+<text x="312.5" y="446.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">Bits 7-3, 2-0</text>
+<rect x="360" y="410" width="190" height="50" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="455.0" y="431.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Zylinder</text>
+<text x="455.0" y="446.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">High-Byte zuerst</text>
+<rect x="550" y="410" width="190" height="50" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="645.0" y="431.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Defektkennung</text>
+<text x="645.0" y="446.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">0000h gut, FFFFh defekt</text>
+<rect x="740" y="410" width="190" height="50" rx="0" fill="#f7d9a8" stroke="#1f2933" stroke-width="1.1"/>
+<text x="835.0" y="431.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold">Header-CRC</text>
+<text x="835.0" y="446.5" font-size="11.5" fill="#5f6b78" text-anchor="middle">von der Hardware erzeugt</text>
+<text x="265" y="474" font-size="10.5" fill="#5f6b78" text-anchor="middle">Wort 1</text>
+<text x="455" y="474" font-size="10.5" fill="#5f6b78" text-anchor="middle">Wort 2</text>
+<text x="645" y="474" font-size="10.5" fill="#5f6b78" text-anchor="middle">Wort 3</text>
+<text x="835" y="474" font-size="10.5" fill="#5f6b78" text-anchor="middle">Wort 4</text>
+<path d="M170 490V502M740 490V502M170 496H740" stroke="#1f2933" stroke-width="1.2" fill="none"/>
+<rect x="373.8" y="488" width="162.4" height="16" rx="0" fill="#ffffff" stroke="none" stroke-width="1.3"/>
+<text x="455.0" y="500" font-size="11" fill="#1f2933" text-anchor="middle">durch die Header-CRC geprüft</text>
+<rect x="170" y="532" width="20" height="15" rx="0" fill="#f7d9a8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="197" y="544" font-size="11" fill="#1f2933" text-anchor="start">Marke und CRC: von der Hardware benutzt</text>
+<rect x="430" y="532" width="20" height="15" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="457" y="544" font-size="11" fill="#1f2933" text-anchor="start">von Firmware oder Host geschrieben und gelesen</text>
+<rect x="740" y="532" width="20" height="15" rx="0" fill="#e9ecef" stroke="#1f2933" stroke-width="1.3"/>
+<text x="767" y="544" font-size="11" fill="#1f2933" text-anchor="start">Lücke</text>
+<text x="1210" y="544" font-size="11" fill="#5f6b78" text-anchor="end" font-style="italic">Breiten nicht maßstäblich</text>
+</svg>

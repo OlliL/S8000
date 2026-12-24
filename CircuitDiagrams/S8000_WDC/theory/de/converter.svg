@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1510" height="902" viewBox="0 0 1510 902" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1510" height="902" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Seriell/Parallel-Wandler: internes Blockdiagramm</text>
+<rect x="190" y="50" width="1140" height="664" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="202" y="70" font-size="13" fill="#5f6b78" text-anchor="start" font-weight="bold">Seriell/Parallel-Wandler</text>
+<rect x="204" y="82" width="1092" height="140" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="214" y="101" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Schreiben</text>
+<rect x="204" y="252" width="1092" height="140" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="214" y="271" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">CRC</text>
+<rect x="204" y="422" width="1092" height="276" rx="6" fill="#f6f9fb" stroke="#5f6b78" stroke-width="1"/>
+<text x="214" y="441" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Lesen</text>
+<path d="M130 160L256 160" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M270 160L256 153L256 167Z" fill="#1f6fb2"/>
+<path d="M410 160L476 160" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M490 160L476 153L476 167Z" fill="#1f6fb2"/>
+<path d="M630 160L830 160" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M840 160L830 155L830 165Z" fill="#1f6fb2"/>
+<path d="M990 160L1040 160" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M1050 160L1040 155L1040 165Z" fill="#1f6fb2"/>
+<path d="M1150 160L1180 160" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M1190 160L1180 155L1180 165Z" fill="#1f6fb2"/>
+<path d="M1290 160L1390 160" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M1400 160L1390 155L1390 165Z" fill="#1f6fb2"/>
+<text x="156" y="149" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">16 Bit</text>
+<text x="450" y="149" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">16 Bit</text>
+<text x="735" y="149" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">Datenbits</text>
+<text x="1346" y="149" font-size="11" fill="#1f2933" text-anchor="middle"></text>
+<path d="M1400 500L1300 500" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M1290 500L1300 495L1300 505Z" fill="#1f6fb2"/>
+<path d="M1190 500L780 500" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M770 500L780 495L780 505Z" fill="#1f6fb2"/>
+<path d="M610 500L424 500" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M410 500L424 493L424 507Z" fill="#1f6fb2"/>
+<path d="M270 500L144 500" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M130 500L144 493L144 507Z" fill="#1f6fb2"/>
+<text x="980" y="489" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">Daten- und CRC-Bits</text>
+<text x="510" y="489" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">16 Bit</text>
+<text x="156" y="489" font-size="11" fill="#1f6fb2" text-anchor="middle" font-weight="bold">16 Bit</text>
+<path d="M690 160L690 270" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M690 280L685 270L695 270Z" fill="#1f6fb2"/>
+<path d="M690 450L690 390" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M690 380L685 390L695 390Z" fill="#1f6fb2"/>
+<path d="M770 330L830 330" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M840 330L830 325L830 335Z" fill="#1f6fb2"/>
+<path d="M915 280L915 220" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M915 210L910 220L920 220Z" fill="#1f6fb2"/>
+<text x="925" y="241" font-size="11" fill="#1f6fb2" text-anchor="start" font-weight="bold">CRC-Wort</text>
+<path d="M990 330L1042 330" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1050 330L1042 326L1042 334Z" fill="#1f2933"/>
+<text x="1020" y="324" font-size="11" fill="#1f2933" text-anchor="middle">nicht 0</text>
+<rect x="1114" y="494" width="12" height="12" rx="0" fill="#f6f9fb" stroke="none" stroke-width="1.3"/>
+<path d="M1120 380L1120 769" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1120 777L1116 769L1124 769Z" fill="#1f2933"/>
+<text x="1130" y="747" font-size="11" fill="#1f2933" text-anchor="start">CRC-Fehler</text>
+<path d="M690 550L690 582" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M690 590L686 582L694 582Z" fill="#1f2933"/>
+<text x="700" y="574" font-size="11" fill="#1f2933" text-anchor="start">8 Bit</text>
+<path d="M690 682L690 769" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M690 777L686 769L694 769Z" fill="#1f2933"/>
+<text x="700" y="747" font-size="11" fill="#1f2933" text-anchor="start">Marke erkannt: Wörter ab hier zählen</text>
+<rect x="20" y="85" width="110" height="612" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="75.0" y="369.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Spurpuffer</text>
+<text x="75.0" y="387.5" font-size="11.5" fill="#1f2933" text-anchor="middle">Zugriff durch</text>
+<text x="75.0" y="403.5" font-size="11.5" fill="#1f2933" text-anchor="middle">die DMA</text>
+<text x="75.0" y="421.5" font-size="10" fill="#5f6b78" text-anchor="middle">Blätter 4, 5</text>
+<rect x="1400" y="85" width="90" height="612" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1445.0" y="369.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Laufwerk</text>
+<text x="1445.0" y="387.5" font-size="11.5" fill="#1f2933" text-anchor="middle">mit Adapter-</text>
+<text x="1445.0" y="403.5" font-size="11.5" fill="#1f2933" text-anchor="middle">platine</text>
+<text x="1445.0" y="421.5" font-size="10" fill="#5f6b78" text-anchor="middle">Stecker P2</text>
+<rect x="270" y="110" width="140" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="340.0" y="147.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Schreib-Latches</text>
+<text x="340.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="middle">halten nächstes Wort</text>
+<text x="340.0" y="183.0" font-size="10" fill="#5f6b78" text-anchor="middle">U60, U61</text>
+<rect x="490" y="110" width="140" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="560.0" y="147.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Schieberegister</text>
+<text x="560.0" y="165.0" font-size="11.5" fill="#1f2933" text-anchor="middle">16 Bits hinaus</text>
+<text x="560.0" y="183.0" font-size="10" fill="#5f6b78" text-anchor="middle">U62, U63</text>
+<rect x="840" y="110" width="150" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="915.0" y="138.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Daten oder CRC</text>
+<text x="915.0" y="156.5" font-size="11.5" fill="#1f2933" text-anchor="middle">sendet am Ende</text>
+<text x="915.0" y="172.5" font-size="11.5" fill="#1f2933" text-anchor="middle">eines Feldes die CRC</text>
+<text x="915.0" y="190.5" font-size="10" fill="#5f6b78" text-anchor="middle">U67A, U57A</text>
+<rect x="1050" y="110" width="100" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1100.0" y="138.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Verzögerung</text>
+<text x="1100.0" y="156.5" font-size="11.5" fill="#1f2933" text-anchor="middle">1 Takt</text>
+<text x="1100.0" y="172.5" font-size="11.5" fill="#1f2933" text-anchor="middle">(Jumper)</text>
+<text x="1100.0" y="190.5" font-size="10" fill="#5f6b78" text-anchor="middle">U47</text>
+<rect x="1190" y="110" width="100" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1240.0" y="138.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Treiber</text>
+<text x="1240.0" y="156.5" font-size="11.5" fill="#1f2933" text-anchor="middle">nur beim</text>
+<text x="1240.0" y="172.5" font-size="11.5" fill="#1f2933" text-anchor="middle">Schreiben ein</text>
+<text x="1240.0" y="190.5" font-size="10" fill="#5f6b78" text-anchor="middle">U49</text>
+<rect x="610" y="280" width="160" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="690.0" y="317.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">CRC-Eingang</text>
+<text x="690.0" y="335.0" font-size="11.5" fill="#1f2933" text-anchor="middle">geschriebene/gelesene Bits</text>
+<text x="690.0" y="353.0" font-size="10" fill="#5f6b78" text-anchor="middle">U94D, U86D, U57D</text>
+<rect x="840" y="280" width="150" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="915.0" y="317.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">CRC-Generator</text>
+<text x="915.0" y="335.0" font-size="11.5" fill="#1f2933" text-anchor="middle">CRC-16</text>
+<text x="915.0" y="353.0" font-size="10" fill="#5f6b78" text-anchor="middle">U56</text>
+<rect x="1050" y="280" width="140" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1120.0" y="308.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Fehler-Flipflop</text>
+<text x="1120.0" y="326.5" font-size="11.5" fill="#1f2933" text-anchor="middle">prüft das Ergebnis</text>
+<text x="1120.0" y="342.5" font-size="11.5" fill="#1f2933" text-anchor="middle">nach einem CRC-Wort</text>
+<text x="1120.0" y="360.5" font-size="10" fill="#5f6b78" text-anchor="middle">U66B</text>
+<rect x="1190" y="450" width="100" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1240.0" y="495.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Empfänger</text>
+<text x="1240.0" y="515.5" font-size="10" fill="#5f6b78" text-anchor="middle">U48</text>
+<rect x="610" y="450" width="160" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="690.0" y="487.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Schieberegister</text>
+<text x="690.0" y="505.0" font-size="11.5" fill="#1f2933" text-anchor="middle">die letzten 16 Bits</text>
+<text x="690.0" y="523.0" font-size="10" fill="#5f6b78" text-anchor="middle">U43, U53</text>
+<rect x="270" y="450" width="140" height="100" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="340.0" y="487.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Lese-Latches</text>
+<text x="340.0" y="505.0" font-size="11.5" fill="#1f2933" text-anchor="middle">halten ein volles Wort</text>
+<text x="340.0" y="523.0" font-size="10" fill="#5f6b78" text-anchor="middle">U50, U51</text>
+<rect x="610" y="590" width="160" height="92" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="690.0" y="614.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Markenerkennung</text>
+<text x="690.0" y="632.5" font-size="11.5" fill="#1f2933" text-anchor="middle">findet den Anfang des</text>
+<text x="690.0" y="648.5" font-size="11.5" fill="#1f2933" text-anchor="middle">ersten Wortes (19h)</text>
+<text x="690.0" y="666.5" font-size="10" fill="#5f6b78" text-anchor="middle">U52</text>
+<rect x="590" y="777" width="200" height="60" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="690.0" y="802.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Disk-Sequencer</text>
+<text x="690.0" y="822.5" font-size="10" fill="#5f6b78" text-anchor="middle">Blatt 10</text>
+<rect x="1040" y="777" width="160" height="60" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1120.0" y="802.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80-Rechner</text>
+<text x="1120.0" y="822.5" font-size="10" fill="#5f6b78" text-anchor="middle">PIO-Eingang PA7</text>
+<rect x="184" y="154" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1324" y="154" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="184" y="494" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1324" y="494" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<rect x="1303.2" y="175.0" width="53.6" height="11" fill="#ffffff"/>
+<text x="1330" y="184" font-size="10" fill="#5f6b78" text-anchor="middle">BI-DATA,</text>
+<rect x="1300.1" y="188.0" width="59.8" height="11" fill="#ffffff"/>
+<text x="1330" y="197" font-size="10" fill="#5f6b78" text-anchor="middle">WRITE-CLK</text>
+<rect x="1303.2" y="515.0" width="53.6" height="11" fill="#ffffff"/>
+<text x="1330" y="524" font-size="10" fill="#5f6b78" text-anchor="middle">BI-DATA,</text>
+<rect x="1303.2" y="528.0" width="53.6" height="11" fill="#ffffff"/>
+<text x="1330" y="537" font-size="10" fill="#5f6b78" text-anchor="middle">wie oben</text>
+<path d="M190 872L236 872" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M250 872L236 865L236 879Z" fill="#1f6fb2"/>
+<text x="260" y="876" font-size="11" fill="#1f2933" text-anchor="start">16-Bit-Wörter</text>
+<path d="M370 872L420 872" fill="none" stroke="#1f6fb2" stroke-width="2.5"/>
+<path d="M430 872L420 867L420 877Z" fill="#1f6fb2"/>
+<text x="440" y="876" font-size="11" fill="#1f2933" text-anchor="start">seriell, ein Bit pro Takt</text>
+<path d="M610 872L662 872" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M670 872L662 868L662 876Z" fill="#1f2933"/>
+<text x="680" y="876" font-size="11" fill="#1f2933" text-anchor="start">Steuerung</text>
+<rect x="764" y="866" width="12" height="12" rx="0" fill="#ffffff" stroke="#1f2933" stroke-width="1.3"/>
+<text x="784" y="876" font-size="11" fill="#1f2933" text-anchor="start">Anschluss des Wandlers</text>
+</svg>

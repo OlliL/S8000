@@ -59,7 +59,8 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
   A "no" is valuable, too.
 - Oliver's board is authoritative (scans `wdc_front/back.jpg`). The photos
   `Zilog_…JPG` show a different board with different EPROMs and wires.
-- Everything in git is written in English.
+- Everything in git is written in English. The only exception is `THEORY_OF_OPERATION.de.md` with its pictures in `theory/de`, a translation
+  that has to follow every change of `THEORY_OF_OPERATION.md`.
 
 ## Step 0: basis
 

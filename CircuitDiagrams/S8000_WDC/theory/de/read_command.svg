@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="1485" viewBox="0 0 1370 1485" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1370" height="1485" fill="#ffffff"/>
+<text x="20" y="28" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold">Einen Sektor mit Interrupt lesen: Sequenzdiagramm</text>
+<rect x="123" y="48" width="104" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="175" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Host-</text>
+<text x="175" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Speicher</text>
+<path d="M175 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="263" y="48" width="104" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="315" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Host-CPU</text>
+<path d="M315 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="403" y="48" width="104" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="455" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Host-</text>
+<text x="455" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Register</text>
+<path d="M455 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="543" y="48" width="104" height="42" rx="4" fill="#e3eefa" stroke="#1f2933" stroke-width="1.3"/>
+<text x="595" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Interrupt-</text>
+<text x="595" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Logik</text>
+<path d="M595 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="683" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="735" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80</text>
+<path d="M735 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="823" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="875" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Z80 DMA</text>
+<path d="M875 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="963" y="48" width="104" height="42" rx="4" fill="#fdf1d8" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1015" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Spur-</text>
+<text x="1015" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">puffer</text>
+<path d="M1015 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1103" y="48" width="104" height="42" rx="4" fill="#e2f3e6" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1155" y="66" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Sequencer,</text>
+<text x="1155" y="82" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Wandler</text>
+<path d="M1155 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="1243" y="48" width="104" height="42" rx="4" fill="#f1f3f5" stroke="#1f2933" stroke-width="1.3"/>
+<text x="1295" y="74" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="bold">Laufwerk</text>
+<path d="M1295 90V1435" stroke="#9aa5b1" stroke-dasharray="5 4"/>
+<rect x="311.4" y="119.0" width="147.2" height="12" fill="#ffffff"/>
+<rect x="342.1" y="149.0" width="85.8" height="12" fill="#ffffff"/>
+<rect x="447.0" y="214.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="490.7" y="233.0" width="208.6" height="12" fill="#ffffff"/>
+<rect x="552.1" y="258.0" width="85.8" height="12" fill="#ffffff"/>
+<rect x="545.3" y="293.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="528.2" y="318.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="541.9" y="346.0" width="106.3" height="12" fill="#ffffff"/>
+<rect x="965.3" y="399.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="992.5" y="424.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="747.0" y="457.0" width="242.7" height="12" fill="#ffffff"/>
+<rect x="801.6" y="476.0" width="426.8" height="12" fill="#ffffff"/>
+<rect x="965.3" y="514.0" width="99.5" height="12" fill="#ffffff"/>
+<rect x="914.1" y="539.0" width="201.8" height="12" fill="#ffffff"/>
+<rect x="747.0" y="579.0" width="399.6" height="12" fill="#ffffff"/>
+<rect x="734.8" y="601.0" width="140.4" height="12" fill="#ffffff"/>
+<rect x="869.8" y="621.0" width="174.5" height="12" fill="#ffffff"/>
+<rect x="1161.6" y="648.0" width="126.8" height="12" fill="#ffffff"/>
+<rect x="1062.5" y="670.0" width="44.9" height="12" fill="#ffffff"/>
+<rect x="768.9" y="698.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="864.6" y="723.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="728.0" y="814.0" width="154.0" height="12" fill="#ffffff"/>
+<rect x="869.8" y="842.0" width="174.5" height="12" fill="#ffffff"/>
+<rect x="745.0" y="869.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="1182.1" y="889.0" width="85.8" height="12" fill="#ffffff"/>
+<rect x="887.0" y="921.0" width="133.6" height="12" fill="#ffffff"/>
+<rect x="1199.1" y="936.0" width="51.7" height="12" fill="#ffffff"/>
+<rect x="1002.8" y="954.0" width="24.5" height="12" fill="#ffffff"/>
+<rect x="1055.7" y="980.0" width="58.6" height="12" fill="#ffffff"/>
+<rect x="768.9" y="1019.0" width="72.2" height="12" fill="#ffffff"/>
+<rect x="864.6" y="1044.0" width="160.9" height="12" fill="#ffffff"/>
+<rect x="844.1" y="1069.0" width="201.8" height="12" fill="#ffffff"/>
+<rect x="929.4" y="1094.0" width="31.3" height="12" fill="#ffffff"/>
+<rect x="184.0" y="1144.0" width="488.2" height="12" fill="#ffffff"/>
+<rect x="731.4" y="1167.0" width="147.2" height="12" fill="#ffffff"/>
+<rect x="480.5" y="1191.0" width="229.1" height="12" fill="#ffffff"/>
+<rect x="535.0" y="1215.0" width="119.9" height="12" fill="#ffffff"/>
+<rect x="562.3" y="1242.0" width="65.4" height="12" fill="#ffffff"/>
+<rect x="611.9" y="1304.0" width="106.3" height="12" fill="#ffffff"/>
+<rect x="357.5" y="1304.0" width="195.0" height="12" fill="#ffffff"/>
+<rect x="625.5" y="1332.0" width="79.0" height="12" fill="#ffffff"/>
+<rect x="381.4" y="1360.0" width="147.2" height="12" fill="#ffffff"/>
+<rect x="323.4" y="1384.0" width="263.2" height="12" fill="#ffffff"/>
+<rect x="364.3" y="1409.0" width="181.3" height="12" fill="#ffffff"/>
+<path d="M20 105H1350" stroke="#d9dee4"/>
+<text x="20" y="127" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Kommando</text>
+<path d="M20 380H1350" stroke="#d9dee4"/>
+<text x="20" y="402" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Sektor suchen</text>
+<text x="20" y="418" font-size="10.5" fill="#5f6b78" text-anchor="start">Seek, dann bis zu</text>
+<text x="20" y="432" font-size="10.5" fill="#5f6b78" text-anchor="start">eine Umdrehung</text>
+<path d="M20 805H1350" stroke="#d9dee4"/>
+<text x="20" y="827" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Platte zum Puffer</text>
+<text x="20" y="843" font-size="10.5" fill="#5f6b78" text-anchor="start">ganzer Sektor, 261 W.:</text>
+<text x="20" y="857" font-size="10.5" fill="#5f6b78" text-anchor="start">Header 4, Daten 256,</text>
+<text x="20" y="871" font-size="10.5" fill="#5f6b78" text-anchor="start">CRC 1</text>
+<path d="M20 1125H1350" stroke="#d9dee4"/>
+<text x="20" y="1147" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Puffer zum Host</text>
+<text x="20" y="1163" font-size="10.5" fill="#5f6b78" text-anchor="start">nur die Daten,</text>
+<text x="20" y="1177" font-size="10.5" fill="#5f6b78" text-anchor="start">256 Wörter</text>
+<path d="M20 1295H1350" stroke="#d9dee4"/>
+<text x="20" y="1317" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold">Melden</text>
+<text x="20" y="1333" font-size="10.5" fill="#5f6b78" text-anchor="start">die Kartennummer hat</text>
+<text x="20" y="1347" font-size="10.5" fill="#5f6b78" text-anchor="start">der Host vorher mit</text>
+<text x="20" y="1361" font-size="10.5" fill="#5f6b78" text-anchor="start">Kommando 0Ch gesetzt</text>
+<rect x="730" y="110" width="10" height="533" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="730" y="699" width="10" height="166" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="730" y="1020" width="10" height="173" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="730" y="1271" width="10" height="84" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="170" y="1254" width="10" height="14" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="310" y="128" width="10" height="44" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="310" y="1201" width="10" height="37" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="310" y="1313" width="10" height="119" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="450" y="128" width="10" height="44" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="450" y="242" width="10" height="39" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="450" y="302" width="10" height="39" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="450" y="355" width="10" height="14" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="450" y="1341" width="10" height="14" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="590" y="1313" width="10" height="119" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="870" y="610" width="10" height="111" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="870" y="823" width="10" height="219" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="870" y="1176" width="10" height="94" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="682" width="10" height="14" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="992" width="10" height="14" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1010" y="1254" width="10" height="14" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="1150" y="630" width="10" height="116" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1150" y="851" width="10" height="266" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<rect x="1290" y="408" width="10" height="39" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="1290" y="485" width="10" height="77" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="1290" y="657" width="10" height="89" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="1290" y="898" width="10" height="169" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<path d="M320 135L442 135" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M450 135L442 131L442 139Z" fill="#1f2933"/>
+<text x="385.0" y="129" font-size="11" fill="#1f2933" text-anchor="middle">Unit, Adresse, Anzahl</text>
+<path d="M320 165L442 165" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M450 165L442 161L442 169Z" fill="#1f2933"/>
+<text x="385.0" y="159" font-size="11" fill="#1f2933" text-anchor="middle">21h an 8000h</text>
+<rect x="395" y="176" width="108.5" height="23" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="402" y="192" font-size="10.5" fill="#1f2933" text-anchor="start">Statusbit 7 = 0</text>
+<rect x="395" y="210" width="385" height="75" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M395 210h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="403" y="224" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="449" y="224" font-size="11" fill="#5f6b78" text-anchor="start">bis ja</text>
+<path d="M730 249L468 249" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 249L468 245L468 253Z" fill="#1f2933"/>
+<text x="595.0" y="243" font-size="11" fill="#1f2933" text-anchor="middle">Kommando da? (PIO-Eingang PB4)</text>
+<path d="M460 274L722 274" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M730 274L722 270L722 278Z" fill="#1f2933"/>
+<text x="595.0" y="268" font-size="11" fill="#1f2933" text-anchor="middle">ja oder nein</text>
+<path d="M730 309L468 309" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 309L468 305L468 313Z" fill="#1f2933"/>
+<text x="595.0" y="303" font-size="11" fill="#1f2933" text-anchor="middle">Register lesen</text>
+<path d="M460 334L722 334" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M730 334L722 330L722 338Z" fill="#1f2933"/>
+<text x="595.0" y="328" font-size="11" fill="#1f2933" text-anchor="middle">Kommando, Parameter</text>
+<path d="M730 362L468 362" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 362L468 358L468 366Z" fill="#1f2933"/>
+<text x="595.0" y="356" font-size="11" fill="#1f2933" text-anchor="middle">91h: angenommen</text>
+<path d="M740 415L1282 415" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1290 415L1282 411L1282 419Z" fill="#1f2933"/>
+<text x="1015.0" y="409" font-size="11" fill="#1f2933" text-anchor="middle">Unit auswählen</text>
+<path d="M1290 440L748 440" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M740 440L748 436L748 444Z" fill="#1f2933"/>
+<text x="1015.0" y="434" font-size="11" fill="#1f2933" text-anchor="middle">bereit</text>
+<rect x="675" y="453" width="665" height="52" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M675 453h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="683" y="467" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">opt</text>
+<text x="749" y="467" font-size="11" fill="#5f6b78" text-anchor="start">[Köpfe stehen auf anderem Zylinder]</text>
+<path d="M740 492L1282 492" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1290 492L1282 488L1282 496Z" fill="#1f2933"/>
+<text x="1015.0" y="486" font-size="11" fill="#1f2933" text-anchor="middle">Richtung, ein Step-Impuls pro Zylinder (PIO-Ausgänge PA0, PA1)</text>
+<path d="M740 530L1282 530" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1290 530L1282 526L1282 534Z" fill="#1f2933"/>
+<text x="1015.0" y="524" font-size="11" fill="#1f2933" text-anchor="middle">Kopf auswählen</text>
+<path d="M1290 555L748 555" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M740 555L748 551L748 559Z" fill="#1f2933"/>
+<text x="1015.0" y="549" font-size="11" fill="#1f2933" text-anchor="middle">bereit: Köpfe sind angekommen</text>
+<rect x="675" y="575" width="665" height="214" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M675 575h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="683" y="589" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="749" y="589" font-size="11" fill="#5f6b78" text-anchor="start">bis der Header des <tspan font-weight="bold" fill="#1f2933">vorhergehenden</tspan> Sektors gefunden ist</text>
+<path d="M740 617L862 617" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M870 617L862 613L862 621Z" fill="#1f2933"/>
+<text x="805.0" y="611" font-size="11" fill="#1f2933" text-anchor="middle">einrichten: 4 Wörter</text>
+<path d="M740 637L1142 637" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 637L1142 633L1142 641Z" fill="#1f2933"/>
+<text x="957.0" y="631" font-size="11" fill="#1f2933" text-anchor="middle">Start Lesen (Ausgang PA4)</text>
+<path d="M1290 664L1168 664" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1160 664L1168 660L1168 668Z" fill="#1f2933"/>
+<text x="1225.0" y="658" font-size="11" fill="#1f2933" text-anchor="middle">Sektorimpuls, Bits</text>
+<path d="M1150 689L1034 689" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1020 689L1034 682L1034 696Z" fill="#1f6fb2"/>
+<text x="1085.0" y="680" font-size="11" fill="#1f6fb2" text-anchor="middle">Header</text>
+<path d="M870 714L748 714" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M740 714L748 710L748 718Z" fill="#1f2933"/>
+<text x="805.0" y="708" font-size="11" fill="#1f2933" text-anchor="middle">Bus zurück</text>
+<path d="M740 739L1142 739" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 739L1142 735L1142 743Z" fill="#1f2933"/>
+<text x="945.0" y="733" font-size="11" fill="#1f2933" text-anchor="middle">Stopp (PIO-Ausgang PA4)</text>
+<path d="M740 757L770 757L770 775L748 775" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M740 775L748 771L748 779Z" fill="#1f2933"/>
+<text x="778" y="770" font-size="11" fill="#1f2933" text-anchor="start">Header vergleichen</text>
+<path d="M740 830L862 830" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M870 830L862 826L862 834Z" fill="#1f2933"/>
+<text x="805.0" y="824" font-size="11" fill="#1f2933" text-anchor="middle">einrichten: 261 Wörter</text>
+<path d="M740 858L1142 858" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 858L1142 854L1142 862Z" fill="#1f2933"/>
+<text x="957.0" y="852" font-size="11" fill="#1f2933" text-anchor="middle">Start Lesen (Ausgang PA4)</text>
+<path d="M870 885L748 885" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M740 885L748 881L748 889Z" fill="#1f2933"/>
+<text x="805.0" y="879" font-size="11" fill="#1f2933" text-anchor="middle">übernimmt den Bus</text>
+<rect x="608" y="895" width="114.8" height="53" rx="0" fill="#fffbe6" stroke="#5f6b78" stroke-width="1"/>
+<text x="615" y="911" font-size="10.5" fill="#1f2933" text-anchor="start">Z80 steht still,</text>
+<text x="615" y="926" font-size="10.5" fill="#1f2933" text-anchor="start">bis der Sektor</text>
+<text x="615" y="941" font-size="10.5" fill="#1f2933" text-anchor="start">im Puffer ist</text>
+<path d="M1290 905L1168 905" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1160 905L1168 901L1168 909Z" fill="#1f2933"/>
+<text x="1225.0" y="899" font-size="11" fill="#1f2933" text-anchor="middle">Sektorimpuls</text>
+<rect x="815" y="917" width="525" height="93" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M815 917h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="823" y="931" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="889" y="931" font-size="11" fill="#5f6b78" text-anchor="start">261 Wörter, 0,67 ms</text>
+<path d="M1290 955L1174 955" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1160 955L1174 948L1174 962Z" fill="#1f6fb2"/>
+<text x="1225.0" y="946" font-size="11" fill="#1f6fb2" text-anchor="middle">16 Bits</text>
+<path d="M1150 970L888 970" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M880 970L888 966L888 974Z" fill="#1f2933"/>
+<text x="1015.0" y="964" font-size="11" fill="#1f2933" text-anchor="middle">RDY</text>
+<path d="M1150 999L1034 999" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M1020 999L1034 992L1034 1006Z" fill="#1f6fb2"/>
+<text x="1085.0" y="990" font-size="11" fill="#1f6fb2" text-anchor="middle">ein Wort</text>
+<path d="M870 1035L748 1035" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M740 1035L748 1031L748 1039Z" fill="#1f2933"/>
+<text x="805.0" y="1029" font-size="11" fill="#1f2933" text-anchor="middle">Bus zurück</text>
+<path d="M740 1060L1142 1060" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 1060L1142 1056L1142 1064Z" fill="#1f2933"/>
+<text x="945.0" y="1054" font-size="11" fill="#1f2933" text-anchor="middle">Stopp (PIO-Ausgang PA4)</text>
+<path d="M740 1085L1142 1085" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M1150 1085L1142 1081L1142 1089Z" fill="#1f2933"/>
+<text x="945.0" y="1079" font-size="11" fill="#1f2933" text-anchor="middle">CRC-Fehler? (PIO-Eingang PA7)</text>
+<path d="M1150 1110L748 1110" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M740 1110L748 1106L748 1114Z" fill="#1f2933"/>
+<text x="945.0" y="1104" font-size="11" fill="#1f2933" text-anchor="middle">nein</text>
+<rect x="132" y="1140" width="928" height="140" rx="0" fill="none" stroke="#5f6b78" stroke-width="1.2"/>
+<path d="M132 1140h46v12l-8 8h-38Z" fill="#ffffff" stroke="#5f6b78"/>
+<text x="140" y="1154" font-size="11" fill="#1f2933" text-anchor="start" font-weight="bold">loop</text>
+<text x="186" y="1154" font-size="11" fill="#5f6b78" text-anchor="start">4 Bursts zu 64 Wörtern, je etwa 0,1 ms; dazwischen ist der ZBI-Bus frei</text>
+<path d="M740 1183L862 1183" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M870 1183L862 1179L862 1187Z" fill="#1f2933"/>
+<text x="805.0" y="1177" font-size="11" fill="#1f2933" text-anchor="middle">einrichten: 64 Wörter</text>
+<path d="M870 1207L328 1207" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M320 1207L328 1203L328 1211Z" fill="#1f2933"/>
+<text x="595.0" y="1201" font-size="11" fill="#1f2933" text-anchor="middle">BUSREQ-, über die Busmaster-Logik</text>
+<path d="M320 1231L862 1231" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M870 1231L862 1227L862 1235Z" fill="#1f2933"/>
+<text x="595.0" y="1225" font-size="11" fill="#1f2933" text-anchor="middle">BAI-: Bus erteilt</text>
+<path d="M1010 1261L194 1261" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M180 1261L194 1254L194 1268Z" fill="#1f6fb2"/>
+<text x="595.0" y="1252" font-size="11" fill="#1f6fb2" text-anchor="middle">64 Wörter</text>
+<path d="M730 1320L608 1320" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M600 1320L608 1316L608 1324Z" fill="#1f2933"/>
+<text x="665.0" y="1314" font-size="11" fill="#1f2933" text-anchor="middle">Unit, Endstatus</text>
+<path d="M590 1320L328 1320" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M320 1320L328 1316L328 1324Z" fill="#1f2933"/>
+<text x="455.0" y="1314" font-size="11" fill="#1f2933" text-anchor="middle">INT2-: Interrupt-Anforderung</text>
+<path d="M730 1348L468 1348" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M460 1348L468 1344L468 1352Z" fill="#1f2933"/>
+<text x="665.0" y="1342" font-size="11" fill="#1f2933" text-anchor="middle">99h: fertig</text>
+<path d="M320 1376L582 1376" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M590 1376L582 1372L582 1380Z" fill="#1f2933"/>
+<text x="455.0" y="1370" font-size="11" fill="#1f2933" text-anchor="middle">Interrupt-Bestätigung</text>
+<path d="M590 1400L328 1400" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M320 1400L328 1396L328 1404Z" fill="#1f2933"/>
+<text x="455.0" y="1394" font-size="11" fill="#1f2933" text-anchor="middle">Kennung: Kartennummer, Unit, Endstatus</text>
+<path d="M320 1425L582 1425" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M590 1425L582 1421L582 1429Z" fill="#1f2933"/>
+<text x="455.0" y="1419" font-size="11" fill="#1f2933" text-anchor="middle">0 an 8010h: Routine fertig</text>
+<path d="M175 1463L227 1463" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M235 1463L227 1459L227 1467Z" fill="#1f2933"/>
+<text x="243" y="1467" font-size="11" fill="#1f2933" text-anchor="start">Kommando oder Signal</text>
+<path d="M390 1463L442 1463" fill="none" stroke="#1f2933" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M450 1463L442 1459L442 1467Z" fill="#1f2933"/>
+<text x="458" y="1467" font-size="11" fill="#1f2933" text-anchor="start">Antwort</text>
+<path d="M540 1463L586 1463" fill="none" stroke="#1f6fb2" stroke-width="5"/>
+<path d="M600 1463L586 1456L586 1470Z" fill="#1f6fb2"/>
+<text x="610" y="1467" font-size="11" fill="#1f2933" text-anchor="start">Daten</text>
+<rect x="693" y="1455" width="10" height="16" rx="0" fill="#f1f3f5" stroke="#1f2933" stroke-width="1"/>
+<rect x="707" y="1455" width="10" height="16" rx="0" fill="#e3eefa" stroke="#1f2933" stroke-width="1"/>
+<rect x="721" y="1455" width="10" height="16" rx="0" fill="#fdf1d8" stroke="#1f2933" stroke-width="1"/>
+<rect x="735" y="1455" width="10" height="16" rx="0" fill="#e2f3e6" stroke="#1f2933" stroke-width="1"/>
+<text x="757" y="1467" font-size="11" fill="#1f2933" text-anchor="start">Balken auf einer Linie: Dieser Teil ist aktiv. Kein Balken: Er hat nichts zu tun, oder die DMA hat seinen Bus (Z80)</text>
+</svg>

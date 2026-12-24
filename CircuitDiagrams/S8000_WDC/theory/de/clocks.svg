@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="260" viewBox="0 0 1040 260" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1040" height="260" fill="#ffffff"/>
+<text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Takte</text>
+<path d="M200.0 42V232" stroke="#d9dee4"/>
+<text x="200.0" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">-100</text>
+<path d="M274.5 42V232" stroke="#d9dee4"/>
+<text x="274.5" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">0</text>
+<path d="M349.1 42V232" stroke="#d9dee4"/>
+<text x="349.1" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">100</text>
+<path d="M423.6 42V232" stroke="#d9dee4"/>
+<text x="423.6" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">200</text>
+<path d="M498.2 42V232" stroke="#d9dee4"/>
+<text x="498.2" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">300</text>
+<path d="M572.7 42V232" stroke="#d9dee4"/>
+<text x="572.7" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">400</text>
+<path d="M647.3 42V232" stroke="#d9dee4"/>
+<text x="647.3" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">500</text>
+<path d="M721.8 42V232" stroke="#d9dee4"/>
+<text x="721.8" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">600</text>
+<path d="M796.4 42V232" stroke="#d9dee4"/>
+<text x="796.4" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">700</text>
+<path d="M870.9 42V232" stroke="#d9dee4"/>
+<text x="870.9" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">800</text>
+<path d="M945.5 42V232" stroke="#d9dee4"/>
+<text x="945.5" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">900</text>
+<path d="M1020.0 42V232" stroke="#d9dee4"/>
+<text x="1020.0" y="246.0" font-size="11" fill="#6b7785" text-anchor="middle">1000</text>
+<text x="12.0" y="246.0" font-size="11" fill="#6b7785" text-anchor="start">Zeit in ns</text>
+<text x="12.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="start">MCLK</text>
+<text x="190.0" y="65.0" font-size="10" fill="#6b7785" text-anchor="end">P1-B27</text>
+<path d="M200 69H207.5V52H224.2V69H241.0V52H257.8V69H274.5V52H291.3V69H308.1V52H324.9V69H341.6V52H358.4V69H375.2V52H392.0V69H408.7V52H425.5V69H442.3V52H459.0V69H475.8V52H492.6V69H509.4V52H526.1V69H542.9V52H559.7V69H576.5V52H593.2V69H610.0V52H626.8V69H643.5V52H660.3V69H677.1V52H693.9V69H710.6V52H727.4V69H744.2V52H761.0V69H777.7V52H794.5V69H811.3V52H828.0V69H844.8V52H861.6V69H878.4V52H895.1V69H911.9V52H928.7V69H945.5V52H962.2V69H979.0V52H995.8V69H1012.5V52H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="start">BCLK</text>
+<text x="190.0" y="95.0" font-size="10" fill="#6b7785" text-anchor="end">P1-C27</text>
+<path d="M200 82H207.5V99H274.5V82H341.6V99H408.7V82H475.8V99H542.9V82H610.0V99H677.1V82H744.2V99H811.3V82H878.4V99H945.5V82H1012.5V99H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="start">BCLK invertiert</text>
+<text x="190.0" y="125.0" font-size="10" fill="#6b7785" text-anchor="end">U59-7</text>
+<path d="M200 129H211.9V112H279.0V129H346.1V112H413.2V129H480.3V112H547.4V129H614.5V112H681.6V129H748.7V112H815.7V129H882.8V112H949.9V129H1017.0V112H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="start">Z80-Takt</text>
+<text x="190.0" y="155.0" font-size="10" fill="#6b7785" text-anchor="end">TP1</text>
+<path d="M200 142H219.4V159H286.5V142H353.6V159H420.7V142H487.7V159H554.8V142H621.9V159H689.0V142H756.1V159H823.2V142H890.3V159H957.4V142H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start">Flipflop DMA-Takt</text>
+<text x="190.0" y="185.0" font-size="10" fill="#6b7785" text-anchor="end">U103-8</text>
+<path d="M200 172H288.7V189H422.9V172H557.1V189H691.3V172H825.4V189H959.6V172H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start">DMA-Takt</text>
+<text x="190.0" y="215.0" font-size="10" fill="#6b7785" text-anchor="end">TP2</text>
+<path d="M200 219H296.2V202H430.3V219H564.5V202H698.7V219H832.9V202H967.1V219H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+</svg>

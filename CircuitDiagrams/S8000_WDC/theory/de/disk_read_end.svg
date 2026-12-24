@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="350" viewBox="0 0 1040 350" font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<rect width="1040" height="350" fill="#ffffff"/>
+<text x="12.0" y="18.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold">Platte lesen: Ende der Übertragung eines Sektors</text>
+<path d="M219.4 42V322" stroke="#d9dee4"/>
+<text x="219.4" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">657</text>
+<path d="M287.7 42V322" stroke="#d9dee4"/>
+<text x="287.7" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">658</text>
+<path d="M356.1 42V322" stroke="#d9dee4"/>
+<text x="356.1" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">659</text>
+<path d="M424.4 42V322" stroke="#d9dee4"/>
+<text x="424.4" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">660</text>
+<path d="M492.7 42V322" stroke="#d9dee4"/>
+<text x="492.7" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">661</text>
+<path d="M561.1 42V322" stroke="#d9dee4"/>
+<text x="561.1" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">662</text>
+<path d="M629.4 42V322" stroke="#d9dee4"/>
+<text x="629.4" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">663</text>
+<path d="M697.7 42V322" stroke="#d9dee4"/>
+<text x="697.7" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">664</text>
+<path d="M766.1 42V322" stroke="#d9dee4"/>
+<text x="766.1" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">665</text>
+<path d="M834.4 42V322" stroke="#d9dee4"/>
+<text x="834.4" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">666</text>
+<path d="M902.7 42V322" stroke="#d9dee4"/>
+<text x="902.7" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">667</text>
+<path d="M971.1 42V322" stroke="#d9dee4"/>
+<text x="971.1" y="336.0" font-size="11" fill="#6b7785" text-anchor="middle">668</text>
+<text x="12.0" y="336.0" font-size="11" fill="#6b7785" text-anchor="start">Zeit in µs</text>
+<text x="12.0" y="65.0" font-size="12" fill="#1f2933" text-anchor="start">BI-DATA</text>
+<text x="190.0" y="65.0" font-size="10" fill="#6b7785" text-anchor="end">P2-B17</text>
+<path d="M200 69H244.9V52H276.7V69H308.5V52H361.4V69H372.0V52H393.2V69H403.8V52H414.4V69H435.6V52H446.2V69H467.4V52H478.0V69H488.6V52H541.6V69H552.1V52H562.7V69H573.3V52H583.9V69H922.9V52H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="95.0" font-size="12" fill="#1f2933" text-anchor="start">Takt Wort-Latch</text>
+<text x="190.0" y="95.0" font-size="10" fill="#6b7785" text-anchor="end">U67-8</text>
+<path d="M200 82H246.8V99H257.3V82H416.3V99H426.9V82H585.8V99H596.4V82H755.3V99H765.9V82H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="125.0" font-size="12" fill="#1f2933" text-anchor="start">RDY</text>
+<text x="190.0" y="125.0" font-size="10" fill="#6b7785" text-anchor="end">U139-25</text>
+<path d="M200 129H258.8V112H283.4V129H431.0V112H455.6V129H603.2V112H627.8V129H920.5V112H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="start">WR- (DMA, Z80)</text>
+<text x="190.0" y="155.0" font-size="10" fill="#6b7785" text-anchor="end">U139-8</text>
+<path d="M200 142H347.8V159H371.7V142H520.0V159H543.9V142H692.2V159H716.1V142H875.1V159H905.9V142H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="start">O1 CRC prüfen</text>
+<text x="190.0" y="185.0" font-size="10" fill="#6b7785" text-anchor="end">U22-11</text>
+<path d="M200 172H763.7V189H920.3V172H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="215.0" font-size="12" fill="#1f2933" text-anchor="start">DMA BUSREQ-</text>
+<text x="190.0" y="215.0" font-size="10" fill="#6b7785" text-anchor="end">U139-15</text>
+<path d="M200 219H729.8V202H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="245.0" font-size="12" fill="#1f2933" text-anchor="start">Z80 BUSACK-</text>
+<text x="190.0" y="245.0" font-size="10" fill="#6b7785" text-anchor="end">U140-23</text>
+<path d="M200 249H746.7V232H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="275.0" font-size="12" fill="#1f2933" text-anchor="start">Start Lesen (PA4)</text>
+<text x="190.0" y="275.0" font-size="10" fill="#6b7785" text-anchor="end">U142-10</text>
+<path d="M200 262H916.8V279H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+<text x="12.0" y="305.0" font-size="12" fill="#1f2933" text-anchor="start">READ_ENABLE</text>
+<text x="190.0" y="305.0" font-size="10" fill="#6b7785" text-anchor="end">P2-B19</text>
+<path d="M200 292H918.3V309H1020.0" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+</svg>
