@@ -1,0 +1,28 @@
+# S8000 WDC emulator
+
+A board for the WDC slot (P1, slot 3) that behaves like the Winchester Disk Controller towards the host. Neither the original
+WDC nor a drive is needed.
+
+| Stage | Hardware | Storage | Goal |
+|---|---|---|---|
+| 1 | ATmega1284P plus bus logic | flash and RAM of the ATmega | the CPU firmware boots a test program from the emulator; the program tests all commands, data and timing |
+| 2 | STM32 (to be decided) plus the same bus logic, with level shifters 5 V / 3.3 V | SD card over SDIO | a usable disk for ZEUS |
+
+Stage 2 starts only when stage 1 has passed all its tests.
+
+| Document | Question |
+|---|---|
+| [BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md) | What must the hardware do at P1, and how fast? |
+| [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md) | How is stage 1 built, and how is it tested? |
+| [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) | Schematic of stage 1 |
+| [BOM.md](BOM.md) | Parts list |
+| [ASSEMBLY.pdf](ASSEMBLY.pdf) | Where does each part sit? Component side and solder side |
+| [WIRING.md](WIRING.md) | Which wire goes where? List to tick off |
+| [tools/capture_timing.py](tools/capture_timing.py) | How long are the CPU cycles in the signal captures? |
+| [TODO.md](TODO.md) | Plan, open questions, decisions (German) |
+
+Facts about the original stay where they are and are only linked here:
+
+- [FIRMWARE_MANUAL.md](../../firmware/WDC/FIRMWARE_MANUAL.md): registers, commands, status, what the CPU firmware and ZEUS use
+- [THEORY_OF_OPERATION.md](../S8000_WDC/THEORY_OF_OPERATION.md): host interface (chapter 2), bus master (chapter 5), backplane (appendix E)
+- [EMULATOR_NOTES.md](../../firmware/WDC/EMULATOR_NOTES.md): first ideas, written before this project
