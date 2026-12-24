@@ -1,28 +1,28 @@
-# Fädelliste S8000 WDC Emulator, Schritt 1
+# Wiring list S8000 WDC Emulator, stage 1
 
-Aus der Netzliste von Schaltplan 0.3 erzeugt. Dazu gehört [ASSEMBLY.pdf](ASSEMBLY.pdf) (Bestückungsplan, Bauteil- und Lötseite).
+**217 signal wires**, about 9 m in total as the crow flies; plan for about twice that including waste.
 
-**217 Signaldrähte**, Luftlinie zusammen etwa 9 m; real mit Verschnitt etwa das Doppelte einplanen.
+Generated from the net list of schematic 0.3. It goes with [ASSEMBLY.pdf](ASSEMBLY.pdf) (placement plan, component and solder side).
 
-**Lochkoordinaten** sind Spalte/Zeile. Auf der **Bauteilseite** gesehen liegt P1 links, Loch 1/1 ist oben links. `U1-3 (9/17)` heißt: Baustein U1, Pin 3,
-Spalte 9, Zeile 17. Auf der Lötseite ist alles gespiegelt, Seite 2 des PDF zeigt es so.
+**Hole coordinates** are column/row. Seen from the **component side**, P1 is on the left and hole 1/1 is at the top left. `U1-3 (9/17)` means:
+part U1, pin 3, column 9, row 17. On the solder side everything is mirrored; page 2 of the PDF shows it that way.
 
-**Reihenfolge:** erst die Versorgung, dann ohne ICs durchmessen, dann Abschnitt für Abschnitt. Eine Zeile ist ein Draht von Pin zu Pin.
+**Order:** first the supply, then measure without ICs, then section by section. One line is one wire from pin to pin.
 
-## Vorher: Stecker P1
+## Before you start: connector P1
 
-- Löcher 2/2 und 2/37 auf 2,8 mm aufbohren (Befestigung)
-- Abstand von der Platinenkante zur Pinreihe a höchstens 5,3 mm (Loch 3/x), sonst die Kante etwas abfeilen
-- Beschriftung auf dem Stecker prüfen: a1 muss in Loch 3/35 sitzen, c32 in Loch 5/4
+- Drill holes 2/2 and 2/37 to 2.8 mm (mounting)
+- The distance from the board edge to pin row a must be 5.3 mm at most (hole 3/x), otherwise file the edge down a little
+- Check the marking on the connector: a1 must sit in hole 3/35, c32 in hole 5/4
 
-## 1 Versorgung
+## 1 Supply
 
-Keine Kette aus Fädeldraht, sondern **dicker Draht** (mindestens 0,5 mm) als Leiterzug, möglichst als Gitter. Jeder 100-nF-Kondensator geht auf
-kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter bis C19 zu U15).
+Not a chain of wiring wire but **thick wire** (at least 0.5 mm) as a track, preferably as a grid. Each 100 nF capacitor goes to VCC and GND of
+its IC by the shortest way (C5 belongs to U1, C6 to U2 and so on up to C19 to U15).
 
 **+5V**, 63 Pins
 
-| ☐ | Bauteil | Pins (Loch) |
+| ☐ | Part | Pins (hole) |
 |---|---|---|
 | ☐ | C4 | C4-1 (60/34) |
 | ☐ | C5 | C5-1 (13/15) |
@@ -75,7 +75,7 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 
 **GND**, 66 Pins
 
-| ☐ | Bauteil | Pins (Loch) |
+| ☐ | Part | Pins (hole) |
 |---|---|---|
 | ☐ | C1 | C1-2 (48/14) |
 | ☐ | C2 | C2-2 (48/19) |
@@ -118,20 +118,20 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | U14 | U14-24 (40/26), U14-43 (46/8) |
 | ☐ | U15 | U15-11 (52/13), U15-31 (58/12) |
 
-**Messen, bevor ein IC steckt:** kein Kurzschluss zwischen +5V und GND. Danach 5 V anlegen und an jeder Fassung VCC gegen GND messen.
+**Measure before any IC is inserted:** no short between +5V and GND. Then apply 5 V and measure VCC against GND at every socket.
 
-## 2 Durchgeschleifte Ketten
+## 2 Chains passed through
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `CAI_THRU` | P1-b2 (4/34) | P1-a2 (3/34) |
 | ☐ | `IEI1_THRU` | P1-b7 (4/29) | P1-a7 (3/29) |
 | ☐ | `IEI3_THRU` | P1-b5 (4/31) | P1-a5 (3/31) |
 | ☐ | `MMAI_THRU` | P1-b4 (4/32) | P1-a4 (3/32) |
 
-## 3 Adressbus und Adressspeicher
+## 3 Address bus and address latch
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `AD0` | P1-a26 (3/10) | U1-3 (9/17) |
 | ☐ | `AD0` | U1-3 (9/17) | U9-18 (20/17) |
@@ -195,9 +195,9 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | `NA3` | U14-9 (40/11) | U3-8 (36/19) |
 | ☐ | `NA4` | U14-10 (40/12) | U3-10 (36/17) |
 
-## 4 Decoder, Status und Steuerleitungen
+## 4 Decoder, status and control lines
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `AS-` | U12-18 (20/29) | U1-11 (12/24) |
 | ☐ | `AS-` | U1-11 (12/24) | P1-b12 (4/24) |
@@ -225,11 +225,11 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | `SEL-` | U14-1 (40/3) | U5-15 (36/4) |
 | ☐ | `SEL-` | U5-15 (36/4) | U6-4 (33/25) |
 
-## 5 Register-RAM, Busseite
+## 5 Register RAM, bus side
 
-`DS-`, `RWRL-` und `SLVEN-` so kurz wie möglich führen, nicht mit anderen Leitungen bündeln.
+Keep `DS-`, `RWRL-` and `SLVEN-` as short as possible and do not bundle them with other wires.
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `RD0` | U14-16 (40/18) | U8-2 (9/28) |
 | ☐ | `RD1` | U14-17 (40/19) | U8-3 (9/29) |
@@ -244,9 +244,9 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | `RWRL-` | U14-2 (40/4) | U6-3 (33/24) |
 | ☐ | `SLVEN-` | U6-6 (33/27) | U8-19 (12/28) |
 
-## 6 Prozessor: Takt, Reset, ISP, seriell
+## 6 Processor: clock, reset, ISP, serial
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `AREF` | C3-1 (60/11) | U15-32 (58/11) |
 | ☐ | `ARST-` | J3-5 (61/5) | U15-9 (52/11) |
@@ -272,9 +272,9 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | `XTAL2` | C2-1 (48/17) | Y1-1 (50/14) |
 | ☐ | `XTAL2` | Y1-1 (50/14) | U15-12 (52/14) |
 
-## 7 Interner Datenbus
+## 7 Internal data bus
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `MAD0` | U15-40 (58/3) | U14-42 (46/9) |
 | ☐ | `MAD0` | U14-42 (46/9) | RN1-2 (48/34) |
@@ -330,9 +330,9 @@ kurzem Weg an VCC und GND seines ICs (C5 gehört zu U1, C6 zu U2 und so weiter b
 | ☐ | `MAD15` | U14-32 (46/19) | R12-2 (44/32) |
 | ☐ | `MAD15` | R12-2 (44/32) | U10-9 (17/11) |
 
-## 8 Busmaster: Treiber und Busanforderung
+## 8 Bus master: drivers and bus request
 
-| ☐ | Signal | von | nach |
+| ☐ | Signal | from | to |
 |---|---|---|---|
 | ☐ | `AD16` | P1-c21 (5/15) | U11-2 (25/16) |
 | ☐ | `AD17` | P1-a20 (3/16) | U11-5 (25/19) |

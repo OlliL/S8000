@@ -1,69 +1,75 @@
-# S8000 WDC Emulator: Plan und Stand
+# S8000 WDC Emulator: plan and status
 
-`[ ]` offen · `[x]` erledigt · **(O)** Oliver · **(C)** Claude
+`[ ]` open · `[x]` done · **(O)** Oliver · **(C)** Claude
 
-## Zu klären
+## To be clarified
 
-- [x] (O) **Dual-Port-RAM:** IDT7130SA100P, ein Stück vorhanden
-- [x] (O) **Bestand geprüft** (Fotos 24.12.2026): alle ICs außer dem ATmega (nicht auf den Fotos), Fassungen, Stecker und C945 liegen bereit
-- [x] (O) **Weitere Teile:** Stecker, Quarz 20 MHz, 3 Widerstandsnetzwerke 4x 4,7 kOhm (5 Pins) und 8 einzelne 4,7 kOhm, 2 Fassungen DIP-24 für das RAM vorhanden
-- [x] (O) **Transistor und Abblockkondensatoren:** C945 (18 Stück) und etwa 30x 100 nF, Elkos 100 µF (9x 10 V, 1x 16 V) vorhanden
-- [ ] (O) **Noch prüfen:** 2x 22 pF, Netzwerke mit gemeinsamem Pin?
-- [ ] (O) **Halt im Cage:** Die Karte reicht nicht bis in die Führungsschienen und hängt nur am Stecker. Wie abstützen?
-- [ ] (O) **Unterlagen zur ECC-Speicherkarte?** Offen sind Refresh, `WAIT-` und die längste erlaubte Zeit zwischen `AS-` und `DS-`
+- [x] (O) **Dual-port RAM:** IDT7130SA100P, one piece available
+- [x] (O) **Stock checked** (photos of 2026-12-24): all ICs except the ATmega (not on the photos), sockets, connector and C945 are at hand
+- [x] (O) **Other parts:** connector, 20 MHz crystal, 3 resistor networks 4x 4.7 kohms (5 pins), 8 single 4.7 kohms resistors and 2 DIP-24 sockets for the RAM are available
+- [x] (O) **Transistor and decoupling capacitors:** C945 (18 pieces), about 30x 100 nF and 100 µF electrolytic capacitors (9x 10 V, 1x 16 V) are available
+- [ ] (O) **Still to check:** 2x 22 pF; do the networks have a common pin?
+- [ ] (O) **Support in the cage:** the board does not reach the card guides and is held by the connector only. How can it be supported?
+- [ ] (O) **Documents about the ECC memory board?** Open points are refresh, `WAIT-` and the longest permitted time between `AS-` and `DS-`
 
-## Schritt 0: Einarbeiten
+## Step 0: preparation
 
-- [x] (C) Dokumente, Firmware, CPU-Bootcode und CPU-Schaltplan durchgesehen
-- [x] (C) Verzeichnis und Arbeitsdokumente angelegt
-- [ ] (O) Dokumente durchsehen
+- [x] (C) Documents, firmware, CPU boot code and CPU schematic studied
+- [x] (C) Directory and working documents created
+- [ ] (O) Review the documents
 
-## Schritt 1: ATmega1284P
+## Step 1: ATmega1284P
 
-- [x] Buslogik entschieden: TTL
-- [x] (C) Zeiten mit den vorhandenen Bausteinen überschlagen
-- [x] (C) Zeiten mit den Datenblättern geprüft, einzige Schwachstelle: Schreibpuls am RAM
-- [x] (C) Schaltplan, Fassung 0.3 mit gezeichneten Leitungen und Bussen
-- [x] (C) Stückliste [BOM.md](BOM.md)
-- [ ] (O) Schaltplan durchsehen
-- [x] (C) Bestückungsplan [ASSEMBLY.pdf](ASSEMBLY.pdf) und Fädelliste [WIRING.md](WIRING.md)
-- [ ] Slave-Teil aufbauen, Teststufen 1 bis 3
-- [ ] Busmaster, Teststufe 4
-- [ ] Image-Skript und Testprogramm, Teststufen 5 und 6
-- [ ] Interrupt, Teststufe 7
-- [ ] Timing mit dem Testprogramm prüfen (Randfälle, Testmodus mit veränderten Zeiten)
-- [ ] **Kontrollpunkt:** alle Tests bestanden, dann erst Schritt 2
+- [x] Bus logic decided: TTL
+- [x] (C) Timing estimated with the available parts
+- [x] (C) Timing checked against the data sheets; the only weak point is the write pulse at the RAM
+- [x] (C) Schematic, version 0.3 with drawn wires and buses
+- [x] (C) Bill of materials [BOM.md](BOM.md)
+- [ ] (O) Review the schematic
+- [x] (C) Placement plan [ASSEMBLY.pdf](ASSEMBLY.pdf) and wiring list [WIRING.md](WIRING.md)
+- [x] (C) Simulation of board, ATmega and firmware ([simulation](simulation/README.md)); bus master cycles follow with the emulator firmware
+- [x] (C) Self test firmware for the finished board, runs in the simulation ([firmware/selftest](firmware/selftest/README.md))
+- [ ] (O) Run the self test on the finished board
+- [ ] Build the slave part, test levels 1 to 3
+- [ ] Bus master, test level 4
+- [ ] Image script and test program, test levels 5 and 6
+- [ ] Interrupt, test level 7
+- [ ] Check the timing with the test program (edge cases, test mode with changed timing)
+- [ ] **Checkpoint:** all tests passed, only then step 2
 
-## Schritt 2: Board mit SD-Karte
+## Step 2: board with SD card
 
-- [ ] Prozessor wählen (vermutlich STM32 mit SDIO)
-- [ ] Rest nach Schritt 1 planen
+- [ ] Choose the processor (probably an STM32 with SDIO)
+- [ ] Plan the rest after step 1
 
-## Entscheidungen
+## Decisions
 
-- 24.12.2026: Zwei Schritte, zuerst ATmega1284P, dann SD-Karte (Oliver)
-- 24.12.2026: Z8000-Werkzeuge aus `~/git/ZEUS-WEGA/host` (Oliver)
-- 24.12.2026: Buslogik aus TTL-Bausteinen (Oliver)
-- 24.12.2026: Lochrasterplatine 100 x 160 mm (ganze Europakarte, laut Foto), nur P1, P2 wird nicht benutzt (Oliver)
-- 24.12.2026: CPU-Firmware ist 1.2 und bleibt unverändert (Oliver)
-- 24.12.2026: Am Bus kann nicht gemessen werden. Das Testprogramm prüft das Timing über Randfälle (Oliver)
-- 24.12.2026: `SignalCaptures` sind freigegeben. Benutzt wurden sie hier nur für die Zyklen der CPU. Der Vergleich mit den Diagrammen der
-  Theory of Operation kommt am Ende (Oliver)
-- 24.12.2026: Alles bedrahtet, von Hand gefädelt, kein SMD (Oliver)
-- 24.12.2026: Adressdecoder vollständig, reagiert nur auf die Adresse des Boards (Oliver)
-- 24.12.2026: Stiftleiste für Messungen nur vorsehen, erst bei Bedarf bestücken (Oliver)
-- In der Maschine stecken: TCC, ECC-Speichercontroller, 1 MB RAM (Oliver)
+- 2026-12-24: Two steps, first ATmega1284P, then SD card (Oliver)
+- 2026-12-24: Z8000 tools from `~/git/ZEUS-WEGA/host` (Oliver)
+- 2026-12-24: Bus logic made of TTL parts (Oliver)
+- 2026-12-24: Perforated board 100 x 160 mm (full Eurocard, according to the photo), P1 only, P2 is not used (Oliver)
+- 2026-12-24: The CPU firmware is 1.2 and stays unchanged (Oliver)
+- 2026-12-24: The bus cannot be probed. The test program checks the timing through edge cases (Oliver)
+- 2026-12-24: `SignalCaptures` may be used. Here they were only used for the cycles of the CPU. The comparison with the diagrams of the
+  theory of operation comes at the end (Oliver)
+- 2026-12-24: Everything through hole, wired by hand, no SMD (Oliver); later exception: the two 470 ohms resistors
+- 2026-12-24: Full address decoder that only reacts to the address of the board (Oliver)
+- 2026-12-24: Header for measurements only prepared, fitted when needed (Oliver)
+- 2026-12-24: Everything in git is English (Oliver)
+- Installed in the machine: TCC, ECC memory controller, 1 MB RAM (Oliver)
 
-## Erkenntnisse
+## Findings
 
-- **Statusdecoder des Originals (U79)** wertet auch `S4` aus, das ist übernommen. `ME-` geht dort nur an den Z80-PIO, nicht in den Decoder.
-- **IDT7130SA100P:** passt, nur die Länge des Schreibpulses hat keine Reserve (55 ns nötig, 56 bis 64 ns vorhanden). Sockel vorsehen; die
-  Version mit 55 ns braucht nur 30 ns und ist pinkompatibel.
-- **Schreibzugriffe der CPU** haben ein `DS-` von nur 56 bis 64 ns, die Daten verschwinden 8 ns danach. Daten mit der fallenden Flanke
-  übernehmen. Das CPU-Modell der WDC-Simulation (`bench.py`, `host_io`) rechnet mit etwa 360 ns: beim späteren Vergleich beachten.
-
-- **`WAIT-` wirkt bei I/O nicht** (Netzliste der CPU-Karte): Registerzugriffe lassen sich nicht bremsen, der ATmega allein reicht dafür nicht.
-- **Pegel:** Die Busseite bleibt in beiden Schritten 5 V. Für den STM32 (3,3 V) kommen Pegelwandler zwischen Buslogik und Prozessor.
-  Auch der ATmega ist nicht ganz unkritisch: LS-Ausgänge garantieren 2,7 V, er braucht 3,0 V für High.
-- **Monitorbefehl `I`** liest und schreibt Ports. Register und Status lassen sich ohne Boot testen.
-- **Der Bootcode liest ein Dateisystem**, nicht Block 0. Das Testprogramm heißt `boot` und liegt als s.out-Datei darin.
+- **The status decoder of the original (U79)** also evaluates `S4`; this was adopted. `ME-` only goes to the Z80 PIO there, not to the decoder.
+- **IDT7130SA100P:** fits, only the length of the write pulse has no reserve (55 ns needed, 56 to 64 ns available). Use a socket; the
+  55 ns version needs only 30 ns and is pin compatible.
+- **Write cycles of the CPU** have a `DS-` of only 56 to 64 ns, and the data disappears 8 ns later. Take the data over with the falling
+  edge. The CPU model of the WDC simulation (`bench.py`, `host_io`) assumes about 360 ns: keep this in mind for the later comparison.
+- **`WAIT-` has no effect on I/O** (net list of the CPU board): register accesses cannot be slowed down, so the ATmega alone is not enough.
+- **Levels:** the bus side stays at 5 V in both steps. The STM32 (3.3 V) needs level shifters between bus logic and processor.
+  The ATmega is not entirely uncritical either: LS outputs guarantee 2.7 V, it needs 3.0 V for a high level.
+- **Monitor command `I`** reads and writes ports. Registers and status can be tested without booting.
+- **The boot code reads a file system**, not block 0. The test program is called `boot` and lies in it as an s.out file.
+- **MAME branch with a WDC** ([MattisLind/mame, `s8000-development`](https://github.com/MattisLind/mame/tree/s8000-development)): emulates the host
+  interface only, no Z80, no DMA chips. Useful for running our Z8000 test program and ZEUS before the hardware exists. Its status values clear bits 5
+  and 6 (`99h`), the original reads them as 1 (`F9h`).

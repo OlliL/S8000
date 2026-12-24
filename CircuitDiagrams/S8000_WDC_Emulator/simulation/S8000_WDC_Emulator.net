@@ -1,0 +1,10937 @@
+(export
+	(version "E")
+	(design
+		(source "S8000_WDC_Emulator.kicad_sch")
+		(date "2026-12-24T14:48:34")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Zilog S8000 WDC Emulator, stage 1")
+				(company "Author: Oliver Lehmann <lehmann@ans-netz.de>")
+				(rev "0.3")
+				(date "2026-12-24")
+				(source "S8000_WDC_Emulator.kicad_sch")
+				(comment
+					(number "1")
+					(value "ATmega1284P and dual-port RAM, connector P1 only")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "22 pF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a5a0e963-5f7b-543f-941e-7382abeb1653")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "22 pF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "56ea016b-8cb3-5f1e-821d-ea30fc53a26c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4c76427d-db80-5a73-95ed-ead2cb0cd49d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100 uF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C_Polarized")
+				(description "Polarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "CP_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "02430951-dacd-515f-a427-a10fca8665d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5ecc9377-285d-51b7-93aa-c674e654991c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fbf28666-a2e4-5cea-839b-1ad9272ba6a7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "12429831-c332-515c-8cd1-87262047bd05")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4a678949-1d88-5ee6-8f73-4a0db640059c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5933d9ee-9913-58b6-a6f0-046977ff2c4d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "093715c1-ed4f-5db6-aef6-d5a003a4b800")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "501af082-cbf8-57f0-bfae-c1990ed0f7c8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dae9fa00-b78a-5031-87ec-822c40a70688")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "be2a5380-31c0-5bbe-af9a-f8f9491e7eb0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "21865c40-5e84-5c39-b383-5a53c401366f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dab7b673-103d-546f-9bbd-10ddcaaf9beb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c44c75b6-1966-579f-b345-6c3f96ea3997")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2d8083d5-9b44-5af3-8ba3-45194d352bfa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C18")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "64faee73-f8f5-54ee-a42b-4b33c1c053b5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C19")
+			(value "100 nF")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c941af40-970c-549a-a709-ab3bc4bffe97")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "Serial")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x04")
+				(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a8e07278-4e52-5e90-85ca-41c9e201f24c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "ISP")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_02x03_Odd_Even")
+				(description "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_2x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ba907d50-ce77-5624-bb18-8d8189b9b5d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "Test")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_02x10_Odd_Even")
+				(description "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_2x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "386fdc56-7faa-5ad9-b032-d435b7e9cf0e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "20")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "P1")
+			(value "P1")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "S8000")
+				(part "Connector_P1_WDC")
+				(description "DIN41612 connector, triple row (C), 03x32, split symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIN41612*3x*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c063b2df-b5ce-5a15-a564-ec820f98e9f9" "99339112-7cd7-5f6e-972a-b4d4813d5d8c"
+				"0e492b57-6682-5234-89be-dad1de17e825"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "a1")
+						)
+						(pin
+							(num "a2")
+						)
+						(pin
+							(num "a3")
+						)
+						(pin
+							(num "a4")
+						)
+						(pin
+							(num "a5")
+						)
+						(pin
+							(num "a6")
+						)
+						(pin
+							(num "a7")
+						)
+						(pin
+							(num "a8")
+						)
+						(pin
+							(num "a9")
+						)
+						(pin
+							(num "a10")
+						)
+						(pin
+							(num "a11")
+						)
+						(pin
+							(num "a12")
+						)
+						(pin
+							(num "a13")
+						)
+						(pin
+							(num "a14")
+						)
+						(pin
+							(num "a15")
+						)
+						(pin
+							(num "a16")
+						)
+						(pin
+							(num "a17")
+						)
+						(pin
+							(num "a18")
+						)
+						(pin
+							(num "a19")
+						)
+						(pin
+							(num "a20")
+						)
+						(pin
+							(num "a21")
+						)
+						(pin
+							(num "a22")
+						)
+						(pin
+							(num "a23")
+						)
+						(pin
+							(num "a24")
+						)
+						(pin
+							(num "a25")
+						)
+						(pin
+							(num "a26")
+						)
+						(pin
+							(num "a27")
+						)
+						(pin
+							(num "a28")
+						)
+						(pin
+							(num "a29")
+						)
+						(pin
+							(num "a30")
+						)
+						(pin
+							(num "a31")
+						)
+						(pin
+							(num "a32")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "b1")
+						)
+						(pin
+							(num "b2")
+						)
+						(pin
+							(num "b3")
+						)
+						(pin
+							(num "b4")
+						)
+						(pin
+							(num "b5")
+						)
+						(pin
+							(num "b6")
+						)
+						(pin
+							(num "b7")
+						)
+						(pin
+							(num "b8")
+						)
+						(pin
+							(num "b9")
+						)
+						(pin
+							(num "b10")
+						)
+						(pin
+							(num "b11")
+						)
+						(pin
+							(num "b12")
+						)
+						(pin
+							(num "b13")
+						)
+						(pin
+							(num "b14")
+						)
+						(pin
+							(num "b15")
+						)
+						(pin
+							(num "b16")
+						)
+						(pin
+							(num "b17")
+						)
+						(pin
+							(num "b18")
+						)
+						(pin
+							(num "b19")
+						)
+						(pin
+							(num "b20")
+						)
+						(pin
+							(num "b21")
+						)
+						(pin
+							(num "b22")
+						)
+						(pin
+							(num "b23")
+						)
+						(pin
+							(num "b24")
+						)
+						(pin
+							(num "b25")
+						)
+						(pin
+							(num "b26")
+						)
+						(pin
+							(num "b27")
+						)
+						(pin
+							(num "b28")
+						)
+						(pin
+							(num "b29")
+						)
+						(pin
+							(num "b30")
+						)
+						(pin
+							(num "b31")
+						)
+						(pin
+							(num "b32")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "c1")
+						)
+						(pin
+							(num "c2")
+						)
+						(pin
+							(num "c3")
+						)
+						(pin
+							(num "c4")
+						)
+						(pin
+							(num "c5")
+						)
+						(pin
+							(num "c6")
+						)
+						(pin
+							(num "c7")
+						)
+						(pin
+							(num "c8")
+						)
+						(pin
+							(num "c9")
+						)
+						(pin
+							(num "c10")
+						)
+						(pin
+							(num "c11")
+						)
+						(pin
+							(num "c12")
+						)
+						(pin
+							(num "c13")
+						)
+						(pin
+							(num "c14")
+						)
+						(pin
+							(num "c15")
+						)
+						(pin
+							(num "c16")
+						)
+						(pin
+							(num "c17")
+						)
+						(pin
+							(num "c18")
+						)
+						(pin
+							(num "c19")
+						)
+						(pin
+							(num "c20")
+						)
+						(pin
+							(num "c21")
+						)
+						(pin
+							(num "c22")
+						)
+						(pin
+							(num "c23")
+						)
+						(pin
+							(num "c24")
+						)
+						(pin
+							(num "c25")
+						)
+						(pin
+							(num "c26")
+						)
+						(pin
+							(num "c27")
+						)
+						(pin
+							(num "c28")
+						)
+						(pin
+							(num "c29")
+						)
+						(pin
+							(num "c30")
+						)
+						(pin
+							(num "c31")
+						)
+						(pin
+							(num "c32")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "C945")
+			(footprint "Package_TO_SOT_THT:TO-92_Inline")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-92_Inline")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_BJT")
+				(part "Q_NPN_ECB")
+				(description "NPN transistor, emitter/collector/base")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BJT")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "958da96b-1c23-53fe-bdd1-886478f9d62f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "2.2k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d7b8c344-9287-5c9d-b53d-99a1835e53c6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5e666b01-3540-5471-9482-71af3ed42b24")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "470")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1f3ecb18-79f3-52dc-a80f-e3db39c9faec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "44bd2094-efcc-557a-9176-904984b3979b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f53c90ba-f763-5c89-819b-352d93422567")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2dde0075-8fcd-5e3f-9e2d-d90336ff4715")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "2.2k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "cabddb16-3bbd-5686-9c4c-ebd43af0da91")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "470")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ece9cf53-ea72-518f-b864-c62b28a84c36")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c4ab1d8c-7ffc-5994-b58e-288018dab73d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "209658a7-e817-55f0-9db1-163a4726ce00")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "49cdf359-2082-597d-bf14-daa874a68ca9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a9ec04e5-56b8-5f7c-a4c2-b2d7f185f344")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "959d5b36-7635-5d5b-9c5e-a2fcb8b3a75b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "06e1f67e-d4b1-541b-a66c-8596d3db97af")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5eb7861b-74ff-5405-be72-456362db3004")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "4.7k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e22d836a-e46c-5b76-928b-931fa991abdb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN1")
+			(value "4x 4.7k")
+			(footprint "Resistor_THT:R_Array_SIP5")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Array_SIP5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Network04")
+				(description "4 resistor network, star topology, bussed resistors, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R network star-topology")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R?Array?SIP*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ffb704fe-28f7-5a1f-bc9a-08b8922ccd96")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN2")
+			(value "4x 4.7k")
+			(footprint "Resistor_THT:R_Array_SIP5")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Array_SIP5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Network04")
+				(description "4 resistor network, star topology, bussed resistors, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R network star-topology")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R?Array?SIP*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "480c0d81-c685-57a0-b9ef-fc8db1fb4ab0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RN3")
+			(value "4x 4.7k")
+			(footprint "Resistor_THT:R_Array_SIP5")
+			(fields
+				(field
+					(name "Footprint") "Resistor_THT:R_Array_SIP5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R_Network04")
+				(description "4 resistor network, star topology, bussed resistors, small symbol")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R network star-topology")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R?Array?SIP*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2ca7ca0c-325a-5bf6-9cc9-df2bf80e4ef0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "74LS374")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS374")
+				(description "8-bit Register, 3-state outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DFF DFF8 REG 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20* SOIC?20* SO?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2679981d-975b-535b-a4a7-b003f8abac5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "19")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "74LS374")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS374")
+				(description "8-bit Register, 3-state outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DFF DFF8 REG 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20* SOIC?20* SO?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "88ba81b5-ed97-5a06-893d-daa6a5180950")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "19")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "74F04")
+			(footprint "Package_DIP:DIP-14_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS04")
+				(description "Hex Inverter")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL not inv")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm* SSOP?14* TSSOP?14*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f5195a8c-39e4-5dfa-a3fe-7c516f6de228" "d37a39bc-5ce3-5c60-a3bc-690f8871464a"
+				"c9d61c34-1884-554f-a02b-264efb6deb5c" "c5894a11-0caa-55b5-8644-aa3ef4e3db8b"
+				"880dc8db-6764-57aa-b082-42a69ed9248c" "d15ee5a1-cbb3-56da-a9d0-293b8b2ecc0d"
+				"748880bd-8953-5216-8366-4179d464561e"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "E")
+					(pins
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+					)
+				)
+				(unit
+					(name "F")
+					(pins
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+					)
+				)
+				(unit
+					(name "G")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "74HCT688")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS688")
+				(description "8-bit magnitude comparator")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DECOD Arith")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20* SOIC?20* SO?20* TSSOP?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5462356c-115c-59c9-86c0-4aadf91cb9ca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "19")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "74HCT138")
+			(footprint "Package_DIP:DIP-16_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-16_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS138")
+				(description "Decoder 3 to 8 active low outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DECOD DECOD8")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?16*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "17a8b408-678b-5c13-b4db-47d0b89cc290")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "74F32")
+			(footprint "Package_DIP:DIP-14_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS32")
+				(description "Quad 2-input OR")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL Or2")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?14*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c226640d-a3de-59ed-a490-b548fb4ac42c" "b70e9230-18c9-5c03-8b17-febc52c727b9"
+				"6f69aa76-64b9-5844-95ab-77aa3c749e2b" "72c7e21b-1ca0-57f6-84bd-e6a3dfbe6ed7"
+				"332c4c32-774a-5560-a834-e6b7cdebf64a"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+				(unit
+					(name "E")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "74F08")
+			(footprint "Package_DIP:DIP-14_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-14_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS08")
+				(description "Quad And2")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL and2")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5946f383-f3cb-53c5-8f29-60380e55308b" "5fbc02eb-b5cb-5c9a-ba17-ece48521bc22"
+				"650cf132-1e5b-5c6b-8be5-846ce7095a51" "a9e12fcc-7ec8-5871-a865-086f8bf9a1be"
+				"24433193-d49d-5870-881c-29abd91cbdde"
+			)
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+				(unit
+					(name "B")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+				(unit
+					(name "C")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "8")
+						)
+					)
+				)
+				(unit
+					(name "D")
+					(pins
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+				(unit
+					(name "E")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "74F245")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS245")
+				(description "Octal BUS Transceivers, 3-State outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL BUS 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3745d0a3-a3e6-5a0f-a766-f4cddd4a4290")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "74F245")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS245")
+				(description "Octal BUS Transceivers, 3-State outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL BUS 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a61cab25-42a4-556c-a300-fe43407cf569")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U10")
+			(value "74F245")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS245")
+				(description "Octal BUS Transceivers, 3-State outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL BUS 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "45e0b06e-71e7-5da2-86fa-2f253359c0d3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U11")
+			(value "74LS374")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS374")
+				(description "8-bit Register, 3-state outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DFF DFF8 REG 3State")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20* SOIC?20* SO?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "612f5da9-5dd5-50f7-9488-4d5e6e538486")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "19")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U12")
+			(value "74F244")
+			(footprint "Package_DIP:DIP-20_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-20_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS244")
+				(description "Octal Buffer and Line Driver With 3-State Output, active-low enables, non-inverting outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "7400 logic ttl low power schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?20*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3ace86d6-eaed-536e-aa40-07d2fb559cfd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U13")
+			(value "74HCT138")
+			(footprint "Package_DIP:DIP-16_W7.62mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-16_W7.62mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "74xx")
+				(part "74LS138")
+				(description "Decoder 3 to 8 active low outputs")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "TTL DECOD DECOD8")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP?16*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d244f988-06ee-5a01-afad-dca65c2a7196")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U14")
+			(value "IDT7130SA100P")
+			(footprint "Package_DIP:DIP-48_W15.24mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-48_W15.24mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "S8000_WDC_Emulator")
+				(part "IDT7130")
+				(description "1K x 8 dual-port static RAM with interrupts, DIP-48")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7b960d9c-e1ca-5fe4-a819-d92b7593f606")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "32")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U15")
+			(value "ATmega1284P-PU")
+			(footprint "Package_DIP:DIP-40_W15.24mm_Socket")
+			(fields
+				(field
+					(name "Footprint") "Package_DIP:DIP-40_W15.24mm_Socket")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "MCU_Microchip_ATmega")
+				(part "ATmega1284P-P")
+				(description "20MHz, 128kB Flash, 16kB SRAM, 4kB EEPROM, JTAG, DIP-40")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "AVR 8bit Microcontroller MegaAVR PicoPower")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "DIP*W15.24mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c22c9820-67a6-562e-822b-99e7280007a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "20 MHz")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Crystal")
+				(description "Two pin crystal")
+			)
+			(property
+				(name "Sheetname")
+				(value "S8000_WDC_Emulator")
+			)
+			(property
+				(name "Sheetfile")
+				(value "S8000_WDC_Emulator.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "quartz ceramic resonator oscillator")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Crystal*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dcf4fb19-88e8-563d-a14f-518c4c7e74f4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "74xx")
+			(part "74LS04")
+			(description "Hex Inverter")
+			(docs "http://www.ti.com/lit/gpn/sn74LS04")
+			(footprints
+				(fp "DIP*W7.62mm*")
+				(fp "SSOP?14*")
+				(fp "TSSOP?14*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS04")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS04")
+				(field
+					(name "Description") "Hex Inverter")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS08")
+			(description "Quad And2")
+			(docs "http://www.ti.com/lit/gpn/sn74LS08")
+			(footprints
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS08")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS08")
+				(field
+					(name "Description") "Quad And2")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS138")
+			(description "Decoder 3 to 8 active low outputs")
+			(docs "http://www.ti.com/lit/gpn/sn74LS138")
+			(footprints
+				(fp "DIP?16*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS138")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS138")
+				(field
+					(name "Description") "Decoder 3 to 8 active low outputs")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A0")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "A1")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "A2")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "E1")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "E2")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "E3")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "O7")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "9")
+					(name "O6")
+					(type "output")
+				)
+				(pin
+					(num "10")
+					(name "O5")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "O4")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "O3")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "O2")
+					(type "output")
+				)
+				(pin
+					(num "14")
+					(name "O1")
+					(type "output")
+				)
+				(pin
+					(num "15")
+					(name "O0")
+					(type "output")
+				)
+				(pin
+					(num "16")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS244")
+			(description "Octal Buffer and Line Driver With 3-State Output, active-low enables, non-inverting outputs")
+			(docs "http://www.ti.com/lit/ds/symlink/sn74ls244.pdf")
+			(footprints
+				(fp "DIP?20*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS244")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/sn74ls244.pdf")
+				(field
+					(name "Description") "Octal Buffer and Line Driver With 3-State Output, active-low enables, non-inverting outputs")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OEa")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "I0a")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "O3b")
+					(type "tri_state")
+				)
+				(pin
+					(num "4")
+					(name "I1a")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "O2b")
+					(type "tri_state")
+				)
+				(pin
+					(num "6")
+					(name "I2a")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "O1b")
+					(type "tri_state")
+				)
+				(pin
+					(num "8")
+					(name "I3a")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "O0b")
+					(type "tri_state")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "I0b")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "O3a")
+					(type "tri_state")
+				)
+				(pin
+					(num "13")
+					(name "I1b")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "O2a")
+					(type "tri_state")
+				)
+				(pin
+					(num "15")
+					(name "I2b")
+					(type "input")
+				)
+				(pin
+					(num "16")
+					(name "O1a")
+					(type "tri_state")
+				)
+				(pin
+					(num "17")
+					(name "I3b")
+					(type "input")
+				)
+				(pin
+					(num "18")
+					(name "O0a")
+					(type "tri_state")
+				)
+				(pin
+					(num "19")
+					(name "OEb")
+					(type "input")
+				)
+				(pin
+					(num "20")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS245")
+			(description "Octal BUS Transceivers, 3-State outputs")
+			(docs "http://www.ti.com/lit/gpn/sn74LS245")
+			(footprints
+				(fp "DIP?20*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS245")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS245")
+				(field
+					(name "Description") "Octal BUS Transceivers, 3-State outputs")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A->B")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "A0")
+					(type "tri_state")
+				)
+				(pin
+					(num "3")
+					(name "A1")
+					(type "tri_state")
+				)
+				(pin
+					(num "4")
+					(name "A2")
+					(type "tri_state")
+				)
+				(pin
+					(num "5")
+					(name "A3")
+					(type "tri_state")
+				)
+				(pin
+					(num "6")
+					(name "A4")
+					(type "tri_state")
+				)
+				(pin
+					(num "7")
+					(name "A5")
+					(type "tri_state")
+				)
+				(pin
+					(num "8")
+					(name "A6")
+					(type "tri_state")
+				)
+				(pin
+					(num "9")
+					(name "A7")
+					(type "tri_state")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "B7")
+					(type "tri_state")
+				)
+				(pin
+					(num "12")
+					(name "B6")
+					(type "tri_state")
+				)
+				(pin
+					(num "13")
+					(name "B5")
+					(type "tri_state")
+				)
+				(pin
+					(num "14")
+					(name "B4")
+					(type "tri_state")
+				)
+				(pin
+					(num "15")
+					(name "B3")
+					(type "tri_state")
+				)
+				(pin
+					(num "16")
+					(name "B2")
+					(type "tri_state")
+				)
+				(pin
+					(num "17")
+					(name "B1")
+					(type "tri_state")
+				)
+				(pin
+					(num "18")
+					(name "B0")
+					(type "tri_state")
+				)
+				(pin
+					(num "19")
+					(name "CE")
+					(type "input")
+				)
+				(pin
+					(num "20")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS32")
+			(description "Quad 2-input OR")
+			(docs "http://www.ti.com/lit/gpn/sn74LS32")
+			(footprints
+				(fp "DIP?14*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS32")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS32")
+				(field
+					(name "Description") "Quad 2-input OR")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS374")
+			(description "8-bit Register, 3-state outputs")
+			(docs "http://www.ti.com/lit/gpn/sn74LS374")
+			(footprints
+				(fp "DIP?20*")
+				(fp "SOIC?20*")
+				(fp "SO?20*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS374")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS374")
+				(field
+					(name "Description") "8-bit Register, 3-state outputs")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "OE")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "O0")
+					(type "tri_state")
+				)
+				(pin
+					(num "3")
+					(name "D0")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "D1")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "O1")
+					(type "tri_state")
+				)
+				(pin
+					(num "6")
+					(name "O2")
+					(type "tri_state")
+				)
+				(pin
+					(num "7")
+					(name "D2")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "D3")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "O3")
+					(type "tri_state")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "Cp")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "O4")
+					(type "tri_state")
+				)
+				(pin
+					(num "13")
+					(name "D4")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "D5")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "O5")
+					(type "tri_state")
+				)
+				(pin
+					(num "16")
+					(name "O6")
+					(type "tri_state")
+				)
+				(pin
+					(num "17")
+					(name "D6")
+					(type "input")
+				)
+				(pin
+					(num "18")
+					(name "D7")
+					(type "input")
+				)
+				(pin
+					(num "19")
+					(name "O7")
+					(type "tri_state")
+				)
+				(pin
+					(num "20")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "74xx")
+			(part "74LS688")
+			(description "8-bit magnitude comparator")
+			(docs "http://www.ti.com/lit/gpn/sn74LS688")
+			(footprints
+				(fp "DIP?20*")
+				(fp "SOIC?20*")
+				(fp "SO?20*")
+				(fp "TSSOP?20*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "74LS688")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/gpn/sn74LS688")
+				(field
+					(name "Description") "8-bit magnitude comparator")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "P0")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "R0")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "P1")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "R1")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "P2")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "R2")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "P3")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "R3")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "P4")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "R4")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "P5")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "R5")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "P6")
+					(type "input")
+				)
+				(pin
+					(num "16")
+					(name "R6")
+					(type "input")
+				)
+				(pin
+					(num "17")
+					(name "P7")
+					(type "input")
+				)
+				(pin
+					(num "18")
+					(name "R7")
+					(type "input")
+				)
+				(pin
+					(num "19")
+					(name "P=R")
+					(type "output")
+				)
+				(pin
+					(num "20")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x04")
+			(description "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x04")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_02x03_Odd_Even")
+			(description "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_2x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_02x03_Odd_Even")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, double row, 02x03, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_02x10_Odd_Even")
+			(description "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_2x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_02x10_Odd_Even")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "Pin_3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "Pin_4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "Pin_5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "Pin_6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "Pin_7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "Pin_8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "Pin_9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "Pin_10")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "Pin_11")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "Pin_12")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "Pin_13")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "Pin_14")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "Pin_15")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "Pin_16")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "Pin_17")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "Pin_18")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "Pin_19")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "Pin_20")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C_Polarized")
+			(description "Polarized capacitor")
+			(footprints
+				(fp "CP_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_Polarized")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Polarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Crystal")
+			(description "Two pin crystal")
+			(footprints
+				(fp "Crystal*")
+			)
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "Crystal")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Two pin crystal")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R_Network04")
+			(description "4 resistor network, star topology, bussed resistors, small symbol")
+			(docs "http://www.vishay.com/docs/31509/csc.pdf")
+			(footprints
+				(fp "R?Array?SIP*")
+			)
+			(fields
+				(field
+					(name "Reference") "RN")
+				(field
+					(name "Value") "R_Network04")
+				(field
+					(name "Footprint") "Resistor_THT:R_Array_SIP5")
+				(field
+					(name "Datasheet") "http://www.vishay.com/docs/31509/csc.pdf")
+				(field
+					(name "Description") "4 resistor network, star topology, bussed resistors, small symbol")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "common")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "R1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "R2")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "R3")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "R4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "MCU_Microchip_ATmega")
+			(part "ATmega1284P-P")
+			(description "20MHz, 128kB Flash, 16kB SRAM, 4kB EEPROM, JTAG, DIP-40")
+			(docs "http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8272-8-bit-AVR-microcontroller-ATmega164A_PA-324A_PA-644A_PA-1284_P_datasheet.pdf")
+			(footprints
+				(fp "DIP*W15.24mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "ATmega1284P-P")
+				(field
+					(name "Footprint") "Package_DIP:DIP-40_W15.24mm")
+				(field
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8272-8-bit-AVR-microcontroller-ATmega164A_PA-324A_PA-644A_PA-1284_P_datasheet.pdf")
+				(field
+					(name "Description") "20MHz, 128kB Flash, 16kB SRAM, 4kB EEPROM, JTAG, DIP-40")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "PB0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "PB1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "PB2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "PB3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "PB4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "PB5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "PB6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "PB7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "~{RESET}")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "11")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "12")
+					(name "XTAL2")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "XTAL1")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "PD0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "PD1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "PD2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "PD3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "PD4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "PD5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "PD6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "PD7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "PC0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "PC1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "PC2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "PC3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "PC4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "PC5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "PC6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "PC7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "AVCC")
+					(type "power_in")
+				)
+				(pin
+					(num "31")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "AREF")
+					(type "passive")
+				)
+				(pin
+					(num "33")
+					(name "PA7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "PA6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "PA5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "36")
+					(name "PA4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "37")
+					(name "PA3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "38")
+					(name "PA2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "39")
+					(name "PA1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "40")
+					(name "PA0")
+					(type "bidirectional")
+				)
+			)
+		)
+		(libpart
+			(lib "S8000")
+			(part "Connector_P1_WDC")
+			(description "DIN41612 connector, triple row (C), 03x32, split symbol")
+			(footprints
+				(fp "DIN41612*3x*")
+			)
+			(fields
+				(field
+					(name "Reference") "P")
+				(field
+					(name "Value") "Connector_ZBI")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DIN41612 connector, triple row (C), 03x32, split symbol")
+			)
+			(pins
+				(pin
+					(num "a1")
+					(name "RESET-")
+					(type "output")
+				)
+				(pin
+					(num "a2")
+					(name "CAI-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a3")
+					(name "BAI-")
+					(type "output")
+				)
+				(pin
+					(num "a4")
+					(name "MMAI-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a5")
+					(name "IEI3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a6")
+					(name "IEI2")
+					(type "output")
+				)
+				(pin
+					(num "a7")
+					(name "IEI1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a8")
+					(name "INT1-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a9")
+					(name "R/W-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a10")
+					(name "S2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a11")
+					(name "S0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a12")
+					(name "ME-")
+					(type "output")
+				)
+				(pin
+					(num "a13")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "a14")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "a15")
+					(name "AD31")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a16")
+					(name "AD28")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a17")
+					(name "AD25")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a18")
+					(name "AD22")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a19")
+					(name "AD20")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a20")
+					(name "AD17")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a21")
+					(name "AD14")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a22")
+					(name "AD11")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a23")
+					(name "AD9")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a24")
+					(name "AD6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a25")
+					(name "AD3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a26")
+					(name "AD0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "a27")
+					(name "PWRBAD-")
+					(type "output")
+				)
+				(pin
+					(num "a28")
+					(name "+5V")
+					(type "power_in")
+				)
+				(pin
+					(num "a29")
+					(name "-5V")
+					(type "power_in")
+				)
+				(pin
+					(num "a30")
+					(name "+12V")
+					(type "power_in")
+				)
+				(pin
+					(num "a31")
+					(name "-12V")
+					(type "passive")
+				)
+				(pin
+					(num "a32")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "b1")
+					(name "WAIT-")
+					(type "output")
+				)
+				(pin
+					(num "b2")
+					(name "CAO-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b3")
+					(name "BAO-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b4")
+					(name "MMAO-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b5")
+					(name "IEO3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b6")
+					(name "IEO2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b7")
+					(name "IEO1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b8")
+					(name "INT2-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b9")
+					(name "B/W-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b10")
+					(name "S3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b11")
+					(name "S1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b12")
+					(name "AS-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b13")
+					(name "STOP-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b14")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "b15")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "b16")
+					(name "AD29")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b17")
+					(name "AD26")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b18")
+					(name "AD23")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b19")
+					(name "AD21")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b20")
+					(name "AD18")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b21")
+					(name "AD15")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b22")
+					(name "AD12")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b23")
+					(name "AD10")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b24")
+					(name "AD7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b25")
+					(name "AD4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b26")
+					(name "AD1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "b27")
+					(name "MCLK")
+					(type "output")
+				)
+				(pin
+					(num "b28")
+					(name "+5V")
+					(type "power_in")
+				)
+				(pin
+					(num "b29")
+					(name "-5V")
+					(type "power_in")
+				)
+				(pin
+					(num "b30")
+					(name "+12V")
+					(type "power_in")
+				)
+				(pin
+					(num "b31")
+					(name "-12V")
+					(type "passive")
+				)
+				(pin
+					(num "b32")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c1")
+					(name "CAVAIL")
+					(type "passive")
+				)
+				(pin
+					(num "c2")
+					(name "CPUREQ-")
+					(type "passive")
+				)
+				(pin
+					(num "c3")
+					(name "BUSREQ-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c5")
+					(name "MMREQ-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c6")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "c7")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c8")
+					(name "INT3-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c9")
+					(name "W/LW-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c10")
+					(name "S4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c11")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c12")
+					(name "DS-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c13")
+					(name "N/S-")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c14")
+					(name "-")
+					(type "passive")
+				)
+				(pin
+					(num "c15")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c16")
+					(name "AD30")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c17")
+					(name "AD27")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c18")
+					(name "AD24")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c19")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c20")
+					(name "AD19")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c21")
+					(name "AD16")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c22")
+					(name "AD13")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c23")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "c24")
+					(name "AD8")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c25")
+					(name "AD5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c26")
+					(name "AD2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "c27")
+					(name "BCLK")
+					(type "output")
+				)
+				(pin
+					(num "c28")
+					(name "+5V")
+					(type "power_in")
+				)
+				(pin
+					(num "c29")
+					(name "-5V")
+					(type "power_in")
+				)
+				(pin
+					(num "c30")
+					(name "+12V")
+					(type "power_in")
+				)
+				(pin
+					(num "c31")
+					(name "-12V")
+					(type "passive")
+				)
+				(pin
+					(num "c32")
+					(name "GND")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "S8000_WDC_Emulator")
+			(part "IDT7130")
+			(description "1K x 8 dual-port static RAM with interrupts, DIP-48")
+			(docs "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Memory/IDT7140.pdf")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "IDT7130")
+				(field
+					(name "Footprint") "Package_DIP:DIP-48_W15.24mm_Socket")
+				(field
+					(name "Datasheet") "https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Memory/IDT7140.pdf")
+				(field
+					(name "Description") "1K x 8 dual-port static RAM with interrupts, DIP-48")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~{CE}_L")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "R/~{W}_L")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "~{BUSY}_L")
+					(type "open_collector")
+				)
+				(pin
+					(num "4")
+					(name "~{INT}_L")
+					(type "open_collector")
+				)
+				(pin
+					(num "5")
+					(name "~{OE}_L")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "A0_L")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "A1_L")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "A2_L")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "A3_L")
+					(type "input")
+				)
+				(pin
+					(num "10")
+					(name "A4_L")
+					(type "input")
+				)
+				(pin
+					(num "11")
+					(name "A5_L")
+					(type "input")
+				)
+				(pin
+					(num "12")
+					(name "A6_L")
+					(type "input")
+				)
+				(pin
+					(num "13")
+					(name "A7_L")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "A8_L")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "A9_L")
+					(type "input")
+				)
+				(pin
+					(num "16")
+					(name "IO0_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "IO1_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "IO2_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "IO3_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "IO4_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "IO5_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "IO6_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "IO7_L")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "25")
+					(name "IO0_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "IO1_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "IO2_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "IO3_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "IO4_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "30")
+					(name "IO5_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "IO6_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "IO7_R")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "A9_R")
+					(type "input")
+				)
+				(pin
+					(num "34")
+					(name "A8_R")
+					(type "input")
+				)
+				(pin
+					(num "35")
+					(name "A7_R")
+					(type "input")
+				)
+				(pin
+					(num "36")
+					(name "A6_R")
+					(type "input")
+				)
+				(pin
+					(num "37")
+					(name "A5_R")
+					(type "input")
+				)
+				(pin
+					(num "38")
+					(name "A4_R")
+					(type "input")
+				)
+				(pin
+					(num "39")
+					(name "A3_R")
+					(type "input")
+				)
+				(pin
+					(num "40")
+					(name "A2_R")
+					(type "input")
+				)
+				(pin
+					(num "41")
+					(name "A1_R")
+					(type "input")
+				)
+				(pin
+					(num "42")
+					(name "A0_R")
+					(type "input")
+				)
+				(pin
+					(num "43")
+					(name "~{OE}_R")
+					(type "input")
+				)
+				(pin
+					(num "44")
+					(name "~{INT}_R")
+					(type "open_collector")
+				)
+				(pin
+					(num "45")
+					(name "~{BUSY}_R")
+					(type "open_collector")
+				)
+				(pin
+					(num "46")
+					(name "R/~{W}_R")
+					(type "input")
+				)
+				(pin
+					(num "47")
+					(name "~{CE}_R")
+					(type "input")
+				)
+				(pin
+					(num "48")
+					(name "VCC")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_BJT")
+			(part "Q_NPN_ECB")
+			(description "NPN transistor, emitter/collector/base")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_NPN_ECB")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "NPN transistor, emitter/collector/base")
+				(field
+					(name "Sim.Device") "NPN")
+				(field
+					(name "Sim.Pins") "1=E 2=C 3=B")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "E")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "C")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "B")
+					(type "input")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "74xx")
+			(uri "${KICAD10_SYMBOL_DIR}/74xx.kicad_sym")
+		)
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "MCU_Microchip_ATmega")
+			(uri "${KICAD10_SYMBOL_DIR}/MCU_Microchip_ATmega.kicad_sym")
+		)
+		(library
+			(logical "S8000")
+			(uri "${KIPRJMOD}/../S8000.kicad_sym")
+		)
+		(library
+			(logical "S8000_WDC_Emulator")
+			(uri "${KIPRJMOD}/S8000_WDC_Emulator.kicad_sym")
+		)
+		(library
+			(logical "Transistor_BJT")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_BJT.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+5V")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "a28")
+				(pinfunction "+5V_a28")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "b28")
+				(pinfunction "+5V_b28")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c28")
+				(pinfunction "+5V_c28")
+				(pintype "power_in")
+			)
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN1")
+				(pin "1")
+				(pinfunction "common_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN2")
+				(pin "1")
+				(pinfunction "common_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RN3")
+				(pin "1")
+				(pinfunction "common_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U13")
+				(pin "16")
+				(pinfunction "VCC_16")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "11")
+				(pinfunction "A5_L_11")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "12")
+				(pinfunction "A6_L_12")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "13")
+				(pinfunction "A7_L_13")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "14")
+				(pinfunction "A8_L_14")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "15")
+				(pinfunction "A9_L_15")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "33")
+				(pinfunction "A9_R_33")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "34")
+				(pinfunction "A8_R_34")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "35")
+				(pinfunction "A7_R_35")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "36")
+				(pinfunction "A6_R_36")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "37")
+				(pinfunction "A5_R_37")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "48")
+				(pinfunction "VCC_48")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U15")
+				(pin "10")
+				(pinfunction "VCC_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U15")
+				(pin "30")
+				(pinfunction "AVCC_30")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "18")
+				(pinfunction "R7_18")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "16")
+				(pinfunction "VCC_16")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "E3_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "20")
+				(pinfunction "VCC_20")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "/AD0")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a26")
+				(pinfunction "AD0_a26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "D0_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "18")
+				(pinfunction "B0_18")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "18")
+				(pinfunction "B0_18")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "3")
+			(name "/AD1")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b26")
+				(pinfunction "AD1_b26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "D1_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "17")
+				(pinfunction "B1_17")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "17")
+				(pinfunction "B1_17")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "4")
+			(name "/AD2")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c26")
+				(pinfunction "AD2_c26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "D2_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "16")
+				(pinfunction "B2_16")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "16")
+				(pinfunction "B2_16")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "5")
+			(name "/AD3")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a25")
+				(pinfunction "AD3_a25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "D3_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "15")
+				(pinfunction "B3_15")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "15")
+				(pinfunction "B3_15")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "6")
+			(name "/AD4")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b25")
+				(pinfunction "AD4_b25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "D4_13")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "14")
+				(pinfunction "B4_14")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "14")
+				(pinfunction "B4_14")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "7")
+			(name "/AD5")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c25")
+				(pinfunction "AD5_c25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "D5_14")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "13")
+				(pinfunction "B5_13")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "13")
+				(pinfunction "B5_13")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "8")
+			(name "/AD6")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a24")
+				(pinfunction "AD6_a24")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "17")
+				(pinfunction "D6_17")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "12")
+				(pinfunction "B6_12")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "12")
+				(pinfunction "B6_12")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "9")
+			(name "/AD7")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b24")
+				(pinfunction "AD7_b24")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "18")
+				(pinfunction "D7_18")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "11")
+				(pinfunction "B7_11")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U9")
+				(pin "11")
+				(pinfunction "B7_11")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "10")
+			(name "/AD8")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c24")
+				(pinfunction "AD8_c24")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "18")
+				(pinfunction "B0_18")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "D0_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "11")
+			(name "/AD9")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a23")
+				(pinfunction "AD9_a23")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "17")
+				(pinfunction "B1_17")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "D1_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "12")
+			(name "/AD10")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b23")
+				(pinfunction "AD10_b23")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "16")
+				(pinfunction "B2_16")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "D2_7")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "13")
+			(name "/AD11")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a22")
+				(pinfunction "AD11_a22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "15")
+				(pinfunction "B3_15")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "D3_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "14")
+			(name "/AD12")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b22")
+				(pinfunction "AD12_b22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "14")
+				(pinfunction "B4_14")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "D4_13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "15")
+			(name "/AD13")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c22")
+				(pinfunction "AD13_c22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "13")
+				(pinfunction "B5_13")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "D5_14")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/AD14")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a21")
+				(pinfunction "AD14_a21")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "12")
+				(pinfunction "B6_12")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "17")
+				(pinfunction "D6_17")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "17")
+			(name "/AD15")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b21")
+				(pinfunction "AD15_b21")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U10")
+				(pin "11")
+				(pinfunction "B7_11")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "18")
+				(pinfunction "D7_18")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/AD16")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c21")
+				(pinfunction "AD16_c21")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "2")
+				(pinfunction "O0_2")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "19")
+			(name "/AD17")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a20")
+				(pinfunction "AD17_a20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "5")
+				(pinfunction "O1_5")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "20")
+			(name "/AD18")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b20")
+				(pinfunction "AD18_b20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "6")
+				(pinfunction "O2_6")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "21")
+			(name "/AD19")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c20")
+				(pinfunction "AD19_c20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "9")
+				(pinfunction "O3_9")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "22")
+			(name "/AD20")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a19")
+				(pinfunction "AD20_a19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "12")
+				(pinfunction "O4_12")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "23")
+			(name "/AD21")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b19")
+				(pinfunction "AD21_b19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "15")
+				(pinfunction "O5_15")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "24")
+			(name "/AD22")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a18")
+				(pinfunction "AD22_a18")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "16")
+				(pinfunction "O6_16")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "25")
+			(name "/AD23")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b18")
+				(pinfunction "AD23_b18")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U11")
+				(pin "19")
+				(pinfunction "O7_19")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "26")
+			(name "/ADDIR")
+			(class "Default")
+			(node
+				(ref "U10")
+				(pin "1")
+				(pinfunction "A->B_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "3")
+				(pinfunction "PB2_3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "A->B_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "27")
+			(name "/ADEN-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "14")
+				(pinfunction "Pin_14_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "19")
+				(pinfunction "CE_19")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "2")
+				(pinfunction "PB1_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "19")
+				(pinfunction "CE_19")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "29")
+			(name "/AREF")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "32")
+				(pinfunction "AREF_32")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/ARST-")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "9")
+				(pinfunction "~{RESET}_9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "31")
+			(name "/AS-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "b12")
+				(pinfunction "AS-_b12")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "Cp_11")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "18")
+				(pinfunction "O0a_18")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U2")
+				(pin "11")
+				(pinfunction "Cp_11")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "32")
+			(name "/BAI-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "16")
+				(pinfunction "Pin_16_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "a3")
+				(pinfunction "BAI-_a3")
+				(pintype "output")
+			)
+			(node
+				(ref "U6")
+				(pin "9")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "10")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "33")
+			(name "/BAI_IN-")
+			(class "Default")
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "18")
+				(pinfunction "PD4_18")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U7")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "34")
+			(name "/BAO-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "17")
+				(pinfunction "Pin_17_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "b3")
+				(pinfunction "BAO-_b3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "35")
+			(name "/BAOHOLD")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "4")
+				(pinfunction "PB3_4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U6")
+				(pin "10")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "36")
+			(name "/BREQ_IN-")
+			(class "Default")
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "17")
+				(pinfunction "PD3_17")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "37")
+			(name "/BREQ_OUT")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "20")
+				(pinfunction "PD6_20")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "38")
+			(name "/BUSREQ-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "15")
+				(pinfunction "Pin_15_15")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "c3")
+				(pinfunction "BUSREQ-_c3")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "C_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "39")
+			(name "/B{slash}W-")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b9")
+				(pinfunction "B/W-_b9")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "12")
+				(pinfunction "O3a_12")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "40")
+			(name "/CAI_THRU")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a2")
+				(pinfunction "CAI-_a2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "P1")
+				(pin "b2")
+				(pinfunction "CAO-_b2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "41")
+			(name "/DS-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "c12")
+				(pinfunction "DS-_c12")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "16")
+				(pinfunction "O1a_16")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "42")
+			(name "/HI80-")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "19")
+				(pinfunction "P=R_19")
+				(pintype "output")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "E1_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "43")
+			(name "/IEI1_THRU")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a7")
+				(pinfunction "IEI1_a7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "P1")
+				(pin "b7")
+				(pinfunction "IEO1_b7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "44")
+			(name "/IEI3_THRU")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a5")
+				(pinfunction "IEI3_a5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "P1")
+				(pin "b5")
+				(pinfunction "IEO3_b5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "45")
+			(name "/IOST-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "20")
+				(pinfunction "Pin_20_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U13")
+				(pin "15")
+				(pinfunction "O0_15")
+				(pintype "output")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "46")
+			(name "/LA0")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "O0_2")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "47")
+			(name "/LA1")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "O1_5")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "48")
+			(name "/LA2")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "O2_6")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "49")
+			(name "/LA3")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "O3_9")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "9")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "50")
+			(name "/LA4")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "O4_12")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "11")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "51")
+			(name "/LA5")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "15")
+				(pinfunction "O5_15")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "A0_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "52")
+			(name "/LA6")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "16")
+				(pinfunction "O6_16")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "A1_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "53")
+			(name "/LA7")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "19")
+				(pinfunction "O7_19")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "A2_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "54")
+			(name "/LA8")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "O0_2")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "P0_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "55")
+			(name "/LA9")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "O1_5")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "P1_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "56")
+			(name "/LA10")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "O2_6")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "P2_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "57")
+			(name "/LA11")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "O3_9")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "P3_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "58")
+			(name "/LA12")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "12")
+				(pinfunction "O4_12")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "11")
+				(pinfunction "P4_11")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "59")
+			(name "/LA13")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "15")
+				(pinfunction "O5_15")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "13")
+				(pinfunction "P5_13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "60")
+			(name "/LA14")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "16")
+				(pinfunction "O6_16")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "15")
+				(pinfunction "P6_15")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "61")
+			(name "/LA15")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "19")
+				(pinfunction "O7_19")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U4")
+				(pin "17")
+				(pinfunction "P7_17")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "63")
+			(name "/MAD0")
+			(class "Default")
+			(node
+				(ref "RN1")
+				(pin "2")
+				(pinfunction "R1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "3")
+				(pinfunction "D0_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "42")
+				(pinfunction "A0_R_42")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "40")
+				(pinfunction "PA0_40")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "A0_2")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "64")
+			(name "/MAD1")
+			(class "Default")
+			(node
+				(ref "RN1")
+				(pin "3")
+				(pinfunction "R2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "4")
+				(pinfunction "D1_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "41")
+				(pinfunction "A1_R_41")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "39")
+				(pinfunction "PA1_39")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "A1_3")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "65")
+			(name "/MAD2")
+			(class "Default")
+			(node
+				(ref "RN1")
+				(pin "4")
+				(pinfunction "R3_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "7")
+				(pinfunction "D2_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "40")
+				(pinfunction "A2_R_40")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "38")
+				(pinfunction "PA2_38")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "A2_4")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "66")
+			(name "/MAD3")
+			(class "Default")
+			(node
+				(ref "RN1")
+				(pin "5")
+				(pinfunction "R4_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "8")
+				(pinfunction "D3_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "39")
+				(pinfunction "A3_R_39")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "37")
+				(pinfunction "PA3_37")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "A3_5")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "67")
+			(name "/MAD4")
+			(class "Default")
+			(node
+				(ref "RN2")
+				(pin "2")
+				(pinfunction "R1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "13")
+				(pinfunction "D4_13")
+				(pintype "input")
+			)
+			(node
+				(ref "U14")
+				(pin "38")
+				(pinfunction "A4_R_38")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "36")
+				(pinfunction "PA4_36")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "A4_6")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "68")
+			(name "/MAD5")
+			(class "Default")
+			(node
+				(ref "RN2")
+				(pin "3")
+				(pinfunction "R2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "14")
+				(pinfunction "D5_14")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "35")
+				(pinfunction "PA5_35")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "7")
+				(pinfunction "A5_7")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "69")
+			(name "/MAD6")
+			(class "Default")
+			(node
+				(ref "RN2")
+				(pin "4")
+				(pinfunction "R3_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "17")
+				(pinfunction "D6_17")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "34")
+				(pinfunction "PA6_34")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "8")
+				(pinfunction "A6_8")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "70")
+			(name "/MAD7")
+			(class "Default")
+			(node
+				(ref "RN2")
+				(pin "5")
+				(pinfunction "R4_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "18")
+				(pinfunction "D7_18")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "33")
+				(pinfunction "PA7_33")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U9")
+				(pin "9")
+				(pinfunction "A7_9")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "71")
+			(name "/MAD8")
+			(class "Default")
+			(node
+				(ref "RN3")
+				(pin "2")
+				(pinfunction "R1_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "2")
+				(pinfunction "A0_2")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "25")
+				(pinfunction "IO0_R_25")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "22")
+				(pinfunction "PC0_22")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "72")
+			(name "/MAD9")
+			(class "Default")
+			(node
+				(ref "RN3")
+				(pin "3")
+				(pinfunction "R2_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "3")
+				(pinfunction "A1_3")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "26")
+				(pinfunction "IO1_R_26")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "23")
+				(pinfunction "PC1_23")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "73")
+			(name "/MAD10")
+			(class "Default")
+			(node
+				(ref "RN3")
+				(pin "4")
+				(pinfunction "R3_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "4")
+				(pinfunction "A2_4")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "27")
+				(pinfunction "IO2_R_27")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "24")
+				(pinfunction "PC2_24")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "74")
+			(name "/MAD11")
+			(class "Default")
+			(node
+				(ref "RN3")
+				(pin "5")
+				(pinfunction "R4_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "5")
+				(pinfunction "A3_5")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "28")
+				(pinfunction "IO3_R_28")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "25")
+				(pinfunction "PC3_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "75")
+			(name "/MAD12")
+			(class "Default")
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "6")
+				(pinfunction "A4_6")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "29")
+				(pinfunction "IO4_R_29")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "26")
+				(pinfunction "PC4_26")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "76")
+			(name "/MAD13")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "7")
+				(pinfunction "A5_7")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "30")
+				(pinfunction "IO5_R_30")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "27")
+				(pinfunction "PC5_27")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "77")
+			(name "/MAD14")
+			(class "Default")
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "8")
+				(pinfunction "A6_8")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "31")
+				(pinfunction "IO6_R_31")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "28")
+				(pinfunction "PC6_28")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "78")
+			(name "/MAD15")
+			(class "Default")
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U10")
+				(pin "9")
+				(pinfunction "A7_9")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U14")
+				(pin "32")
+				(pinfunction "IO7_R_32")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U15")
+				(pin "29")
+				(pinfunction "PC7_29")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "80")
+			(name "/MAS-")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "2")
+				(pinfunction "I0a_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "6")
+				(pinfunction "PB5_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "81")
+			(name "/MDS-")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U12")
+				(pin "4")
+				(pinfunction "I1a_4")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "7")
+				(pinfunction "PB6_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "82")
+			(name "/MEN-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "13")
+				(pinfunction "Pin_13_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U11")
+				(pin "1")
+				(pinfunction "OE_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "1")
+				(pinfunction "OEa_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "19")
+				(pinfunction "OEb_19")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "1")
+				(pinfunction "PB0_1")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "83")
+			(name "/MMAI_THRU")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a4")
+				(pinfunction "MMAI-_a4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "P1")
+				(pin "b4")
+				(pinfunction "MMAO-_b4")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "84")
+			(name "/MRW")
+			(class "Default")
+			(node
+				(ref "U11")
+				(pin "11")
+				(pinfunction "Cp_11")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "6")
+				(pinfunction "I2a_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "21")
+				(pinfunction "PD7_21")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "85")
+			(name "/NA0")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "6")
+				(pinfunction "A0_L_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "86")
+			(name "/NA1")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "7")
+				(pinfunction "A1_L_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "87")
+			(name "/NA2")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "8")
+				(pinfunction "A2_L_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "88")
+			(name "/NA3")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "9")
+				(pinfunction "A3_L_9")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "89")
+			(name "/NA4")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "10")
+				(pinfunction "A4_L_10")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "10")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "91")
+			(name "/QB")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "B_3")
+				(pintype "input")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "92")
+			(name "/RAMCE-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "11")
+				(pinfunction "Pin_11_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "47")
+				(pinfunction "~{CE}_R_47")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "5")
+				(pinfunction "PB4_5")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "93")
+			(name "/RAMINT-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "10")
+				(pinfunction "Pin_10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "44")
+				(pinfunction "~{INT}_R_44")
+				(pintype "open_collector")
+			)
+			(node
+				(ref "U15")
+				(pin "16")
+				(pinfunction "PD2_16")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "94")
+			(name "/RAMWR-")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "12")
+				(pinfunction "Pin_12_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "46")
+				(pinfunction "R/~{W}_R_46")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "8")
+				(pinfunction "PB7_8")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "95")
+			(name "/RD0")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "16")
+				(pinfunction "IO0_L_16")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "A0_2")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "96")
+			(name "/RD1")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "17")
+				(pinfunction "IO1_L_17")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "A1_3")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "97")
+			(name "/RD2")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "18")
+				(pinfunction "IO2_L_18")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "A2_4")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "98")
+			(name "/RD3")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "19")
+				(pinfunction "IO3_L_19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "A3_5")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "99")
+			(name "/RD4")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "20")
+				(pinfunction "IO4_L_20")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "A4_6")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "100")
+			(name "/RD5")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "21")
+				(pinfunction "IO5_L_21")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "A5_7")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "101")
+			(name "/RD6")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "22")
+				(pinfunction "IO6_L_22")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "A6_8")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "102")
+			(name "/RD7")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "23")
+				(pinfunction "IO7_L_23")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U8")
+				(pin "9")
+				(pinfunction "A7_9")
+				(pintype "tri_state")
+			)
+		)
+		(net
+			(code "103")
+			(name "/RD_OFF")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "5")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "104")
+			(name "/RESET-")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a1")
+				(pinfunction "RESET-_a1")
+				(pintype "output")
+			)
+			(node
+				(ref "U6")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "105")
+			(name "/ROEL-")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "5")
+				(pinfunction "~{OE}_L_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "12")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "106")
+			(name "/RST_BUF-")
+			(class "Default")
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "11")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "107")
+			(name "/RWRL-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "9")
+				(pinfunction "Pin_9_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "2")
+				(pinfunction "R/~{W}_L_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "108")
+			(name "/RXD")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "14")
+				(pinfunction "PD0_14")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "109")
+			(name "/R{slash}W-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "5")
+				(pinfunction "Pin_5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "a9")
+				(pinfunction "R/W-_a9")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "14")
+				(pinfunction "O2a_14")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U3")
+				(pin "13")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pintype "input")
+			)
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "A->B_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "110")
+			(name "/S0")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a11")
+				(pinfunction "S0_a11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "9")
+				(pinfunction "O0b_9")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U13")
+				(pin "1")
+				(pinfunction "A0_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "111")
+			(name "/S1")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b11")
+				(pinfunction "S1_b11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "7")
+				(pinfunction "O1b_7")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U13")
+				(pin "6")
+				(pinfunction "E3_6")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "112")
+			(name "/S2")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a10")
+				(pinfunction "S2_a10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "5")
+				(pinfunction "O2b_5")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U13")
+				(pin "2")
+				(pinfunction "A1_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "113")
+			(name "/S3")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "19")
+				(pinfunction "Pin_19_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "b10")
+				(pinfunction "S3_b10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U13")
+				(pin "3")
+				(pinfunction "A2_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "114")
+			(name "/S4")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c10")
+				(pinfunction "S4_c10")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U12")
+				(pin "3")
+				(pinfunction "O3b_3")
+				(pintype "tri_state")
+			)
+			(node
+				(ref "U13")
+				(pin "4")
+				(pinfunction "E1_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "115")
+			(name "/SEL-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "7")
+				(pinfunction "Pin_7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U14")
+				(pin "1")
+				(pinfunction "~{CE}_L_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "15")
+				(pinfunction "O0_15")
+				(pintype "output")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "116")
+			(name "/SLVEN-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "8")
+				(pinfunction "Pin_8_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pintype "output")
+			)
+			(node
+				(ref "U8")
+				(pin "19")
+				(pinfunction "CE_19")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "117")
+			(name "/TXD")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "15")
+				(pinfunction "PD1_15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "118")
+			(name "/WAIT-")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "18")
+				(pinfunction "Pin_18_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "b1")
+				(pinfunction "WAIT-_b1")
+				(pintype "output")
+			)
+			(node
+				(ref "U7")
+				(pin "12")
+				(pintype "input")
+			)
+			(node
+				(ref "U7")
+				(pin "13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "119")
+			(name "/WAIT_IN-")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "19")
+				(pinfunction "PD5_19")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U7")
+				(pin "11")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "120")
+			(name "/XTAL1")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "13")
+				(pinfunction "XTAL1_13")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "121")
+			(name "/XTAL2")
+			(class "Default")
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U15")
+				(pin "12")
+				(pinfunction "XTAL2_12")
+				(pintype "output")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "122")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C18")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C19")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J3")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J4")
+				(pin "6")
+				(pinfunction "Pin_6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "P1")
+				(pin "a32")
+				(pinfunction "GND_a32")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "b32")
+				(pinfunction "GND_b32")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c11")
+				(pinfunction "GND_c11")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c15")
+				(pinfunction "GND_c15")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c19")
+				(pinfunction "GND_c19")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c23")
+				(pinfunction "GND_c23")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c32")
+				(pinfunction "GND_c32")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c4")
+				(pinfunction "GND_c4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "P1")
+				(pin "c7")
+				(pinfunction "GND_c7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "E_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "OE_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U10")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U11")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U12")
+				(pin "11")
+				(pinfunction "I0b_11")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "13")
+				(pinfunction "I1b_13")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "15")
+				(pinfunction "I2b_15")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "17")
+				(pinfunction "I3b_17")
+				(pintype "input")
+			)
+			(node
+				(ref "U12")
+				(pin "8")
+				(pinfunction "I3a_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "5")
+				(pinfunction "E2_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U13")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "24")
+				(pinfunction "GND_24")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U14")
+				(pin "43")
+				(pinfunction "~{OE}_R_43")
+				(pintype "input")
+			)
+			(node
+				(ref "U15")
+				(pin "11")
+				(pinfunction "GND_11")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U15")
+				(pin "31")
+				(pinfunction "GND_31")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "OE_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "12")
+				(pinfunction "R4_12")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "14")
+				(pinfunction "R5_14")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "16")
+				(pinfunction "R6_16")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "R0_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "R1_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "R2_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "R3_9")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "E2_5")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U8")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "10")
+				(pinfunction "GND_10")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "123")
+			(name "unconnected-(J2-Pin_4-Pad4)")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "124")
+			(name "unconnected-(P1A-+12V-Pada30)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a30")
+				(pinfunction "+12V_a30")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "125")
+			(name "unconnected-(P1A---Pada13)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a13")
+				(pinfunction "-_a13")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "126")
+			(name "unconnected-(P1A---Pada14)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a14")
+				(pinfunction "-_a14")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "127")
+			(name "unconnected-(P1A--5V-Pada29)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a29")
+				(pinfunction "-5V_a29")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "128")
+			(name "unconnected-(P1A--12V-Pada31)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a31")
+				(pinfunction "-12V_a31")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "129")
+			(name "unconnected-(P1A-AD25-Pada17)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a17")
+				(pinfunction "AD25_a17")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "130")
+			(name "unconnected-(P1A-AD28-Pada16)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a16")
+				(pinfunction "AD28_a16")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "131")
+			(name "unconnected-(P1A-AD31-Pada15)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a15")
+				(pinfunction "AD31_a15")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "132")
+			(name "unconnected-(P1A-IEI2-Pada6)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a6")
+				(pinfunction "IEI2_a6")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "133")
+			(name "unconnected-(P1A-INT1--Pada8)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a8")
+				(pinfunction "INT1-_a8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "134")
+			(name "unconnected-(P1A-ME--Pada12)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a12")
+				(pinfunction "ME-_a12")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "135")
+			(name "unconnected-(P1A-PWRBAD--Pada27)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "a27")
+				(pinfunction "PWRBAD-_a27")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "136")
+			(name "unconnected-(P1B-+12V-Padb30)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b30")
+				(pinfunction "+12V_b30")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "137")
+			(name "unconnected-(P1B---Padb14)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b14")
+				(pinfunction "-_b14")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "138")
+			(name "unconnected-(P1B---Padb15)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b15")
+				(pinfunction "-_b15")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "139")
+			(name "unconnected-(P1B--5V-Padb29)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b29")
+				(pinfunction "-5V_b29")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "140")
+			(name "unconnected-(P1B--12V-Padb31)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b31")
+				(pinfunction "-12V_b31")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "141")
+			(name "unconnected-(P1B-AD26-Padb17)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b17")
+				(pinfunction "AD26_b17")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "142")
+			(name "unconnected-(P1B-AD29-Padb16)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b16")
+				(pinfunction "AD29_b16")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "143")
+			(name "unconnected-(P1B-IEO2-Padb6)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b6")
+				(pinfunction "IEO2_b6")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "144")
+			(name "unconnected-(P1B-INT2--Padb8)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b8")
+				(pinfunction "INT2-_b8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "145")
+			(name "unconnected-(P1B-MCLK-Padb27)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b27")
+				(pinfunction "MCLK_b27")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "146")
+			(name "unconnected-(P1B-STOP--Padb13)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "b13")
+				(pinfunction "STOP-_b13")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "147")
+			(name "unconnected-(P1C-+12V-Padc30)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c30")
+				(pinfunction "+12V_c30")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "148")
+			(name "unconnected-(P1C---Padc6)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c6")
+				(pinfunction "-_c6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "149")
+			(name "unconnected-(P1C---Padc14)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c14")
+				(pinfunction "-_c14")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "150")
+			(name "unconnected-(P1C--5V-Padc29)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c29")
+				(pinfunction "-5V_c29")
+				(pintype "power_in+no_connect")
+			)
+		)
+		(net
+			(code "151")
+			(name "unconnected-(P1C--12V-Padc31)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c31")
+				(pinfunction "-12V_c31")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "152")
+			(name "unconnected-(P1C-AD24-Padc18)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c18")
+				(pinfunction "AD24_c18")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "153")
+			(name "unconnected-(P1C-AD27-Padc17)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c17")
+				(pinfunction "AD27_c17")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "154")
+			(name "unconnected-(P1C-AD30-Padc16)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c16")
+				(pinfunction "AD30_c16")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "155")
+			(name "unconnected-(P1C-BCLK-Padc27)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c27")
+				(pinfunction "BCLK_c27")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "156")
+			(name "unconnected-(P1C-CAVAIL-Padc1)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c1")
+				(pinfunction "CAVAIL_c1")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "157")
+			(name "unconnected-(P1C-CPUREQ--Padc2)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c2")
+				(pinfunction "CPUREQ-_c2")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "158")
+			(name "unconnected-(P1C-INT3--Padc8)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c8")
+				(pinfunction "INT3-_c8")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "159")
+			(name "unconnected-(P1C-MMREQ--Padc5)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c5")
+				(pinfunction "MMREQ-_c5")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "160")
+			(name "unconnected-(P1C-N{slash}S--Padc13)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c13")
+				(pinfunction "N/S-_c13")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "161")
+			(name "unconnected-(P1C-W{slash}LW--Padc9)")
+			(class "Default")
+			(node
+				(ref "P1")
+				(pin "c9")
+				(pinfunction "W/LW-_c9")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "162")
+			(name "unconnected-(U5-O1-Pad14)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "14")
+				(pinfunction "O1_14")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "163")
+			(name "unconnected-(U5-O2-Pad13)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "13")
+				(pinfunction "O2_13")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "164")
+			(name "unconnected-(U5-O3-Pad12)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "12")
+				(pinfunction "O3_12")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "165")
+			(name "unconnected-(U5-O4-Pad11)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "11")
+				(pinfunction "O4_11")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "166")
+			(name "unconnected-(U5-O5-Pad10)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "10")
+				(pinfunction "O5_10")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "167")
+			(name "unconnected-(U5-O6-Pad9)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "9")
+				(pinfunction "O6_9")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "168")
+			(name "unconnected-(U5-O7-Pad7)")
+			(class "Default")
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "O7_7")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "169")
+			(name "unconnected-(U13-O1-Pad14)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "14")
+				(pinfunction "O1_14")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "170")
+			(name "unconnected-(U13-O2-Pad13)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "13")
+				(pinfunction "O2_13")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "171")
+			(name "unconnected-(U13-O3-Pad12)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "12")
+				(pinfunction "O3_12")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "172")
+			(name "unconnected-(U13-O4-Pad11)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "11")
+				(pinfunction "O4_11")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "173")
+			(name "unconnected-(U13-O5-Pad10)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "10")
+				(pinfunction "O5_10")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "174")
+			(name "unconnected-(U13-O6-Pad9)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "9")
+				(pinfunction "O6_9")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "175")
+			(name "unconnected-(U13-O7-Pad7)")
+			(class "Default")
+			(node
+				(ref "U13")
+				(pin "7")
+				(pinfunction "O7_7")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "176")
+			(name "unconnected-(U14-~{BUSY}_L-Pad3)")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "3")
+				(pinfunction "~{BUSY}_L_3")
+				(pintype "open_collector+no_connect")
+			)
+		)
+		(net
+			(code "177")
+			(name "unconnected-(U14-~{BUSY}_R-Pad45)")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "45")
+				(pinfunction "~{BUSY}_R_45")
+				(pintype "open_collector+no_connect")
+			)
+		)
+		(net
+			(code "178")
+			(name "unconnected-(U14-~{INT}_L-Pad4)")
+			(class "Default")
+			(node
+				(ref "U14")
+				(pin "4")
+				(pinfunction "~{INT}_L_4")
+				(pintype "open_collector+no_connect")
+			)
+		)
+	)
+)

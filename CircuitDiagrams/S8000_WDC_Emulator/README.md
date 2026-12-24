@@ -18,8 +18,10 @@ Stage 2 starts only when stage 1 has passed all its tests.
 | [BOM.md](BOM.md) | Parts list |
 | [ASSEMBLY.pdf](ASSEMBLY.pdf) | Where does each part sit? Component side and solder side |
 | [WIRING.md](WIRING.md) | Which wire goes where? List to tick off |
+| [firmware/selftest](firmware/selftest/README.md) | Does the finished board work? Test on the bench, without the S8000 |
+| [simulation](simulation/README.md) | Do schematic and firmware work together, and which wiring faults are found? |
 | [tools/capture_timing.py](tools/capture_timing.py) | How long are the CPU cycles in the signal captures? |
-| [TODO.md](TODO.md) | Plan, open questions, decisions (German) |
+| [TODO.md](TODO.md) | Plan, open questions, decisions |
 
 Facts about the original stay where they are and are only linked here:
 
