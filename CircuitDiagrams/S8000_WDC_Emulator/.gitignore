@@ -1,4 +1,7 @@
 *.elf
 *.o
 /simulation/sim
+/s8000sim/s8000sim
+/s8000sim/prom.tmp/
+__pycache__/
 /firmware/core/test/test_controller

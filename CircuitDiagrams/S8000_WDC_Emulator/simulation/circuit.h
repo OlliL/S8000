@@ -47,11 +47,12 @@ struct Circuit {
   std::vector<std::unique_ptr<Part>> parts;
   std::map<std::string, int> messages;
   bool quiet = false;
+  std::string silent;                                    // this kind of message is counted only
   Time conflict_limit = 25 * NS;
 
   void report(const std::string &kind, const std::string &text) {
     int n = ++messages[kind];
-    if (!quiet && n <= 5) printf("  [%10.3f us] %s: %s\n", now / 1e6, kind.c_str(), text.c_str());
+    if (!quiet && n <= 5 && kind != silent) printf("  [%10.3f us] %s: %s\n", now / 1e6, kind.c_str(), text.c_str());
   }
   std::string root(std::string n) { while (alias.count(n)) n = alias[n]; return n; }
   void join(const std::string &a, const std::string &b) { auto x = root(a), y = root(b); if (x != y) alias[(x == "GND" || x == "+5V") ? y : x] = (x == "GND" || x == "+5V") ? x : y; }

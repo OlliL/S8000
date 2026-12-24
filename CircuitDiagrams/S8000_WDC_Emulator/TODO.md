@@ -30,11 +30,12 @@
 - [x] (C) Simulation of board, ATmega and firmware ([simulation](simulation/README.md))
 - [x] (C) Self test firmware for the finished board, runs in the simulation ([firmware/selftest](firmware/selftest/README.md))
 - [x] (C) Emulator firmware: portable core and hardware of stage 1, boots in the simulation ([firmware](firmware/README.md))
-- [ ] (C) Z8000 test program ([testprogram](testprogram); so far `boot` only prints a line)
+- [x] (C) Z8000 test program, 40 tests, passes in the simulation ([testprogram](testprogram/README.md))
+- [x] (C) S8000 simulator: the original CPU firmware 1.2 boots the test program from the ATmega firmware ([s8000sim](s8000sim/README.md))
 - [ ] (O) Run the self test on the finished board
 - [ ] Build the slave part, test levels 1 to 3
 - [ ] Bus master, test level 4
-- [ ] Image script and test program, test levels 5 and 6
+- [ ] Boot and test program on the real machine, test levels 5 and 6
 - [ ] Interrupt, test level 7
 - [ ] Check the timing with the test program (edge cases, test mode with changed timing)
 - [ ] **Checkpoint:** all tests passed, only then step 2
@@ -62,6 +63,8 @@
 - 2026-12-24: File system image with `wegafs.py` from ZEUS-WEGA (Oliver)
 - Installed in the machine: TCC, ECC memory controller, 1 MB RAM (Oliver)
 
+- 2026-12-24: The test runs as a tool of its own in this tree; the ATmega firmware is its argument. Z8001 core from the MAME branch of Oliver
+
 ## Findings
 
 - **The status decoder of the original (U79)** also evaluates `S4`; this was adopted. `ME-` only goes to the Z80 PIO there, not to the decoder.
@@ -77,5 +80,5 @@
 - **Monitor command `I`** reads and writes ports. Registers and status can be tested without booting.
 - **The boot code reads a file system**, not block 0. The test program is called `boot` and lies in it as an s.out file.
 - **MAME branch with a WDC** ([MattisLind/mame, `s8000-development`](https://github.com/MattisLind/mame/tree/s8000-development)): emulates the host
-  interface only, no Z80, no DMA chips. Useful for running our Z8000 test program and ZEUS before the hardware exists. Its status values clear bits 5
+  interface only, no Z80, no DMA chips. Useful for ZEUS; our test program runs in [s8000sim](s8000sim/README.md). Its status values clear bits 5
   and 6 (`99h`), the original reads them as 1 (`F9h`).

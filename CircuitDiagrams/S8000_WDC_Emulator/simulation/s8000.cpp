@@ -1,83 +1,8 @@
-// The S8000 around the emulator board: CPU with the disk routines of its firmware, memory with WAIT-, tape controller as
-// second bus master. Used to test the emulator firmware.
-#include "bus.h"
-#include <algorithm>
+// CPU with the disk routines of its firmware 1.2, written in C++ after the source. Tests the emulator firmware.
+#include "host.h"
 #include <cstring>
 
-static std::vector<uint8_t> memory(1 << 24), image;
-static uint8_t *at(uint32_t a) { return &memory[a & 0xFFFFFF]; }
-
-// ---- memory ---------------------------------------------------------------------------------------
-struct Memory : Part {
-  std::vector<std::string> names; std::vector<Val> last; Driver data[16], wait_line;
-  int address = -1, cycles = 0; bool reading = false; Time as_low = 0, as_high = 0, ds_low = 0, ready = 0;
-  double access = 350, slow = 0;                           // ns after AS-; additional time signalled with WAIT-
-  double min_as = 1e9, min_ds = 1e9, min_setup = 1e9, longest = 0;
-  int line(const std::string &s) { Net *n = c.at(p1.at(s)); in.push_back(n); names.push_back(s); n->readers.push_back({this, int(in.size()) - 1}); return in.size() - 1; }
-  int as, ds, rw, bw, s[5], ad[24];
-  Memory() : Part(::c, "memory", X) {
-    as = line("AS-"); ds = line("DS-"); rw = line(p1.count("R/W-") ? "R/W-" : "R{slash}W-"); bw = line("B/W-");
-    for (int i = 0; i < 5; ++i) s[i] = line("S" + std::to_string(i));
-    for (int i = 0; i < 24; ++i) ad[i] = line("AD" + std::to_string(i));
-    for (int i = 0; i < 16; ++i) c.connect(data[i], p1.at("AD" + std::to_string(i)));
-    c.connect(wait_line, p1.at("WAIT-"));
-  }
-  int value(int first, int n, Time *changed) { int v = 0; for (int i = 0; i < n; ++i) { Val b = get(ad[first + i]); if (b == X) return -1; v |= b << i; if (changed) *changed = std::max(*changed, in[ad[first + i]]->changed); } return v; }
-  bool memory_status() { return get(s[0]) == L && get(s[1]) == L && get(s[2]) == L && get(s[3]) == H && get(s[4]) == L; }
-  void changed(int i) override {
-    if (i < 0) return;
-    if (int(last.size()) < int(in.size())) last.resize(in.size(), H);
-    Val now = get(i); if (i <= ds && now == last[i]) return;   // a change of the driver is no edge
-    last[i] = now;
-    if (i == as && get(as) == L) as_low = c.now;
-    if (i == as && get(as) == H) {
-      address = -1; if (!memory_status()) return;
-      Time t = 0; address = value(0, 24, &t);
-      if (address < 0 || (address & 1)) { c.report("memory", "address not valid"); address = -1; return; }
-      min_setup = std::min(min_setup, (c.now - t) / 1e3); min_as = std::min(min_as, (c.now - as_low) / 1e3);
-      if (get(bw) != L) c.report("memory", "B/W- is not word");
-      as_high = c.now; ready = as_high + Time((access + slow) * NS); ++cycles;
-      if (slow > 0) { c.schedule(wait_line, drive(L), 50 * NS); c.call(Time((access + slow) * NS), [this] { c.schedule(wait_line, OFF, 0); }); }
-    }
-    if (i >= ad[0] && address >= 0 && as_high && c.now - as_high < 20 * NS) c.report("memory", "address changed " + std::to_string((c.now - as_high) / 1000) + " ns after AS-");
-    if (i == ds && get(ds) == L && address >= 0) {
-      ds_low = c.now; reading = get(rw) == H;
-      if (reading) for (int k = 0; k < 16; ++k) { int v = at(address + (k < 8))[0] >> (k & 7) & 1; c.schedule(data[k], drive(X), 15 * NS); Time d = std::max<Time>(ready - c.now, 60 * NS); int a = address; c.call(d, [=] { if (reading && address == a && get(ds) == L) c.schedule(data[k], drive(v), 0); }); }
-    }
-    if (i == ds && get(ds) == H && address >= 0) {
-      double low = (c.now - ds_low) / 1e3; min_ds = std::min(min_ds, low); longest = std::max(longest, (c.now - as_low) / 1e3);
-      if (c.now < ready) c.report("memory", "DS- ends before the memory is ready");
-      if (reading) for (auto &d : data) c.schedule(d, OFF, 15 * NS);
-      else {
-        Time t = 0; int v = value(0, 16, &t);
-        if (v < 0 || t > ds_low) c.report("memory", "write data not stable during DS-");
-        if (v >= 0) { *at(address) = v >> 8; *at(address + 1) = v; }
-      }
-      reading = false; address = -1;
-    }
-  }
-};
-static Memory *ram;
-
-// ---- bus arbitration ------------------------------------------------------------------------------
-static bool cpu_active = false;                            // the CPU is inside a bus cycle
-static bool granted = false;
-static Driver tcc_request, tcc_bus[3]; static int tcc_cycles = 0; static bool tcc_on = false, tcc_owner = false; static Time grant_start; static double longest_grant = 0; static int grants = 0;
-static void release_cpu() { for (auto s : {"AS-", "DS-", "R/W-", "B/W-", "S0", "S1", "S2", "S3", "S4"}) put(s, -1); put_ad(-1); }
-// One step of the arbiter, 40 ns
-static void arbiter() {
-  static Time low_since = 0; bool low = sense("BUSREQ-") == L;
-  if (!low) low_since = 0; else if (!low_since) low_since = c.now;
-  if (!granted && low && !cpu_active && c.now - low_since > 300 * NS) { release_cpu(); granted = true; grant_start = c.now; ++grants; c.call(100 * NS, [] { put("BAI-", 0); }); }
-  if (granted && !low) { granted = false; longest_grant = std::max(longest_grant, (c.now - grant_start) / 1e3); c.call(150 * NS, [] { put("BAI-", 1); }); c.call(200 * NS, [] { if (!granted) { put("AS-", 1); put("DS-", 1); put("R/W-", 1); put("B/W-", 1); put("S4", 0); status(0); } }); }
-  // tape controller behind the board: BAO- of the board is its BAI-
-  static Time tcc_until = 0;
-  if (tcc_on && !tcc_owner && tcc_request.now.s == NONE && !low && sense("BAO-") == H && rand() % 100 == 0) c.set(tcc_request, drive(L));
-  if (!tcc_owner && tcc_request.now.s == STRONG && sense("BAO-") == L) { tcc_owner = true; tcc_until = c.now + 3000 * NS; for (auto &d : tcc_bus) c.set(d, drive(1)); c.set(tcc_bus[0], drive(0)); ++tcc_cycles; }
-  if (tcc_owner && c.now > tcc_until) { for (auto &d : tcc_bus) c.set(d, OFF); c.set(tcc_request, OFF); tcc_owner = false; }
-}
-static void idle(double ns) { for (Time end = c.now + Time(ns * NS); c.now < end;) { arbiter(); wait(40); } }
-static void own_bus() { while (granted || sense("BAI-") != H || sense("BUSREQ-") != H) idle(40); idle(250); while (granted) idle(40); cpu_active = true; }
+static std::vector<uint8_t> image;
 static void out(int a, int v) { own_bus(); host_write(a, v); cpu_active = false; idle(1400); }
 static int in(int a) { own_bus(); int v = host_read(a); cpu_active = false; idle(1000); return v; }
 
@@ -111,6 +36,10 @@ static bool boot(const char *name, std::string &problem) {
     if (read_block((inode + 15) >> 3) != 0xF9) return false;
     uint32_t p = 0xFA00 + ((inode + 15) & 7) * 64 + 8; size = word(p) << 16 | word(p + 2); blocks.clear();
     for (int i = 0; i < 10; ++i) blocks.push_back(*at(p + 4 + 3 * i) << 16 | word(p + 5 + 3 * i));
+    if (size > 5120) {                                     // indirect block
+      if (read_block(*at(p + 34) << 16 | word(p + 35)) != 0xF9) return false;
+      for (int i = 0; i < 128; ++i) blocks.push_back(word(0xFA00 + 4 * i) << 16 | word(0xFA02 + 4 * i));
+    }
     return true;
   };
   if (!read_inode()) { problem = "inode 2"; return false; }
@@ -141,16 +70,21 @@ static bool window(uint32_t a, int words) {                // 8 blocks on each s
   return !memcmp(at(to), v.data(), v.size()) && guarded(to, v.size());
 }
 
+static bool program_loaded() {                             // compares with the file: header, segment table, then code and data
+  std::vector<uint8_t> f(1 << 16); FILE *p = fopen("../testprogram/boot", "rb"); if (!p) return false;
+  f.resize(fread(f.data(), 1, f.size(), p)); fclose(p);
+  size_t start = f.size() > 24 ? 24 + (f[10] << 8 | f[11]) : 0;
+  return start && f.size() > start && !memcmp(at(0), &f[start], f.size() - start);
+}
 void test_emulator(const std::string &serial) {
   if (FILE *f = fopen("../firmware/emulator/boot.img", "rb")) { image.resize(1 << 16); image.resize(fread(image.data(), 1, image.size(), f)); fclose(f); }
-  c.connect(tcc_request, p1.at("BUSREQ-")); c.connect(tcc_bus[0], p1.at("AS-")); c.connect(tcc_bus[1], p1.at("DS-")); c.connect(tcc_bus[2], p1.at("R/W-"));
-  c.parts.emplace_back(ram = new Memory);
+  host_connect();
   Time start = c.now; int s; while ((s = in(0x8010)) != 0xF1 && c.now - start < Time(200e6) * NS) {}
   printf("  ready %.2f ms after the release of the reset\n", (c.now - start) / 1e9); check("Idle status F1h", s == 0xF1);
   c.messages.clear();
 
   out(0x8001, 0xA5); bool ok = in(0x8001) == 0xA5; out(0x8001, 0); check("Power-up test: register 8001h, command 04h", ok && command(4) == 0xF9);
-  std::string problem; ok = boot("boot", problem); check("Boot: command 16h, file system, program loaded " + problem, ok && !memcmp(at(0x1C), "\r\nS8000 WDC", 11));
+  std::string problem; ok = boot("boot", problem); check("Boot: command 16h, file system, program loaded " + problem, ok && program_loaded());
   int wrong = 0; for (unsigned b = 0; b < image.size() / 512; b += b < 12 ? 1 : 7) { memset(at(0xFA00), 0, 512); wrong += read_block(b) != 0xF9 || memcmp(at(0xFA00), &image[b * 512], 512); } check("Blocks of the image", !wrong);
 
   // the first status after a command must never show the end of the command before

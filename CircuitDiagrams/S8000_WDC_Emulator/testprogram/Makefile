@@ -1,6 +1,12 @@
-# Z8000 tools from the ZEUS-WEGA project
+# Test program for the Z8000. Needs the C compiler, assembler and loader of the ZEUS-WEGA project; the result "boot" is in git.
 ZEUS ?= $(HOME)/git/ZEUS-WEGA/host
-boot: boot.s
-	$(ZEUS)/PLZ/z8000/plzasm/plzasmz8000 -o boot.o boot.s
-	$(ZEUS)/PLZ/ld/plzld -s -o $@ boot.o
-	rm -f boot.o
+OBJ = start.o main.o report.o wdc.o
+boot: $(OBJ)
+	$(ZEUS)/ld/ld -s -e start -o $@ $(OBJ)
+%.o: %.c test.h
+	$(ZEUS)/cc/cc -O -c $<
+start.o: start.s
+	$(ZEUS)/cas/cas -o $@ $<
+clean:
+	rm -f *.o
+.PHONY: clean

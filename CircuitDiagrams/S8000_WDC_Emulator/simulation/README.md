@@ -27,8 +27,10 @@ python3 coverage.py                                    # which wiring faults doe
 | File | Contents |
 |---|---|
 | [circuit.cpp](circuit.cpp), [circuit.h](circuit.h) | event simulator and models of the parts, delays from the data sheets |
-| [main.cpp](main.cpp) | coupling with simavr, bus of the S8000, test plug, tests |
-| [s8000.cpp](s8000.cpp), [bus.h](bus.h) | the S8000 for the emulator firmware: disk routines of the CPU firmware, memory with `WAIT-`, tape controller as second bus master |
+| [board.cpp](board.cpp), [bus.h](bus.h) | coupling with simavr, CPU side of the bus |
+| [host.cpp](host.cpp), [host.h](host.h) | memory with `WAIT-`, bus arbiter, tape controller as second bus master |
+| [main.cpp](main.cpp) | test plug, tests of the board |
+| [s8000.cpp](s8000.cpp) | tests of the emulator firmware with the disk routines of the CPU firmware |
 | [coverage.py](coverage.py) | injects every open pin and every short between neighbouring pins once |
 
 ## Results (2026-12-24, schematic 0.3)
@@ -48,5 +50,5 @@ python3 coverage.py                                    # which wiring faults doe
 - The delays are data sheet limits, not measurements of the parts in stock.
 - Undefined levels are read as random values by the ATmega; TTL inputs that are open count as high.
 - The memory of the S8000 is a guess: 350 ns after `AS-`, optionally longer with `WAIT-`. The real timing of the ECC memory is not known.
-- The CPU side is written in C++ after the source of the CPU firmware; no Z8000 code runs here.
+- The CPU side is written in C++ after the source of the CPU firmware; no Z8000 code runs here. [s8000sim](../s8000sim/README.md) does that.
 - "RAM write lost by arbitration" is normal with `emulator`: the CPU was reading the status, and the firmware repeats the write.

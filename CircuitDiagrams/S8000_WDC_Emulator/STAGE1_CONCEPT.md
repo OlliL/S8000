@@ -157,15 +157,15 @@ The CPU firmware reads a file system itself. It does not start block 0:
 1. Command `16h`: geometry to `00FEB4h`.
 2. Block 2: inode 2, the root directory (block = (inode number + 15) / 8).
 3. The directory block; search for the name `boot`.
-4. The inode of `boot`, then its blocks. Up to 10 blocks (5 KB) need no indirect block.
+4. The inode of `boot`, then its blocks. A file of more than 10 blocks (5 KB) has an indirect block; the test program needs it.
 5. The file must have the magic number `E707h` (s.out, not segmented). The code is copied to address 0 and started at its entry point.
 
 The stages before it also use the emulator: the power-up test writes `A5h` to `8001h` and sends `04h`.
 
 The image therefore contains one inode block, one directory block and the file. `wegafs.py` from the ZEUS-WEGA project builds it, see [firmware](firmware/README.md).
 
-**Tools:** `~/git/ZEUS-WEGA/host`. A first test with `host/PLZ/z8000/plzasm/plzasmz8000` and `host/PLZ/ld/plzld` gave a file with the magic
-number `E707h`. Not yet tested on the machine.
+**Tools:** C compiler, assembler and loader from `~/git/ZEUS-WEGA/host`, see [testprogram](testprogram/README.md). The original firmware loads and starts
+the result in the [simulator](s8000sim/README.md); not yet tested on the machine.
 
 At the start of the program the monitor PROM and RAM are switched off. It needs its own output routine for the serial port and its own
 program status area as soon as it uses interrupts.
@@ -184,7 +184,7 @@ Each step needs the one before.
 | 6 | as 4 | test program, polled | see below |
 | 7 | interrupt logic, later version | test program with interrupts | right identifier, no lost or additional interrupt |
 
-What the test program covers:
+What the test program shall cover ([testprogram](testprogram/README.md) lists what it does; "recovered" and the test mode are still missing):
 
 - every command code `00h` to `1Fh`, also those that must be rejected, and unit numbers that do not exist
 - status sequence: bit 7 low directly after the write, then accepted, then done
@@ -199,7 +199,7 @@ Nobody can put a probe on the bus while the board is in the cage. So the test pr
 
 | Risk | How it is tested |
 |---|---|
-| lost writes | registers written with `OTIRB`, faster than any driver does it (about 1.8 µs per byte). All registers are read back and compared |
+| lost writes | registers written with `OUTIB`, faster than any driver does it (about 1.8 µs per byte). All registers are read back and compared |
 | wrong read data | very many reads of `8001h` with changing patterns, each compared; status polling during a transfer |
 | bit 7 too late | status read directly after the write to `8000h`; it must never show the old "done" |
 | margin as bus master | the ATmega makes this timing by program. A test mode changes the lengths of `AS-`, `DS-` and the setup times step by step until errors appear. The normal values must be far from the limit |

@@ -21,6 +21,8 @@ Stage 2 starts only when stage 1 has passed all its tests.
 | [firmware](firmware/README.md) | How is the firmware divided, what does the emulator do, what does stage 2 take over? |
 | [firmware/selftest](firmware/selftest/README.md) | Does the finished board work? Test on the bench, without the S8000 |
 | [simulation](simulation/README.md) | Do schematic and firmware work together, and which wiring faults are found? |
+| [s8000sim](s8000sim/README.md) | Does the CPU firmware 1.2 boot from this ATmega firmware, and does the test program pass? Without any hardware |
+| [testprogram](testprogram/README.md) | What does the test program test, how is it started and read? |
 | [tools/capture_timing.py](tools/capture_timing.py) | How long are the CPU cycles in the signal captures? |
 | [TODO.md](TODO.md) | Plan, open questions, decisions |
 

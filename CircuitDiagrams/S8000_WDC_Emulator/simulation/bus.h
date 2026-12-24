@@ -17,4 +17,9 @@ void host_write(int address, int data, int status = 2);
 int host_read(int address, int status = 2, double *valid = nullptr);
 void check(const std::string &name, bool ok);
 int problems();
+extern std::string serial; extern bool held, echo;          // serial output and reset state of the ATmega
+void avr_start(const char *file);                          // .elf or .hex
+void avr_connect();                                        // after build()
+void bus_pins();
+void terminate();
 void test_emulator(const std::string &serial);
