@@ -39,7 +39,7 @@ Rule: **the ATmega does everything by program; TTL only where it is too slow or 
 | - | IDT7130SA100P | 1 | registers `8000h-8010h` |
 | - | NPN transistor C945 | 18 | `BUSREQ-`, open collector, 20 mA; base: 2.2 kohms from the ATmega, 10 kohms to ground, so it is off during reset. Check the pins of the type before soldering |
 | - | 3 resistor networks 4 x 4.7 kohms, 8 single resistors 4.7 kohms | 3 + 8 | pull-ups at the two data ports of the ATmega, behind the three F08 buffers and at the interrupt output of the RAM |
-| - | crystal 20 MHz, 2 capacitors 22 pF | yes / ? | clock of the ATmega |
+| - | crystal 20 MHz, 2 capacitors 22 pF | yes | clock of the ATmega |
 | - | 2 sockets DIP-24, 15.24 mm wide, end to end | yes | socket for the RAM (DIP-48) |
 
 A 74x534 would replace numbers 1 and 3, but there is none.
@@ -94,7 +94,7 @@ Placement: [ASSEMBLY.pdf](ASSEMBLY.pdf), component side and mirrored solder side
 net list of the schematic. All parts fit, with a capacitor at every IC. Free for the interrupt logic: about 11 x 5 holes below the ATmega and
 the corner around `R3`/`R8`, enough for one or two small ICs.
 
-The original board is 280 x 233 mm. A Eurocard does not reach the guide rails of the cage, so only the connector holds it: it needs a support.
+The original board is 280 x 233 mm. A Eurocard only reaches the guide rail on one side; this rail and the tight connector hold it.
 
 **The decoder reacts only to `8000h-801Fh` with bus status 2 and `S4` = 0** and uses all address bits from `A5` to `A15`. The original decodes `A4-A15` and
 answers in the same 32 addresses, because its C/S register repeats up to `801Fh`. The other I/O addresses in the machine are not touched: `FFxxh` (CPU
@@ -130,7 +130,7 @@ polling. That is possible, but reading back a register works only for a few micr
 
 The TCC in slot 4 is a bus master too and gets its grant through our slot. The ATmega looks at `BAI-` and `BUSREQ-`, and if both are
 high it requests with interrupts switched off. If the TCC requests at the same moment, we are in front of it in the chain and it waits.
-Steps 1 to 3 need no bus master: until then E13B can stay fitted and `BAO-` is not connected.
+E13B must be open as soon as the wired board is in the slot, also for the steps without bus master: U6 drives `BAO-` all the time.
 
 ### Not in stage 1
 

@@ -8,9 +8,10 @@
 - [x] (O) **Stock checked** (photos of 2026-12-24): all ICs except the ATmega (not on the photos), sockets, connector and C945 are at hand
 - [x] (O) **Other parts:** connector, 20 MHz crystal, 3 resistor networks 4x 4.7 kohms (5 pins), 8 single 4.7 kohms resistors and 2 DIP-24 sockets for the RAM are available
 - [x] (O) **Transistor and decoupling capacitors:** C945 (18 pieces), about 30x 100 nF and 100 µF electrolytic capacitors (9x 10 V, 1x 16 V) are available
-- [ ] (O) **Still to check:** 2x 22 pF; do the networks have a common pin?
-- [ ] (O) **Support in the cage:** the board does not reach the card guides and is held by the connector only. How can it be supported?
-- [ ] (O) **Documents about the ECC memory board?** Open points are refresh, `WAIT-` and the longest permitted time between `AS-` and `DS-`
+- [x] (O) **Small parts:** 2x 22 pF available; the resistor networks have a common pin, as in the schematic; 3 ATmega1284P available
+- [x] (O) **Support in the cage:** no problem, a rail on one side holds the board and the connector is very tight
+- [x] (O) **Documents about the ECC memory board?** None; there is only a schematic of the RAM board behind it. Refresh, `WAIT-` and the longest permitted
+  time between `AS-` and `DS-` stay open; the bus timing test on the real machine has to show it
 
 ## Step 0: preparation
 
@@ -32,12 +33,38 @@
 - [x] (C) Emulator firmware: portable core and hardware of stage 1, boots in the simulation ([firmware](firmware/README.md))
 - [x] (C) Z8000 test program, 40 tests, passes in the simulation ([testprogram](testprogram/README.md))
 - [x] (C) S8000 simulator: the original CPU firmware 1.2 boots the test program from the ATmega firmware ([s8000sim](s8000sim/README.md))
-- [ ] (O) Run the self test on the finished board
-- [ ] Build the slave part, test levels 1 to 3
-- [ ] Bus master, test level 4
-- [ ] Boot and test program on the real machine, test levels 5 and 6
 - [x] (C) Test mode with changed bus timing, checked in the simulation ([testprogram](testprogram/README.md#bus-timing))
-- [ ] Check the timing with the test program on the real machine: menu `T`, then `L`
+
+### Before assembly (O)
+
+- [ ] Review the schematic [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) and compare samples with [WIRING.md](WIRING.md)
+- [ ] Enough wiring wire? About 18 m including waste, and thick wire (at least 0.5 mm) for the supply
+- [ ] **C945:** measure the pin order. The plan expects E-C-B; if yours differs, turn or bend the legs
+- [ ] **Resistor networks:** pin 1 is the common pin (often marked with a dot): 4.7 kohms from there to each other pin
+- [ ] **Connector P1:** drill the mounting holes, check the position of a1 and c32 (first section of [WIRING.md](WIRING.md))
+
+### During assembly (O)
+
+- [ ] Work through [WIRING.md](WIRING.md) with [ASSEMBLY.pdf](ASSEMBLY.pdf). The solder side is mirrored, page 2 shows it that way
+- [ ] All ICs in sockets, above all the **RAM**: its write time has no reserve, perhaps the 55 ns version is needed later
+- [ ] Mind the polarity of C4 (100 uF) and the notches of the ICs
+- [ ] **Before any IC is inserted:** no short between +5V and GND, then apply 5 V and measure at every socket
+
+### On the bench, not in the S8000 (O)
+
+- [ ] Program the fuses and `selftest.hex`, run the [self test](firmware/selftest/README.md) without and with the test plug: 0 errors
+- [ ] Check with a continuity tester what the self test [cannot see](firmware/selftest/README.md#5-what-the-self-test-cannot-see)
+- [ ] Remove the test plug, program [emulator.hex](firmware/README.md)
+
+### In the S8000 (O)
+
+- [ ] Switch off, take the original WDC out of slot 3
+- [ ] **Remove jumper E13B** (`BAI-`/`BAO-`) before the board goes in: its output would work against the jumper. **E13D stays fitted**
+- [ ] Test levels 2 and 3: registers with the monitor command `I`, power-up test ([STAGE1_CONCEPT.md](STAGE1_CONCEPT.md#4-test-steps))
+- [ ] Test level 4: bus master with commands `15h` and `16h`
+- [ ] Test levels 5 and 6: `Z D`, name `boot`; the [test program](testprogram/README.md) must report 0 errors
+- [ ] Bus timing: menu `T`, then `L`
+- [ ] Whenever slot 3 is empty: **fit E13B again**, otherwise the TCC in slot 4 gets no bus
 - [ ] **Checkpoint:** all tests passed, only then step 2
 
 ## Step 2: board with SD card

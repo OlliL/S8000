@@ -16,7 +16,7 @@ old). Everything is through hole (DIP), no SMD except R3 and R8.
 | ☑ | 3 | **74LS374** | DIP-20 | 4 | U1, U2, U11 | ask first, **not** 74LS373 |
 | ☑ | 1 | **74HCT688** | DIP-20 | 2 | U4 | AM26LS2521 (1 piece, same pins) |
 | ☑ | 1 | **IDT7130SA100P** | DIP-48 wide | 1 | U14 | none |
-| ☐ | 1 | **ATmega1284P-PU** | DIP-40 wide | yes | U15 | none |
+| ☑ | 1 | **ATmega1284P-PU** | DIP-40 wide | 3 | U15 | none |
 
 ## Transistor, crystal, resistors
 
@@ -34,7 +34,7 @@ old). Everything is through hole (DIP), no SMD except R3 and R8.
 
 | ☐ | Qty | Part | Stock | Position | Note |
 |---|---|---|---|---|---|
-| ☐ | 2 | Ceramic **22 pF** | ? | C1, C2 | at the crystal, 18 to 27 pF work as well |
+| ☑ | 2 | Ceramic **22 pF** | yes | C1, C2 | at the crystal, 18 to 27 pF work as well |
 | ☐ | 16 | Ceramic **100 nF** | about 30 | C3, C5-C19 | one per IC, one at AREF |
 | ☐ | 1 | Electrolytic **100 µF**, 10 V or 16 V | 9 + 1 | C4 | mind the polarity |
 
