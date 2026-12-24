@@ -1,73 +1,73 @@
-# S8000 WDC: Leiterplatte
+# S8000 WDC: printed circuit board
 
-Datei: `S8000_WDC.kicad_pcb` (KiCad 10). Nachbau der Platine 10-0211-00 REV A nach den 800-dpi-Scans der Vorder- und
-Rückseite. **Entwurf, noch nicht zum Bestellen:** erst die Punkte unter „Zu klären“ in `TODO.md`.
+File: `S8000_WDC.kicad_pcb` (KiCad 10). Replica of the board 10-0211-00 REV A, made from the 800 dpi scans of the front and
+the back (`netlist/image/scans/`). **Draft, not ready for ordering yet:** first the items under "To be clarified" in `TODO.md`.
 
-## Was gesehen ist und was angenommen
+## What was seen and what is assumed
 
-| Teil | Herkunft |
+| Part | Origin |
 |---|---|
-| Rückseite (`B.Cu`) | alle Bahnen aus dem Scan; unter Klebeband und blauen Drähten gerade verbunden |
-| Vorderseite zwischen den ICs (`F.Cu`) | aus dem Scan |
-| Vorderseite unter den ICs | geraten: kürzeste passende Verbindung. Gruppe „ergaenzt (im Scan nicht sichtbar)“ |
-| `Signal.innen1`, `Signal.innen2` | angenommen. Gruppe „innen (angenommen)“, mit eigenen kleinen Vias (0,6 mm) |
-| Innenlagen `GND`, `+5V` | angenommen als volle Flächen; welche oben liegt, ist unbekannt |
-| `Lose.vorn`, `Lose.hinten` | im Scan gesehene Stücke ohne Zuordnung zu einem Netz, nur gezeichnet, kein Kupfer |
+| Back (`B.Cu`) | all tracks from the scan; connected straight under adhesive tape and blue wires |
+| Front between the ICs (`F.Cu`) | from the scan |
+| Front under the ICs | guessed: shortest matching connection. Group "added (not visible in the scan)" |
+| `Signal.inner1`, `Signal.inner2` | assumed. Group "inner (assumed)", with their own small vias (0.6 mm) |
+| Inner layers `GND`, `+5V` | assumed as full planes; which one is on top is unknown |
+| `Loose.front`, `Loose.back` | pieces that are visible in the scan but not assigned to a net, only drawn, no copper |
 
-Die Gruppen lassen sich in KiCad anklicken und damit gemeinsam markieren.
+The groups can be clicked in KiCad and are then selected as a whole.
 
-### Warum es Signale auf Innenlagen geben muss
+### Why there must be signals on inner layers
 
-Zwischen den linken ICs (U9, U10 … U139) und den ICs rechts daneben (U18, U27, U43 … U140) verläuft von oben nach unten eine
-schmale Gasse (Rasterlinie x = 22,9, unten 24,0). Sie ist vorn und hinten einsehbar. Jedes Netz mit Pins auf beiden
-Seiten muss sie kreuzen, egal über welche ICs es läuft.
+Between the left ICs (U9, U10 … U139) and the ICs to their right (U18, U27, U43 … U140) a narrow lane runs from top to
+bottom (grid line x = 22.9, 24.0 at the bottom). It is visible on the front and the back. Every net with pins on both
+sides has to cross it, no matter under which ICs it runs.
 
-- 133 Signalnetze haben Pins auf beiden Seiten.
-- Bei 65 davon ist eine kreuzende Bahn zu sehen, fast alle auf der Rückseite.
-- Bei 68 ist keine zu sehen, darunter Z80_D0–D7, IAD0–IAD3, IAD8–IAD15, RD_BIT0–7 und WR_BIT0–15.
+- 133 signal nets have pins on both sides.
+- For 65 of them a crossing track is visible, almost all on the back.
+- For 68 there is none, among them Z80_D0–D7, IAD0–IAD3, IAD8–IAD15, RD_BIT0–7 and WR_BIT0–15.
 
-Diese Netze können nur innen laufen. Auch in der zweiten RAM-Spalte (U71, U81 … U130) gibt es viele Verbindungen ohne
-sichtbaren Weg außen. Wie viele Innenlagen es sind und wo die Bahnen dort liegen, zeigen die Scans nicht. Auch
-an der Platinenkante ist kein Kupfer zu erkennen. Der Nachbau hat sechs Lagen.
+These nets can only run inside. In the second RAM column (U71, U81 … U130) there are also many connections without a
+visible path outside. The scans do not show how many inner layers there are and where the tracks run on them. No copper
+can be seen at the edge of the board either. The replica has six layers.
 
-Bahnlängen im Entwurf: Rückseite 21,4 m gesehen. Vorderseite 9,3 m gesehen und 8,9 m geraten. Innenlagen 32,8 m angenommen.
-Weitere 1,6 m sind vorn zu sehen, ließen sich aber keinem Netz zuordnen (`Lose.vorn`). Die Bahnen vorn sind auf das
-Pinraster gerückt und weichen dadurch bis etwa 0,2 mm vom Scan ab.
+Track lengths in the draft: back 21.4 m seen. Front 9.3 m seen and 8.9 m guessed. Inner layers 32.8 m assumed.
+Another 1.6 m are visible on the front, but could not be assigned to a net (`Loose.front`). The tracks on the front were
+moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
 
-## Prüfung
+## Check
 
-- Alle Netze des Schaltplans sind verbunden, keine Bahnen kreuzen sich, Abgleich mit dem Schaltplan ohne Unterschied.
-- Regeln: Abstand mindestens 0,1 mm. Bei 0,127 mm bleiben 3 Verstöße, bei 0,15 mm 339.
-- DRC: keine Fehler. 254 Warnungen: 232 Bahnen und Vias enden im Scan ohne sichtbaren Partner, 12 Bauteile überlappen sich wie
-  im Original eng, 10 Beschriftungen sind kleiner als 0,8 mm (Brücken und Taktreiber).
-- -5V von P1 (A29, B29, C29) geht innen zu C60. Der Weg ist angenommen.
+- All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
+- Rules: clearance at least 0.1 mm. With 0.127 mm there are 3 violations, with 0.15 mm 339.
+- DRC: no errors. 254 warnings: 232 tracks and vias end in the scan without a visible partner, 12 parts overlap closely
+  as on the original, 10 texts are smaller than 0.8 mm (jumpers and clock drivers).
+- -5V from P1 (A29, B29, C29) runs inside to C60. The path is assumed.
 
-## Größe
+## Size
 
-| | Breite | Höhe |
+| | Width | Height |
 |---|---:|---:|
-| Aus dem Scan, bezogen auf das Pinraster 2,54 mm | 280,2 mm | 232,9 mm |
-| Im Entwurf | 280,0 mm | 233,35 mm |
+| From the scan, relative to the pin grid of 2.54 mm | 280.2 mm | 232.9 mm |
+| In the draft | 280.0 mm | 233.35 mm |
 
-- Der Entwurf nimmt das nächste Europakartenmaß (6 HE, 280 mm tief). Von Oliver bestätigt, Dicke etwa 1,68 mm.
-- Der Scan hat nicht genau 800 dpi: 798 dpi in Vorschubrichtung, 783 dpi quer dazu, weil die Platine durch die Bauteile
-  nicht flach auflag. Deshalb ist das Pinraster der Maßstab und nicht die Bildgröße.
-- Abstand P1 zu P2 (jeweils Pin 1): 52,25 × 2,54 mm = 132,7 mm, mit dem Lineal bestätigt. Üblich sind 133,35 mm.
-- Bohrungen für Griff und Steckerschrauben sowie die Fasen sind aus dem Scan geschätzt.
+- The draft uses the nearest Eurocard size (6 U, 280 mm deep). Confirmed by Oliver, thickness about 1.68 mm.
+- The scan is not exactly 800 dpi: 798 dpi in feed direction, 783 dpi across, because the parts kept the board
+  from lying flat. This is why the pin grid is the scale and not the image size.
+- Distance P1 to P2 (pin 1 each): 52.25 × 2.54 mm = 132.7 mm, confirmed with the ruler. 133.35 mm is usual.
+- The holes for handle and connector screws and the chamfers are estimated from the scan.
 
-## Abweichungen vom Original
+## Deviations from the original
 
-- Die blauen Drähte sind eigene Bahnen. Die an U44-18 durchgetrennte Bahn ist als Rest ohne Netz geblieben.
-- Pads auf den Innenlagen haben 1,2 statt außen 1,6 mm, damit zwei Bahnen zwischen zwei Pins passen.
-- Bahnbreite 0,25 mm (Original etwa 0,3 mm), damit die Abstände für die Fertigung reichen.
-- Die Nummern C1–C60 stehen nicht auf dem Original. Sie sind hier in Leserichtung vergeben. C1–C4 sind aufgedruckt,
-  C5–C60 stehen nur auf der Lage `F.Fab`.
+- The blue wires are tracks of their own. The cut track at U44-18 remains as a piece without a net.
+- Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that two tracks fit between two pins.
+- Track width 0.25 mm (original about 0.3 mm), so that the clearances are sufficient for manufacturing.
+- The numbers C1–C60 are not on the original. They are assigned in reading order here. C1–C4 are printed,
+  C5–C60 are only on the layer `F.Fab`.
 
-## Beschriftung
+## Lettering
 
-Die Namen von U1–U142 und RN1–RN7 sitzen dort, wo sie im Scan stehen. Abweichungen:
+The names of U1–U142 and RN1–RN7 are where they are in the scan. Deviations:
 
-- U31 ist im Scan nicht zu sehen und steht hier rechts neben dem IC.
-- E3, E26, E28, E29, E31, E34, E37, E38, E40 und E42 sind im Scan von den Brücken verdeckt. Lage nach Platz gewählt.
-- Namen von U-Bausteinen, die im Original auf den Lötaugen lagen, sind um bis zu 0,6 mm nach oben gerückt.
-- DS1, DS2, C1–C4, CLKDRV1 und CLKDRV2 stehen nicht auf dem Original. Dort steht an den Taktreibern nur „Z80 CLK DRV“.
+- U31 is not visible in the scan and is placed to the right of the IC here.
+- E3, E26, E28, E29, E31, E34, E37, E38, E40 and E42 are hidden by the jumpers in the scan. Position chosen by space.
+- Names of U parts that were on the solder pads on the original are moved up by up to 0.6 mm.
+- DS1, DS2, C1–C4, CLKDRV1 and CLKDRV2 are not on the original. The clock drivers are only marked "Z80 CLK DRV" there.

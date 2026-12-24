@@ -1,7 +1,7 @@
 # S8000 WDC schematic plan
 
 Status: sheet division approved 2026-12-23; sheets 2 to 7 and 12 finished 2026-12-24, sheet 8 is next. The sheet assignment was made from the measured
-nets (`netlist/netze.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
+nets (`netlist/nets.csv`, all measuring lists up to 48), the blocks in `TODO.md` and
 `THEORY_OF_OPERATION.md`. It may change where nets are still open.
 
 ## 1. Style, taken from `../S8000_CPU`
@@ -272,7 +272,7 @@ Sheet 13 (P1):
 - A2-B2, A4-B4, A5-B5 and A7-B7 are only passed through to the next board.
 
 **ERC:** the complete project has no messages. Nothing is excluded or switched off. There are no OPEN pins any more. Part of the
-unconnected pins is derived, not measured one by one: `netlist/abgefahren.csv` says "abgeleitet" for them.
+unconnected pins is derived, not measured one by one: `netlist/swept.csv` says "derived" for them.
 
 Two symbols were added to `../S8000.kicad_sym` for a clean ERC:
 

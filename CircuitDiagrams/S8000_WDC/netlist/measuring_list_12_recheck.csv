@@ -1,0 +1,9 @@
+Fixed probe,Against,Connected to,Reason
+U55-9,U58-8 U55-10 U55-13,U58-8,"U58-8 expected, not found (close to a clip)"
+U55-13,U55-10 U53-6 U45-10 U46-3 U64-13 U74-9 U84-10 U95-13,U55-10,"found, clip unclear"
+U84-10,U122-8,U122-8,"U122-u noted, probably a typo"
+U44-10,U45-10 U55-9 U46-2 U64-13 U95-13,U45-13 U45-10 ,"output, clip unclear"
+U46-2,U45-10 U55-9 U53-6 U64-13 U74-9 U84-10 U95-13 U46-3,U64-1 U64-13,"found, clip unclear"
+U116-6,U64-13 U97-13 U135-4 U45-10 U55-9 U95-13,U64-13 U46-2 U97-13 U135-4,"output, to U64-13 according to the old schematic"
+U136-2,U95-13 U79-5 U45-10 U55-9 U64-13,U95-13 U79-5 ,"output, clip unclear"
+U79-5,U95-13 U64-13 U45-10 U55-9 U46-3 U53-6 U74-9 U84-10,U95-13 ,to U95-13 according to the old schematic

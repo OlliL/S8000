@@ -1,0 +1,17 @@
+PinA,PinB,Result,Date,Note
+U47-2,U67-10,yes,,assumed under the IC
+U54-5,U75-8,yes,,assumed under the IC
+U66-3,U85-12,no,,assumed under the IC
+U68-4,U64-6,no,,assumed under the IC
+U75-10,U68-4,no,,assumed under the IC
+U75-10,U64-6,yes,,assumed under the IC
+U77-3,U54-2,yes,,assumed under the IC
+U78-12,U66-3,no,,assumed under the IC
+U78-12,U85-12,yes,,assumed under the IC
+U79-6,U88-5,yes,,assumed under the IC
+U95-10,U57-10,yes,,assumed under the IC
+U96-13,U107-6,no,,assumed under the IC
+U103-1,U123-10,no,,assumed under the IC
+U103-8,U114-13,yes,,assumed under the IC
+U107-8,U127-12,yes,,assumed under the IC
+U134-1,U140-27,yes,,assumed under the IC

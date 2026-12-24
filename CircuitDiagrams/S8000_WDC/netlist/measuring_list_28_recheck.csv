@@ -1,0 +1,5 @@
+Fixed probe,Against,Connected to,Reason
+U96-8,U47-7 U55-7 U106-15 U67-6,U47-7 ,"input, clip unclear"
+U45-5,U55-7 U47-7 U106-15 U67-6,U55-7,"input, clip unclear"
+U55-12,U55-7 U47-7 U106-15 U67-6,U55-7,"input D2, clip unclear"
+U105-1,U106-15 U67-6 U55-7 U47-7,U106-15 ,"input /CLR1, clip unclear"

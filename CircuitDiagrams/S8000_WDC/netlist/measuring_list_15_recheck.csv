@@ -1,0 +1,6 @@
+Fixed probe,Against,Connected to,Reason
+U86-6,U85-1,U85-1,"expected, not found (close to a clip)"
+U87-9,U86-5,U86-5,"expected, not found (close to a clip)"
+P1-B3,U107-8 U127-12 U117-6 U106-10 U97-6,U107-8 U127-12 ,"BAO-, probably to U107-8"
+U107-2,U107-8 U106-10 U97-6 U117-6 U87-9 U96-10 U77-5 U86-6,U117-16 ,"found, clip unclear"
+U136-9,U117-6 U107-8 U106-10 U97-6 U96-10 U87-9 U77-5 U86-6,U117-6,"found, U117-6 assumed"

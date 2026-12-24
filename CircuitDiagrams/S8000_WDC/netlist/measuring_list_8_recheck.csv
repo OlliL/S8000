@@ -1,0 +1,8 @@
+Fixed probe,Against,Connected to,Reason
+U49-5,U49-6 U49-7,U49-6,"U49-6 expected, U49-7 (GND) noted: perhaps miscounted"
+U97-4,U97-5,U97-5,"expected, not found (close to a clip)"
+U78-2,U68-11 U85-13,U85-13,"old schematic: one net, U68-11 would be the driver"
+U63-13,U57-1 U49-5 U78-2 U48-9 U59-7 U77-9 U88-5 U97-4U57-1,U57-1,"found, clip unclear"
+U66-13,U97-4 U77-9 U57-1 U59-7 U48-9 U49-5 U78-2 U88-5,U78-2,"found, clip unclear"
+U59-17,U48-9 U97-4 U77-9 U57-1 U59-7 U49-5 U78-2 U88-5,U59-7,"found, clip unclear"
+E40,U49-5 U48-9 U57-1 U59-7 U77-9 U78-2 U88-5 U97-4,E49-5,"found, clip unclear"

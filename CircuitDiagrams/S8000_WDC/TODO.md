@@ -1,321 +1,323 @@
-# S8000 WDC: Plan und Stand
+# S8000 WDC: plan and status
 
-Ziele: das Board vollständig verstehen (Beschreibung von oben nach unten), ein
-mehrseitiger KiCad-10-Schaltplan im Stil von `S8000_CPU` mit sauberem ERC und
-eine vollständig kommentierte Firmware (`firmware/WDC`).
+Goals: understand the board completely (description from top to bottom), a multi-sheet
+KiCad 10 schematic in the style of `S8000_CPU` with a clean ERC, and
+completely commented firmware (`firmware/WDC`).
 
-`[ ]` offen · `[x]` erledigt · **(O)** Oliver · **(C)** Claude
+`[ ]` open · `[x]` done · **(O)** Oliver · **(C)** Claude
 
-Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
+Current state of the netlist at any time: `python3 netlist/netdb.py`
 
-| Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 50 eingearbeitet) | IC-Pins |
+| State 2026-12-23 (list 1, groups 1–10, 20–32, lists up to 50 included) | IC pins |
 |---|---:|
-| Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2240 |
-| Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
-| Hinweise aus Altplan und/oder Bild | 0 |
-| Ohne jede Information | 0 |
+| Total | 2450 |
+| Measured (own row or through a measured net, incl. free pins) | 2240 |
+| Supply/NC per data sheet, not measured | 210 |
+| Hints from old schematic and/or image | 0 |
+| Without any information | 0 |
 
-## Zu klären
+## To be clarified
 
-- [x] (O) **Liste 51**: Versorgung von P1, P2 und Taktreibern gemessen. 51l bis 51z entfallen: Alle bekannten Netze sind schon
-      abgesucht, die Pins gelten als frei (abgeleitet, siehe `netlist/abgefahren.csv`)
-- [x] (O) **Liste 52**: RN1-2, RN3-4, RN3-5 und RN4-2 sind frei
-- [ ] (O) **P2-A9** (`CYACK-`): Der Diodentest zeigt "6" gegen GND, auch an U24-1 gegen U24-7. Das sind wohl nur wenige Ohm. Im Plan
-      nicht mit GND verbunden. Auf dem FINCH-Adapter liegt die Leitung ohnehin an GND
-- [x] (C) Ergebnisse der Listen 51 und 52 in Schaltplan, Leiterplatte und Dokumente übernehmen (KiCad muss geschlossen sein):
-      OPEN durch Versorgung oder "nicht verbunden" ersetzen, Polung der kleinen Kondensatoren prüfen
-- [x] (O) **RN1-1**: liegt an +5V, nicht an GND (Liste 51); `connections.csv` berichtigt
-- [x] (O) **C5–C59** alle zwischen +5V und GND (Liste 51). GND ist unten und rechts, außer am Kondensator über U116 und neben TP4: GND links
-- [x] (O) **C1–C4** und **C60** (der kleine neben C3) geklärt am 24.12.2026: C1, C2, C4 an +5V/GND, C3 und C60 an GND/-5V
-- [x] (O) **CLKDRV1, CLKDRV2**: Aufdruck HPI-1014-782 (blaues Hybridmodul, kein Datenblatt gefunden). Pin 1 = +5V, 3 = Eingang,
-      5 = GND, 6 = Ausgang gemessen; 2 und 4 frei, wie bei U79 und U80 der CPU-Karte. Punkt = Pin 1, an der Platinenkante.
-      Invertierend laut Original-Schaltplan der CPU-Karte ("Z80A DRVR")
-- [x] (O) **RN1-2, RN3-4, RN3-5, RN4-2**: frei (Liste 52)
-- [x] **RN7-4, -5, -6** an U49-12, -9, -8 (Bahnen auf der Rückseite). RN7-1 an GND, abgeleitet aus der Messung U49-9 → GND
-- [x] (O) **RN7-2** an U49-13 gemessen (24.12.2026)
-- [x] (O) **RN7-3**: frei (abgeleitet, Liste 51)
-- [x] (O) **P1, Versorgung** (A/B/C 28, 29, 32 und C4, 7, 11, 15, 19, 23): gemessen (Liste 51)
-- [x] (O) **P1, Signale**: A15–A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16–C18, C30, C31: frei (Liste 51)
-- [x] (O) **P2, Versorgung und alle Pins ohne Namen**: Versorgung gemessen, Rest frei (Liste 51)
-- [x] (O) **Größe der Platine**: 280 × 233,35 mm bestätigt, Dicke etwa 1,68 mm (24.12.2026)
-- [x] (O) **Abstand P1 zu P2**, jeweils Pin 1: 132,7 mm, mit dem Lineal bestätigt (Fotos vom 24.12.2026)
-- [ ] (O) **Lage der Schrauben und Bohrungen**: nur aus dem Scan
-- [ ] (O) **Lagenzahl**: an der Kante nicht erkennbar (Foto vom 24.12.2026). Innenlagen mit Signalen sind nachgewiesen
-      (`LAYOUT.md`), Zahl und Reihenfolge nicht. Der Entwurf nimmt sechs Lagen an
-- [ ] (O) **Nummern C1–C60**: nicht aufgedruckt, im Layout in Leserichtung vergeben
+- [x] (O) **List 51**: supply of P1, P2 and the clock drivers measured. 51l to 51z are dropped: all known nets have already
+      been swept, the pins count as free (derived, see `netlist/swept.csv`)
+- [x] (O) **List 52**: RN1-2, RN3-4, RN3-5 and RN4-2 are free
+- [ ] (O) **P2-A9** (`CYACK-`): the diode test shows "6" against GND, also at U24-1 against U24-7. That is probably only a few
+      ohms. Not connected to GND in the schematic. On the FINCH adapter the line is on GND anyway
+- [x] (C) Take the results of lists 51 and 52 over into schematic, board and documents (KiCad must be closed):
+      replace OPEN by supply or "not connected", check the polarity of the small capacitors
+- [x] (O) **RN1-1**: is on +5V, not on GND (list 51); `connections.csv` corrected
+- [x] (O) **C5–C59** all between +5V and GND (list 51). GND is the lower and the right side, except at the capacitor above U116 and next to TP4: GND left
+- [x] (O) **C1–C4** and **C60** (the small one next to C3) clarified on 2026-12-24: C1, C2, C4 on +5V/GND, C3 and C60 on GND/-5V
+- [x] (O) **CLKDRV1, CLKDRV2**: marked HPI-1014-782 (blue hybrid module, no data sheet found). Pin 1 = +5V, 3 = input,
+      5 = GND, 6 = output measured; 2 and 4 free, as at U79 and U80 of the CPU board. Dot = pin 1, at the board edge.
+      Inverting according to the original schematic of the CPU board ("Z80A DRVR")
+- [x] (O) **RN1-2, RN3-4, RN3-5, RN4-2**: free (list 52)
+- [x] **RN7-4, -5, -6** to U49-12, -9, -8 (tracks on the back). RN7-1 to GND, derived from the measurement U49-9 → GND
+- [x] (O) **RN7-2** to U49-13 measured (2026-12-24)
+- [x] (O) **RN7-3**: free (derived, list 51)
+- [x] (O) **P1, supply** (A/B/C 28, 29, 32 and C4, 7, 11, 15, 19, 23): measured (list 51)
+- [x] (O) **P1, signals**: A15–A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16–C18, C30, C31: free (list 51)
+- [x] (O) **P2, supply and all pins without a name**: supply measured, rest free (list 51)
+- [x] (O) **Board size**: 280 × 233.35 mm confirmed, thickness about 1.68 mm (2026-12-24)
+- [x] (O) **Distance P1 to P2**, pin 1 each: 132.7 mm, confirmed with the ruler (photos of 2026-12-24)
+- [x] (O) **Position of the screws and holes**: measured on 2026-12-24, still to be taken over into the layout
+- [ ] (O) **Number of layers**: not visible at the edge (photo of 2026-12-24). Inner layers with signals are proven
+      (`LAYOUT.md`), number and order are not. The draft assumes six layers
+- [ ] (O) **Numbers C1–C60**: not printed, assigned in reading order in the layout
 
-## Spielregeln
+## Rules
 
-- `connections.csv` ist die maßgebliche Quelle. Dort steht nur Gemessenes.
-- Ein Pin mit eigener Zeile gilt als vollständig gemessen: Was dort fehlt, ist
-  nicht verbunden. Ausnahmen, weil noch nicht (sauber) gemessen: die 28 RAMs
-  2114, P1 und die beiden Z80-Taktreiber.
-- Signalnamen der Stecker: P2 aus `connections.csv` (von Oliver mit dem Handbuch
-  abgeglichen), P1 aus dem Symbol `Connector_P1_ZBI` in `../S8000.kicad_sym`, weil P1
-  in `connections.csv` keine Zeilen hat. Beide gehen vor Altplan-Namen.
-- Altplan und Bildauswertung liefern nur Hinweise. Bei Widerspruch gilt die Messung.
-- Gezielte Nachmessungen kommen als `ja`/`nein` in `netlist/messungen.csv`.
-  Auch „nein“ ist wertvoll.
-- Maßgeblich ist Olivers Platine (Scans `wdc_front/back.jpg`). Die Fotos
-  `Zilog_…JPG` zeigen ein anderes Exemplar mit anderen EPROMs und Drähten.
+- `connections.csv` is the authoritative source. It contains only measured facts.
+- A pin with its own row counts as completely measured: what is missing there is
+  not connected. Exceptions, because not measured (properly) at that time: the 28 RAMs
+  2114, P1 and the two Z80 clock drivers.
+- Signal names of the connectors: P2 from `connections.csv` (compared with the manual by
+  Oliver), P1 from the symbol `Connector_P1_ZBI` in `../S8000.kicad_sym`, because P1
+  has no rows in `connections.csv`. Both take priority over names of the old schematic.
+- Old schematic and image evaluation only give hints. In case of a contradiction the measurement counts.
+- Specific additional measurements go into `netlist/measurements.csv` as `yes`/`no`.
+  A "no" is valuable, too.
+- Oliver's board is authoritative (scans `wdc_front/back.jpg`). The photos
+  `Zilog_…JPG` show a different board with different EPROMs and wires.
+- Everything in git is written in English.
 
-## Schritt 0: Basis
+## Step 0: basis
 
-- [x] (C) Altplan `S8000_WDC_neu` als Hinweisquelle importieren (`netlist/altplan.csv`)
-- [x] (C) Pinbelegung aller IC-Typen erfassen (`netlist/pinout.csv`)
-- [x] (C) Werkzeug `netlist/netdb.py`: führt Quellen zusammen, prüft auf Widersprüche
-- [x] (O) Herkunft der CSV geklärt: alles frisch gemessen, unabhängig vom Altplan
-- [x] (O) Fädeldrähte: unverändert vorhanden
-- [x] (C) Beschriftungen korrigiert: `BOM.csv` U65 (SN74S138N) und E17,E25;
-      `connections.csv` U3-7 (`O7`), U18-6 und U19-6 (`B2`)
-- [x] Bisherigen Stand committet (Sicherungspunkt)
+- [x] (C) Import the old schematic `S8000_WDC_neu` as a source of hints (`netlist/old_schematic.csv`)
+- [x] (C) Record the pinout of all IC types (`netlist/pinout.csv`)
+- [x] (C) Tool `netlist/netdb.py`: merges the sources, checks for contradictions
+- [x] (O) Origin of the CSV clarified: everything freshly measured, independent of the old schematic
+- [x] (O) Jumper wires: present, unchanged
+- [x] (C) Labels corrected: `BOM.csv` U65 (SN74S138N) and E17,E25;
+      `connections.csv` U3-7 (`O7`), U18-6 and U19-6 (`B2`)
+- [x] State so far committed (save point)
 
-## Schritt 1: Netzliste vervollständigen
+## Step 1: complete the netlist
 
-- [x] (O) Scans der Rückseite: `~/Bilder/Bottom_0001.jpeg`, `Bottom_0002.jpeg` (800 dpi).
-      Geprüft: scharf, vollständig, rund 10 cm Überlappung. 0002 um 180° drehen.
-      Restverzug bis etwa 0,7 mm, muss beim Zusammensetzen lokal korrigiert werden
-- [x] (O) Scans der Vorderseite: `~/Bilder/Top_0001` bis `Top_0006.jpeg` (800 dpi, vier
-      Lichtrichtungen), Qualität geprüft: sehr gut
-- [x] (C) Rückseite: Scans zusammengesetzt, Pads und Vias zugeordnet, Leiterbahnen
-      verfolgt → `netlist/bild.csv`, Verfahren in `netlist/bild/`
-- [x] (C) Rückseite: offene Bahnen am Scan geklärt (`netlist/bild/handkorrekturen.json`)
-- [ ] (C) Nicht-IC-Pads der Rückseite zuordnen (P1, P2, RN, E, C, TP)
-- [x] (C) Vorderseite: auf die Rückseite ausgerichtet, sichtbare Leiterbahnen verfolgt,
-      über Vias mit der Rückseite verbunden
-- [ ] (C) Vorderseite: Bahnen, die unter ICs verschwinden. Nur vermutet, siehe
-      `netlist/bild_unsicher.csv` (16 Paare, alle nachgemessen)
-- [x] **Kontrollpunkt bestanden:** Alle 371 prüfbaren Pin-Paare aus `bild.csv` stimmen mit
-      den Messungen überein. 214 davon entstehen erst durch die RAM-Regel (siehe
-      Erkenntnisse) und prüfen vor allem diese Regel
-- [ ] (O) Nachmessen, Ergebnis in `netlist/messungen.csv` oder `connections.csv`:
-  - [x] U93-1 ↔ U93-4: verbunden (fehlte bei RN3-3)
-  - [x] U43-9 ↔ U53-9: verbunden (fehlte bei U40-5)
-  - [x] 16 Paare „unter IC vermutet“: 10 verbunden, 6 getrennt
-- [x] (C) Hinweise abgeglichen, Messliste Runde 1 erstellt (Verfahren: `netlist/planung/`)
-- [x] (O) Messliste 1 (Versorgung): 72 Pins, davon 34 fest auf GND oder +5 V
-- [x] (O) U83-1 bis U83-7 mit U82-1 bis U82-7 verbunden (fehlten in der CSV)
-- [ ] (O) Messliste 2 als Sammelmessung (ohne Widerstandsnetze RN, diese separat prüfen).
-      Vollständig abgesuchte Netze stehen in `netlist/abgefahren.csv`.
-  - [x] Gruppe 1, alle Rückfragen geklärt
-  - [x] Gruppe 2, alle Rückfragen geklärt
-  - [x] Gruppe 3, alle Rückfragen geklärt
-  - [x] Gruppe 4, alle Rückfragen geklärt
-  - [x] Gruppe 5, alle Rückfragen geklärt
-  - [x] Gruppe 6, alle Rückfragen geklärt
-  - [x] Gruppe 7, alle Rückfragen geklärt
-  - [x] Gruppe 8, keine Rückfragen nötig
-  - [x] Gruppe 9, alle Rückfragen geklärt
-  - [x] Gruppe 10, keine Rückfragen nötig
-- [x] (C) Zeilen der Widerstandsnetze (RN) gelten nicht mehr als vollständig: Bei RN3-3
-      fehlten U93-1 und 16 weitere Pins
-      `messliste_2_gruppen.csv` (abzufahrende Pins: `messliste_2_abfahren.csv`).
-      `messliste_2_netze.csv` ist die Variante mit einzelnen Startpins
-- [x] (O) Lücken in der CSV gegen den Altplan geprüft (Liste 17): U124-9 und U47-9 fehlten
-- [x] (C) Runde 1 übernommen, Runde 2 berechnet (in `messliste_2_gruppen.csv` angehängt)
-- [ ] (O) Runde 2, Sammelmessung wie Runde 1:
-  - [x] Gruppe 22, alle Rückfragen geklärt
-  - [x] Gruppe 21, alle Rückfragen geklärt
-  - [x] Gruppe 20 und 20b, alle Rückfragen geklärt
-  - [x] Gruppe 32, alle Rückfragen geklärt; U104-9 und U115-5 frei (Liste 25, ohne RN gemessen)
-  - [x] Gruppe 31, alle Rückfragen geklärt
-  - [x] Gruppe 30, keine Rückfragen nötig; U116-3 frei
-  - [x] Gruppe 29, alle Rückfragen geklärt (U49-8 und U49-9 einzeln, wegen RN7 an GND)
-  - [x] Gruppe 28, alle Rückfragen geklärt
-  - [x] Gruppe 27, alle Rückfragen geklärt
-  - [x] Gruppe 26, alle Rückfragen geklärt
-  - [x] Gruppe 25, alle Rückfragen geklärt
-  - [x] Gruppe 24, ohne Rückfragen
-  - [x] Gruppe 23 (ersetzen 11–19, neu gebündelt: Klemmen nicht auf Nachbar-ICs)
-- [ ] (O) Messlisten abarbeiten:
-  - [ ] Logik U41–U138 (ohne RAMs)
-  - [x] Liste 33: gezielte Messungen zu den damals offenen Fragen aus der Firmware-Analyse
-  - [x] Liste 34: Hinweise aus Altplan und Bild bestätigt
-  - [x] Liste 36: P2-A19 (`MASTER_RESET-`) und Taktreiber
-  - [x] Liste 37: Takteingang des DMA-Treibers (CLKDRV1-3)
-  - [x] Liste 35: offene Eingänge gegen GND und +5 V, nur U125-11, U142-16 und U142-17 an GND
-  - [x] Liste 38: Datenweg der Schieberegister (U43, U53, U60–U63)
-  - [x] Liste 39: 12 Gatterausgänge mit beschalteten Eingängen gegen die offenen Eingänge
-  - [x] Liste 41: Zuordnung der acht Funde aus Liste 39
-  - [x] Liste 42: Quellen für U50-1/U51-1 und U60-11/U61-11, Adresstreiber U118
-  - [x] Liste 43: die letzten 16 Eingänge gegen die offenen Ausgänge, U141-20 (CTC CLK/TRG3) ist frei.
-        Bei 43a meist nur die Pins der genannten ICs abgesucht, die Klemmen gelten nicht als abgefahren
-  - [x] Liste 44: Zuordnung der Funde aus 43a
-  - [x] Liste 45: U59-9 ist der invertierte Takt von P1-B27 und geht an U59-15, U137-3, U137-11
-  - [x] Liste 46: U104-6 speist U104-2
-  - [x] Liste 47: Testpunkte TP1–TP4 und LEDs DS1, DS2
-  - [x] Liste 48: SRAM-Pins 10, 15, 16, 17 an allen 28 RAMs
-  - [x] Liste 49: die 21 offenen Eingänge sind frei; P1-A4/B4, A5/B5, A7/B7 nur durchgereicht;
-        P1-A8, C8, C9, C13 frei
-  - [x] Liste 50: P2-A16 an U49-9, P2-B17 an U49-8, P2-B13 an U49-13, WAIT- der CPU: U64-8 an U140-24
-  - [ ] Z80-Bausteine U139–U142
-  - [ ] P1 (ZBI). In den Gruppen 3–10, 20–32 mitgemessen, für die Gruppen 1 und 2 nachholen
+- [x] (O) Scans of the back: `netlist/image/scans/Bottom_0001.jpeg`, `Bottom_0002.jpeg` (800 dpi).
+      Checked: sharp, complete, about 10 cm overlap. Rotate 0002 by 180°.
+      Residual distortion up to about 0.7 mm, has to be corrected locally when stitching
+- [x] (O) Scans of the front: `netlist/image/scans/Top_0001` to `Top_0006.jpeg` (800 dpi, four
+      directions of light), quality checked: very good
+- [x] (C) Back: scans stitched, pads and vias assigned, tracks
+      traced → `netlist/image.csv`, method in `netlist/image/`
+- [x] (C) Back: open tracks clarified in the scan (`netlist/image/manual_corrections.json`)
+- [ ] (C) Assign the non-IC pads of the back (P1, P2, RN, E, C, TP)
+- [x] (C) Front: aligned to the back, visible tracks traced,
+      connected to the back through vias
+- [ ] (C) Front: tracks that disappear under ICs. Only assumed, see
+      `netlist/image_uncertain.csv` (16 pairs, all measured)
+- [x] **Checkpoint passed:** all 371 checkable pin pairs from `image.csv` agree with
+      the measurements. 214 of them only result from the RAM rule (see
+      Findings) and mainly check this rule
+- [ ] (O) Additional measurements, result in `netlist/measurements.csv` or `connections.csv`:
+  - [x] U93-1 ↔ U93-4: connected (was missing at RN3-3)
+  - [x] U43-9 ↔ U53-9: connected (was missing at U40-5)
+  - [x] 16 pairs "assumed under the IC": 10 connected, 6 separate
+- [x] (C) Hints compared, measuring list round 1 created (method: `netlist/planning/`)
+- [x] (O) Measuring list 1 (supply): 72 pins, 34 of them hard-wired to GND or +5 V
+- [x] (O) U83-1 to U83-7 connected to U82-1 to U82-7 (were missing in the CSV)
+- [ ] (O) Measuring list 2 as collective measurement (without resistor networks RN, check these separately).
+      Completely swept nets are in `netlist/swept.csv`.
+  - [x] Group 1, all questions clarified
+  - [x] Group 2, all questions clarified
+  - [x] Group 3, all questions clarified
+  - [x] Group 4, all questions clarified
+  - [x] Group 5, all questions clarified
+  - [x] Group 6, all questions clarified
+  - [x] Group 7, all questions clarified
+  - [x] Group 8, no questions
+  - [x] Group 9, all questions clarified
+  - [x] Group 10, no questions
+- [x] (C) Rows of the resistor networks (RN) no longer count as complete: at RN3-3
+      U93-1 and 16 more pins were missing
+      `measuring_list_2_groups.csv` (pins to sweep: `measuring_list_2_sweep.csv`).
+      `measuring_list_2_nets.csv` is the variant with single start pins
+- [x] (O) Gaps in the CSV checked against the old schematic (list 17): U124-9 and U47-9 were missing
+- [x] (C) Round 1 taken over, round 2 calculated (appended in `measuring_list_2_groups.csv`)
+- [ ] (O) Round 2, collective measurement like round 1:
+  - [x] Group 22, all questions clarified
+  - [x] Group 21, all questions clarified
+  - [x] Group 20 and 20b, all questions clarified
+  - [x] Group 32, all questions clarified; U104-9 and U115-5 free (list 25, measured without RN)
+  - [x] Group 31, all questions clarified
+  - [x] Group 30, no questions; U116-3 free
+  - [x] Group 29, all questions clarified (U49-8 and U49-9 one by one, because of RN7 to GND)
+  - [x] Group 28, all questions clarified
+  - [x] Group 27, all questions clarified
+  - [x] Group 26, all questions clarified
+  - [x] Group 25, all questions clarified
+  - [x] Group 24, no questions
+  - [x] Group 23 (these replace 11–19, regrouped: clips not on neighbouring ICs)
+- [ ] (O) Work through the measuring lists:
+  - [ ] Logic U41–U138 (without RAMs)
+  - [x] List 33: specific measurements for the questions from the firmware analysis that were open at that time
+  - [x] List 34: hints from old schematic and image confirmed
+  - [x] List 36: P2-A19 (`MASTER_RESET-`) and clock drivers
+  - [x] List 37: clock input of the DMA driver (CLKDRV1-3)
+  - [x] List 35: open inputs against GND and +5 V, only U125-11, U142-16 and U142-17 on GND
+  - [x] List 38: data path of the shift registers (U43, U53, U60–U63)
+  - [x] List 39: 12 gate outputs with wired inputs against the open inputs
+  - [x] List 41: assignment of the eight finds from list 39
+  - [x] List 42: sources for U50-1/U51-1 and U60-11/U61-11, address driver U118
+  - [x] List 43: the last 16 inputs against the open outputs, U141-20 (CTC CLK/TRG3) is free.
+        For 43a mostly only the pins of the listed ICs were swept, the clips do not count as swept
+  - [x] List 44: assignment of the finds from 43a
+  - [x] List 45: U59-9 is the inverted clock from P1-B27 and goes to U59-15, U137-3, U137-11
+  - [x] List 46: U104-6 feeds U104-2
+  - [x] List 47: test points TP1–TP4 and LEDs DS1, DS2
+  - [x] List 48: SRAM pins 10, 15, 16, 17 on all 28 RAMs
+  - [x] List 49: the 21 open inputs are free; P1-A4/B4, A5/B5, A7/B7 only passed through;
+        P1-A8, C8, C9, C13 free
+  - [x] List 50: P2-A16 to U49-9, P2-B17 to U49-8, P2-B13 to U49-13, WAIT- of the CPU: U64-8 to U140-24
+  - [ ] Z80 parts U139–U142
+  - [ ] P1 (ZBI). Measured along in groups 3–10, 20–32, still to be done for groups 1 and 2
   - [x] RAMs U70–U73, U80–U83, U89–U92, U99–U102, U109–U112, U119–U122,
-        U129–U132, gesammelt am Ende (Liste 48)
-  - [x] Liste 40: E33, E34 und E38 bei gezogenen Brücken; Netz U59-14/U46-9 war nur über
-        die Brücke E33–E34 verbunden und ist getrennt. Alle anderen Brücken geprüft
+        U129–U132, all together at the end (list 48)
+  - [x] List 40: E33, E34 and E38 with the jumpers removed; net U59-14/U46-9 was only connected
+        through the jumper E33–E34 and is separate. All other jumpers checked
   - [x] RN7-3
-  - [x] Testpunkte: TP1 (CPU CLOCK) an U140-6, TP2 (DMA CLOCK) an U139-7,
-        TP3 (DRIVE CLOCK) an U48-4, TP4 an GND
-  - [x] LEDs Dialco 555-2003 (rot, 5 V, Vorwiderstand eingebaut), Anoden an +5 V.
-        DS1 (READ, bei U9): Kathode an E30, U22-13, U78-6. DS2 (bei U25): Kathode an
-        E27, U31-13, U57-4, U78-8. Der Name DS2 fehlt auf unserem Board, steht aber auf
-        einer anderen Revision (DSCF0467.JPG). Beide sind auf Blatt 10
-  - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
-- [x] (C) BOM: Taktreiber HPI-1014-782 eintragen
-      (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
-- [x] (C) Pinbelegung 75107: Pin 11 = 2B, 12 = 2A korrigiert (Hinweis aus der Symbol-Sitzung, passt zu U49)
-- [x] (C) Pinbelegung 9401 am Fairchild-Datenblatt von 1975 geprüft (Symbol-Sitzung), stimmt
-- [x] (O) Shunt U2: E18 liegt am Board gegenüber E10, also E18 = Pin 16 … E25 = Pin 9 (korrigiert)
-- [ ] **Fertig, wenn** jeder Pin einem Netz zugeordnet oder als frei bestätigt ist
-      und `netdb.py` keine Auffälligkeiten meldet
+  - [x] Test points: TP1 (CPU CLOCK) to U140-6, TP2 (DMA CLOCK) to U139-7,
+        TP3 (DRIVE CLOCK) to U48-4, TP4 to GND
+  - [x] LEDs Dialco 555-2003 (red, 5 V, built-in series resistor), anodes on +5 V.
+        DS1 (READ, at U9): cathode to E30, U22-13, U78-6. DS2 (at U25): cathode to
+        E27, U31-13, U57-4, U78-8. The name DS2 is missing on our board, but it is on
+        another revision (DSCF0467.JPG). Both are on sheet 10
+  - [x] Jumper wires confirmed: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
+- [x] (C) BOM: enter the clock drivers HPI-1014-782
+      (RN5 and RN7 done: Dale MSP06C01-560G, RN7 measured in circuit 56.6 ohms)
+- [x] (C) Pinout 75107: pin 11 = 2B, 12 = 2A corrected (hint from the symbol session, fits U49)
+- [x] (C) Pinout 9401 checked against the Fairchild data sheet of 1975 (symbol session), correct
+- [x] (O) Shunt U2: on the board E18 is opposite E10, so E18 = pin 16 … E25 = pin 9 (corrected)
+- [ ] **Finished when** every pin is assigned to a net or confirmed as free
+      and `netdb.py` reports no anomalies
 
-## Schritt 2: Board verstehen → `THEORY_OF_OPERATION.md`
+## Step 2: understand the board → `THEORY_OF_OPERATION.md`
 
-- [x] Gesamtbild und Blockschaltbild
-- [x] Blöcke festgelegt: Zuordnung jedes Bauteils in `SCHEMATIC_PLAN.md`, Abschnitt 3. Erste Idee war:
-  - ZBI-Interface (P1, U59, U69, U79, U88, U98, U128, U138)
-  - Host-Register und Status (U1, U2, U18, U19, U20)
-  - Z80-Kern (U140, U27, U28, U141, U142, U44, Wait-Logik)
-  - Pufferspeicher (28× 2114, U74, U84, U25, U26, U34, U35)
-  - DMA und Busarbitrierung (U139)
-  - Disk-Datenpfad (Schieberegister, U52, CRC U56)
-  - Disk-Sequencer (PROMs U22/U31, Zähler U14, U23, U32, U39)
-  - Laufwerksinterface (P2, U8, U15, U24, U33, U40, U48, U49)
-  - Takt, Reset, Versorgung
-- [x] Abläufe: Kommandoannahme, Sektor lesen, Sektor schreiben, Host-DMA, Status/Interrupt
-      (Timing-Diagramme aus der Simulation der gemessenen Netzliste, `simulation/scenarios.py`)
-- [x] Bilder nach SysML-Art (`theory/figures.py`): Platine (1.2) und Lesebefehl (1.4), mit Oliver durchgesehen;
-      Sektorformat (6), Serial/parallel converter (6.2), Disk sequencer (6.3, Blockbild und Zustände), Host-Transfer (5), C/S-Register (2.2), Interrupt (2.3), Hauptschleife der Firmware (3.3), mit Oliver durchgesehen
-- [x] alle geplanten Bilder fertig, zuletzt die System-Übersicht (1.1)
-- [x] zusätzliche Bilder RAM-Karte (3.4) und Weg eines Wortes (4.2), mit Oliver durchgesehen
-- [x] Timing-Diagramme auf die schmalere Schrift der neuen Bilder umgestellt
-- [ ] (O) `THEORY_OF_OPERATION.md` durchsehen
-- [ ] Ganz am Ende, erst nach Freigabe durch Oliver: Erwartungen aus Anhang A gegen
-      `SignalCaptures/` prüfen. Bis dahin die Aufzeichnungen nicht lesen
-- [x] Inhalt der PROMs U22/U31 auswerten
-- [x] Speicher- und I/O-Port-Tabelle, abgeglichen mit der Firmware (`FIRMWARE_MANUAL.md`, 7 und 8)
-- [x] Netze sinnvoll benannt
+- [x] Overall picture and block diagram
+- [x] Blocks defined: assignment of every part in `SCHEMATIC_PLAN.md`, section 3. The first idea was:
+  - ZBI interface (P1, U59, U69, U79, U88, U98, U128, U138)
+  - Host registers and status (U1, U2, U18, U19, U20)
+  - Z80 core (U140, U27, U28, U141, U142, U44, wait logic)
+  - Buffer memory (28× 2114, U74, U84, U25, U26, U34, U35)
+  - DMA and bus arbitration (U139)
+  - Disk data path (shift registers, U52, CRC U56)
+  - Disk sequencer (PROMs U22/U31, counters U14, U23, U32, U39)
+  - Drive interface (P2, U8, U15, U24, U33, U40, U48, U49)
+  - Clock, reset, supply
+- [x] Sequences: accepting a command, reading a sector, writing a sector, host DMA, status/interrupt
+      (timing diagrams from the simulation of the measured netlist, `simulation/scenarios.py`)
+- [x] Figures in SysML style (`theory/figures.py`): board (1.2) and read command (1.4), reviewed with Oliver;
+      sector format (6), serial/parallel converter (6.2), disk sequencer (6.3, block diagram and states), host transfer (5), C/S registers (2.2), interrupt (2.3), main loop of the firmware (3.3), reviewed with Oliver
+- [x] all planned figures finished, last the system overview (1.1)
+- [x] additional figures RAM map (3.4) and path of a word (4.2), reviewed with Oliver
+- [x] Timing diagrams changed to the narrower font of the new figures
+- [ ] (O) Review `THEORY_OF_OPERATION.md`
+- [ ] At the very end, only after release by Oliver: check the expectations of appendix A against
+      `SignalCaptures/`. Do not read the captures before that
+- [x] Evaluate the contents of the PROMs U22/U31
+- [x] Memory and I/O port table, compared with the firmware (`FIRMWARE_MANUAL.md`, 7 and 8)
+- [x] Nets named in a meaningful way
 
-## Schritt 3: Schaltplan in KiCad 10
+## Step 3: schematic in KiCad 10
 
-- [x] (O) FINCH-Sitzung fertig, `S8000.kicad_sym` ist committet (neue WDC-Symbole siehe nächster Punkt)
-- [ ] Fehlende Symbole prüfen und committen: gezeichnet sind AM29705, 6306, 9401, MDP1405, Z80 DMA und
-      Connector_P2_WDC; Zuordnung aller Bauteile in `BOM.csv`, Spalte 11
-- [x] Blattaufteilung festgelegt (`SCHEMATIC_PLAN.md`)
-- [x] Blätter 1–13 und Hauptblatt gezeichnet
-- [x] ERC ohne Fehler und Warnungen
-- [x] Exportierte Netzliste widerspricht `netlist/netze.csv` nicht (`check_schematic.py`: 0 Widersprüche)
-- [x] (O) OPEN-Verbindungen klären, siehe „Zu klären“
-- [ ] (O) Review der Blätter 8–11, 13, 1 und Hauptblatt
-- [ ] Leiterplatte nach den Fotos, siehe Schritt 5
+- [x] (O) FINCH session finished, `S8000.kicad_sym` is committed (new WDC symbols see next item)
+- [ ] Check and commit missing symbols: AM29705, 6306, 9401, MDP1405, Z80 DMA and
+      Connector_P2_WDC are drawn; assignment of all parts in `BOM.csv`, column 11
+- [x] Sheet division defined (`SCHEMATIC_PLAN.md`)
+- [x] Sheets 1–13 and root sheet drawn
+- [x] ERC without errors and warnings
+- [x] Exported netlist does not contradict `netlist/nets.csv` (`check_schematic.py`: 0 contradictions)
+- [x] (O) Clarify OPEN connections, see "To be clarified"
+- [ ] (O) Review of sheets 8–11, 13, 1 and root sheet
+- [ ] Board from the photos, see step 5
 
-## Schritt 5: Leiterplatte in KiCad 10
+## Step 5: printed circuit board in KiCad 10
 
-Auftrag Oliver, 24.12.2026: Bahnen wie im Original, blaue Drähte durch eigene Bahnen ersetzen, verdeckte Stellen unter
-den ICs nach bestem Wissen ergänzen, Größe aus dem Scan (800 dpi).
+Task from Oliver, 2026-12-24: tracks as on the original, replace the blue wires by tracks of their own, complete hidden spots
+under the ICs to the best of our knowledge, size from the scan (800 dpi).
 
-- [x] (C) Maße und Raster aus dem Scan bestimmen
-- [x] (C) Bauteile platzieren
-- [x] (C) sichtbare Bahnen übernehmen, verdeckte ergänzen
-- [x] (C) DRC, Abgleich mit dem Schaltplan
-- [ ] (O) Review, Beschreibung in `LAYOUT.md`
-- [x] (C) nach dem Klären der offenen Punkte: OPEN-Pins anschließen, DRC wiederholen
+- [x] (C) Determine dimensions and grid from the scan
+- [x] (C) Place the parts
+- [x] (C) Take over visible tracks, complete hidden ones
+- [x] (C) DRC, comparison with the schematic
+- [ ] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
+- [ ] (O) Review, description in `LAYOUT.md`
+- [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 
-## Schritt 4: Firmware kommentieren
+## Step 4: comment the firmware
 
-- [x] I/O-Ports benennen (Konstanten statt Zahlen)
-- [x] Interruptvektoren und Handler
-- [x] RAM-Strukturen (Event- und Laufwerksdatensätze, Puffer)
-- [x] Routinen einzeln kommentieren, geratene Labels prüfen
-- [x] Rebuild bleibt bitidentisch (`make` in `firmware/WDC/01`)
+- [x] Name the I/O ports (constants instead of numbers)
+- [x] Interrupt vectors and handlers
+- [x] RAM structures (event and drive records, buffers)
+- [x] Comment the routines one by one, check guessed labels
+- [x] Rebuild stays bit-identical (`make` in `firmware/WDC/01`)
 
-## Dokumente
+## Documents
 
-Jedes Dokument liegt neben dem, was es beschreibt, und jede Tatsache steht nur an einer Stelle:
+Every document is next to what it describes, and every fact is in one place only:
 
-| Dokument | Inhalt |
+| Document | Content |
 |---|---|
-| `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md` | wie die Platine arbeitet; Anhänge: P2, Sequencer-PROMs, Backplane |
-| `CircuitDiagrams/S8000_WDC/LAYOUT.md` | die Leiterplatte: was gesehen und was angenommen ist, Größe, Prüfung |
-| `firmware/WDC/FIRMWARE_MANUAL.md` | Register, Befehle, Ports, Diskformat, Firmware-Versionen |
-| `CircuitDiagrams/FINCH_Adapter_Board/ADAPTER_BOARD.md` | die Adapterplatine |
-| `CircuitDiagrams/FINCH_Harddisk/FINCH_DRIVE.md` | das Laufwerk |
-| `firmware/WDC/EMULATOR_NOTES.md` | Ideen zum Nachbau |
+| `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md` | how the board works; appendices: P2, sequencer PROMs, backplane |
+| `CircuitDiagrams/S8000_WDC/LAYOUT.md` | the printed circuit board: what was seen and what is assumed, size, check |
+| `firmware/WDC/FIRMWARE_MANUAL.md` | registers, commands, ports, disk format, firmware versions |
+| `CircuitDiagrams/FINCH_Adapter_Board/ADAPTER_BOARD.md` | the adapter board |
+| `CircuitDiagrams/FINCH_Harddisk/FINCH_DRIVE.md` | the drive |
+| `firmware/WDC/EMULATOR_NOTES.md` | ideas for a replica |
 
-- [x] `HARDWARE_NOTES.md` auf diese Dokumente aufgeteilt (23.12.2026)
-- [x] Firmware-Versionen: zwei sind bekannt, beide im Git (`firmware/WDC/00` und `01`)
+- [x] `HARDWARE_NOTES.md` split into these documents (2026-12-23)
+- [x] Firmware versions: two are known, both in git (`firmware/WDC/00` and `01`)
 
-**Nicht geplant** (Entscheidung Oliver, 23.12.2026): Messungen am laufenden System. Im Cage sind die Signale nicht zugänglich,
-und es gibt keine funktionierende Festplatte. Was darauf beruht (Taktfrequenz, Phase der Taktreiber, `READY` beim Seek),
-bleibt in den Dokumenten als nicht gemessen gekennzeichnet.
+**Not planned** (decision by Oliver, 2026-12-23): measurements on the running system. The signals are not accessible in the
+cage, and there is no working hard disk. What depends on it (clock frequency, phase of the clock drivers, `READY` during seek)
+stays marked as not measured in the documents.
 
-## Erkenntnisse
+## Findings
 
-- **DMA adressiert Wörter:** Die 12 bisher bekannten Adresspins des Z80 DMA (U139)
-  liegen um eins versetzt am Bus (DMA A0 an Bus A1 usw.). Das passt zum 16 Bit
-  breiten Pufferspeicher.
-- **Fädeldraht-Umbau:** /BUSACK der CPU (U140-23) geht über den Inverter U54 (9→8)
-  an den Freigabeeingang des I/O-Decoders U44 (Pin 18). Deutung: Der Decoder wird
-  gesperrt, solange die DMA den Bus hat. Die Originalbahn an U44-18 ist auf der
-  Rückseite sichtbar durchtrennt. Sie kam vom Inverter U97 (13→12), dessen Eingang am
-  Netz von U116-6 hängt. U97-12 ist seit dem Umbau ohne Verbraucher.
-- **RAM-Feld:** In den Spalten 1–3 laufen die Bahnen der Vorderseite von RAM zu RAM
-  und springen unter jedem RAM um einen halben Pinabstand. Dadurch sind je Spalte
-  alle Signale außer /CS (Pin 8) durchverbunden. Spalte 4 (U73 … U132) ist auf der
-  Vorderseite anders verdrahtet.
-- **Interrupt-Kette:** U142-22 (PIO IEO) geht an U139-38 (DMA IEI), laut Bild.
-- **Pins ohne sichtbare Bahn:** Von 169 gemessenen Eingängen mit Bahn liegt keiner auf
-  GND/+5 V, von 163 ohne Bahn sind es 29. Ausgänge ohne Bahn sind zu gut der Hälfte
-  unbenutzt (20 von 36), mit Bahn nie (0 von 39).
-- **Sync-Byte 19h:** U52 (2521) vergleicht mit fest verdrahtetem 19h: B0, B3, B4 über
-  RN3 auf High, die übrigen B-Eingänge auf GND (gemessen). Die Firmware schreibt 19h
-  als erstes Byte des Sektorkopfs und prüft es beim Lesen (`firmware.asm`, `ld a,19h`).
-- **CRC:** Die Wahleingänge S0–S2 des 9401 (U56) liegen alle auf GND. Das wählt laut
-  Fairchild-Datenblatt CRC-16 (X¹⁶+X¹⁵+X²+1).
-- **CPU-/BUSREQ:** U140-25 wird von U68-8 (74LS00) getrieben, nicht direkt vom DMA
-  (U139-15). Die Anforderung läuft also über Logik (gemessen).
-- **I/O- und Speicherdecoder:** /IORQ der CPU (U140-20) gibt den I/O-Decoder U44 (Pin 19)
-  frei. Das invertierte Signal (U136-4) sperrt bei I/O-Zugriffen den Decoder U65 (Pin 5).
-  Es gibt außerdem die Flipflops U103A und U113A nur während I/O-Zugriffen frei
-  (/CLR), vermutlich Wait-Logik (Netze gemessen, Funktion abgeleitet).
-- **R1 = 56 Ω (grün, blau, schwarz):** Abschluss von `SYSTEMCLK` (P2-A14, U48-1) nach GND.
-  Die Gegenleitung `SYSTEMCLK-` (P2-B15, U48-2) hat ihren Abschluss in RN5-4. (GND und
-  P2-A14–U48-1 gemessen, Anschluss von R1 an P2-A14 auf der Rückseite sichtbar.)
-- **PIO-Ausgänge zum Laufwerk (gemessen, alle über U59 invertiert):** PA0 → P2-A7 (`CWD0-`,
-  Richtung), PA1 → P2-B8 (`CWD1-`, Step), PA2 → P2-A6 (`DIRECTION-`), PA3 → P2-B9 (`ATTN-`).
-- **`DIRECTION-` (P2-A6) ist die Richtung des Bus CB0–CB7:** PA2 geht direkt an E32 und
-  invertiert (U59-14) an E33 und P2-A6. E34 führt über U46-9 zur Freigabe der eigenen
-  Bustreiber U6 und U15. Der Jumper wählt also die Polarität: E33–E34 (BASF) invertiert,
-  E32–E34 (IMI) direkt. Mit der Kopfbewegung hat das Signal nichts zu tun (Netze gemessen,
-  Bedeutung abgeleitet). Vorsicht: Bei gesteckter Brücke waren die Netze fälschlich eins.
-- **PB0 (Fault Reset)** geht an das NOR U96-6, der andere Eingang U96-5 hängt am Reset
-  (über U136). Der Ausgang U96-4 geht
-  direkt an P2-A19 (`MASTER_RESET-`, gemessen). Reset und PB0 = 1 ziehen die Leitung auf Low.
-- **Ports (gemessen):** 10h → CTC, 20h → PIO, 30h → Takt U98-11 (Hostadresse 23–16),
-  50h → U135 → Takt U105-3 (DMA-Weg).
-- **Zwei Funde aus der Simulation:** Der eine Wartezyklus des Handbuchs ergibt sich nur mit
-  invertierenden Taktreibern. Und E35–E37 legen fest, nach wie vielen Wörtern ohne Sync-Byte
-  das Lesen trotzdem startet (BASF 8, IMI 16), daher hängt ein unformatierter Sektor nicht.
-- **Taktreiber:** CLKDRV1 sitzt neben U141 und treibt den DMA-Takt (U139-7). Sein
-  Eingang (Pin 3) kommt vom Flipflop U103-8, dessen D-Eingang U103-12 von U114-11
-  (UND aus U103-8 und U93-9, gemessen),
-  CLKDRV2 sitzt neben U142 und treibt den Takt von CPU, CTC und PIO; sein Eingang
-  (Pin 3) hängt an U59-7 und U137-2 (gemessen). Im Altplan waren die Nummern vertauscht, in
-  `netlist/altplan.csv` angepasst.
-- **PIO PB7** liest über U97 das Bussignal P1-A12 (`ME-`).
-- **Jumper E38–E40 (Schreibdaten zu U49-5/6):** E38 kommt von U47-10 (Q2), E39 vom Eingang
-  desselben Flipflops (U47-12, U57-3). BASF (E38–E40) nimmt die Daten einen Takt später als
-  IMI (E39–E40) (Netze gemessen, Bedeutung abgeleitet).
-- **PIO PA2 ist ein Ausgang:** U142-13 schaltet über U59, E33–E34 und U46 die Bustreiber für
-  CB0–CB7 frei (Firmware), er liest also nicht die Laufwerksauswahl.
-- **PIO PA5:** U142-9 geht an U78-12 (D des Flipflops) und U85-12 (gemessen).
-- **Gemeinsamer Pull-up RN3-3:** Preset- und Clear-Eingänge an U93, U103, U113, U123 und
-  U137, dazu /NMI der CPU und IEI des CTC. /NMI ist damit unbenutzt (gemessen).
-- **RAM-Größe:** 28× 2114 ergeben 14 KB, 4000h–77FFh. Der Bereich 7800h–7FFFh ist unbestückt.
-- **Host-Register:** U18/U19 bilden 16×8 Bit Dual-Port-RAM, die 16 Kommandoregister
-  xx00–xx0F (durch Netze belegt).
-- **Altplan:** 168 Netze durch Messung bestätigt, 26 widersprechen ihr, 146 neu,
-  8 ergänzen gemessene Netze. Im Altplan ist U86 als 74S38 eingetragen, laut BOM
-  ist es ein 74S08. Details in `netlist/hinweise.csv`.
+- **DMA addresses words:** the 12 address pins of the Z80 DMA (U139) known so far
+  are connected to the bus shifted by one (DMA A0 to bus A1 and so on). This fits the 16 bit
+  wide buffer memory.
+- **Jumper wire modification:** /BUSACK of the CPU (U140-23) goes through the inverter U54 (9→8)
+  to the enable input of the I/O decoder U44 (pin 18). Interpretation: the decoder is
+  disabled while the DMA has the bus. The original track at U44-18 is visibly cut on the
+  back. It came from the inverter U97 (13→12), whose input is on the
+  net of U116-6. U97-12 has had no load since the modification.
+- **RAM array:** in columns 1–3 the tracks of the front run from RAM to RAM
+  and jump by half a pin pitch under each RAM. This connects all signals
+  of a column except /CS (pin 8). Column 4 (U73 … U132) is wired differently
+  on the front.
+- **Interrupt chain:** U142-22 (PIO IEO) goes to U139-38 (DMA IEI), according to the image.
+- **Pins without a visible track:** of 169 measured inputs with a track none is on
+  GND/+5 V, of 163 without a track 29 are. A good half of the outputs without a track are
+  unused (20 of 36), with a track never (0 of 39).
+- **Sync byte 19h:** U52 (2521) compares with a hard-wired 19h: B0, B3, B4 high through
+  RN3, the other B inputs on GND (measured). The firmware writes 19h
+  as the first byte of the sector header and checks it when reading (`firmware.asm`, `ld a,19h`).
+- **CRC:** the select inputs S0–S2 of the 9401 (U56) are all on GND. According to the
+  Fairchild data sheet this selects CRC-16 (X¹⁶+X¹⁵+X²+1).
+- **CPU /BUSREQ:** U140-25 is driven by U68-8 (74LS00), not directly by the DMA
+  (U139-15). So the request goes through logic (measured).
+- **I/O and memory decoder:** /IORQ of the CPU (U140-20) enables the I/O decoder U44 (pin 19).
+  The inverted signal (U136-4) disables the decoder U65 (pin 5) during I/O accesses.
+  It also enables the flip-flops U103A and U113A only during I/O accesses
+  (/CLR), probably wait logic (nets measured, function derived).
+- **R1 = 56 Ω (green, blue, black):** termination of `SYSTEMCLK` (P2-A14, U48-1) to GND.
+  The opposite line `SYSTEMCLK-` (P2-B15, U48-2) has its termination in RN5-4. (GND and
+  P2-A14–U48-1 measured, connection of R1 to P2-A14 visible on the back.)
+- **PIO outputs to the drive (measured, all inverted by U59):** PA0 → P2-A7 (`CWD0-`,
+  direction), PA1 → P2-B8 (`CWD1-`, step), PA2 → P2-A6 (`DIRECTION-`), PA3 → P2-B9 (`ATTN-`).
+- **`DIRECTION-` (P2-A6) is the direction of the bus CB0–CB7:** PA2 goes directly to E32 and
+  inverted (U59-14) to E33 and P2-A6. E34 leads through U46-9 to the enable of the board's own
+  bus drivers U6 and U15. So the jumper selects the polarity: E33–E34 (BASF) inverted,
+  E32–E34 (IMI) direct. The signal has nothing to do with the head movement (nets measured,
+  meaning derived). Caution: with the jumper set the nets were wrongly one net.
+- **PB0 (Fault Reset)** goes to the NOR U96-6, the other input U96-5 is on the reset
+  (through U136). The output U96-4 goes
+  directly to P2-A19 (`MASTER_RESET-`, measured). Reset and PB0 = 1 pull the line low.
+- **Ports (measured):** 10h → CTC, 20h → PIO, 30h → clock U98-11 (host address 23–16),
+  50h → U135 → clock U105-3 (DMA path).
+- **Two finds from the simulation:** the one wait state of the manual only results with
+  inverting clock drivers. And E35–E37 define after how many words without a sync byte
+  reading starts anyway (BASF 8, IMI 16), so an unformatted sector does not hang.
+- **Clock drivers:** CLKDRV1 is next to U141 and drives the DMA clock (U139-7). Its
+  input (pin 3) comes from the flip-flop U103-8, whose D input U103-12 comes from U114-11
+  (AND of U103-8 and U93-9, measured),
+  CLKDRV2 is next to U142 and drives the clock of CPU, CTC and PIO; its input
+  (pin 3) is on U59-7 and U137-2 (measured). The numbers were swapped in the old schematic,
+  adapted in `netlist/old_schematic.csv`.
+- **PIO PB7** reads the bus signal P1-A12 (`ME-`) through U97.
+- **Jumper E38–E40 (write data to U49-5/6):** E38 comes from U47-10 (Q2), E39 from the input
+  of the same flip-flop (U47-12, U57-3). BASF (E38–E40) takes the data one clock later than
+  IMI (E39–E40) (nets measured, meaning derived).
+- **PIO PA2 is an output:** U142-13 enables the bus drivers for CB0–CB7 through U59, E33–E34
+  and U46 (firmware), so it does not read the drive select.
+- **PIO PA5:** U142-9 goes to U78-12 (D of the flip-flop) and U85-12 (measured).
+- **Common pull-up RN3-3:** preset and clear inputs of U93, U103, U113, U123 and
+  U137, also /NMI of the CPU and IEI of the CTC. So /NMI is unused (measured).
+- **RAM size:** 28× 2114 make 14 KB, 4000h–77FFh. The range 7800h–7FFFh is not populated.
+- **Host registers:** U18/U19 are a 16×8 bit dual-port RAM, the 16 command registers
+  xx00–xx0F (proven by nets).
+- **Old schematic:** 168 nets confirmed by measurement, 26 contradict it, 146 new,
+  8 add to measured nets. In the old schematic U86 is a 74S38, according to the BOM
+  it is a 74S08. Details in `netlist/hints.csv`.

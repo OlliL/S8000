@@ -10,10 +10,10 @@ complete schematic or from single sheets (export the .kicad_sch of the sheet).
 Several files are merged through their global net names. Measured partners that
 are not drawn yet are counted, they are not errors.
 
-Reference: netlist/netze.csv (measured nets) and netlist/pins.csv (pin status).
+Reference: netlist/nets.csv (measured nets) and netlist/pins.csv (pin status).
 Both are only read. Jumpers that are set on the board ("E26+E28 jumpered" in
 connections.csv) are treated as connections, although the measurements list both
-sides as separate nets. Pins with the status "Hinweis" or "offen", and pins that do
+sides as separate nets. Pins with the status "hint" or "open", and pins that do
 not occur in either file, are not measured: they never cause an error and are
 listed on their own.
 
@@ -35,7 +35,7 @@ def natural(text):
 
 
 def pin_id(ref, pin):
-    """Name of a schematic pin as it is used in netze.csv."""
+    """Name of a schematic pin as it is used in nets.csv."""
     ref = ref.replace(' ', '')
     if re.fullmatch(r'E\d+', ref):         # single terminals have no pin number
         return ref
@@ -47,10 +47,10 @@ def pin_id(ref, pin):
 def read_measured(folder):
     """Return (net of pin, rail of net, state of pin, traced nets)."""
     net_of, rail_of, state, traced = {}, {}, {}, set()
-    with open(os.path.join(folder, 'netze.csv'), newline='') as f:
+    with open(os.path.join(folder, 'nets.csv'), newline='') as f:
         for r in csv.DictReader(f):
-            rail = r['Versorgung'].strip()
-            net = 'rail ' + rail if rail else r['Netz']
+            rail = r['Supply'].strip()
+            net = 'rail ' + rail if rail else r['Net']
             if rail:
                 rail_of[net] = rail
             for p in r['Pins'].split():
@@ -59,17 +59,17 @@ def read_measured(folder):
     with open(os.path.join(folder, 'pins.csv'), newline='') as f:
         for r in csv.DictReader(f):
             p, s = r['Pin'], r['Status']
-            if s == 'gemessen, frei':
+            if s == 'measured, free':
                 state[p] = 'free'
                 net_of[p] = 'free ' + p
-            elif s.startswith('gemessen'):
+            elif s.startswith('measured'):
                 if p not in net_of:
-                    sys.exit(f'{p}: "{s}" in pins.csv, but not in netze.csv')
-                if s == 'gemessen':
+                    sys.exit(f'{p}: "{s}" in pins.csv, but not in nets.csv')
+                if s == 'measured':
                     traced.add(net_of[p])
             elif p in net_of:
-                sys.exit(f'{p}: "{s}" in pins.csv, but it has a net in netze.csv')
-            elif s.startswith('Versorgung'):
+                sys.exit(f'{p}: "{s}" in pins.csv, but it has a net in nets.csv')
+            elif s.startswith('supply'):
                 name = r['Name'].upper()
                 rail = 'GND' if 'GND' in name else '5V-' if '-' in name else '5V+'
                 state[p] = 'supply'
@@ -77,9 +77,9 @@ def read_measured(folder):
                 rail_of['rail ' + rail] = rail
             elif s.startswith('NC'):
                 state[p] = 'nc'
-            elif s.startswith('Hinweis'):
+            elif s.startswith('hint'):
                 state[p] = 'hint'
-            elif s == 'offen':
+            elif s == 'open':
                 state[p] = 'open'
             else:
                 sys.exit(f'{p}: unknown status "{s}" in pins.csv')
@@ -231,7 +231,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('netlist', nargs='+', help='netlist exported by kicad-cli (KiCad format)')
     ap.add_argument('-m', '--measured', default=os.path.join(HERE, 'netlist'),
-                    help='folder with netze.csv and pins.csv')
+                    help='folder with nets.csv and pins.csv')
     ap.add_argument('-v', '--verbose', action='store_true',
                     help='also list pins of drawn parts whose unit is not drawn')
     args = ap.parse_args()
@@ -269,7 +269,7 @@ def main():
 
     print('\nPins that are not measured:')
     for kind, title in (('hint', 'hint only'), ('open', 'open'),
-                        (None, 'no data (not in netze.csv or pins.csv)')):
+                        (None, 'no data (not in nets.csv or pins.csv)')):
         by_ref = defaultdict(list)
         for p in drawn:
             if state.get(p) == kind:

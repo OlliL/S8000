@@ -1,0 +1,637 @@
+Source,Net name,Class,Pins,Nets touched,Note
+old schematic,IOREQ,confirmed,U133-2 U133-4 U136-3 U140-20,N569,
+old schematic,MREQ,confirmed,U134-5 U140-19,N024,
+old schematic,PROM_SEL,confirmed,U27-18 U28-18 U65-15,N023,
+old schematic,RD,confirmed,U133-5 U140-21,N442,
+old schematic,RFSH,confirmed,U65-6 U140-28,N216,
+old schematic,RST,confirmed,U134-2 U140-26,N495,
+old schematic,WR,confirmed,U133-1 U140-22,N690,
+old schematic,CA0,confirmed,U27-8 U28-8 U140-30,N404,
+old schematic,CA1,confirmed,U27-7 U28-7 U140-31,N403,
+old schematic,CA2,confirmed,U27-6 U28-6 U140-32,N402,
+old schematic,CA3,confirmed,U27-5 U28-5 U140-33,N401,
+old schematic,CA4,confirmed,U27-4 U28-4 U140-34,N468,
+old schematic,CA5,confirmed,U27-3 U28-3 U140-35,N467,
+old schematic,CA6,confirmed,U27-2 U28-2 U140-36,N466,
+old schematic,CA7,confirmed,U27-1 U28-1 U140-37,N465,
+old schematic,CA8,confirmed,U27-23 U28-23 U140-38,N472,
+old schematic,CA9,confirmed,U27-22 U28-22 U140-39,N471,
+old schematic,CA10,confirmed,U27-19 U28-19 U140-40,N470,
+old schematic,CA12,contradiction,U27-20 U54-1 U140-2,N029 N030 N596,
+old schematic,CA13,confirmed,U65-1 U140-3,N658,
+old schematic,CA14,confirmed,U65-2 U140-4,N659,
+old schematic,CA15,confirmed,U65-3 U140-5,N660,
+old schematic,CD0,confirmed,U27-9 U28-9 U140-14,N308,
+old schematic,CD1,confirmed,U27-10 U28-10 U140-15,N309,
+old schematic,CD2,confirmed,U27-11 U28-11 U140-12,N310,
+old schematic,CD3,confirmed,U27-13 U28-13 U140-8,N311,
+old schematic,CD4,confirmed,U27-14 U28-14 U140-7,N313,
+old schematic,CD5,confirmed,U27-15 U28-15 U140-9,N314,
+old schematic,CD6,confirmed,U27-16 U28-16 U140-10,N315,
+old schematic,CD7,confirmed,U27-17 U28-17 U140-13,N316,
+old schematic,IOREQ,confirmed,U65-5 U136-4,N662,
+old schematic,M1,confirmed,U134-3 U134-4,N786,
+old schematic,CS0,confirmed,U70-8 U71-8 U74-15,N680,
+old schematic,CS1,confirmed,U74-14 U80-8 U81-8,N688,
+old schematic,CS2,confirmed,U74-13 U89-8 U90-8,N687,
+old schematic,CS3,confirmed,U74-12 U99-8 U100-8,N686,
+old schematic,CS4,confirmed,U74-11 U109-8 U110-8,N685,
+old schematic,CS5,confirmed,U74-10 U119-8 U120-8,N684,
+old schematic,CS6,confirmed,U74-9 U129-8 U130-8,N683,
+old schematic,CS7,confirmed,U72-8 U73-8 U84-15,N681,
+old schematic,CS8,confirmed,U82-8 U83-8 U84-14,N702,
+old schematic,CS9,confirmed,U84-13 U91-8 U92-8,N708,
+old schematic,CS10,confirmed,U84-12 U101-8 U102-8,N707,
+old schematic,CS11,confirmed,U84-11 U111-8 U112-8,N706,
+old schematic,CS12,confirmed,U84-10 U121-8 U122-8,N705,
+old schematic,CS13,confirmed,U131-8 U132-8,N704,
+old schematic,MEM_WR,confirmed,U70-10 U71-10 U72-10 U73-10 U80-10 U81-10 U82-10 U83-10 U89-10 U90-10 U91-10 U92-10 U94-3 U99-10 U100-10 U101-10 U102-10 U109-10 U110-10 U111-10 U112-10 U119-10 U120-10 U121-10 U122-10 U129-10 U130-10 U131-10 U132-10,N509,
+old schematic,NMI,confirmed,U93-1 U93-4,N223,
+old schematic,RD,confirmed,U25-1 U26-1,N442,
+old schematic,SRAM_SEL_2,confirmed,U29-13 U74-3 U84-3,N484,
+old schematic,WR,confirmed,U93-2 U94-2,N690,
+old schematic,A0,confirmed,U54-3 U64-12,N404,
+old schematic,A1,confirmed,U70-5 U71-5 U72-5 U73-5 U80-5 U81-5 U82-5 U83-5 U89-5 U90-5 U91-5 U92-5 U99-5 U100-5 U101-5 U102-5 U109-5 U110-5 U111-5 U112-5 U119-5 U120-5 U121-5 U122-5 U129-5 U130-5 U131-5 U132-5,N403,
+old schematic,A2,confirmed,U70-6 U71-6 U72-6 U73-6 U80-6 U81-6 U82-6 U83-6 U89-6 U90-6 U91-6 U92-6 U99-6 U100-6 U101-6 U102-6 U109-6 U110-6 U111-6 U112-6 U119-6 U120-6 U121-6 U122-6 U129-6 U130-6 U131-6 U132-6,N402,
+old schematic,A3,confirmed,U70-7 U71-7 U72-7 U73-7 U80-7 U81-7 U82-7 U83-7 U89-7 U90-7 U91-7 U92-7 U99-7 U100-7 U101-7 U102-7 U109-7 U110-7 U111-7 U112-7 U119-7 U120-7 U121-7 U122-7 U129-7 U130-7 U131-7 U132-7,N401,
+old schematic,A4,confirmed,U70-4 U71-4 U72-4 U73-4 U80-4 U81-4 U82-4 U83-4 U89-4 U90-4 U91-4 U92-4 U99-4 U100-4 U101-4 U102-4 U109-4 U110-4 U111-4 U112-4 U119-4 U120-4 U121-4 U122-4 U129-4 U130-4 U131-4 U132-4,N468,
+old schematic,A5,confirmed,U70-3 U71-3 U72-3 U73-3 U80-3 U81-3 U82-3 U83-3 U89-3 U90-3 U91-3 U92-3 U99-3 U100-3 U101-3 U102-3 U109-3 U110-3 U111-3 U112-3 U119-3 U120-3 U121-3 U122-3 U129-3 U130-3 U131-3 U132-3,N467,
+old schematic,A6,confirmed,U70-2 U71-2 U72-2 U73-2 U80-2 U81-2 U82-2 U83-2 U89-2 U90-2 U91-2 U92-2 U99-2 U100-2 U101-2 U102-2 U109-2 U110-2 U111-2 U112-2 U119-2 U120-2 U121-2 U122-2 U129-2 U130-2 U131-2 U132-2,N466,
+old schematic,A7,confirmed,U70-1 U71-1 U72-1 U73-1 U80-1 U81-1 U82-1 U83-1 U89-1 U90-1 U91-1 U92-1 U99-1 U100-1 U101-1 U102-1 U109-1 U110-1 U111-1 U112-1 U119-1 U120-1 U121-1 U122-1 U129-1 U130-1 U131-1 U132-1,N465,
+old schematic,A8,confirmed,U70-17 U71-17 U72-17 U73-17 U80-17 U81-17 U82-17 U83-17 U89-17 U90-17 U91-17 U92-17 U99-17 U100-17 U101-17 U102-17 U109-17 U110-17 U111-17 U112-17 U119-17 U120-17 U121-17 U122-17 U129-17 U130-17 U131-17 U132-17,N472,
+old schematic,A9,confirmed,U70-16 U71-16 U72-16 U73-16 U80-16 U81-16 U82-16 U83-16 U89-16 U90-16 U91-16 U92-16 U99-16 U100-16 U101-16 U102-16 U109-16 U110-16 U111-16 U112-16 U119-16 U120-16 U121-16 U122-16 U129-16 U130-16 U131-16 U132-16,N471,
+old schematic,A10,confirmed,U70-15 U71-15 U72-15 U73-15 U80-15 U81-15 U82-15 U83-15 U89-15 U90-15 U91-15 U92-15 U99-15 U100-15 U101-15 U102-15 U109-15 U110-15 U111-15 U112-15 U119-15 U120-15 U121-15 U122-15 U129-15 U130-15 U131-15 U132-15,N470,
+old schematic,A11,confirmed,U74-1 U84-1,N027,
+old schematic,A12,confirmed,U74-2 U84-2,N029,
+old schematic,D0,confirmed,U25-3 U26-3,N308,
+old schematic,D1,confirmed,U25-5 U26-5,N309,
+old schematic,D2,confirmed,U25-7 U26-7,N310,
+old schematic,D3,confirmed,U25-9 U26-9,N311,
+old schematic,D4,confirmed,U25-2 U26-2,N313,
+old schematic,D5,confirmed,U25-4 U26-4,N314,
+old schematic,D6,confirmed,U25-6 U26-6,N315,
+old schematic,D7,confirmed,U25-8 U26-8,N316,
+old schematic,DM0,confirmed,U25-17 U70-14 U80-14 U89-14 U99-14 U109-14 U119-14 U129-14,N450,
+old schematic,DM1,confirmed,U25-15 U70-13 U80-13 U89-13 U99-13 U109-13 U119-13 U129-13,N448,
+old schematic,DM2,confirmed,U25-13 U70-12 U80-12 U89-12 U99-12 U109-12 U119-12 U129-12,N446,
+old schematic,DM3,confirmed,U25-11 U70-11 U80-11 U89-11 U99-11 U109-11 U119-11 U129-11,N444,
+old schematic,DM4,confirmed,U25-18 U71-14 U81-14 U90-14 U100-14 U110-14 U120-14 U130-14,N451,
+old schematic,DM5,confirmed,U25-16 U71-13 U81-13 U90-13 U100-13 U110-13 U120-13 U130-13,N449,
+old schematic,DM6,confirmed,U25-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N447,
+old schematic,DM7,confirmed,U25-12 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N445,
+old schematic,DM8,confirmed,U26-17 U72-14 U82-14 U91-14 U101-14 U111-14 U121-14 U131-14,N461,
+old schematic,DM9,confirmed,U26-15 U72-13 U82-13 U91-13 U101-13 U111-13 U121-13 U131-13,N459,
+old schematic,DM10,confirmed,U26-13 U72-12 U82-12 U91-12 U101-12 U111-12 U121-12 U131-12,N457,
+old schematic,DM11,confirmed,U26-11 U72-11 U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N455,
+old schematic,DM12,confirmed,U26-18 U73-14 U83-14 U92-14 U102-14 U112-14 U122-14 U132-14,N462,
+old schematic,DM13,confirmed,U26-16 U73-13 U83-13 U92-13 U102-13 U112-13 U122-13 U132-13,N460,
+old schematic,DM14,confirmed,U26-14 U73-12 U83-12 U92-12 U102-12 U112-12 U122-12 U132-12,N458,
+old schematic,DM15,confirmed,U26-12 U73-11 U83-11 U92-11 U102-11 U112-11 U122-11 U132-11,N456,
+old schematic,DMA_BAO,confirmed,U64-1 U64-13,N575,
+old schematic,BUSREQ,confirmed,U68-8 U96-11,N676,
+old schematic,EXTBAI,confirmed,U95-4 U107-10 U107-12,N047,
+old schematic,EXTBAO,confirmed,U107-8 U127-12,N070,
+old schematic,EXTBUSREQ,confirmed,U97-3 U127-3 U127-11,N090,
+old schematic,OEa,confirmed,U135-6 U136-1,N678,
+old schematic,CD7,confirmed,U105-2 U139-27,N316,
+old schematic,DMA_BAO,confirmed,U97-13 U116-6 U135-4,N575,
+old schematic,DMA_CLOCK,confirmed,CLKDRV1-6 U139-7,N014,also (pin no. uncertain): TP2-1
+old schematic,U68D_11,contradiction,U68-11 U85-13,N670 N677,
+old schematic,LAS,confirmed,U9-11 U10-11,N328,
+old schematic,S,confirmed,U4-5 U5-12 U18-3 U19-3 U37-10,N277,
+old schematic,W,confirmed,U4-9 U5-1 U38-1,N281,
+old schematic,A0,confirmed,U9-3 U18-2 U18-10,N320,
+old schematic,A1,confirmed,U9-4 U18-1 U18-12,N321,
+old schematic,A2,confirmed,U9-7 U18-15 U18-27,N324,
+old schematic,A3,confirmed,U9-8 U18-17 U18-26,N325,
+old schematic,A4,confirmed,U9-18 U19-2 U19-10,N331,
+old schematic,A5,confirmed,U9-17 U19-1 U19-12,N330,
+old schematic,A6,confirmed,U9-14 U19-15 U19-27,N329,
+old schematic,A7,confirmed,U9-13 U19-17 U19-26,N298,
+old schematic,CA0,confirmed,U18-24 U19-24,N404,
+old schematic,CA1,confirmed,U18-23 U19-23,N403,
+old schematic,CA2,confirmed,U18-22 U19-22,N402,
+old schematic,CA3,confirmed,U18-21 U19-21,N401,
+old schematic,DRB0,confirmed,U9-2 U11-2 U18-4 U19-4,N319,
+old schematic,DRB1,confirmed,U9-5 U11-1 U18-5 U19-5,N322,
+old schematic,DRB2,confirmed,U9-6 U11-4 U18-6 U19-6,N323,
+old schematic,DRB3,confirmed,U9-9 U11-5 U18-7 U19-7,N326,
+old schematic,YA5,contradiction,U19-13 U19-16,N314 N315,
+old schematic,DMA_CLK,confirmed,U103-8 U104-13,N012,
+old schematic,PA0,confirmed,U22-5 U31-5 U32-14,N424,
+old schematic,PA1,confirmed,U22-6 U31-6 U32-13,N425,
+old schematic,PA2,confirmed,U22-7 U31-7 U32-12,N426,
+old schematic,PA3,confirmed,U22-4 U31-4 U32-11,N038,
+old schematic,PA4,confirmed,U22-3 U23-14 U31-3,N037,
+old schematic,PA5,contradiction,U22-2 U23-13 U31-2 U78-12,N423 N698,
+old schematic,PA6,confirmed,U22-1 U23-12 U31-1,N422,
+old schematic,PA7,contradiction,U14-14 U22-15 U23-11 U31-15 U66-9,N386 N429 N667,
+old schematic,PA8,confirmed,U22-14 U31-14,N386,
+old schematic,U68D_11,confirmed,U78-2 U86-9,N670,
+old schematic,EXTBAI,contradiction,P1-A3 P1-A27 P1-B3 P1-C3,N047 N065 N070 N090,
+old schematic,IORD,confirmed,U45-12 U133-9 U134-13,N520,
+old schematic,S,confirmed,U69-7 U126-1,N277,
+old schematic,OEa,contradiction,U69-1 U69-19 U79-5 U88-1 U98-1 U135-1 U135-12,N678 N699,
+old schematic,RST,confirmed,U115-2 U115-12 U136-11,N495,
+old schematic,A0,confirmed,U16-2 U20-5 U34-3 U108-18 U138-18,N320,
+old schematic,A1,confirmed,U16-5 U20-6 U34-5 U108-3 U138-17,N321,
+old schematic,A2,confirmed,U16-6 U20-3 U34-7 U108-16 U138-16,N324,
+old schematic,A3,confirmed,U16-9 U20-4 U34-9 U108-5 U138-15,N325,
+old schematic,A4,confirmed,U16-19 U34-2 U108-14 U138-14,N331,
+old schematic,A5,confirmed,U16-16 U34-4 U85-5 U108-7 U138-13,N330,
+old schematic,A6,confirmed,U16-15 U21-12 U34-6 U108-12 U138-12,N329,
+old schematic,A7,confirmed,U6-11 U16-12 U34-8 U108-9 U138-11,N298,
+old schematic,A8,confirmed,U17-2 U35-3 U118-18 U128-18,N334,
+old schematic,A9,confirmed,U17-5 U35-5 U118-3 U128-17,N335,
+old schematic,A10,confirmed,U17-6 U35-7 U118-16 U128-16,N336,
+old schematic,A11,confirmed,U17-9 U35-9 U118-5 U128-15,N337,
+old schematic,A12,confirmed,U17-19 U35-2 U118-14 U128-14,N342,
+old schematic,A13,confirmed,U17-16 U35-4 U118-7 U128-13,N341,
+old schematic,A14,confirmed,U17-15 U35-6 U118-12 U128-12,N340,
+old schematic,A15,confirmed,U17-12 U35-8 U118-9 U128-11,N339,
+old schematic,AD0,confirmed,P1-A26 U138-2,N064,
+old schematic,AD1,confirmed,P1-B26 U138-3,N085,
+old schematic,AD2,confirmed,P1-C26 U138-4,N104,
+old schematic,AD3,confirmed,P1-A25 U138-5,N063,
+old schematic,AD4,confirmed,P1-B25 U138-6,N084,
+old schematic,AD5,confirmed,P1-C25 U138-7,N103,
+old schematic,AD6,confirmed,P1-A24 U138-8,N062,
+old schematic,AD7,confirmed,P1-B24 U138-9,N083,
+old schematic,AD8,confirmed,P1-C24 U128-2,N102,
+old schematic,AD9,confirmed,P1-A23 U128-3,N061,
+old schematic,AD10,confirmed,P1-B23 U128-4,N082,
+old schematic,AD11,confirmed,P1-A22 U128-5,N060,
+old schematic,AD12,confirmed,P1-B22 U128-6,N081,
+old schematic,AD13,confirmed,P1-C22 U128-7,N100,
+old schematic,AD14,confirmed,P1-A21 U128-8,N059,
+old schematic,AD15,confirmed,P1-B21 U128-9,N080,
+old schematic,AD16,confirmed,P1-C21 U98-2,N099,
+old schematic,AD17,confirmed,P1-A20 U98-5,N058,
+old schematic,AD18,confirmed,P1-B20 U98-6,N079,
+old schematic,AD19,confirmed,P1-C20 U98-9,N098,
+old schematic,AD20,confirmed,P1-A19 U98-12,N057,
+old schematic,AD21,confirmed,P1-B19 U98-15,N078,
+old schematic,AD22,confirmed,P1-A18 U98-16,N056,
+old schematic,AD23,confirmed,P1-B18 U98-19,N077,
+old schematic,CD0,confirmed,U16-3 U17-3 U20-12 U142-19,N308,
+old schematic,CD1,confirmed,U16-4 U17-4 U20-11 U142-20,N309,
+old schematic,CD2,confirmed,U16-7 U17-7 U20-14 U142-1,N310,
+old schematic,CD3,confirmed,U16-8 U17-8 U20-13 U142-40,N311,
+old schematic,CD4,contradiction,U12-2 U16-13 U17-13 U142-39,N313 N316,
+old schematic,CD5,contradiction,U16-14 U17-14 U142-38,N314 N315,
+old schematic,CD6,contradiction,U16-17 U17-17 U142-3,N314 N315,
+old schematic,CD7,contradiction,U12-12 U16-18 U17-18 U142-2,N313 N316,
+old schematic,DMA_C5_WAIT,confirmed,U29-2 U44-1 U75-13,N477,
+old schematic,LEXTBCLK,confirmed,CLKDRV2-3 U59-7 U93-11 U114-10 U137-2,N016,
+old schematic,OEa,confirmed,U93-10 U95-13,N699,
+old schematic,U5_3,confirmed,U21-11 U85-4,N286,
+old schematic,U5_6,confirmed,U6-13 U20-1 U20-2 U30-5,N287,
+old schematic,U30_11,confirmed,U12-1 U12-13,N350,
+old schematic,YA0,confirmed,U88-3 U98-3,N308,
+old schematic,YA1,confirmed,U88-4 U98-4,N309,
+old schematic,YA2,confirmed,U88-7 U98-7,N310,
+old schematic,YA3,confirmed,U88-8 U98-8,N311,
+old schematic,YA4,confirmed,U88-13 U98-13,N313,
+old schematic,YA5,contradiction,U88-14 U88-17 U98-14 U98-17,N314 N315,
+old schematic,YA6,confirmed,U88-18 U98-18,N316,
+old schematic,Net-(P1-/AS),confirmed,P1-B12 U69-11,N076,
+old schematic,Net-(P1-/B/W),confirmed,P1-B9 U88-15,N073,
+old schematic,Net-(P1-/CAI),confirmed,P1-A2 P1-B2,N046,
+old schematic,Net-(P1-/DS),confirmed,P1-C12 U69-13,N095,
+old schematic,Net-(P1-/INT2),confirmed,P1-B8 U127-8,N072,
+old schematic,Net-(P1-/ME),confirmed,P1-A12 U97-1,N055,
+old schematic,Net-(P1-/MMAI),confirmed,P1-A4 P1-B4,N048,
+old schematic,Net-(P1-/R/W),confirmed,P1-A9 U69-14 U69-15,N052,
+old schematic,Net-(P1-/RESET),confirmed,P1-A1 U106-1,N045,
+old schematic,Net-(P1-/WAIT),confirmed,P1-B1 U75-2,N069,
+old schematic,Net-(P1-BCLK),confirmed,P1-C27 U59-13,N105,
+old schematic,Net-(P1-IEI1),confirmed,P1-A7 P1-B7,N051,
+old schematic,Net-(P1-IEI2),confirmed,P1-A6 U117-2 U117-5,N050,
+old schematic,Net-(P1-IEI3),confirmed,P1-A5 P1-B5,N049,
+old schematic,Net-(P1-IEO2),confirmed,P1-B6 U117-3,N071,
+old schematic,Net-(P1-MCLK),confirmed,P1-B27 U59-11,N086,
+old schematic,Net-(P1-ST0),confirmed,P1-A11 U79-1 U88-2,N054,
+old schematic,Net-(P1-ST1),confirmed,P1-B11 U79-6 U88-5,N075,
+old schematic,Net-(P1-ST2),confirmed,P1-A10 U79-2 U88-6,N053,
+old schematic,Net-(P1-ST3),confirmed,P1-B10 U79-3 U88-9,N074,
+old schematic,Net-(P1-ST4),confirmed,P1-C10 U79-4 U88-12,N093,
+old schematic,Net-(U1-/Eout),confirmed,U1-19 U3-5,N250,
+old schematic,Net-(U1-A0),confirmed,U1-2 U10-12,N241,
+old schematic,Net-(U1-A1),confirmed,U1-4 U10-15,N242,
+old schematic,Net-(U1-A2),confirmed,U1-6 U10-16,N243,
+old schematic,Net-(U1-A3),confirmed,U1-8 U10-19,N244,
+old schematic,Net-(U1-A4),confirmed,U1-11 U10-9,N246,
+old schematic,Net-(U1-A5),confirmed,U1-13 U10-6,N247,
+old schematic,Net-(U1-A6),confirmed,U1-15 U10-5,N248,
+old schematic,Net-(U1-A7),confirmed,U1-17 U10-2,N249,
+old schematic,Net-(U1-B0),confirmed,U1-3 U2-1,N214,also (pin no. uncertain): RN1-10
+old schematic,Net-(U1-B1),confirmed,U1-5 U2-2,N213,also (pin no. uncertain): RN1-9
+old schematic,Net-(U1-B2),confirmed,U1-7 U2-3,N212,also (pin no. uncertain): RN1-8
+old schematic,Net-(U1-B3),confirmed,U1-9 U2-4,N211,also (pin no. uncertain): RN1-7
+old schematic,Net-(U1-B4),confirmed,U1-12 U2-5,N210,also (pin no. uncertain): RN1-6
+old schematic,Net-(U1-B5),confirmed,U1-14 U2-6,N209,also (pin no. uncertain): RN1-5
+old schematic,Net-(U1-B6),confirmed,U1-16 U2-7,N208,also (pin no. uncertain): RN1-4
+old schematic,Net-(U1-B7),confirmed,U1-18 U2-8,N207,also (pin no. uncertain): RN1-3
+old schematic,Net-(U3-A0),confirmed,U3-1 U9-19,N260,
+old schematic,Net-(U3-A1),confirmed,U3-2 U9-16,N261,
+old schematic,Net-(U3-A2),confirmed,U3-3 U9-15,N262,
+old schematic,Net-(U3-E1),confirmed,U3-4 U9-12,N263,
+old schematic,Net-(U3-E3),confirmed,U3-6 U97-8,N264,
+old schematic,Net-(U3-O0),confirmed,U3-15 U4-2 U4-10,N273,
+old schematic,Net-(U3-O1),confirmed,U3-14 U4-13,N272,
+old schematic,Net-(U4A-~-Pad3),confirmed,U4-3 U4-4,N276,
+old schematic,Net-(U4D-~-Pad11),confirmed,U4-11 U5-13,N282,
+old schematic,Net-(U5A-~-Pad2),contradiction,U5-2 U5-4 U5-11,N275 N285,
+old schematic,Net-(U11A-~-Pad3),confirmed,U11-3 U11-13,N344,
+old schematic,Net-(U11B-~-Pad6),confirmed,U11-6 U11-12,N345,
+old schematic,Net-(U11D-~-Pad11),confirmed,U4-12 U5-10 U11-11,N283,
+old schematic,Net-(U12A-Cp),confirmed,U12-3 U12-11 U20-7,N348,
+old schematic,Net-(U12A-Q),confirmed,U12-5 U142-31,N352,
+old schematic,Net-(U12B-Q),confirmed,U6-12 U12-9,N299,
+old schematic,Net-(U14-Cep),confirmed,U14-7 U23-7 U32-7 U32-10 U38-3 U39-15,N379,
+old schematic,Net-(U14-Cet),confirmed,U14-10 U23-15,N382,
+old schematic,Net-(U14-Cp),confirmed,U14-2 U23-2 U32-2 U38-5 U39-2 U48-4 U49-1 U49-2 U63-7,N238,
+old schematic,Net-(U14-~{MR}),confirmed,U14-1 U23-1 U32-1 U39-1 U95-8,N374,
+old schematic,Net-(U14-~{Pe}),contradiction,U14-9 U23-9 U32-9 U38-9 U39-9 U86-6,N381 N709,
+old schematic,Net-(U15-O0),confirmed,U7-4 U15-2,N302,
+old schematic,Net-(U18-/OE_A),confirmed,U18-20 U19-20 U36-11,N400,
+old schematic,Net-(U18-/OE_B),confirmed,U4-6 U18-19 U19-19,N278,
+old schematic,Net-(U18-/WE2),confirmed,U4-8 U5-9 U18-25 U19-25,N280,
+old schematic,Net-(U18-LE),confirmed,U18-8 U18-9 U19-8 U19-9,N222,also (pin no. uncertain): R2-2
+old schematic,Net-(U21A-Q),confirmed,U21-5 U67-2 U124-9,N415,
+old schematic,Net-(U22-/G),confirmed,U22-13 U78-6,N019,
+old schematic,Net-(U22-Q0),confirmed,U22-12 U86-10,N228,
+old schematic,Net-(U22-Q1),contradiction,U22-11 U96-8,N229 N577,
+old schematic,Net-(U23-Cet),confirmed,U23-10 U32-15,N436,
+old schematic,Net-(U25-CE),confirmed,U25-19 U29-6,N452,
+old schematic,Net-(U26-CE),confirmed,U26-19 U29-8,N463,
+old schematic,Net-(U28-~{G}),contradiction,U28-20 U54-2,N475 N597,
+old schematic,Net-(U30D-~-Pad13),contradiction,U30-13 U37-8,N494 N495,
+old schematic,Net-(U31-/G),contradiction,U31-13 U47-4 U57-4 U78-8,N021 N527,
+old schematic,Net-(U37C-~-Pad9),confirmed,U5-8 U37-9,N289,
+old schematic,Net-(U38A-~-Pad2),contradiction,U4-1 U5-5 U38-2,N275 N285,
+old schematic,Net-(U38F-~-Pad12),confirmed,U38-12 U68-9,N533,
+old schematic,Net-(U40-INH_A),contradiction,U7-5 U40-3 U40-4 U40-5 U40-6 U40-10 U47-1 U48-5 U48-6 U48-8 U56-2 U77-1 U77-10 U78-4 U78-10 U87-13 U95-11,N031 N032 N548,
+old schematic,Net-(U40-IN_A1),contradiction,U40-1 U40-2 U49-3 U49-4 U49-10 U78-1 U78-9 U86-12,N547 N697,
+old schematic,Net-(U43-/CLR),contradiction,U43-9 U53-9 U76-2 U76-4,N547 N548,
+old schematic,Net-(U43-B),confirmed,U43-2 U48-9,N553,
+old schematic,Net-(U47-Cp),confirmed,U38-6 U47-9 U56-1,N528,
+old schematic,Net-(U47-D1),confirmed,U47-2 U47-5 U67-10,N576,
+old schematic,Net-(U47-D2),confirmed,U47-12 U57-3,N041,also (pin no. uncertain): JP?-1
+old schematic,Net-(U47-D3),confirmed,U47-13 U67-5 U77-5,N578,
+old schematic,Net-(U47-Q1),contradiction,U47-7 U57-5 U96-9,N229 N577,
+old schematic,Net-(U47-Q3),confirmed,U47-15 U95-9,N579,
+old schematic,Net-(U48-2A),confirmed,U48-12 U49-8,N156,also (pin no. uncertain): RN7-6
+old schematic,Net-(U48-2B),confirmed,U48-11 U49-9,N123,also (pin no. uncertain): RN7-5
+old schematic,Net-(U49-IN_B1),confirmed,U49-5 U49-6,N042,also (pin no. uncertain): JP?-2
+old schematic,Net-(U50-Cp),confirmed,U50-11 U51-11 U67-8,N581,
+old schematic,Net-(U54B-~-Pad4),confirmed,U54-4 U64-2,N598,
+old schematic,Net-(U56-ER),confirmed,U56-13 U66-12,N611,
+old schematic,Net-(U56-Q),confirmed,U56-12 U67-1,N610,
+old schematic,Net-(U57A-~-Pad1),confirmed,U57-1 U86-13,N612,
+old schematic,Net-(U57A-~-Pad2),confirmed,U57-2 U67-3,N613,
+old schematic,Net-(U57C-~-Pad8),confirmed,U57-8 U67-9,N615,
+old schematic,Net-(U58-/CLR),confirmed,U58-9 U76-8,N624,
+old schematic,Net-(U58-Q1),addition,U58-4 U68-12,N622 N623,
+old schematic,Net-(U58-Q2),addition,U58-5 U68-13,N622 N623,
+old schematic,Net-(U58-Q4),confirmed,U58-10 U68-10,N625,
+old schematic,Net-(U63-PE),confirmed,U57-6 U63-15,N614,
+old schematic,Net-(U65-E1),confirmed,U65-4 U134-6,N661,
+old schematic,Net-(U65-O6),confirmed,U64-4 U65-9,N654,
+old schematic,Net-(U65-O7),confirmed,U64-5 U65-7,N655,
+old schematic,Net-(U66A-~{Q}),confirmed,U66-6 U67-4,N666,
+old schematic,Net-(U66B-Cd),contradiction,U66-13 U78-1 U86-8,N670 N697,
+old schematic,Net-(U66B-Cp),confirmed,U66-11 U96-10,N669,
+old schematic,Net-(U74-E2),confirmed,U29-9 U64-3 U74-5,N482,
+old schematic,Net-(U74-E3),confirmed,U29-5 U29-10 U29-11 U74-6 U84-6,N480,
+old schematic,Net-(U76C-~-Pad10),confirmed,U76-10 U85-11,N692,
+old schematic,Net-(U77A-~{Q}),confirmed,U57-10 U77-6 U95-10,N617,
+old schematic,Net-(U77B-Q),confirmed,U68-5 U76-12 U77-9,N674,
+old schematic,Net-(U78A-Q),confirmed,U76-5 U78-5,N548,
+old schematic,Net-(U78B-Cp),confirmed,U68-3 U78-11,N672,
+old schematic,Net-(U84-E2),confirmed,U29-4 U64-11 U84-5,N479,
+old schematic,Net-(U87B-Q),confirmed,U86-5 U87-9,N714,
+old schematic,Net-(U87B-Sd),confirmed,U85-8 U87-10,N712,
+old schematic,Net-(U93A-Q),confirmed,U93-5 U94-1,N718,
+old schematic,Net-(U93B-D),confirmed,U75-3 U93-12,N689,
+old schematic,Net-(U93B-Q),confirmed,U93-9 U94-10 U114-12,N719,
+old schematic,Net-(U95B-~-Pad5),confirmed,U95-5 U97-6,N724,
+old schematic,Net-(U103B-Q),confirmed,U68-4 U77-11 U103-9 U124-2,N673,
+old schematic,Net-(U104A-~-Pad1),confirmed,U95-2 U104-1,N662,
+old schematic,Net-(U105A-Cp),confirmed,U105-3 U135-8,N717,
+old schematic,Net-(U105A-Q),confirmed,U76-9 U105-5 U117-9,N691,
+old schematic,Net-(U105A-~{Q}),confirmed,U105-6 U135-5,N726,
+old schematic,Net-(U105B-Cd),confirmed,U95-3 U105-13,N723,
+old schematic,Net-(U105B-Q),confirmed,U105-9 U107-9 U127-1 U127-2,N743,
+old schematic,Net-(U105B-Sd),confirmed,U95-6 U105-10,N725,
+old schematic,Net-(U105B-~{Q}),confirmed,U105-8 U107-13,N742,
+old schematic,Net-(U106-D1),confirmed,U106-2 U106-5,N746,
+old schematic,Net-(U106-D2),confirmed,U106-7 U106-12,N748,
+old schematic,Net-(U106-D3),confirmed,U106-10 U106-13,N750,
+old schematic,Net-(U107B-~-Pad5),confirmed,U107-5 U117-8,N755,
+old schematic,Net-(U107D-~-Pad11),confirmed,U107-11 U117-10,N756,
+old schematic,Net-(U108-OEa),confirmed,U108-1 U108-19 U118-1 U118-19,N757,
+old schematic,Net-(U115A-~-Pad1),confirmed,U85-6 U115-1,N711,
+old schematic,Net-(U115C-~-Pad9),confirmed,U115-9 U116-11,N495,
+old schematic,Net-(U116B-~-Pad5),confirmed,U96-13 U116-5,N730,
+old schematic,Net-(U123A-~{Q}),confirmed,U123-6 U124-4,N774,
+old schematic,Net-(U123B-Q),confirmed,U123-9 U124-5,N775,
+old schematic,Net-(U124B-~-Pad6),confirmed,U75-1 U124-6,N523,
+old schematic,Net-(U124C-~-Pad10),confirmed,U67-6 U124-10,N671,
+old schematic,Net-(U125A-Cd),confirmed,U115-3 U125-1,N765,
+old schematic,Net-(U127D-~-Pad13),confirmed,U97-4 U97-5 U127-13,N732,
+old schematic,Net-(U134D-~-Pad12),confirmed,U36-9 U37-5 U45-9 U134-12,N518,
+old schematic,Net-(U139-/BAI),confirmed,U96-12 U107-6 U139-14,N729,
+old schematic,Net-(U139-/BAO),confirmed,U116-4 U139-13,N768,
+old schematic,Net-(U139-/BUSREQ),confirmed,U38-13 U139-15,N218,
+old schematic,Net-(U140-/M1),confirmed,U134-1 U140-27,N785,
+old schematic,Net-(U141-CLK/TRG2),confirmed,U66-1 U68-1 U141-21,N304,
+old schematic,Net-(U142-PB6),contradiction,U21-8 U142-33,N418 N419,
+image,B001,confirmed,U1-3 U2-1,N214,back
+image,B002,confirmed,U1-5 U2-2,N213,back
+image,B003,confirmed,U1-7 U2-3,N212,back
+image,B004,confirmed,U1-9 U2-4,N211,back
+image,B005,confirmed,U1-19 U3-5,N250,back
+image,B006,confirmed,U3-14 U4-13,N272,back
+image,B007,confirmed,U3-15 U4-2,N273,back
+image,B008,confirmed,U4-1 U5-4,N275,back
+image,B009,confirmed,U4-3 U4-4,N276,back
+image,B010,confirmed,U4-8 U5-9 U19-25,N280,back+front
+image,B011,confirmed,U4-11 U5-13,N282,back
+image,B012,confirmed,U4-12 U5-10,N283,back
+image,B013,confirmed,U5-2 U5-5,N285,back
+image,B014,confirmed,U5-6 U6-13,N287,back
+image,B015,confirmed,U6-2 U7-3,N292,back
+image,B016,confirmed,U6-3 U8-4,N141,back
+image,B017,confirmed,U6-5 U7-6,N293,back
+image,B018,confirmed,U6-6 U8-3,N109,back
+image,B019,confirmed,U6-12 U12-9,N299,back
+image,B020,confirmed,U7-12 U8-11,N148,back
+image,B021,confirmed,U8-15 U15-14,N314,back
+image,B022,confirmed,U8-16 U15-17,N315,back
+image,B023,confirmed,U9-2 U18-4,N319,back
+image,B024,confirmed,U9-5 U18-5,N322,back
+image,B025,confirmed,U9-6 U18-6,N323,back
+image,B026,confirmed,U9-9 U18-7,N326,back
+image,B027,confirmed,U9-11 U10-11,N328,back
+image,B028,confirmed,U9-14 U19-15 U19-27,N329,back
+image,B029,confirmed,U9-17 U19-1,N330,back
+image,B030,confirmed,U9-18 U19-2,N331,back
+image,B031,confirmed,U11-1 U19-5,N322,back
+image,B032,confirmed,U11-2 U19-4,N319,back
+image,B033,confirmed,U11-4 U19-6,N323,back
+image,B034,confirmed,U11-5 U19-7,N326,back
+image,B035,confirmed,U11-10 U19-16,N315,back
+image,B036,confirmed,U12-2 U19-11,N313,back
+image,B037,confirmed,U12-12 U19-18,N316,back
+image,B038,confirmed,U16-1 U17-1,N392,back
+image,B039,confirmed,U18-1 U18-12,N321,back
+image,B040,confirmed,U18-2 U18-10,N320,back
+image,B041,confirmed,U18-8 U18-9,N222,back
+image,B042,confirmed,U18-15 U18-27,N324,back
+image,B043,confirmed,U18-17 U18-26,N325,back
+image,B044,confirmed,U19-8 U19-9,N222,back
+image,B045,confirmed,U19-17 U19-26,N298,back
+image,B046,confirmed,U20-1 U20-2,N287,back
+image,B047,confirmed,U20-13 U28-13,N311,back
+image,B048,confirmed,U21-2 U31-10,N232,back
+image,B049,confirmed,U21-3 U23-2,N238,back
+image,B050,confirmed,U22-1 U23-12,N422,back
+image,B051,confirmed,U22-2 U23-13,N423,back
+image,B052,confirmed,U22-3 U23-14,N037,back
+image,B053,confirmed,U22-15 U23-11,N429,back
+image,B054,confirmed,U23-7 U32-10,N379,front
+image,B055,confirmed,U25-1 U26-1 U37-13,N442,back
+image,B056,confirmed,U25-19 U29-6,N452,back
+image,B057,confirmed,U26-19 U29-8,N463,back
+image,B058,confirmed,U27-1 U28-1,N465,back
+image,B059,confirmed,U27-2 U28-2,N466,back
+image,B060,confirmed,U27-3 U28-3,N467,back
+image,B061,confirmed,U27-4 U28-4,N468,back
+image,B062,confirmed,U27-5 U28-5,N401,back
+image,B063,confirmed,U27-6 U28-6,N402,back
+image,B064,confirmed,U27-7 U28-7,N403,back
+image,B065,confirmed,U27-18 U28-18,N023,back
+image,B066,confirmed,U27-19 U28-19,N470,back
+image,B067,confirmed,U27-21 U28-21,N028,back
+image,B068,confirmed,U27-22 U28-22,N471,back
+image,B069,confirmed,U27-23 U28-23,N472,back
+image,B070,confirmed,U28-8 U36-1,N404,back+front+manual correction uncertain
+image,B071,confirmed,U29-10 U29-11,N480,back
+image,B072,confirmed,U31-4 U32-11,N038,back
+image,B073,confirmed,U31-5 U32-14,N424,back
+image,B074,confirmed,U31-6 U32-13,N425,back
+image,B075,confirmed,U31-7 U32-12,N426,back
+image,B076,confirmed,U32-7 U39-15,N379,back
+image,B077,confirmed,U34-1 U35-1,N509,back
+image,B078,confirmed,U34-19 U35-19,N511,back
+image,B079,confirmed,U36-2 U36-5 U37-6,N515,back
+image,B080,confirmed,U37-4 U44-5,N524,back
+image,B081,confirmed,U37-5 U45-9,N518,back
+image,B082,confirmed,U38-5 U39-2,N238,back
+image,B083,confirmed,U38-9 U39-9,N381,back
+image,B084,confirmed,U40-1 U40-2 U49-10,N547,back
+image,B085,confirmed,U40-3 U40-4 U48-8,N031,back
+image,B086,confirmed,U40-5 U40-6,N548,back
+image,B087,confirmed,U41-1 U42-1 U46-3,N552,back
+image,B088,confirmed,U41-2 U41-3,N450,back
+image,B089,confirmed,U41-4 U41-5,N448,back
+image,B090,confirmed,U41-6 U41-7,N446,back
+image,B091,confirmed,U41-8 U41-9,N444,back
+image,B092,confirmed,U41-11 U42-11,N488,back
+image,B093,confirmed,U41-12 U41-13,N445,back
+image,B094,confirmed,U41-14 U41-15,N447,back
+image,B095,confirmed,U41-16 U41-17,N449,back
+image,B096,confirmed,U41-18 U41-19,N451,back
+image,B097,confirmed,U42-2 U42-3,N461,back
+image,B098,confirmed,U42-4 U42-5,N459,back
+image,B099,confirmed,U42-6 U42-7,N457,back
+image,B100,confirmed,U42-8 U42-9,N455,back
+image,B101,confirmed,U42-12 U42-13,N456,back
+image,B102,confirmed,U42-14 U42-15,N458,back
+image,B103,confirmed,U42-16 U42-17,N460,back
+image,B104,confirmed,U42-18 U42-19,N462,back
+image,B105,confirmed,U43-1 U43-2,N553,back
+image,B106,confirmed,U43-8 U53-8,N238,back
+image,B107,confirmed,U43-9 U53-9,N548,back
+image,B108,confirmed,U43-13 U53-1 U53-2,N561,back+front
+image,B109,confirmed,U45-1 U55-15,N570,front
+image,B110,confirmed,U45-10 U45-13,N567,back
+image,B111,confirmed,U47-1 U48-5 U48-6 U77-10,N031,back+front
+image,B112,confirmed,U47-2 U47-5,N576,back
+image,B113,confirmed,U48-4 U49-1 U49-2,N238,back
+image,B114,confirmed,U48-11 U49-9,N123,back
+image,B115,confirmed,U48-12 U49-8,N156,back
+image,B116,confirmed,U49-3 U49-4,N547,back
+image,B117,confirmed,U49-5 U49-6,N042,back
+image,B118,confirmed,U50-1 U51-1,N580,back
+image,B119,confirmed,U50-11 U51-11,N581,back
+image,B120,confirmed,U51-3 U52-2 U53-3,N582,back
+image,B121,confirmed,U51-4 U52-4 U53-4,N583,back
+image,B122,confirmed,U51-7 U52-6 U53-5,N584,back
+image,B123,confirmed,U51-8 U52-8 U53-6,N585,back
+image,B124,confirmed,U52-19 U54-1,N596,back
+image,B125,confirmed,U54-3 U64-12,N404,front
+image,B126,confirmed,U55-1 U55-4,N478,back
+image,B127,confirmed,U55-2 U55-5,N602,back
+image,B128,confirmed,U55-9 U58-8,N603,back
+image,B129,confirmed,U55-10 U55-13,N604,back
+image,B130,confirmed,U56-11 U57-11,N609,back
+image,B131,confirmed,U57-6 U63-15,N614,back
+image,B132,confirmed,U57-10 U77-6,N617,back+front
+image,B133,confirmed,U58-4 U68-13,N622,front
+image,B134,confirmed,U60-7 U70-12,N446,front
+image,B135,confirmed,U60-8 U70-11 U80-11 U89-11,N444,front+RAM rule
+image,B136,confirmed,U60-11 U61-11,N600,back
+image,B137,confirmed,U60-13 U71-11 U81-11 U90-11 U100-11 U110-11 U120-11 U130-11,N445,back+RAM rule
+image,B138,confirmed,U60-14 U71-12 U81-12 U90-12 U100-12 U110-12 U120-12 U130-12,N447,back+RAM rule
+image,B139,confirmed,U60-17 U71-13,N449,back
+image,B140,confirmed,U60-18 U71-14,N451,back
+image,B141,confirmed,U61-3 U72-14,N461,back
+image,B142,confirmed,U61-4 U72-13,N459,back
+image,B143,confirmed,U61-7 U72-12 U82-12 U91-12,N457,back+RAM rule
+image,B144,confirmed,U61-8 U72-11,N455,back
+image,B145,confirmed,U61-13 U73-11,N456,back
+image,B146,confirmed,U61-14 U73-12,N458,back
+image,B147,confirmed,U61-17 U73-13,N460,back
+image,B148,confirmed,U61-18 U73-14,N462,back
+image,B149,confirmed,U64-4 U65-9,N654,back
+image,B150,confirmed,U64-5 U65-7,N655,back
+image,B151,confirmed,U66-1 U68-1,N304,back
+image,B152,confirmed,U68-4 U124-2,N673,back+front
+image,B153,confirmed,U69-11 U69-18,N076,back
+image,B154,confirmed,U69-13 U69-16,N095,back
+image,B155,confirmed,U69-14 U69-15,N052,back
+image,B156,confirmed,U70-1 U80-1,N465,RAM rule
+image,B157,confirmed,U70-3 U80-3 U89-3 U99-3 U109-3,N467,RAM rule
+image,B158,confirmed,U70-4 U80-4,N468,RAM rule
+image,B159,confirmed,U70-7 U80-7 U89-7 U99-7 U109-7,N401,RAM rule
+image,B160,confirmed,U70-8 U71-8 U74-15,N680,back
+image,B161,confirmed,U70-10 U80-10 U89-10 U99-10 U109-10,N509,RAM rule
+image,B162,confirmed,U70-15 U80-15 U89-15 U99-15,N470,RAM rule
+image,B163,confirmed,U70-16 U80-16 U89-16 U99-16 U109-16,N471,RAM rule
+image,B164,confirmed,U70-17 U80-17 U89-17,N472,RAM rule
+image,B165,confirmed,U71-1 U81-1 U90-1 U100-1,N465,RAM rule
+image,B166,confirmed,U71-2 U81-2 U90-2,N466,RAM rule
+image,B167,confirmed,U71-3 U81-3 U90-3 U100-3,N467,RAM rule
+image,B168,confirmed,U71-5 U81-5,N403,RAM rule
+image,B169,confirmed,U71-6 U81-6 U90-6,N402,RAM rule
+image,B170,confirmed,U71-7 U81-7 U90-7 U100-7 U110-7 U120-7 U130-7,N401,RAM rule
+image,B171,confirmed,U71-10 U81-10 U90-10 U100-10 U110-10 U120-10 U130-10,N509,RAM rule
+image,B172,confirmed,U71-16 U81-16 U90-16 U100-16 U110-16 U120-16,N471,RAM rule
+image,B173,confirmed,U71-17 U81-17,N472,RAM rule
+image,B174,confirmed,U72-1 U82-1 U91-1,N465,RAM rule
+image,B175,confirmed,U72-2 U82-2 U91-2,N466,RAM rule
+image,B176,confirmed,U72-3 U82-3 U91-3 U101-3,N467,RAM rule
+image,B177,confirmed,U72-6 U82-6,N402,RAM rule
+image,B178,confirmed,U72-10 U82-10 U91-10 U101-10 U111-10 U121-10,N509,RAM rule
+image,B179,confirmed,U72-15 U82-15 U91-15 U101-15,N470,RAM rule
+image,B180,confirmed,U72-16 U82-16 U91-16 U101-16 U111-16,N471,RAM rule
+image,B181,confirmed,U72-17 U82-17 U91-17 U101-17 U111-17 U121-17 U131-17,N472,RAM rule
+image,B182,confirmed,U73-8 U84-15,N681,back+front
+image,B183,confirmed,U74-9 U129-8 U130-8,N683,back
+image,B184,confirmed,U74-10 U119-8 U120-8,N684,back
+image,B185,confirmed,U74-11 U109-8 U110-8,N685,back
+image,B186,confirmed,U74-12 U99-8 U100-8,N686,back
+image,B187,confirmed,U74-13 U89-8 U90-8,N687,back
+image,B188,confirmed,U74-14 U80-8 U81-8,N688,back
+image,B189,confirmed,U76-2 U76-4 U78-9,N547,back
+image,B190,confirmed,U76-5 U78-5,N548,back
+image,B191,confirmed,U76-12 U77-9,N674,back
+image,B192,confirmed,U78-1 U86-8,N697,back
+image,B193,confirmed,U78-2 U86-9,N670,back
+image,B194,confirmed,U79-4 U88-12,N093,back
+image,B195,confirmed,U80-2 U89-2 U99-2,N466,RAM rule
+image,B196,confirmed,U80-12 U89-12 U99-12 U109-12,N446,RAM rule
+image,B197,confirmed,U80-13 U89-13,N448,RAM rule
+image,B198,confirmed,U81-13 U90-13,N449,RAM rule
+image,B199,confirmed,U82-4 U91-4,N468,RAM rule
+image,B200,confirmed,U82-7 U91-7 U101-7 U111-7 U121-7 U131-7,N401,RAM rule
+image,B201,confirmed,U82-8 U84-14,N702,back
+image,B202,confirmed,U82-11 U91-11 U101-11 U111-11 U121-11 U131-11,N455,RAM rule
+image,B203,confirmed,U82-14 U91-14,N461,RAM rule
+image,B204,confirmed,U84-10 U121-8 U122-8,N705,back
+image,B205,confirmed,U84-11 U111-8,N706,back
+image,B206,confirmed,U84-12 U101-8,N707,back
+image,B207,confirmed,U84-13 U91-8,N708,back
+image,B208,confirmed,U85-1 U86-6,N709,back
+image,B209,confirmed,U85-2 U86-3,N710,back
+image,B210,confirmed,U86-2 U87-5,N713,back
+image,B211,confirmed,U86-5 U87-9,N714,back
+image,B212,confirmed,U90-17 U100-17,N472,RAM rule
+image,B213,confirmed,U92-10 U94-3,N509,back
+image,B214,confirmed,U93-1 U93-4,N223,back
+image,B215,confirmed,U93-2 U94-2,N690,back
+image,B216,confirmed,U93-5 U94-1,N718,back
+image,B217,confirmed,U93-9 U94-10,N719,back
+image,B218,confirmed,U95-3 U96-1 U105-13,N723,back+front
+image,B219,confirmed,U95-4 U107-10 U107-12,N047,back
+image,B220,confirmed,U95-5 U97-6,N724,back
+image,B221,confirmed,U95-6 U105-10,N725,front
+image,B222,confirmed,U97-4 U97-5,N732,back
+image,B223,confirmed,U99-11 U109-11,N444,RAM rule
+image,B224,confirmed,U100-5 U110-5,N403,RAM rule
+image,B225,confirmed,U100-6 U110-6 U120-6,N402,RAM rule
+image,B226,confirmed,U100-14 U110-14 U120-14 U130-14,N451,RAM rule
+image,B227,confirmed,U101-2 U111-2 U121-2 U131-2,N466,RAM rule
+image,B228,confirmed,U101-4 U111-4,N468,RAM rule
+image,B229,confirmed,U101-5 U111-5,N403,RAM rule
+image,B230,confirmed,U101-6 U111-6,N402,RAM rule
+image,B231,confirmed,U101-12 U111-12 U121-12 U131-12,N457,RAM rule
+image,B232,confirmed,U103-1 U104-1,N662,back
+image,B233,confirmed,U103-6 U104-5,N722,back
+image,B234,confirmed,U103-8 U104-13,N012,back
+image,B235,confirmed,U105-5 U117-9,N691,back
+image,B236,confirmed,U105-8 U107-13,N742,back
+image,B237,confirmed,U105-9 U107-9,N743,back
+image,B238,confirmed,U106-2 U106-5,N746,back
+image,B239,confirmed,U106-10 U106-13,N750,back
+image,B240,confirmed,U107-5 U117-8,N755,back
+image,B241,confirmed,U109-2 U119-2,N466,RAM rule
+image,B242,confirmed,U110-15 U120-15,N470,RAM rule
+image,B243,confirmed,U110-17 U120-17,N472,RAM rule
+image,B244,confirmed,U111-3 U121-3 U131-3,N467,RAM rule
+image,B245,confirmed,U113-1 U113-2,N662,back
+image,B246,confirmed,U113-4 U113-13,N223,back
+image,B247,confirmed,U113-5 U124-13,N758,back
+image,B248,confirmed,U113-6 U113-12,N734,back
+image,B249,confirmed,U113-9 U124-12,N759,back
+image,B250,confirmed,U114-3 U114-4,N761,back
+image,B251,confirmed,U115-9 U115-12 U116-11,N495,back
+image,B252,confirmed,U116-10 U116-13,N676,back
+image,B253,confirmed,U117-2 U117-5,N050,back
+image,B254,confirmed,U117-4 U125-9 U126-5,N770,back
+image,B255,confirmed,U117-6 U127-9 U127-10,N753,back+front
+image,B256,confirmed,U119-7 U129-7,N401,RAM rule
+image,B257,confirmed,U119-11 U129-11,N444,RAM rule
+image,B258,confirmed,U121-16 U131-16,N471,RAM rule
+image,B259,confirmed,U123-2 U134-11,N771,back
+image,B260,confirmed,U123-3 U124-3,N772,back
+image,B261,confirmed,U123-6 U124-4,N774,back
+image,B262,confirmed,U123-9 U124-5,N775,back
+image,B263,confirmed,U123-10 U123-13,N223,back
+image,B264,confirmed,U125-3 U126-3,N776,back
+image,B265,confirmed,U125-5 U126-4,N752,back
+image,B266,confirmed,U125-10 U126-11,N778,back
+image,B267,confirmed,U126-2 U136-13,N700,front
+image,B268,confirmed,U127-1 U127-2,N743,back
+image,B269,confirmed,U131-8 U132-8,N704,back
+image,B270,confirmed,U131-15 U140-40,N470,RAM rule
+image,B271,confirmed,U133-1 U140-22,N690,front
+image,B272,confirmed,U133-2 U133-4,N569,back
+image,B273,confirmed,U133-9 U134-13,N520,back
+image,B274,confirmed,U133-12 U134-12 U135-10,N518,back
+image,B275,confirmed,U134-3 U134-4 U139-26 U142-37,N786,back
+image,B276,confirmed,U135-1 U135-6 U136-1,N678,back
+image,B277,confirmed,U136-3 U142-36,N569,back
+image,B278,confirmed,U136-5 U142-32,N781,back
+image,B279,confirmed,U137-1 U137-4,N223,back
+image,B280,confirmed,U139-12 U140-19,N024,back
+image,B281,confirmed,U139-18 U140-5,N660,back
+image,B282,confirmed,U139-19 U140-4,N659,back
+image,B283,confirmed,U139-20 U140-3,N658,back
+image,B284,confirmed,U139-38 U142-22,N788,back
+image,B285,confirmed,U140-20 U141-10,N569,back
+image,D1,confirmed,U54-9 U140-23,N601,jumper wire on the back
+image,D2,confirmed,U44-18 U54-8,N568,jumper wire on the back
+image,D3,confirmed,U24-10 U33-15,N153,jumper wire on the back

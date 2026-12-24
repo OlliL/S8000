@@ -1,0 +1,4 @@
+Fixed probe,Against,Connected to,Reason
+U59-3 U94-8 U44-4 U135-2 U113-6,U103-2 U103-12 U104-2 U104-5 U104-9 U104-10 U104-12 U113-11 U114-9 U123-2 U123-3 U123-4 U123-12 U124-4 U124-10 U124-12 U124-13,U103-2 U103-11(!) U104-3(!) U113-12(!) U123-11(!) U124-1(!) ,"group 20b: clip all five together, sweep only these inputs"
+U114-5,U103-3 U103-5 U103-6 U104-6 U104-8 U104-11 U113-5 U113-8 U113-9 U114-6 U114-8 U114-11 U123-5 U123-6 U123-8 U124-3 U124-8 U124-11,-,"input without partner, looking for the driver"
+U103-3,U103-5 U103-6 U104-6 U104-8 U104-11 U113-5 U113-8 U113-9 U114-6 U114-8 U114-11 U123-5 U123-6 U123-8 U124-3 U124-8 U124-11,U116-9,"input without partner, looking for the driver"

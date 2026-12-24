@@ -1,0 +1,10 @@
+Fixed probe,Against,Connected to,Reason
+U86-8,U66-13 U78-1,U78-1,"expected, not found (close to clips)"
+U58-5,U68-12,U68-12,cross-check of U58-4/U68-13
+U135-11,U108-1 U78-12 U95-4,U108-1,"output, not assigned to a clip yet"
+P1-A3,U95-4 U108-1 U78-12,U95-4,not assigned to a clip yet
+U85-9,U58-4 U67-8 U77-6 U78-12 U86-8 U95-4 U96-1 U108-1U67-8,,not assigned to a clip yet
+U115-10,U58-4 U67-8 U77-6 U78-12 U86-8 U95-4 U96-1 U108-1,U86-8,not assigned to a clip yet
+U78-12,U77-8 U77-9,U85-12,driver missing
+U67-8,U50-11 U51-11,U50-11 U51-11,assignment so far only from the old schematic
+U108-1,U108-19 U118-1 U118-19,U108-19 U118-1 U118-19,assignment so far only from the old schematic

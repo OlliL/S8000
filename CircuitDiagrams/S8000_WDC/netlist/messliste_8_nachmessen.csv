@@ -1,8 +1,0 @@
-Feste Spitze,Gegen,Verbunden mit,Grund
-U49-5,U49-6 U49-7,U49-6,"U49-6 erwartet, U49-7 (GND) notiert: evtl. verzählt"
-U97-4,U97-5,U97-5,"erwartet, nicht gefunden (nahe Klemme)"
-U78-2,U68-11 U85-13,U85-13,"Altplan: ein Netz, U68-11 wäre der Treiber"
-U63-13,U57-1 U49-5 U78-2 U48-9 U59-7 U77-9 U88-5 U97-4U57-1,U57-1,"gefunden, Klemme unklar"
-U66-13,U97-4 U77-9 U57-1 U59-7 U48-9 U49-5 U78-2 U88-5,U78-2,"gefunden, Klemme unklar"
-U59-17,U48-9 U97-4 U77-9 U57-1 U59-7 U49-5 U78-2 U88-5,U59-7,"gefunden, Klemme unklar"
-E40,U49-5 U48-9 U57-1 U59-7 U77-9 U78-2 U88-5 U97-4,E49-5,"gefunden, Klemme unklar"

@@ -1,9 +1,0 @@
-Feste Spitze,Gegen,Verbunden mit,Grund
-TP1,U140-6 U139-7 CLKDRV1-3 CLKDRV2-3,U140-6,"CPU CLOCK, vermutlich U140-6"
-TP2,U139-7 U140-6 CLKDRV1-3 CLKDRV2-3,U139-7,"DMA CLOCK, vermutlich U139-7"
-TP3,U48-4 U48-9 U49-1 U48-1,U48-4,"DRIVE CLOCK, vermutlich U48-4"
-TP4,GND,GND,GND
-DS1+,5V+ GND,5V+,"LED READ bei U9, Anode"
-DS2+,5V+ GND,5V+,"LED bei U25, Anode"
-DS1-,GND 5V+ dann ganze Platine,E30,"LED READ bei U9, Kathode, Treiber gesucht"
-DS2-,GND 5V+ dann ganze Platine,U31-13,"LED bei U25, Kathode, Treiber gesucht"

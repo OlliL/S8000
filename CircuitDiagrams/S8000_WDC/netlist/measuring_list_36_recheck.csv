@@ -1,0 +1,7 @@
+Fixed probe,Against,Connected to,Reason
+P2-A19,"U59-5 U59-9 U127-6 U46-6 U46-11 GND, else everything",U96-4,"MASTER RESET-; at connector P2 (next to U8 to U59), not P1"
+U96-4,"U59-15 U97-11 U127-4 U127-5 U46-4 U46-5 U46-12 U46-13 U57-12 U57-13 U67-12 U67-13 U117-12 U117-13, else everything",P2-A19,output of the NOR with PIO PB0
+U59-5,"P2 (all contacts), else everything",nothing,"last free driver of U59, input U59-15"
+U140-6,CLKDRV2-6 CLKDRV1-6,CLKDRV2-6,"Z80 clock, probably CLKDRV2-6 (CLKDRV2 = next to U142)"
+CLKDRV2-3,U59-7 CLKDRV1-3,U59-7 U137-2,"clock input, U59-7 according to the old schematic"
+CLKDRV1-3,U59-7 U137-5 U137-6 U137-8 U137-9 U140-6,bottom via under U141 between pin 22/23. Where to? No idea,clock input of the driver for the DMA

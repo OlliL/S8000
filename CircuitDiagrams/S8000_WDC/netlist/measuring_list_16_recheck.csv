@@ -1,0 +1,6 @@
+Fixed probe,Against,Connected to,Reason
+U43-13,U53-1 U53-2 U50-13,U53-1 U53-2 U50-13,"U53-1/-2 in the image, not found; U50-13 found, clip unclear"
+U50-13,U43-13 U53-5 U54-2 U64-6 U45-2,U43-13,"found, clip unclear"
+U75-4,U45-2 U43-13 U54-2 U64-6 U53-5 U74-11 U84-12,U64-6 ,"found, clip unclear"
+U64-10,U43-13 U45-2 U53-5 U54-2 U64-6 U74-11 U84-12,U75-11(!),cannot be measured because of the clips
+U74-5,U43-13 U45-2 U53-5 U54-2 U64-6 U74-11 U84-12,U64-3(!) ,cannot be measured because of the clips

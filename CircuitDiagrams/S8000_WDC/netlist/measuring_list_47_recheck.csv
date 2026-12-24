@@ -1,0 +1,9 @@
+Fixed probe,Against,Connected to,Reason
+TP1,U140-6 U139-7 CLKDRV1-3 CLKDRV2-3,U140-6,"CPU CLOCK, probably U140-6"
+TP2,U139-7 U140-6 CLKDRV1-3 CLKDRV2-3,U139-7,"DMA CLOCK, probably U139-7"
+TP3,U48-4 U48-9 U49-1 U48-1,U48-4,"DRIVE CLOCK, probably U48-4"
+TP4,GND,GND,GND
+DS1+,5V+ GND,5V+,"LED READ at U9, anode"
+DS2+,5V+ GND,5V+,"LED at U25, anode"
+DS1-,GND 5V+ then the whole board,E30,"LED READ at U9, cathode, looking for the driver"
+DS2-,GND 5V+ then the whole board,U31-13,"LED at U25, cathode, looking for the driver"

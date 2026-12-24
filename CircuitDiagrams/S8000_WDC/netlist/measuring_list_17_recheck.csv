@@ -1,0 +1,6 @@
+Fixed probe,Against,Connected to,Reason
+U21-5,U67-2 U124-9,U67-2 U124-9,gap in the CSV? U124-9 only in the old schematic
+U22-11,U96-8 U96-9 U47-7 U57-5,U96-9,"CSV: U96-9, old schematic: U96-8; U47-7 and U57-5 to U96-9 according to the old schematic"
+U38-6,U56-1 U47-9,U56-1 U47-9,gap in the CSV? U47-9 only in the old schematic
+U54-1,U52-19 U140-2 U27-20,U52-19,"to U52-19 according to the image, to U140-2 and U27-20 according to the old schematic"
+U66-9,U22-15 U23-11 U22-14,-,only in the old schematic

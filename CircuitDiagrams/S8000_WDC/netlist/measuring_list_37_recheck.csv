@@ -1,0 +1,2 @@
+Fixed probe,Against,Connected to,Reason
+CLKDRV1-3,"U103-5 U103-12 U123-5 U123-12 U113-8 U123-8 U113-11, else everything",,"clock input of the driver for the DMA. The track probably passes U133, U123 and U113 on the right to U103"

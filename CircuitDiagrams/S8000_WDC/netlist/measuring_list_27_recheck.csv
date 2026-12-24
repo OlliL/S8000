@@ -1,0 +1,3 @@
+Fixed probe,Against,Connected to,Reason
+U49-9,U48-11 U48-12 U49-8 U49-12 U49-13,-,low resistance (63) to GND through RN7; only a value close to 0 counts as a connection
+U49-8,U48-12 U48-11 U49-12 U49-13,U48-12,same; taken out of group 28

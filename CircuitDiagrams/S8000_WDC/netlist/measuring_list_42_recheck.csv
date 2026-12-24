@@ -1,0 +1,6 @@
+Fixed probe,Against,Connected to,Reason
+U50-1,U54-6 U64-8 U75-6 U104-6,u75-6,"output enable of the read registers U50/U51, source missing"
+U60-11,U54-6 U64-8 U75-6 U104-6,u54-6,"clock of the write registers U60/U61, source missing"
+U118-8,U65-1 U65-2 U65-3 U139-17,U65-2,"address driver, probably A13 to A15"
+U118-11,U65-1 U65-2 U65-3 U139-17,U65-3,"address driver, probably A13 to A15"
+U118-13,U65-1 U65-2 U65-3 U139-17,u65-1,"address driver, probably A13 to A15"

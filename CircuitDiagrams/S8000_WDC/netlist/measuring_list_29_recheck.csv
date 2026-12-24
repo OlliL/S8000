@@ -1,0 +1,5 @@
+Fixed probe,Against,Connected to,Reason
+U76-3,U66-3 U46-9,U66-3,"output, clip unclear"
+U59-14,U46-9 U66-3,U46-9,"output (inverted drive select), clip unclear"
+U62-15,U57-6 U117-8 U106-7 U46-9 U66-3,U57-6,"input SH/LD, probably together with U63-15 to U57-6"
+U87-4,U106-7 U117-8 U57-6 U46-9 U66-3,U57-6,"input /PR1, clip unclear"

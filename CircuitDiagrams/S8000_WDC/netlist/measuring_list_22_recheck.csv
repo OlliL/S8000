@@ -1,0 +1,5 @@
+Fixed probe,Against,Connected to,Reason
+U103-2,U113-6 U59-3 U94-8 U44-4 U104-3,U113-6  ,"found in 20b, clip unclear; U113-6 according to the image"
+U103-3,U116-9 U103-11 U59-3 U116-8 U116-10 U116-12,-,"contradiction: U116-9 beeps with U103-3, but with U103-11 in list 20"
+U59-3,U116-9 U103-11,U116-9 U103-11,cross-check of that
+U114-5,U134-1 U134-2 U134-3 U134-4 U134-5 U134-6 U134-8 U134-9 U134-10 U134-11 U134-12 U134-13,U135-3 (the track goes to the via next to U134-4/5 and then on the bottom to U135-3),according to the image a track on the front runs under U124 towards U134

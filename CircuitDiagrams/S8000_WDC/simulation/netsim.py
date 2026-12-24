@@ -1,6 +1,6 @@
 """Event-driven simulation of the measured WDC net list.
 
-Every TTL part of the board is created from netlist/pins.csv and netlist/netze.csv; the
+Every TTL part of the board is created from netlist/pins.csv and netlist/nets.csv; the
 connections are never written down here. The Z80, its DMA, PIO and CTC, the host and
 the drive are replaced by processes in scenarios.py that drive the measured nets of
 their pins. Times are in nanoseconds. Gate delays are typical data sheet values.
@@ -34,17 +34,17 @@ class Sim:
         self.seq = 0
         self.pin2net = {}
         self.const = {}
-        for r in rows(os.path.join(BOARD, 'netlist', 'netze.csv')):
+        for r in rows(os.path.join(BOARD, 'netlist', 'nets.csv')):
             for p in r['Pins'].split():
-                self.pin2net[p] = r['Netz']
-            if r['Versorgung']:
-                self.const[r['Netz']] = 0 if r['Versorgung'] == 'GND' else 1
+                self.pin2net[p] = r['Net']
+            if r['Supply']:
+                self.const[r['Net']] = 0 if r['Supply'] == 'GND' else 1
         self.names = collections.defaultdict(dict)      # part -> pin name -> pin number
         self.types = {}
         for r in rows(os.path.join(BOARD, 'netlist', 'pins.csv')):
             part, pin = r['Pin'].rsplit('-', 1)
             self.names[part][r['Name']] = pin
-            self.types[part] = r['Typ']
+            self.types[part] = r['Type']
         for pair in jumpers:
             a, b = pair.split()
             self.join(a, b)

@@ -817,7 +817,7 @@ a measuring error in the net list, a mistake in this text.
 
 | Part | Source | Trust |
 |---|---|---|
-| connections, jumpers | `netlist/netze.csv`, `pins.csv`; fitted jumpers | measured |
+| connections, jumpers | `netlist/nets.csv`, `pins.csv`; fitted jumpers | measured |
 | PROMs | `firmware/WDC/u22.bin`, `u31.bin` | read from the chips |
 | logic functions | data sheets | high |
 | gate delays | typical values for LS and S types, no variation | order of effects reliable, single nanoseconds not |

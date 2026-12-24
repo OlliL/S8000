@@ -1,0 +1,8 @@
+Fixed probe,Against,Connected to,Reason
+U98-16,P1-A18 P1-B18 P1-C18,P1-A18,"P1-18 noted without row; A18 = AD22, assumed"
+U128-5,P1-A22 P1-B22 P1-C22,P1-A22,"P1-22 noted without row; A22 = AD11, assumed"
+U127-8,P1-B8 P1-B2 P1-A2,P1-B8,P1-B2 (CAO-) noted; P1-B8 (INT2-) according to the old schematic
+P1-B2,P1-A2 U137-9 U117-1 U107-4 U97-9,P1-A2,"P1-B2 noted, clip unclear"
+U140-23,U107-4 U97-9 U117-1 U137-9,U107-4,"output /BUSACK, clip unclear"
+U136-6,U117-1 U97-9 U107-4 U137-9,U117-1,"output, clip unclear"
+U79-15,U97-9 U107-4 U117-1 U137-9,U97-9,"output, clip unclear"

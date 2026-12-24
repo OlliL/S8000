@@ -1,0 +1,20 @@
+Fixed probe,Against,Connected to,Reason
+U47-5,U47-2 U67-10,U47-2 U67-10,"group 23: was missing, but visible on the back as short track U47-2 – U47-5"
+U142-15,U59-2 U59-4 U59-8 U59-15,U59-2 ,"PIO PA0 direction, probably U59-2 or U59-4"
+U142-14,U59-2 U59-4 U59-8 U59-15,U59-4,"PIO PA1 step, probably U59-2 or U59-4"
+U142-12,U59-8 U59-2 U59-4 U59-15,U59-8,"PIO PA3, probably U59-8"
+U142-27,U59-2 U59-4 U59-15 U97-11 U46-12 U46-13,U96-6,"PIO PB0 Fault Reset, looking for inverter or driver"
+P2-A7,U59-18 U59-16 U59-5 U59-9,U59-18,CWD0- direction
+P2-B8,U59-18 U59-16 U59-5 U59-9,U59-16,CWD1- step
+P2-A6,U59-18 U59-16 U59-5 U59-9 U127-6 U46-6 U46-11,U59-14 U46-9 any more?,"DIRECTION-, perhaps free"
+P2-A19,U59-18 U59-16 U59-5 U59-9 U127-6 U46-6 U46-11,"is connected, but not to the ones listed here",MASTER RESET-
+U142-4,U44-3 U44-2 U44-6,U44-3,"PIO /CE, probably U44-3 (port 20h)"
+U141-16,U44-2 U44-3 U44-6,U44-2,"CTC /CE, probably U44-2 (port 10h)"
+U133-11,U88-11 U98-11 U106-9 U113-11 U125-11 U137-3 U137-11,U98-11 (no others measured),"latch clock port 30h, probably U88-11 or U98-11"
+U44-6,U46-1 U46-4 U46-5 U46-12 U46-13 U57-12 U57-13 U75-12 U106-9 U126-12 U135-9,U135-9,"port 50h, looking for the gate of the write pulse"
+U66-12,U56-13 U56-12,U56-13,"CRC error, probably U56-13"
+U67-1,U56-12 U56-13,U56-12,"CRC data output, probably U56-12"
+U97-1,P1-A12 P1-B9 P1-C9,P1-A12,"input of the inverter to PIO PB7, ME- (P1-A12) according to the old schematic"
+U140-16,U141-12 U139-37 U142-23,U141-12 U139-37 U142-23,"CPU /INT, common interrupt line"
+U142-24,U141-11 U139-36,U141-11,"PIO IEI, probably CTC IEO"
+U140-6,U141-15 U142-25 U139-7,U141-15 U142-25,Z80 clock

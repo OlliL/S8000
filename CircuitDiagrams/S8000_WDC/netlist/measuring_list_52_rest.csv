@@ -1,0 +1,6 @@
+Group,Fixed probe,Against,Found,Expected
+52a,RN3-4,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nothing,"Pull-up 1 k, probably free"
+52b,RN3-5,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nothing,"Pull-up 1 k, probably free"
+52c,RN4-2,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nothing,"Pull-up 4.7 k, probably free"
+52d,RN1-2,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nothing,"Pull-up 10 k, probably free"
+52e,P2-A9,"P2-A8 (GND), in the ohms range; then U24-1 against U24-7",P2-A8/P2-A9: diode test: 6 // U24-1/U24-7: diode test: 6,Please enter the value. 51a: diode test showed 6

@@ -1,0 +1,6 @@
+Fixed probe,Against,Connected to,Reason
+U104-12,U114-8 U134-11 U125-5 U123-6 U103-6 U105-6 U140-27,U114-8,"input, probably U114-8"
+U135-13,U95-1 U125-5 U105-6 U134-11 U123-6 U103-6 U114-8 U140-27,U95-1 U103-6,"input, perhaps together with U95-1"
+U95-1,U125-5 U105-6 U134-11 U123-6 U103-6 U114-8 U140-27,U103-6,"input, clip unclear"
+U96-3,U105-6 U125-5 U134-11 U123-6 U103-6 U114-8 U140-27,U105-6,"input, clip unclear"
+U107-1,U105-6 U125-5 U134-11 U123-6 U103-6 U114-8 U140-27,U125-5,"input, clip unclear"

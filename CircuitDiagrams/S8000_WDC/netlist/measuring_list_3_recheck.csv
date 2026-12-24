@@ -1,0 +1,9 @@
+Fixed probe,Against,Connected to,Reason
+U95-2,U103-1 U104-1 U27-2,U103-1 U103-2,clip probably slipped
+U135-6,U79-5 U79-12,not done,"U79-5 expected, U79-12 found (opposite pin)"
+U134-3,U134-4 U141-14,U134-4 U141-14,U134-4 visibly connected in the image
+U68-8,U96-11 U140-25 U116-10 U126-2 U96-2 U79-12,U96-11 U140-25 U116-10 U96-2,probably /BUSREQ of the CPU
+U79-12,U116-10 U126-2 U96-2,U126-2,only if no partner up to here
+U142-32,U126-6,U126-6,
+U108-18,U27-2,,or was U108-8 meant?
+U123-10,U93-4 U93-13 U103-4 U103-10 U103-13 U113-4 U113-10 U113-13 U123-1 U137-1 U137-4 U137-10 U137-13 U140-17 U141-13 RN3-3 RN3-4 RN3-5 RN1-2 RN4-2,U93-4 U93-13 U103-4 U103-10 U103-13 U113-4 U113-10 U113-13 U123-1 U137-1 U137-4 U137-10 U137-13 U140-17 U141-13 RN3-3,probably common pull-up on a resistor network

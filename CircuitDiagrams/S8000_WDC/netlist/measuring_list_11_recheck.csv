@@ -1,0 +1,4 @@
+Fixed probe,Against,Connected to,Reason
+U68-11,U76-13,U76-13,"traced in the image, last piece under U66 not visible"
+U78-2,U77-5 U77-8 U87-5 U87-6 U87-8 U87-9 U86-3 U86-6 U86-11 U66-5 U66-6 U66-8 U66-9 U67-3 U67-6 U67-11 U68-3 U68-6 U57-3 U57-6 U57-8 U57-11 U58-3 U58-6 U58-10 U58-11 U58-12 U58-13,U142-10,"looking for the driver: outputs close to the clips, round 1"
+U78-2,U76-8 U76-11 U85-8 U96-4 U96-10 U97-2 U97-6 U97-10 U97-12 U56-12 U56-13 U46-3 U46-6 U46-11 U47-3 U47-6 U47-7 U47-10 U47-11 U47-14 U47-15 U59-3 U59-5 U59-9 U59-14 U59-16 U59-18,,only if round 1 finds nothing

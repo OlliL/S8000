@@ -1,0 +1,5 @@
+Fixed probe,Against,Connected to,Reason
+P2-B13,U49-13 U49-12,U49-13,"WRITE-CLK, expected U49-13"
+P2-A16,U49-8 U49-9 U48-12 U48-11,U49-9,"BI-DATA-, U49-8 or U49-9; pins corroded, press firmly"
+P2-B17,U49-8 U49-9 U48-12 U48-11,U49-8,"BI-DATA, the other one"
+U64-8,U140-24 RN2-3,U140-24 RN2-3,"WAIT- of the CPU: wait state for the memory (manual, E2-E3 and E42-E43)"

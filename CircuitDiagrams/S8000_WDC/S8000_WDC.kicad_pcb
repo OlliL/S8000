@@ -11,13 +11,13 @@
 		(title "Zilog S8000 WDC")
 		(date "2026-12-24")
 		(rev "0.1")
-		(comment 1 "Tracks taken from 800 dpi scans; group \"ergaenzt\" = not visible, routed by assumption")
+		(comment 1 "Tracks taken from 800 dpi scans; group \"added\" = not visible, routed by assumption")
 	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" power "GND")
-		(6 "In2.Cu" signal "Signal.innen1")
-		(8 "In3.Cu" signal "Signal.innen2")
+		(6 "In2.Cu" signal "Signal.inner1")
+		(8 "In3.Cu" signal "Signal.inner2")
 		(10 "In4.Cu" power "+5V")
 		(2 "B.Cu" signal)
 		(9 "F.Adhes" user "F.Adhesive")
@@ -38,8 +38,8 @@
 		(29 "B.CrtYd" user "B.Courtyard")
 		(35 "F.Fab" user)
 		(33 "B.Fab" user)
-		(39 "User.1" user "Lose.vorn")
-		(41 "User.2" user "Lose.hinten")
+		(39 "User.1" user "Loose.front")
+		(41 "User.2" user "Loose.back")
 		(43 "User.3" user)
 		(45 "User.4" user)
 	)
@@ -358717,7 +358717,7 @@
 			)
 		)
 	)
-	(group "ergaenzt (im Scan nicht sichtbar)"
+	(group "added (not visible in the scan)"
 		(uuid "dfc5c662-a558-4642-8290-13b012f17c81")
 		(members "004c4ba8-acfe-483a-8b4b-c378f60abf6b" "005411a8-741b-48f3-ba60-77e1a488b8ac"
 			"0076c5ee-529a-4bbc-ae5f-64edbce8451e" "00925532-a83d-4a85-83a3-9a1260716e2d"
@@ -360312,7 +360312,7 @@
 			"fff0e3d6-aa45-4d8d-a140-f82cc1b9f976"
 		)
 	)
-	(group "innen (angenommen)"
+	(group "inner (assumed)"
 		(uuid "6948ac50-6563-4e4f-b7ec-6e27661d54ea")
 		(members "000568ab-3b24-430c-a14c-d429957f4033" "0008d851-e61a-4938-a262-705001af6c81"
 			"0012052d-4a64-4c31-9cab-7249e789fb2b" "00300722-a776-4230-8276-0ac48ec0dfbc"

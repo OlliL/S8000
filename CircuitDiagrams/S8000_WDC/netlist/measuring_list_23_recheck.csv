@@ -1,0 +1,3 @@
+Fixed probe,Against,Connected to,Reason
+U103-3,U137-9 U137-8 U137-5 U137-6 U117-3 U117-8 U117-11 U107-3 U107-11 U127-6 U97-10 U97-12 U137-3 U137-11 U137-12 U117-10 U117-12 U117-13 U107-1 U107-5 U107-13 U127-4 U127-5 U97-1 U97-11,,"track on the back goes to the via under U117 (at U117-11), hidden by the IC from there; outputs first"
+U103-3,U103-5 U103-6 U104-6 U104-8 U104-11 U113-5 U113-8 U113-9 U114-6 U114-8 U114-11 U123-5 U123-6 U123-8 U124-3 U124-8 U124-11,,only if line 1 finds nothing; list 21 probably measured U113-3

@@ -1,0 +1,29 @@
+Fixed probe,Against,Connected to,Reason
+U43-3,U50-3,U50-3,read: U43 to U50
+U43-4,U50-4,U50-4,read: U43 to U50
+U43-5,U50-7,U50-7,read: U43 to U50
+U43-6,U50-8,U50-8,read: U43 to U50
+U43-10,U50-18,U50-18,read: U43 to U50
+U43-11,U50-17,U50-17,read: U43 to U50
+U43-12,U50-14,U50-14,read: U43 to U50
+U53-10,U51-18 U52-11,U51-18 U52-11,read: U53 to U51 and sync comparator U52
+U53-11,U51-17 U52-13,U51-17 U52-13,read: U53 to U51 and sync comparator U52
+U53-12,U51-14 U52-15,U51-14 U52-15,read: U53 to U51 and sync comparator U52
+U53-13,U51-13 U52-17,U51-13 U52-17,read: U53 to U51 and sync comparator U52
+U60-2,U62-2,U62-2,write: U60 to U62
+U60-5,U62-3,U62-3,write: U60 to U62
+U60-6,U62-4,U62-4,write: U60 to U62
+U60-9,U62-5,U62-5,write: U60 to U62
+U60-12,U62-14,U62-14,write: U60 to U62
+U60-15,U62-12,U62-12,write: U60 to U62
+U60-16,U62-11,U62-11,write: U60 to U62
+U60-19,U62-10,U62-10,write: U60 to U62
+U61-2,U63-2,U63-2,write: U61 to U63
+U61-5,U63-3,U63-3,write: U61 to U63
+U61-6,U63-4,U63-4,write: U61 to U63
+U61-9,U63-5,U63-5,write: U61 to U63
+U61-12,U63-14,U63-14,write: U61 to U63
+U61-15,U63-12,U63-12,write: U61 to U63
+U61-16,U63-11,U63-11,write: U61 to U63
+U61-19,U63-10,U63-10,write: U61 to U63
+U62-13,U63-1,U63-1,write: cascade of the shift registers

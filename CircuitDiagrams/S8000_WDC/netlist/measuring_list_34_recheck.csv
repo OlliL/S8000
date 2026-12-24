@@ -1,0 +1,37 @@
+Fixed probe,Against,Connected to,Reason
+P2-A19,U96-4,,MASTER RESET-: output of the NOR with PIO PB0 at its input U96-6
+U65-1,U140-3 U139-20,U140-3 U139-20,old schematic CA13
+U65-2,U140-4 U139-19,U140-4 U139-19,old schematic CA14
+U65-3,U140-5 U139-18,U140-5 U139-18,old schematic CA15
+CLKDRV2-6,U139-7,"CLKDRV1-6 (the CLKDRV right next to U141 is CLKDRV1, the one right next to U142 is CLKDRV2 - I would say)",old schematic DMA_CLOCK
+P1-A26,U138-2,U138-2,old schematic AD0
+P1-B26,U138-3,U138-3,old schematic AD1
+P1-C26,U138-4,U138-4,old schematic AD2
+P1-A25,U138-5,U138-5,old schematic AD3
+P1-B25,U138-6,U138-6,old schematic AD4
+P1-C25,U138-7,U138-7,old schematic AD5
+P1-A24,U138-8,U138-8,old schematic AD6
+P1-B24,U138-9,U138-9,old schematic AD7
+P1-C24,U128-2,U128-2,old schematic AD8
+P1-A23,U128-3,U128-3,old schematic AD9
+P1-B23,U128-4,U128-4,old schematic AD10
+P1-B22,U128-6,U128-6,old schematic AD12
+P1-C22,U128-7,U128-7,old schematic AD13
+P1-B21,U128-9,U128-9,old schematic AD15
+P1-C21,U98-2,U98-2,old schematic AD16
+P1-B20,U98-6,U98-6,old schematic AD18
+P1-C20,U98-9,U98-9,old schematic AD19
+P1-A19,U98-12,U98-12,old schematic AD20
+P1-B19,U98-15,U98-15,old schematic AD21
+P1-B9,U88-15,U88-15,old schematic Net-(P1-/B/W)
+P1-A1,U106-1,U106-1,old schematic Net-(P1-/RESET)
+P1-B1,U75-2,U75-2,old schematic Net-(P1-/WAIT)
+P1-C27,U59-13,U59-13,old schematic Net-(P1-BCLK)
+P1-B6,U117-3,U117-3,old schematic Net-(P1-IEO2)
+P1-B27,U59-11,U59-11,old schematic Net-(P1-MCLK)
+U47-15,U95-9,U95-9,old schematic Net-(U47-Q3)
+U57-8,U67-9,U67-9,old schematic Net-(U57C-~-Pad8)
+U58-10,U68-10,U68-10,old schematic Net-(U58-Q4)
+U116-4,U139-13,U139-13,old schematic Net-(U139-/BAO)
+U50-1,U51-1,U51-1,image
+U60-11,U61-11,U61-11,image
