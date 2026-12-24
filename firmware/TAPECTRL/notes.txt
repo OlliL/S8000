@@ -1,0 +1,5 @@
+2716 EPROM
+
+Filename                Label
+u96.bin                 34-0608-01 / REV A
+u97.bin                 34-0607-01 / REV A

@@ -1,0 +1,3 @@
+82S129 PROM
+Label:  301232-01
+Mounted on Codec Board.

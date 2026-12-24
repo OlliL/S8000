@@ -1,0 +1,9 @@
+source:
+https://bitsavers.trailing-edge.com/pdf/zilog/s8000/s8000_sys_w_fpu/Zilog_S8000_Central_Processor_Unit_Assy/
+
+firmware.bin is:
+
+	Zilog_S8000_CPU_U76_Intel_D2732A_CHK5B127.HEX
++	Zilog_S8000_CPU_U74_Intel_2732_CHK4707E.HEX
++	Zilog_S8000_CPU_U77_Fujitsu_MBM2732A_CHKA3E04.HEX
++	Zilog_S8000_CPU_U75_Fujitsu_MBM2732A_CHK8F261.HEX
