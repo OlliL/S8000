@@ -1,0 +1,6 @@
+Gruppe,Feste Spitze,Gegen,Gefunden,Erwartet
+52a,RN3-4,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nichts,"Pull-up 1 k, vermutlich frei"
+52b,RN3-5,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nichts,"Pull-up 1 k, vermutlich frei"
+52c,RN4-2,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nichts,"Pull-up 4,7 k, vermutlich frei"
+52d,RN1-2,U140-20 U140-22 U142-9 U142-10 U142-12 U142-13 U142-14 U142-15 U142-27,nichts,"Pull-up 10 k, vermutlich frei"
+52e,P2-A9,"P2-A8 (GND), im Ohm-Bereich; danach U24-1 gegen U24-7",P2-A8/P2-A9: Diodentest: 6 // U24-1/U24-7: Diodentest: 6,Bitte den Wert eintragen. 51a: Diodentest zeigte 6

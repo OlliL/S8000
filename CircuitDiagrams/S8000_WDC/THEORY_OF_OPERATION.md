@@ -740,8 +740,8 @@ Sheets 1, 2, 7 and 12. The table of clocks is in section 1.3.
 
 - `BCLK` is inverted by U59 and goes to the clock driver of the Z80. The simulation needs an
   **inverting** clock driver to get the one wait state that the handbook describes; with a
-  non-inverting driver it would be two. We therefore assume that the Z80 clock is in phase with
-  `BCLK`. This has not been measured.
+  non-inverting driver it would be two. The original Zilog schematic of the CPU board confirms it: the same drivers (U79, U80,
+  "Z80A DRVR") are drawn there with an inverting input. So the Z80 clock is in phase with `BCLK`, apart from the delay.
 - **The DMA clock is a tool, not only a clock.** U103B toggles only while U93B says "go". When a
   slow memory board pulls `WAIT-`, the clock of the DMA simply stops, and the DMA does not
   notice (section 5.2).
@@ -806,7 +806,7 @@ evaluated. Two results of the captures were already known, and are marked `known
 | 16 | `INT2-` low until the end of the acknowledge transaction (status 7), identifier on all 16 lines, `IEO2` low until the write to `8010h` | nets, simulation |
 | 17 | the interrupt request comes before the status changes to "done" | firmware |
 
-If a prediction fails, the suspects are, in this order: the models of Z80 and DMA, the assumed clock phase,
+If a prediction fails, the suspects are, in this order: the models of Z80 and DMA, the clock phase,
 a measuring error in the net list, a mistake in this text.
 
 ## Appendix B: How far the simulation can be trusted
@@ -822,7 +822,7 @@ a measuring error in the net list, a mistake in this text.
 | logic functions | data sheets | high |
 | gate delays | typical values for LS and S types, no variation | order of effects reliable, single nanoseconds not |
 | Z80, DMA | bus cycles from the data sheets; the DMA cycle length is the one programmed by the firmware | good; the exact start of the DMA after `RDY` can differ by a clock |
-| Z80 clock phase | assumed inverting clock drivers, see section 8.1 | plausible, not proven |
+| Z80 clock phase | inverting clock drivers, see section 8.1 | confirmed by the Zilog schematic of the CPU board |
 | host CPU, host memory | generic Z8000 transactions | only the reaction of the board counts |
 | drive | ideal clock and data, no noise, no start-up time of the read amplifier | the logic is tested, not the margins |
 

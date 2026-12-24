@@ -235,28 +235,30 @@ Sheet 6 (ZBI address and data path):
 Sheet 7 (ZBI control and bus master logic):
 
 - RN3 (1 k) makes `HIGH_1` (pin 6), `HIGH_2` (pin 3) and `HIGH_3` (pin 2) for all sheets.
-- RN3-4 and RN3-5 were never measured for certain and are marked OPEN. U79-7/9/10/11/13/14, U88-16/19 and the unused outputs of U93, U103, U113, U123 and U137 are open; U59G is spare.
+- RN3-4 and RN3-5 are not connected. U79-7/9/10/11/13/14, U88-16/19 and the unused outputs of U93, U103, U113, U123 and U137 are not connected; U59G is spare.
 - `BUS_~{BAI}` and `BUS_~{BAO}` are the bus acknowledge chain of the ZBI, `BUS_ST0`-`BUS_ST4` its status lines `S0`-`S4`.
 
 Sheet 12 (drive interface):
 
 - The names of the P2 lines have a smaller font (1.016 mm), so that the wire above does not hide the bar.
-- P2 supply pins (A28-A32, B28-B32, C28-C32, C4, C7, C11, C15, C19, C23) and all pins without
-  a name: not measured.
-- RN7: no pin measured.
+- P2 supply (measured): +5V at row 28, GND at row 32, C4, C7, C11, C15, C19, C23, A8, A11, B1, B3, B5, B7 and B10.
+  There is no -5V and no +/-12V on P2. All other pins without a name are not connected.
+- RN7-4, -5 and -6 follow the tracks on the back of the board (to U49-12, -9 and -8). RN7-1 is at GND: U49-9 was
+  measured with 63 ohm to GND through RN7. RN7-2 to U49-13 is measured. RN7-3 is not connected.
 
 Sheet 1 (clock drivers, capacitors):
 
-- C5-C60 are drawn between +5V and GND. This is an assumption, they were not measured.
-- C1-C4 (22 uF) are OPEN: it is not known which of them belongs to +5V and which to -5V.
-- The supply of CLKDRV1 and CLKDRV2 follows the symbol, it was not measured.
+- C5-C59 are between +5V and GND (measured).
+- C1, C2 and C4 (22 uF) are at +5V and GND, C3 (22 uF) and C60 (100 nF, next to C3) at GND and -5V. The numbers C1-C60
+  are not printed on the board, see `LAYOUT.md`.
+- CLKDRV1 and CLKDRV2 are hybrid modules HPI-1014-782: 1 = +5V, 3 = input, 5 = GND, 6 = output (measured), 2 and 4 not connected.
+  They invert (Zilog schematic of the CPU board).
 
-Sheet 8: RN1-2 is OPEN. RN1-1 was measured at GND. The shunt U2 pulls the same lines to GND, so a closed and
-an open position would give the same level. RN1-1 has to be checked again; +5V is expected.
+Sheet 8: RN1-2 is not connected. RN1-1 is at +5V (measured again; an older entry said GND).
 
 Sheet 10 (disk sequencer):
 
-- RN4-2 is OPEN. U22-9 (O3 of the read table) is unconnected.
+- RN4-2 is not connected. U22-9 (O3 of the read table) is unconnected.
 - U13 is the empty socket, only its supply is connected.
 - Names shared with sheet 11: `SEARCHING` = the mark is not found yet, `MARK_SEARCH` = the same, but 0 after the timeout,
   `~{LAST_BIT}` = last bit of a word; `_DLY` = one bit later.
@@ -265,13 +267,12 @@ Sheet 11: `RD_BIT` and `WR_BIT` have the numbers of the memory bus (`RD_BIT5` go
 
 Sheet 13 (P1):
 
-- Supply pins (28, 29, 32 and the GND pins of row C) are known only from an old plan: `OPEN (hint)`.
-- OPEN: A15-A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16-C18, C30, C31.
+- Supply (measured): +5V at row 28, -5V at row 29, GND at row 32, C4, C7, C11, C15, C19 and C23.
+- Not connected: A8, A13-A17, A30, A31, B13-B17, B30, B31, C1, C2, C5, C6, C8, C9, C13, C14, C16-C18, C30, C31.
 - A2-B2, A4-B4, A5-B5 and A7-B7 are only passed through to the next board.
 
-**ERC:** the complete project has 111 messages (39 errors, 72 warnings), and every one of them is at an OPEN pin:
-P1, P2, C1-C4, RN1-2, RN3-4/5, RN4-2, RN7. Nothing is excluded or switched off. Pins without a name have the type
-"no connect" in the symbol of P2, so ERC does not report them although they are OPEN too.
+**ERC:** the complete project has no messages. Nothing is excluded or switched off. There are no OPEN pins any more. Part of the
+unconnected pins is derived, not measured one by one: `netlist/abgefahren.csv` says "abgeleitet" for them.
 
 Two symbols were added to `../S8000.kicad_sym` for a clean ERC:
 

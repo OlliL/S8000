@@ -1243,3 +1243,60 @@ P2-B17,U49-8,ja,2026-12-23,Liste 50
 P2-B17,U49-9,nein,2026-12-23,Liste 50
 U64-8,U140-24,ja,2026-12-23,Liste 50
 U64-8,RN2-3,ja,2026-12-23,Liste 50
+RN7-4,U49-12,ja,2026-12-24,"Bahn im Scan der Rueckseite, von Oliver bestaetigt"
+RN7-5,U49-9,ja,2026-12-24,"Bahn im Scan der Rueckseite, von Oliver bestaetigt"
+RN7-6,U49-8,ja,2026-12-24,"Bahn im Scan der Rueckseite, von Oliver bestaetigt"
+RN7-1,GND,ja,2026-12-24,"abgeleitet: U49-9 liegt ueber RN7 mit 63 Ohm an GND, RN7-1 ist der gemeinsame Pin"
+C1-1,5V+,ja,2026-12-24,Kondensatoren
+C1-2,GND,ja,2026-12-24,Kondensatoren
+C2-1,5V+,ja,2026-12-24,Kondensatoren
+C2-2,GND,ja,2026-12-24,Kondensatoren
+C3-1,GND,ja,2026-12-24,Kondensatoren
+C3-2,5V-,ja,2026-12-24,Kondensatoren
+C4-1,5V+,ja,2026-12-24,Kondensatoren
+C4-2,GND,ja,2026-12-24,Kondensatoren
+C60-1,5V-,ja,2026-12-24,"Kondensatoren, C60 = der kleine neben C3"
+C60-2,GND,ja,2026-12-24,"Kondensatoren, C60 = der kleine neben C3"
+RN7-2,U49-13,ja,2026-12-24,Gezielte Messung RN7
+P2-C4,GND,ja,2026-12-24,Liste 51
+P2-C7,GND,ja,2026-12-24,Liste 51
+P2-C11,GND,ja,2026-12-24,Liste 51
+P2-C15,GND,ja,2026-12-24,Liste 51
+P2-C19,GND,ja,2026-12-24,Liste 51
+P2-C23,GND,ja,2026-12-24,Liste 51
+P2-C32,GND,ja,2026-12-24,Liste 51
+P2-B1,GND,ja,2026-12-24,Liste 51
+P2-B3,GND,ja,2026-12-24,Liste 51
+P2-B5,GND,ja,2026-12-24,Liste 51
+P2-B7,GND,ja,2026-12-24,Liste 51
+P2-B10,GND,ja,2026-12-24,Liste 51
+P2-B32,GND,ja,2026-12-24,Liste 51
+P2-A8,GND,ja,2026-12-24,Liste 51
+P2-A11,GND,ja,2026-12-24,Liste 51
+P2-A32,GND,ja,2026-12-24,Liste 51
+P1-C4,GND,ja,2026-12-24,Liste 51
+P1-C7,GND,ja,2026-12-24,Liste 51
+P1-C11,GND,ja,2026-12-24,Liste 51
+P1-C15,GND,ja,2026-12-24,Liste 51
+P1-C19,GND,ja,2026-12-24,Liste 51
+P1-C23,GND,ja,2026-12-24,Liste 51
+P1-C32,GND,ja,2026-12-24,Liste 51
+P1-B32,GND,ja,2026-12-24,Liste 51
+P1-A32,GND,ja,2026-12-24,Liste 51
+CLKDRV1-5,GND,ja,2026-12-24,Liste 51
+CLKDRV2-5,GND,ja,2026-12-24,Liste 51
+P1-A28,5V+,ja,2026-12-24,Liste 51
+P1-B28,5V+,ja,2026-12-24,Liste 51
+P1-C28,5V+,ja,2026-12-24,Liste 51
+P2-A28,5V+,ja,2026-12-24,Liste 51
+P2-B28,5V+,ja,2026-12-24,Liste 51
+P2-C28,5V+,ja,2026-12-24,Liste 51
+CLKDRV1-1,5V+,ja,2026-12-24,Liste 51
+CLKDRV2-1,5V+,ja,2026-12-24,Liste 51
+RN1-1,5V+,ja,2026-12-24,Liste 51
+P1-A29,5V-,ja,2026-12-24,Liste 51
+P1-B29,5V-,ja,2026-12-24,Liste 51
+P1-C29,5V-,ja,2026-12-24,Liste 51
+P2-A29,5V-,nein,2026-12-24,Liste 51
+P2-B29,5V-,nein,2026-12-24,Liste 51
+P2-C29,5V-,nein,2026-12-24,Liste 51

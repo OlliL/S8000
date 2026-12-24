@@ -11,27 +11,38 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 | Stand 23.12.2026 (Liste 1, Gruppen 1–10, 20–32, Listen bis 50 eingearbeitet) | IC-Pins |
 |---|---:|
 | Gesamt | 2450 |
-| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2172 |
+| Gemessen (eigene Zeile oder über ein gemessenes Netz, inkl. freie Pins) | 2240 |
 | Versorgung/NC laut Datenblatt, nicht gemessen | 210 |
 | Hinweise aus Altplan und/oder Bild | 0 |
-| Ohne jede Information | 68 |
+| Ohne jede Information | 0 |
 
 ## Zu klären
 
-- [ ] (O) **RN1-1**: an GND gemessen. Der Shunt U2 zieht dieselben Leitungen auch nach GND, dann wäre die
-      Board-Adresse nicht einstellbar. Erwartet wird +5V. Nachmessen
-- [ ] (O) **C5–C60**: im Plan alle zwischen +5V und GND, angenommen, nicht gemessen
-- [ ] (O) **C1–C4** (22 µF): beide Anschlüsse OPEN. Welcher liegt an +5V, welcher an -5V?
-- [ ] (O) **CLKDRV1, CLKDRV2**: Typ unbekannt; Versorgung (Pin 1 = +5V, 5 = GND) nur nach dem Symbol
-- [ ] (O) **RN1-2, RN3-4, RN3-5, RN4-2**: nicht gemessen
-- [ ] (O) **RN7**: alle 6 Pins nicht gemessen. Im Scan gehen 4, 5 und 6 an U49 (siehe `LAYOUT.md`, Hinweise)
-- [ ] (O) **P1, Versorgung** (A/B/C 28, 29, 32 und C4, 7, 11, 15, 19, 23): nur Hinweis aus dem Altplan
-- [ ] (O) **P1, Signale**: A15–A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16–C18, C30, C31
-- [ ] (O) **P2, Versorgung und alle Pins ohne Namen**: nicht gemessen. Die Pins ohne Namen meldet ERC nicht
-- [ ] (O) **Genaue Größe der Platine** (Höhe, Breite, Dicke, Lage der Stecker und Schrauben).
-      Aus dem Scan: 280,2 × 232,9 mm, P1 zu P2 132,7 mm
-- [ ] (O) **Lagenzahl und Innenlagen**: Das Original hat Signale auf Innenlagen, im Scan nicht zu sehen. Der Entwurf nimmt
-      sechs Lagen an. Vielleicht zeigt die Platinenkante oder eine Lagenkennung die Zahl
+- [x] (O) **Liste 51**: Versorgung von P1, P2 und Taktreibern gemessen. 51l bis 51z entfallen: Alle bekannten Netze sind schon
+      abgesucht, die Pins gelten als frei (abgeleitet, siehe `netlist/abgefahren.csv`)
+- [x] (O) **Liste 52**: RN1-2, RN3-4, RN3-5 und RN4-2 sind frei
+- [ ] (O) **P2-A9** (`CYACK-`): Der Diodentest zeigt "6" gegen GND, auch an U24-1 gegen U24-7. Das sind wohl nur wenige Ohm. Im Plan
+      nicht mit GND verbunden. Auf dem FINCH-Adapter liegt die Leitung ohnehin an GND
+- [x] (C) Ergebnisse der Listen 51 und 52 in Schaltplan, Leiterplatte und Dokumente übernehmen (KiCad muss geschlossen sein):
+      OPEN durch Versorgung oder "nicht verbunden" ersetzen, Polung der kleinen Kondensatoren prüfen
+- [x] (O) **RN1-1**: liegt an +5V, nicht an GND (Liste 51); `connections.csv` berichtigt
+- [x] (O) **C5–C59** alle zwischen +5V und GND (Liste 51). GND ist unten und rechts, außer am Kondensator über U116 und neben TP4: GND links
+- [x] (O) **C1–C4** und **C60** (der kleine neben C3) geklärt am 24.12.2026: C1, C2, C4 an +5V/GND, C3 und C60 an GND/-5V
+- [x] (O) **CLKDRV1, CLKDRV2**: Aufdruck HPI-1014-782 (blaues Hybridmodul, kein Datenblatt gefunden). Pin 1 = +5V, 3 = Eingang,
+      5 = GND, 6 = Ausgang gemessen; 2 und 4 frei, wie bei U79 und U80 der CPU-Karte. Punkt = Pin 1, an der Platinenkante.
+      Invertierend laut Original-Schaltplan der CPU-Karte ("Z80A DRVR")
+- [x] (O) **RN1-2, RN3-4, RN3-5, RN4-2**: frei (Liste 52)
+- [x] **RN7-4, -5, -6** an U49-12, -9, -8 (Bahnen auf der Rückseite). RN7-1 an GND, abgeleitet aus der Messung U49-9 → GND
+- [x] (O) **RN7-2** an U49-13 gemessen (24.12.2026)
+- [x] (O) **RN7-3**: frei (abgeleitet, Liste 51)
+- [x] (O) **P1, Versorgung** (A/B/C 28, 29, 32 und C4, 7, 11, 15, 19, 23): gemessen (Liste 51)
+- [x] (O) **P1, Signale**: A15–A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16–C18, C30, C31: frei (Liste 51)
+- [x] (O) **P2, Versorgung und alle Pins ohne Namen**: Versorgung gemessen, Rest frei (Liste 51)
+- [x] (O) **Größe der Platine**: 280 × 233,35 mm bestätigt, Dicke etwa 1,68 mm (24.12.2026)
+- [x] (O) **Abstand P1 zu P2**, jeweils Pin 1: 132,7 mm, mit dem Lineal bestätigt (Fotos vom 24.12.2026)
+- [ ] (O) **Lage der Schrauben und Bohrungen**: nur aus dem Scan
+- [ ] (O) **Lagenzahl**: an der Kante nicht erkennbar (Foto vom 24.12.2026). Innenlagen mit Signalen sind nachgewiesen
+      (`LAYOUT.md`), Zahl und Reihenfolge nicht. Der Entwurf nimmt sechs Lagen an
 - [ ] (O) **Nummern C1–C60**: nicht aufgedruckt, im Layout in Leserichtung vergeben
 
 ## Spielregeln
@@ -144,7 +155,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
         U129–U132, gesammelt am Ende (Liste 48)
   - [x] Liste 40: E33, E34 und E38 bei gezogenen Brücken; Netz U59-14/U46-9 war nur über
         die Brücke E33–E34 verbunden und ist getrennt. Alle anderen Brücken geprüft
-  - [ ] RN7
+  - [x] RN7-3
   - [x] Testpunkte: TP1 (CPU CLOCK) an U140-6, TP2 (DMA CLOCK) an U139-7,
         TP3 (DRIVE CLOCK) an U48-4, TP4 an GND
   - [x] LEDs Dialco 555-2003 (rot, 5 V, Vorwiderstand eingebaut), Anoden an +5 V.
@@ -152,7 +163,7 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
         E27, U31-13, U57-4, U78-8. Der Name DS2 fehlt auf unserem Board, steht aber auf
         einer anderen Revision (DSCF0467.JPG). Beide sind auf Blatt 10
   - [x] Fädeldrähte bestätigt: U140-23 ↔ U54-9, U54-8 ↔ U44-18, U33-15 ↔ U24-10
-- [ ] (O) Fehlende BOM-Werte: Typ der Taktreiber
+- [x] (C) BOM: Taktreiber HPI-1014-782 eintragen
       (RN5 und RN7 erledigt: Dale MSP06C01-560G, RN7 eingebaut 56,6 Ohm gemessen)
 - [x] (C) Pinbelegung 75107: Pin 11 = 2B, 12 = 2A korrigiert (Hinweis aus der Symbol-Sitzung, passt zu U49)
 - [x] (C) Pinbelegung 9401 am Fairchild-Datenblatt von 1975 geprüft (Symbol-Sitzung), stimmt
@@ -194,9 +205,9 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
       Connector_P2_WDC; Zuordnung aller Bauteile in `BOM.csv`, Spalte 11
 - [x] Blattaufteilung festgelegt (`SCHEMATIC_PLAN.md`)
 - [x] Blätter 1–13 und Hauptblatt gezeichnet
-- [ ] ERC ohne Fehler und Warnungen: es bleiben 111 Meldungen, alle an OPEN-Pins
+- [x] ERC ohne Fehler und Warnungen
 - [x] Exportierte Netzliste widerspricht `netlist/netze.csv` nicht (`check_schematic.py`: 0 Widersprüche)
-- [ ] (O) OPEN-Verbindungen klären, siehe „Zu klären“
+- [x] (O) OPEN-Verbindungen klären, siehe „Zu klären“
 - [ ] (O) Review der Blätter 8–11, 13, 1 und Hauptblatt
 - [ ] Leiterplatte nach den Fotos, siehe Schritt 5
 
@@ -210,7 +221,7 @@ den ICs nach bestem Wissen ergänzen, Größe aus dem Scan (800 dpi).
 - [x] (C) sichtbare Bahnen übernehmen, verdeckte ergänzen
 - [x] (C) DRC, Abgleich mit dem Schaltplan
 - [ ] (O) Review, Beschreibung in `LAYOUT.md`
-- [ ] (C) nach dem Klären der offenen Punkte: OPEN-Pins anschließen, Größe anpassen, DRC wiederholen
+- [x] (C) nach dem Klären der offenen Punkte: OPEN-Pins anschließen, DRC wiederholen
 
 ## Schritt 4: Firmware kommentieren
 

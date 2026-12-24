@@ -229,8 +229,8 @@ C60,CAP CER 100NF 20% (or 10%) 50V AXIAL/RADIAL/MLCC TH,,,,,,,,,Device:C_Small
 ,,,,,,,,,,
 R1,56 Ohm,,,,,,,,,Device:R_US
 ,,,,,,,,,,
-Z80 CLK DRV1,,,,,,,,,,S8000:Z80_CLK_DRV
-Z80 CLK DRV2,,,,,,,,,,S8000:Z80_CLK_DRV
+Z80 CLK DRV1,HPI-1014-782 (hybrid module 6-SIP),,,,,,,,,S8000:Z80_CLK_DRV
+Z80 CLK DRV2,HPI-1014-782 (hybrid module 6-SIP),,,,,,,,,S8000:Z80_CLK_DRV
 ,,,,,,,,,,
 TP1,CPU CLOCK,,,,,,,,,Connector:TestPoint
 TP2,DMA CLOCK,,,,,,,,,Connector:TestPoint

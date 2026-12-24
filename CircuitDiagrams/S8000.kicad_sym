@@ -12987,10 +12987,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 20.32 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13041,10 +13041,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 12.7 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13365,10 +13365,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -33.02 0)
 				(length 3.81)
-				(name "-5V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13383,10 +13383,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -35.56 0)
 				(length 3.81)
-				(name "+12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13401,10 +13401,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -38.1 0)
 				(length 3.81)
-				(name "-12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13450,10 +13450,10 @@
 					(type background)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 38.1 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13486,10 +13486,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 33.02 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13522,10 +13522,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 27.94 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13558,10 +13558,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 22.86 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13612,10 +13612,10 @@
 					)
 				)
 			)
-			(pin no_connect line
+			(pin power_in line
 				(at -5.08 15.24 0)
 				(length 3.81)
-				(name "-"
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13954,10 +13954,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -33.02 0)
 				(length 3.81)
-				(name "-5V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13972,10 +13972,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -35.56 0)
 				(length 3.81)
-				(name "+12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -13990,10 +13990,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -38.1 0)
 				(length 3.81)
-				(name "-12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -14543,10 +14543,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -33.02 0)
 				(length 3.81)
-				(name "-5V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -14561,10 +14561,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -35.56 0)
 				(length 3.81)
-				(name "+12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -14579,10 +14579,10 @@
 					)
 				)
 			)
-			(pin power_in line
+			(pin no_connect line
 				(at -5.08 -38.1 0)
 				(length 3.81)
-				(name "-12V"
+				(name "-"
 					(effects
 						(font
 							(size 1.27 1.27)
