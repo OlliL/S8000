@@ -14,7 +14,7 @@ Rule: **the ATmega does everything by program; TTL only where it is too slow or 
 |---|---|---|
 | decide "this is my address" and open the drivers | TTL | time, see [BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md), section 1 |
 | hold the registers and the status for the CPU | dual-port RAM | the CPU writes and reads one side at any time, the ATmega uses the other side when it has time |
-| clear bit 7 after a command | program | the next status read follows after 2 µs, 40 clocks |
+| clear bit 7 after a command | program, interrupt INT0 | the next status read can follow after 1.6 µs, 32 clocks |
 | bus master: `AS-`, `DS-`, addresses, data | program | the ATmega sets the pace |
 | bus request, order of release | program, one gate for `BAO-` | see below |
 
@@ -136,7 +136,7 @@ Steps 1 to 3 need no bus master: until then E13B can stay fitted and `BAO-` is n
 
 Interrupts. The CPU firmware and the test program work without them, ZEUS needs them. E13D stays fitted, `IEI2`/`IEO2` stay open on the board.
 
-**Bus master speed:** about 25 to 30 clocks per word, that is 1.3 to 1.5 µs, close to the original (estimate, no code yet).
+**Bus master speed** (simulated): about 2.5 µs per word, the original needs 1.44 µs. A bus grant therefore ends after 32 words instead of 64.
 
 ## 2. Disk contents without a disk
 
@@ -162,7 +162,7 @@ The CPU firmware reads a file system itself. It does not start block 0:
 
 The stages before it also use the emulator: the power-up test writes `A5h` to `8001h` and sends `04h`.
 
-The image therefore contains one inode block, one directory block and the file. A small script on the PC builds it.
+The image therefore contains one inode block, one directory block and the file. `wegafs.py` from the ZEUS-WEGA project builds it, see [firmware](firmware/README.md).
 
 **Tools:** `~/git/ZEUS-WEGA/host`. A first test with `host/PLZ/z8000/plzasm/plzasmz8000` and `host/PLZ/ld/plzld` gave a file with the magic
 number `E707h`. Not yet tested on the machine.

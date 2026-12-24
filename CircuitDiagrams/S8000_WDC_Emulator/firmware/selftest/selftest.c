@@ -3,23 +3,24 @@
 // Part 1 needs only the board and 5 V. Part 2 needs the test plug (see README.md): with it the ATmega
 // makes the bus cycles of the CPU itself, over U9/U10 and three wires from J3 to P1.
 #include "../common/board.h"
+#include "../common/uart.h"
 
 static uint16_t errors, step_errors;
 
-static void step(const char *name) { step_errors = 0; serial_text(name); }
+static void step(const char *name) { step_errors = 0; uart_putstring(name); }
 static void step_end(void) {
-  if (step_errors) { TEXT("  -> "); serial_dec(step_errors); TEXT(" errors\n"); } else TEXT(" ok\n");
+  if (step_errors) { uart_text("  -> "); uart_putdw_dec(step_errors); uart_text(" errors\n"); } else uart_text(" ok\n");
 }
 // prints the first errors of a step only
-static uint8_t fail(void) { ++errors; if (++step_errors > 4) return 0; TEXT("\n  ERROR "); return 1; }
+static uint8_t fail(void) { ++errors; if (++step_errors > 4) return 0; uart_text("\n  ERROR "); return 1; }
 static void compare(const char *what, uint8_t where, uint8_t want, uint8_t got) {
   if (want == got) return;
-  if (fail()) { serial_text(what); serial_char(' '); serial_hex(where); TEXT(": expected "); serial_hex(want); TEXT(" got "); serial_hex(got); TEXT(" bits "); serial_hex(want ^ got); }
+  if (fail()) { uart_putstring(what); uart_putc(' '); uart_putc_hex(where); uart_text(": expected "); uart_putc_hex(want); uart_text(" got "); uart_putc_hex(got); uart_text(" bits "); uart_putc_hex(want ^ got); }
 }
 static void line(const char *name, uint8_t bit, uint8_t want) {
   _delay_us(3);
   uint8_t got = !!(PIND & _BV(bit));
-  if (got != want && fail()) { serial_text(name); serial_text(want ? PSTR(" expected 1") : PSTR(" expected 0")); }
+  if (got != want && fail()) { uart_putstring(name); uart_putstring(want ? PSTR(" expected 1") : PSTR(" expected 0")); }
 }
 
 // ---- bus cycles over the test plug ----------------------------------------------------------------
@@ -131,7 +132,7 @@ static void decode(uint16_t a) {
   ram_write(r, 0);
   bus_write(a, token); bus_release();
   uint8_t got = ram_read(r);
-  if (got != (want ? token : 0) && fail()) { TEXT("address "); serial_hex(a >> 8); serial_hex(a); serial_text(want ? PSTR(" not decoded") : PSTR(" decoded by mistake")); }
+  if (got != (want ? token : 0) && fail()) { uart_text("address "); uart_putc_hex(a >> 8); uart_putc_hex(a); uart_putstring(want ? PSTR(" not decoded") : PSTR(" decoded by mistake")); }
 }
 static void test_decoder(void) {
 #ifdef QUICK                                                // only the neighbours of the right addresses
@@ -145,7 +146,7 @@ static void test_decoder(void) {
 }
 static void test_pulse(void) {
   uint16_t bad = 0, n = 0;
-  TEXT("8 Short write pulse, 50 ns");
+  uart_text("8 Short write pulse, 50 ns");
 #ifdef QUICK
   for (uint8_t round = 0; round < 1; ++round)
 #else
@@ -156,8 +157,8 @@ static void test_pulse(void) {
       ram_write(a, ~v); bus_write_short(0x8000 | a, v); bus_release(); ++n;
       if (ram_read(a) != v) ++bad;
     }
-  if (bad) { TEXT(": "); serial_dec(bad); TEXT(" of "); serial_dec(n); TEXT(" wrong. Note, not an error: the CPU delivers 56 to 64 ns\n"); }
-  else TEXT(" ok\n");
+  if (bad) { uart_text(": "); uart_putdw_dec(bad); uart_text(" of "); uart_putdw_dec(n); uart_text(" wrong. Note, not an error: the CPU delivers 56 to 64 ns\n"); }
+  else uart_text(" ok\n");
 }
 static void test_master(void) {
   step(PSTR("9 Bus master drivers, AD16-23, R/W-"));         // plug: AD16-23 to AD8-15
@@ -168,9 +169,9 @@ static void test_master(void) {
     LOW(PORTD, MRW); PORTA = v; DDRA = 0xFF; NOP(); HIGH(PORTD, MRW); NOP();
     mad_input(); LOW(PORTB, ADDIR); LOW(PORTB, AD_EN); LOW(PORTB, MEN); _delay_us(1);
     compare(PSTR("AD16-23"), i, v, PINC);
-    if (!(PINB & _BV(RAMWR)) && fail()) TEXT("R/W- expected 1");
+    if (!(PINB & _BV(RAMWR)) && fail()) uart_text("R/W- expected 1");
     LOW(PORTD, MRW); NOP(); NOP(); NOP(); NOP();
-    if ((PINB & _BV(RAMWR)) && fail()) TEXT("R/W- expected 0");
+    if ((PINB & _BV(RAMWR)) && fail()) uart_text("R/W- expected 0");
     HIGH(PORTD, MRW); HIGH(PORTB, MEN); HIGH(PORTB, AD_EN); HIGH(PORTB, ADDIR);
   }
   HIGH(PORTB, RAMWR); HIGH(DDRB, RAMWR);
@@ -190,20 +191,19 @@ static void test_master(void) {
 
 int main(void) {
   uint8_t reset = MCUSR; MCUSR = 0;
-  board_init(); serial_init();
+  board_init(); uart_init();
 #ifndef QUICK
   _delay_ms(20);
 #endif
   for (;;) {
     errors = 0;
-    TEXT("\n\nS8000 WDC Emulator, self test 1.0, reset "); serial_hex(reset); TEXT("\n");
+    uart_text("\n\nS8000 WDC Emulator, self test 1.0, reset "); uart_putc_hex(reset); uart_text("\n");
     test_data_lines(); test_ram_right(); test_bus_request();
     if (plug_present()) {
       test_grant(); test_registers(); test_interrupt(); test_decoder(); test_pulse(); test_master();
-      TEXT("Part 1 and 2");
-    } else TEXT("No test plug found, part 1 only");
-    TEXT(" done: "); serial_dec(errors); TEXT(" errors\nPress any key to repeat\n");
-    while (!(UCSR0A & _BV(RXC0)));
-    (void)UDR0;
+      uart_text("Part 1 and 2");
+    } else uart_text("No test plug found, part 1 only");
+    uart_text(" done: "); uart_putdw_dec(errors); uart_text(" errors\nPress any key to repeat\n");
+    uart_getc();
   }
 }

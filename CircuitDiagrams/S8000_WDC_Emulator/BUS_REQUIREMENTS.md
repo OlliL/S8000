@@ -47,7 +47,7 @@ If a write is lost, the command goes to a wrong disk or memory address.
 | `BAI-` to `BAO-` | the TCC behind slot 3 gets its grant this way |
 | all bus drivers off during reset and while the controller is not programmed | the machine must keep running |
 
-Can be done by program: clearing C/S bit 7 (2 µs until the next status read), the condition for a bus request, the complete bus master
+Can be done by program: clearing C/S bit 7 (1.6 µs until the next status read), the condition for a bus request, the complete bus master
 timing. Interrupts add the 16-bit identifier and the chain `IEI2`/`IEO2`; whether `WAIT-` helps in the acknowledge cycle is open.
 
 ## 4. Bus master
@@ -57,7 +57,7 @@ The emulator makes this timing itself, so a microcontroller may be slow here.
 - Per word: status `S0-S3` = 8, `S4` = 0, `B/W-` = 0, address on `AD0-AD23`, `AS-` pulse, then data and `DS-`. The original values are
   114 ns for `AS-`, 212 ns for `DS-` and 1.44 µs per word.
 - `WAIT-` of the memory has to be sampled before the end of `DS-`.
-- At most 64 words per bus grant, like the original (92 µs). Then the bus is given back.
+- At most 92 µs per bus grant, the time of the original for 64 words. Then the bus is given back.
 - The byte address has 24 bits and carries over the 64 KB boundary.
 - After the last word `BUSREQ-` stays low until `BAO-` has gone low (theory of operation, 5.1).
 - The CPU does no memory refresh: its firmware writes 0 to the refresh register (`p.init.s`). A long bus grant does not stop the

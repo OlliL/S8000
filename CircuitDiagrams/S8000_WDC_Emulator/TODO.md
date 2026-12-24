@@ -27,8 +27,10 @@
 - [x] (C) Bill of materials [BOM.md](BOM.md)
 - [ ] (O) Review the schematic
 - [x] (C) Placement plan [ASSEMBLY.pdf](ASSEMBLY.pdf) and wiring list [WIRING.md](WIRING.md)
-- [x] (C) Simulation of board, ATmega and firmware ([simulation](simulation/README.md)); bus master cycles follow with the emulator firmware
+- [x] (C) Simulation of board, ATmega and firmware ([simulation](simulation/README.md))
 - [x] (C) Self test firmware for the finished board, runs in the simulation ([firmware/selftest](firmware/selftest/README.md))
+- [x] (C) Emulator firmware: portable core and hardware of stage 1, boots in the simulation ([firmware](firmware/README.md))
+- [ ] (C) Z8000 test program ([testprogram](testprogram); so far `boot` only prints a line)
 - [ ] (O) Run the self test on the finished board
 - [ ] Build the slave part, test levels 1 to 3
 - [ ] Bus master, test level 4
@@ -56,6 +58,8 @@
 - 2026-12-24: Full address decoder that only reacts to the address of the board (Oliver)
 - 2026-12-24: Header for measurements only prepared, fitted when needed (Oliver)
 - 2026-12-24: Everything in git is English (Oliver)
+- 2026-12-24: Code that stage 2 can use again is kept free of hardware access, in `firmware/core` (Oliver)
+- 2026-12-24: File system image with `wegafs.py` from ZEUS-WEGA (Oliver)
 - Installed in the machine: TCC, ECC memory controller, 1 MB RAM (Oliver)
 
 ## Findings
@@ -66,6 +70,8 @@
 - **Write cycles of the CPU** have a `DS-` of only 56 to 64 ns, and the data disappears 8 ns later. Take the data over with the falling
   edge. The CPU model of the WDC simulation (`bench.py`, `host_io`) assumes about 360 ns: keep this in mind for the later comparison.
 - **`WAIT-` has no effect on I/O** (net list of the CPU board): register accesses cannot be slowed down, so the ATmega alone is not enough.
+- **First status after a command:** the CPU can read it 1.6 us after the end of the write (calculated from the cycles; 5.2 us in the captures). Polling in the
+  main loop was too slow, the CPU saw the old "done". Bit 7 is now cleared by the interrupt INT0 at `RAMINT-`, in time down to 0.7 us.
 - **Levels:** the bus side stays at 5 V in both steps. The STM32 (3.3 V) needs level shifters between bus logic and processor.
   The ATmega is not entirely uncritical either: LS outputs guarantee 2.7 V, it needs 3.0 V for a high level.
 - **Monitor command `I`** reads and writes ports. Registers and status can be tested without booting.

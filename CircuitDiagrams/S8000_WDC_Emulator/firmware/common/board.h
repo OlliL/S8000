@@ -4,7 +4,6 @@
 #define F_CPU 20000000UL
 #endif
 #include <avr/io.h>
-#include <avr/pgmspace.h>
 #include <util/delay.h>
 #include <stdint.h>
 
@@ -59,11 +58,3 @@ static inline uint8_t ram_read(uint8_t reg) {
   HIGH(PORTB, RAMCE);
   return v;
 }
-
-// 38400 baud, 8N1
-static inline void serial_init(void) { UBRR0 = 64; UCSR0A = _BV(U2X0); UCSR0C = _BV(UCSZ01) | _BV(UCSZ00); UCSR0B = _BV(RXEN0) | _BV(TXEN0); }
-static __attribute__((noinline,unused)) void serial_char(char c) { if (c == '\n') serial_char('\r'); while (!(UCSR0A & _BV(UDRE0))); UDR0 = c; }
-static __attribute__((noinline,unused)) void serial_text(const char *p) { char c; while ((c = pgm_read_byte(p++))) serial_char(c); }
-#define TEXT(s) serial_text(PSTR(s))
-static __attribute__((noinline,unused)) void serial_hex(uint8_t v) { for (int8_t s = 4; s >= 0; s -= 4) { uint8_t d = (v >> s) & 15; serial_char(d < 10 ? '0' + d : 'A' - 10 + d); } }
-static __attribute__((noinline,unused)) void serial_dec(uint32_t v) { char b[11]; uint8_t i = 0; do b[i++] = '0' + v % 10; while (v /= 10); while (i) serial_char(b[--i]); }

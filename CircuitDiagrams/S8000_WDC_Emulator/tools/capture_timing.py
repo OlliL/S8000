@@ -50,13 +50,16 @@ def run(part):
         out[kind, 'AS- high to DS- low'].append(t[d] - t[i])
         out[kind, 'DS- width'].append(t[e] - t[d])
         if rw[d]:
+            if last_write is not None:
+                out[kind, 'end of a write to AS- high'].append(t[i] - last_end)
+                last_write = None
             out[kind, 'DS- low to data of the WDC'].append(max(0, t[e] - t[d] - before(e, ll)))
         else:
             out[kind, 'data before DS- low'].append(before(d, ll))
             out[kind, 'data after DS- high'].append(after(e, ll))
             if last_write is not None:
                 out[kind, 'write to write'].append(t[d] - last_write)
-            last_write = t[d]
+            last_write, last_end = t[d], t[e]
     return dict(out)
 
 

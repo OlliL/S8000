@@ -1,14 +1,15 @@
 // Board simulation with the real firmware (simavr) and models of the S8000 bus.
-#include "circuit.h"
+#include "bus.h"
 #include <cstring>
 #include <algorithm>
 extern "C" {
 #include <simavr/sim_avr.h>
 #include <simavr/sim_elf.h>
 #include <simavr/avr_uart.h>
+#include <simavr/avr_ioport.h>
 }
 extern double ram_pulse;
-static Circuit c;
+Circuit c;
 static avr_t *avr; static bool held = true; static Time avr_base; static std::string serial; static bool echo = true;
 static const Time CLOCK = 50 * NS;
 
@@ -42,44 +43,45 @@ static void advance(Time until) {
     if (t >= until) break;
     c.run(t); if (held) break;
     for (int p = 0; p < 4; ++p) avr->data[0x20 + 3 * p] = avr_pins->seen[p];
+    static int int0 = -1; if (int l = avr_pins->seen[3] >> 2 & 1; l != int0) { int0 = l; avr_raise_irq(avr_io_getirq(avr, AVR_IOCTL_IOPORT_GETIRQ('D'), 2), l); }
     if (int s = avr_run(avr); s == cpu_Done || s == cpu_Crashed) { c.report("firmware", "ATmega stopped"); held = true; break; }
     c.run(avr_base + Time(avr->cycle) * CLOCK); pins_out();
   }
   c.run(until);
 }
-static void wait(double ns) { advance(c.now + Time(ns * NS)); }
+void wait(double ns) { advance(c.now + Time(ns * NS)); }
 
 // ---- bus of the S8000 -------------------------------------------------------------------------
 static std::map<std::string, Driver> bus; static std::map<std::string, Driver> term;
-static std::map<std::string, std::string> p1;              // signal -> pin of P1
+std::map<std::string, std::string> p1;              // signal -> pin of P1
 static void bus_pins() {
   for (auto &i : c.pin_net) if (i.first.rfind("P1-", 0) == 0 && i.second.rfind("unconnected", 0) && i.second != "GND" && i.second != "+5V") if (!p1.count(i.second)) p1[i.second] = i.first;
 }
-static void put(const std::string &s, int v) { auto &d = bus[s]; if (!d.net) c.connect(d, p1.at(s)); c.set(d, v < 0 ? OFF : drive(v)); }
-static Val sense(const std::string &s) { return c.at(p1.at(s))->level.v; }
-static void put_ad(int v) { for (int i = 0; i < 16; ++i) put("AD" + std::to_string(i), v < 0 ? -1 : v >> i & 1); }
-static int get_ad(int bits) { int r = 0; for (int i = 0; i < bits; ++i) { Val v = sense("AD" + std::to_string(i)); if (v == X) return -1; r |= v << i; } return r; }
-static void status(int s) { for (int i = 0; i < 4; ++i) put("S" + std::to_string(i), s >> i & 1); }
-static void terminate() { for (auto &i : p1) if (i.first.rfind("_THRU") == std::string::npos && i.first != "BAO-") { auto &d = term[i.first]; c.connect(d, i.second); c.set(d, {H, PULL}); } }
-static void bus_idle() { put("AS-", 1); put("DS-", 1); put("R/W-", 1); put("B/W-", 1); put("S4", 0); put("BAI-", 1); put("RESET-", 1); status(0); put_ad(-1); }
-struct Cycle { double as = 168, before = 32, after = 8, write_ds = 464, write_low = 56, hold = 8, read_ds = 200, read_low = 320, sample = 300; } T;  // worst cases of the captures
+void put(const std::string &s, int v) { auto &d = bus[s]; if (!d.net) c.connect(d, p1.at(s)); c.set(d, v < 0 ? OFF : drive(v)); }
+Val sense(const std::string &s) { return c.at(p1.at(s))->level.v; }
+void put_ad(int v) { for (int i = 0; i < 16; ++i) put("AD" + std::to_string(i), v < 0 ? -1 : v >> i & 1); }
+int get_ad(int bits) { int r = 0; for (int i = 0; i < bits; ++i) { Val v = sense("AD" + std::to_string(i)); if (v == X) return -1; r |= v << i; } return r; }
+void status(int s) { for (int i = 0; i < 4; ++i) put("S" + std::to_string(i), s >> i & 1); }
+void terminate() { for (auto &i : p1) if (i.first.rfind("_THRU") == std::string::npos && i.first != "BAO-") { auto &d = term[i.first]; c.connect(d, i.second); c.set(d, {H, PULL}); } }
+void bus_idle() { put("AS-", 1); put("DS-", 1); put("R/W-", 1); put("B/W-", 1); put("S4", 0); put("BAI-", 1); put("RESET-", 1); status(0); put_ad(-1); }
+Cycle T;  // worst cases of the captures
 static void address(int a, int st, bool read) {
   status(st); put("R/W-", read); wait(10); put("AS-", 0); wait(T.as - T.before); put_ad(a); wait(T.before); put("AS-", 1); wait(T.after);
 }
-static void host_write(int a, int data, int st = 2) {      // data on all 16 lines as OUT does it
+void host_write(int a, int data, int st) {      // data on all 16 lines as OUT does it
   address(a, st, false); put_ad(-1); wait(T.write_ds - 328 - T.after); put_ad(data); wait(328);
   put("DS-", 0); wait(T.write_low); put("DS-", 1); wait(T.hold); put_ad(-1); wait(100); status(0); wait(200);
 }
-static int host_read(int a, int st = 2, double *valid = nullptr) {
+int host_read(int a, int st, double *valid) {
   address(a, st, true); put_ad(-1); wait(T.read_ds - T.after); put("DS-", 0); Time t = c.now; wait(T.sample);
   int v = get_ad(8); if (valid) { *valid = 0; for (int i = 0; i < 8; ++i) *valid = std::max(*valid, (c.at(p1.at("AD" + std::to_string(i)))->changed - t) / 1000.0); }
   wait(T.read_low - T.sample); put("DS-", 1); wait(60); status(0); wait(200); return v;
 }
 
 // ---- tests ------------------------------------------------------------------------------------
-static int bad = 0;
-static void check(const std::string &name, bool ok) { printf("%-66s %s\n", name.c_str(), ok ? "ok" : "ERROR"); bad += !ok; }
-static int problems() { int n = 0; for (auto &m : c.messages) n += m.second; return n; }
+int bad = 0;
+void check(const std::string &name, bool ok) { printf("%-66s %s\n", name.c_str(), ok ? "ok" : "ERROR"); bad += !ok; }
+int problems() { int n = 0; for (auto &m : c.messages) n += m.second; return n; }
 
 // The slave side needs no program: ATmega empty (all pins open)
 static void test_slave() {
@@ -139,5 +141,9 @@ int main(int n, char **v) {
     else printf("%s\n", ok ? "OK" : "ERROR");
     return ok ? 0 : 1;
   }
-  fprintf(stderr, "usage: sim slave | selftest firmware.elf [--no-plug] [--min|--max] [--pulse ns] [--low ns] [--open U1-3] [--short NET NET] [--quiet]\n"); return 2;
+  if (mode == "emulator" && elf) {
+    terminate(); avr_start(elf); build(c); bus_idle(); avr_pins->reset = avr_reset_line; avr_pins->changed(32);
+    echo = false; test_emulator(serial); printf("%s\n", bad ? "ERROR" : "all ok"); return bad != 0;
+  }
+  fprintf(stderr, "usage: sim slave | emulator emulator.elf | selftest firmware.elf [--no-plug] [--min|--max] [--pulse ns] [--low ns] [--open U1-3] [--short NET NET] [--quiet]\n"); return 2;
 }

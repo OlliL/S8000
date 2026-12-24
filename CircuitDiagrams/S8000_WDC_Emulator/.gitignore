@@ -1,3 +1,4 @@
 *.elf
 *.o
 /simulation/sim
+/firmware/core/test/test_controller
