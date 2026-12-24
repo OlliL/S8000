@@ -16,6 +16,24 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 | Hinweise aus Altplan und/oder Bild | 0 |
 | Ohne jede Information | 68 |
 
+## Zu klären
+
+- [ ] (O) **RN1-1**: an GND gemessen. Der Shunt U2 zieht dieselben Leitungen auch nach GND, dann wäre die
+      Board-Adresse nicht einstellbar. Erwartet wird +5V. Nachmessen
+- [ ] (O) **C5–C60**: im Plan alle zwischen +5V und GND, angenommen, nicht gemessen
+- [ ] (O) **C1–C4** (22 µF): beide Anschlüsse OPEN. Welcher liegt an +5V, welcher an -5V?
+- [ ] (O) **CLKDRV1, CLKDRV2**: Typ unbekannt; Versorgung (Pin 1 = +5V, 5 = GND) nur nach dem Symbol
+- [ ] (O) **RN1-2, RN3-4, RN3-5, RN4-2**: nicht gemessen
+- [ ] (O) **RN7**: alle 6 Pins nicht gemessen. Im Scan gehen 4, 5 und 6 an U49 (siehe `LAYOUT.md`, Hinweise)
+- [ ] (O) **P1, Versorgung** (A/B/C 28, 29, 32 und C4, 7, 11, 15, 19, 23): nur Hinweis aus dem Altplan
+- [ ] (O) **P1, Signale**: A15–A17, A30, A31, B13, B16, B17, B30, B31, C1, C2, C5, C16–C18, C30, C31
+- [ ] (O) **P2, Versorgung und alle Pins ohne Namen**: nicht gemessen. Die Pins ohne Namen meldet ERC nicht
+- [ ] (O) **Genaue Größe der Platine** (Höhe, Breite, Dicke, Lage der Stecker und Schrauben).
+      Aus dem Scan: 280,2 × 232,9 mm, P1 zu P2 132,7 mm
+- [ ] (O) **Lagenzahl und Innenlagen**: Das Original hat Signale auf Innenlagen, im Scan nicht zu sehen. Der Entwurf nimmt
+      sechs Lagen an. Vielleicht zeigt die Platinenkante oder eine Lagenkennung die Zahl
+- [ ] (O) **Nummern C1–C60**: nicht aufgedruckt, im Layout in Leserichtung vergeben
+
 ## Spielregeln
 
 - `connections.csv` ist die maßgebliche Quelle. Dort steht nur Gemessenes.
@@ -178,10 +196,21 @@ Stand der Netzliste jederzeit abrufen: `python3 netlist/netdb.py`
 - [x] Blätter 1–13 und Hauptblatt gezeichnet
 - [ ] ERC ohne Fehler und Warnungen: es bleiben 111 Meldungen, alle an OPEN-Pins
 - [x] Exportierte Netzliste widerspricht `netlist/netze.csv` nicht (`check_schematic.py`: 0 Widersprüche)
-- [ ] (O) OPEN-Verbindungen klären: P1, P2, C1–C4, RN1-2, RN3-4/5, RN4-2, RN7; dazu RN1-1 (an GND gemessen,
-      +5V erwartet) und ob C5–C60 alle an +5V liegen
+- [ ] (O) OPEN-Verbindungen klären, siehe „Zu klären“
 - [ ] (O) Review der Blätter 8–11, 13, 1 und Hauptblatt
-- [ ] Leiterplatte nach den Fotos, erst wenn alle OPEN geklärt sind
+- [ ] Leiterplatte nach den Fotos, siehe Schritt 5
+
+## Schritt 5: Leiterplatte in KiCad 10
+
+Auftrag Oliver, 24.12.2026: Bahnen wie im Original, blaue Drähte durch eigene Bahnen ersetzen, verdeckte Stellen unter
+den ICs nach bestem Wissen ergänzen, Größe aus dem Scan (800 dpi).
+
+- [x] (C) Maße und Raster aus dem Scan bestimmen
+- [x] (C) Bauteile platzieren
+- [x] (C) sichtbare Bahnen übernehmen, verdeckte ergänzen
+- [x] (C) DRC, Abgleich mit dem Schaltplan
+- [ ] (O) Review, Beschreibung in `LAYOUT.md`
+- [ ] (C) nach dem Klären der offenen Punkte: OPEN-Pins anschließen, Größe anpassen, DRC wiederholen
 
 ## Schritt 4: Firmware kommentieren
 
@@ -198,6 +227,7 @@ Jedes Dokument liegt neben dem, was es beschreibt, und jede Tatsache steht nur a
 | Dokument | Inhalt |
 |---|---|
 | `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md` | wie die Platine arbeitet; Anhänge: P2, Sequencer-PROMs, Backplane |
+| `CircuitDiagrams/S8000_WDC/LAYOUT.md` | die Leiterplatte: was gesehen und was angenommen ist, Größe, Prüfung |
 | `firmware/WDC/FIRMWARE_MANUAL.md` | Register, Befehle, Ports, Diskformat, Firmware-Versionen |
 | `CircuitDiagrams/FINCH_Adapter_Board/ADAPTER_BOARD.md` | die Adapterplatine |
 | `CircuitDiagrams/FINCH_Harddisk/FINCH_DRIVE.md` | das Laufwerk |

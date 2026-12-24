@@ -1,0 +1,332 @@
+(footprint "R_Array_SIP10"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "10-pin Resistor SIP pack")
+	(tags "R")
+	(property "Reference" "REF**"
+		(at 12.7 -2.31 0)
+		(layer "F.SilkS")
+		(uuid "8af0b108-d51c-4e6e-b98f-dfb7aeb3d3a7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_Array_SIP10"
+		(at 12.7 2.31 0)
+		(layer "F.Fab")
+		(uuid "82b0cb90-3085-434b-8239-ac1de0570813")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "85f7d73f-504c-4598-8169-6adbed6c7ff1")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "1068a8ad-4d12-4e5d-bbb2-2c6fea4867df")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "KiLib_Generator" "resistor/array_SIP_THT"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "f30b0840-d6bd-4c5e-a5a1-3cbd02b7e407")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 1.27 -1.31)
+		(end 1.27 1.31)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "9682772f-b0fe-4d14-8e6d-6ccda39158ea")
+	)
+	(fp_rect
+		(start -1.35 -1.31)
+		(end 24.21 1.31)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "1fff83d9-e3e2-4133-913d-83bbdf3cd0f2")
+	)
+	(fp_rect
+		(start -1.6 -1.56)
+		(end 24.46 1.56)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "11b6f361-c31e-453d-81d8-3a697c379bd2")
+	)
+	(fp_line
+		(start 1.27 -1.25)
+		(end 1.27 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "ea869eb3-b841-4a7b-a5bb-6d31e5a905ea")
+	)
+	(fp_rect
+		(start -1.29 -1.25)
+		(end 24.15 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4b88f2c4-e547-40dc-a87a-d55be4de9a46")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 12.7 0 0)
+		(layer "F.Fab")
+		(uuid "01f125d5-8487-442b-b3d7-81d30e2ef00b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "75060957-4c95-4905-bb38-507ec41e760c")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape rect)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "2" thru_hole circle
+		(at 2.54 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bdff398b-9649-4b97-b051-312788b369e5")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "3" thru_hole circle
+		(at 5.08 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "4bc63690-1417-4665-b6a5-244c5c31a661")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "4" thru_hole circle
+		(at 7.62 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bfae97fb-1123-410f-89dc-5b735818e6c5")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "5" thru_hole circle
+		(at 10.16 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "5d5c159e-81e0-4ea5-a544-1cccec53c877")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "6" thru_hole circle
+		(at 12.7 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "216520b3-bddb-4f8c-9437-e996ae48d7e4")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "7" thru_hole circle
+		(at 15.24 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a0b2b4e8-ac9e-4598-b747-c6f98c4d225d")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "8" thru_hole circle
+		(at 17.78 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "93342c84-c1bd-4431-83b1-b099e7252a26")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "9" thru_hole circle
+		(at 20.32 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ba883ee1-2f2c-4cff-b5a1-94c0513fa74e")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "10" thru_hole circle
+		(at 22.86 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "39bc039c-d465-4093-bfb4-f608d37ffe69")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_THT.3dshapes/R_Array_SIP10.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

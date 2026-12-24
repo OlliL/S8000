@@ -15832,6 +15832,7 @@
 		(embedded_fonts no)
 	)
 	(symbol "Terminal_Pin_Passive"
+		(pin_numbers (hide yes))
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -15914,7 +15915,7 @@
 						)
 					)
 				)
-				(number ""
+				(number "1"
 					(effects
 						(font
 							(size 1.27 1.27)

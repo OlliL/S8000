@@ -1,0 +1,154 @@
+(footprint "CP_Axial_L10.5mm_D4.5mm_P17.78mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Tantalum capacitor, axial, 22 uF 20 V, pin 1 = plus")
+	(property "Reference" "REF**"
+		(at 8.89 -3.3 0)
+		(layer "F.SilkS")
+		(uuid "a39aa5cd-edf0-4428-92f2-7195f127685e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CP_Axial_L10.5mm_D4.5mm_P17.78mm"
+		(at 8.89 3.3 0)
+		(layer "F.Fab")
+		(uuid "1bb4ed73-3082-417c-bc95-746363d136b2")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3df10714-02f5-4123-8f1b-0216998d8111")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "191a24f6-bfc5-4403-93c4-85bf5ec4f3fb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start 0.9 -2)
+		(end 2.3 -2)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "aab3a702-7044-4de1-80e5-f62a3c330466")
+	)
+	(fp_line
+		(start 1.1 0)
+		(end 3.6 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "500903c2-831e-4a98-a6eb-1ddd58207e0b")
+	)
+	(fp_line
+		(start 1.6 -2.7)
+		(end 1.6 -1.3)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "eb869432-3bc0-48be-a816-310db2c3a8c8")
+	)
+	(fp_line
+		(start 14.2 0)
+		(end 16.7 0)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8e7ac8bb-9c5f-40e1-8bc4-8c88742f5dd6")
+	)
+	(fp_rect
+		(start 3.6 -2.3)
+		(end 14.2 2.3)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "6f23242c-8ab8-4ba3-83f3-c7a5a5379fca")
+	)
+	(fp_rect
+		(start -1.05 -2.55)
+		(end 18.85 2.55)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "7a267c13-26c4-4b17-b5ff-3ddb482cc68f")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "55b1d338-00a5-4e6a-a873-53f53849cf81")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape rect)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(pad "2" thru_hole circle
+		(at 17.78 0)
+		(size 1.6 1.6)
+		(drill 0.8)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "8af290de-00e2-457e-95fc-be38f203a548")
+		(padstack
+			(mode front_inner_back)
+			(layer "Inner"
+				(shape circle)
+				(size 1.2 1.2)
+			)
+			(layer "B.Cu"
+				(shape circle)
+				(size 1.6 1.6)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
