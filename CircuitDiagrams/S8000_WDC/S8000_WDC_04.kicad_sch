@@ -2708,4 +2708,6 @@
 (junction (at 274.32 35.56) (diameter 0) (color 0 0 0 0) (uuid "456cad1a-5038-5621-893a-ca7c88d476fb"))
 (junction (at 340.36 35.56) (diameter 0) (color 0 0 0 0) (uuid "8a9f6542-8046-5e78-bb75-b60963db32b2"))
 (junction (at 406.4 35.56) (diameter 0) (color 0 0 0 0) (uuid "eeaf2dfc-6eb5-5669-983b-157fb6a7d699"))
-(embedded_fonts no))
+(embedded_fonts no)
+  (text "even addresses, upper byte" (exclude_from_sim no) (at 89.58 339.09 0) (effects (font (size 1.27 1.27) (color 0 0 194 1)) (justify left)) (uuid "dc2c4143-7d6a-403c-8126-c5dc1780b663"))
+  (text "odd addresses,\nlower byte" (exclude_from_sim no) (at 96.3 391.16 0) (effects (font (size 1.27 1.27) (color 0 0 194 1)) (justify left)) (uuid "bdf46cf6-14c2-455a-ae2b-899e9a221373")))
