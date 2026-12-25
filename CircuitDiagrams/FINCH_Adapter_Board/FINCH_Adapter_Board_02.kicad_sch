@@ -18712,7 +18712,7 @@
 				)
 			)
 		)
-		(property "Value" "750"
+		(property "Value" "150"
 			(at 474.98 276.098 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18791,7 +18791,7 @@
 				)
 			)
 		)
-		(property "Value" "750"
+		(property "Value" "150"
 			(at 474.98 271.018 90)
 			(show_name no)
 			(do_not_autoplace no)

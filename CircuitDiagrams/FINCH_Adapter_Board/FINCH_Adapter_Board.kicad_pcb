@@ -9305,7 +9305,7 @@
 				)
 			)
 		)
-		(property "Value" "750"
+		(property "Value" "150"
 			(at 5.08 2.37 270)
 			(layer "F.Fab")
 			(uuid "c4e6b423-bad2-4d1f-8ffb-048228fe3027")
@@ -17136,7 +17136,7 @@
 				)
 			)
 		)
-		(property "Value" "750"
+		(property "Value" "150"
 			(at 5.08 2.37 0)
 			(layer "F.Fab")
 			(uuid "8e284aab-21f2-4ee0-8c0e-37f91744bdc9")

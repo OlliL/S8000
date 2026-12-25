@@ -24,7 +24,7 @@ the KiCad board and the photos of the original. U9 and C9 do not exist on the bo
 
 | Qty | Part | Package | Position | Marking on the original | Note |
 |---|---|---|---|---|---|
-| 2 | Resistor **750 Ω** | axial, pitch 10.16 mm | R1, R2 | color bands | pull-ups to +5 V; the bands are hard to read on the photo, check with a meter |
+| 2 | Resistor **150 Ω**, 5 % | axial, pitch 10.16 mm | R1, R2 | brown, green, brown, gold | pull-ups to +5 V (`INDEX`, `BYTE CLOCK`); measured 153 Ω on an original board |
 | 1 | Resistor network **5x 1 kΩ** | SIP-6 | RN1 | 6-1-102 | pin 1 common (+5 V) |
 | 1 | Resistor network **5x 56 Ω** | SIP-6 | RN2 | MSP06C01-560G | pin 1 common (GND) |
 | 1 | Resistor network **15x 82 Ω** | DIP-16 | RN3 | Allen-Bradley 316A820 | pin 16 common (GND); in a socket on the original |
@@ -41,7 +41,7 @@ the KiCad board and the photos of the original. U9 and C9 do not exist on the bo
 | Qty | Part | Position | Type on the original | Goes to |
 |---|---|---|---|---|
 | 1 | Pin header 2x20, right angle, pitch 2.54 mm | J1 | not known | WDC (P2) |
-| 1 | Card edge socket 2x25 | J2 | not known | drive, command cable |
+| 1 | Card edge socket 2x25 | J2 | AMP 2-530843-9 | drive, command cable |
 | 1 | Receptacle 2x10 | J3 | AMP 1-87456-6 | drive, data cable |
 | 1 | Connector 7 pins, pitch 3.96 mm | J4 | AMP 1-87270-5 | drive, power; position 5 is the key and has no pin |
 | 1 | Pin header 10 pins, right angle, pitch 3.96 mm | J5 | Molex 26-60-5100 | power supply |
