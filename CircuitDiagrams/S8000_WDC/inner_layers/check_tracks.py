@@ -44,6 +44,9 @@ def check(board, tracks):
                 if i and (d[0] * steps[i - 1][0] + d[1] * steps[i - 1][1]) < 1e-6 and not isinstance(raw[i], str):
                     report('ERROR', 'corner of 90 degrees or sharper', a)
                 own = [(x, y) for n, x, y, pn in pads if pn == net and min(math.dist((x, y), a), math.dist((x, y), b)) < 0.6]
+                for x, y, r in board.holes:
+                    if W.point_segment((x, y), a, b) < r:
+                        report('ERROR', 'too close to the mechanical hole', (x, y))
                 for n, x, y, pn in pads:
                     if pn == net:
                         continue

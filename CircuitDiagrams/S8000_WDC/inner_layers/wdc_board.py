@@ -46,7 +46,8 @@ class Board:
         self.path = path
         self.text = open(path, encoding='utf-8').read()
         tree = parse(self.text)
-        self.pads, self.segments, self.vias = {}, [], []       # name -> (x, y, net), (layer, a, b, net), (x, y, net)
+        # name -> (x, y, net); (layer, a, b, net); (x, y, net); mechanical holes (x, y, smallest distance of a track, all in u)
+        self.pads, self.segments, self.vias, self.holes = {}, [], [], []
         for n in tree:
             if not isinstance(n, list):
                 continue
@@ -66,10 +67,13 @@ class Board:
         at = [float(v) for v in sub(n, 'at')[1:]] + [0]
         w = math.radians(at[2])
         for p in n:
-            if isinstance(p, list) and p[0] == 'pad' and p[1]:
+            if isinstance(p, list) and p[0] == 'pad':
                 px, py = (float(v) for v in sub(p, 'at')[1:3])
                 x = at[0] + px * math.cos(w) + py * math.sin(w)
                 y = at[1] - px * math.sin(w) + py * math.cos(w)
+                if p[2] == 'np_thru_hole':
+                    self.holes.append((*to_u(x, y), (float(sub(p, 'drill')[1]) / 2 + 0.2 + WIDTH / 2 + 0.1) / 2.54))
+                    continue
                 net = sub(p, 'net')
                 self.pads['%s-%s' % (ref, p[1].upper())] = (*to_u(x, y), net[-1] if net else '')
 

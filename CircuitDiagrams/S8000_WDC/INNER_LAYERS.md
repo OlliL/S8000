@@ -13,7 +13,7 @@ visible on the outside.
 |---|---|
 | `F.Cu`, `B.Cu`, the 376 vias | finished, approved by Oliver on 2026-12-25, **must not be changed any more** |
 | `GND`, `+5V` (`In1.Cu`, `In4.Cu`) | full planes, finished |
-| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | empty, 562 connections open (2026-12-25) |
+| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | in work, see the table of rounds. The tracks are in `inner_layers/inner_tracks.json`, not yet in `S8000_WDC.kicad_pcb` |
 
 Current state at any time: `python3 inner_layers/open_connections.py`. The finished rounds are listed at the end.
 
@@ -32,7 +32,8 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 7. At least 1.1 mm from the centre of the track to the centre of a pin or via of another net.
 8. Spacing between tracks as outside, 0.635 mm centre to centre. The checker reports less than 0.6 mm (tool). Width 0.25 mm.
 9. The three blue wires of the original each get a track of their own: U54-8 to U44-18, U54-9 to U140-23, U24-10 to U33-15.
-10. `GND` and `+5V` need no tracks, the planes connect them. `-5V` does need tracks.
+10. Keep clear of the seven mechanical holes, the tools know them. Example: the hole next to P2-C1 leaves room for only one track.
+11. `GND` and `+5V` need no tracks, the planes connect them. `-5V` does need tracks.
 
 ### Drawing habits, exceptions have to be looked at together
 
@@ -45,6 +46,13 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - Horizontal tracks keep at least 1.9 mm from the pin rows of ICs, so that the pins can still be reached.
 - Do not lock in the neighbours: before drawing, look which pins next to it still need a way out.
 - Exceptions to the direction are possible near the board edge, in self-contained areas and for short pieces.
+- For now strictly by the rule: no vertical tracks on `inner2`, no horizontal ones on `inner1`. Exceptions are discussed later, probably
+  first at U131/U132/U140 and U139/U140.
+- The RAM column U73, U83, U92, U102, U112, U122, U132 is expensive on `inner2`: cross it only if there is no other way.
+- A bus runs through a column of ICs as a whole: all tracks move by 0.5 u at the same height, between the pins of one row and back at the
+  next. So 15 signals fit through the RAMs of the right column. Single tracks that move at different heights block each other.
+- The surroundings of the large ICs U139-U142 are planned later as a whole. No tracks from the SRAMs to U140 before that.
+- Finish a block (the SRAMs) before working on other parts of the board.
 - Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
   on `inner2`; A18 to U40-9 below B19.
 
@@ -52,9 +60,10 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 
 Agreed on 2026-12-25. Of the 562 connections 210 run almost only vertically, 170 almost only horizontally and 182 need both directions.
 
-1. `inner1`: all connections that run almost only vertically, short ones (up to 12 u) first, then the long ones. Review by Oliver.
-2. `inner2`: the same with the horizontal ones. Review by Oliver.
-3. Both layers together: the connections that need both directions. A track of step 1 or 2 may move a little if it is in the way,
+1. `inner1`: the short vertical connections (round 1), then `inner2`: all horizontal ones that go easily (round 2). Review by Oliver.
+2. `inner1` again: the vertical connections that are left, also the long ones. Review by Oliver.
+3. Both layers together: the connections that need both directions. Only 7 of the 182 have a pin or via of their own near the corner
+   where they could change the layer. A track of step 1 or 2 may move a little if it is in the way,
    every such change is named.
 4. At the end look at the connections that are still open one by one and decide on exceptions together.
 
@@ -81,6 +90,7 @@ In `inner_layers/`, plain Python 3 without further packages. The board file is t
 |---|---|
 | `inner_tracks.json` | **the source of all inner tracks**, edited by hand or by a program |
 | `open_connections.py [length] [filter]` | open connections, shortest first; agrees with KiCad |
+| `suggest_tracks.py LAYER LENGTH` | adds simple tracks on one layer for open connections, leaves existing tracks alone; does not cross the RAM column |
 | `check_tracks.py` | checks the list against the rules: `ERROR` must go, `LOOK` needs a decision |
 | `picture.py OUT.svg X0 X1 Y0 Y1 [both/1/2/all]` | picture of a part with pins, nets, tracks and open connections |
 | `write_board.py TARGET.kicad_pcb` | board with these tracks; replaces only the two inner signal layers |
@@ -125,3 +135,6 @@ exception and silences the `LOOK` messages of this track, never the errors.
 | Date | Content | Open connections |
 |---|---|---:|
 | 2026-12-25 | start, inner signal layers empty | 562 |
+| 2026-12-25 | round 1: 125 short vertical connections on `inner1` (`suggest_tracks.py 1 12.5`), review by Oliver pending | 437 |
+| 2026-12-25 | round 2: 134 horizontal connections on `inner2` (`suggest_tracks.py 2 12.5`, then `2 100`), review by Oliver pending | 303 |
+| 2026-12-25 | round 3: SRAM block U70-U132 finished, all inner tracks between its RAMs drawn again: vertical bus through the right column on `inner1`, columns connected on `inner2`; approved by Oliver | 282 |
