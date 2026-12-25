@@ -1,0 +1,127 @@
+# S8000 WDC: drawing the inner signal layers
+
+Everything needed to continue this work, for a person or an AI that did not take part so far. The board itself is described in
+`LAYOUT.md`, the circuit in `THEORY_OF_OPERATION.md`.
+
+## Goal and state
+
+The board is a replica. TOP and BOTTOM are taken from scans of the original. The inner layers of the original are unknown, so the two
+inner signal layers are drawn by assumption: **the way a person would have drawn them at that time**, by the same habits that are
+visible on the outside.
+
+| | State |
+|---|---|
+| `F.Cu`, `B.Cu`, the 376 vias | finished, approved by Oliver on 2026-12-25, **must not be changed any more** |
+| `GND`, `+5V` (`In1.Cu`, `In4.Cu`) | full planes, finished |
+| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | empty, 562 connections open (2026-12-25) |
+
+Current state at any time: `python3 inner_layers/open_connections.py`. The finished rounds are listed at the end.
+
+## Rules
+
+They come from Oliver, unless marked as "tool" (threshold chosen for the checker) or "proposal" (not confirmed yet).
+
+### Fixed
+
+1. No change on TOP and BOTTOM, no new vias, six layers. The tools stop if anything outside differs from the approved state.
+2. Layers can be changed only at pins and original vias of the own net.
+3. Every track begins and ends at a pin or via. No branches in the middle, no loose ends, no copper without a net.
+4. `inner1` is mainly vertical, `inner2` mainly horizontal, also for very short tracks. If there is no room, the connection stays open.
+5. No corners of 90 degrees or sharper: always two bends of 45 degrees with a short piece between them, also around a pin.
+6. At most one track between two neighbouring pins, straight and exactly centred in the gap.
+7. At least 1.1 mm from the centre of the track to the centre of a pin or via of another net.
+8. Spacing between tracks as outside, 0.635 mm centre to centre. The checker reports less than 0.6 mm (tool). Width 0.25 mm.
+9. The three blue wires of the original each get a track of their own: U54-8 to U44-18, U54-9 to U140-23, U24-10 to U33-15.
+10. `GND` and `+5V` need no tracks, the planes connect them. `-5V` does need tracks.
+
+### Drawing habits, exceptions have to be looked at together
+
+- No long diagonals and no zigzag, they block both directions. The checker reports diagonals longer than 3 u (tool).
+- No going back and forth, no detours, no U-turn under an IC around a pin. **Rather leave a connection open than force it.**
+- Leave the pin of an IC perpendicular to the pin row for at least 0.5 u, then diagonal, then in the direction of the layer, the same
+  at the other end. Exception (proposal): straight between directly neighbouring pins of one net. Where two pin rows are only 1 u
+  apart (U22/RN4/U31) there is only room for less.
+- A track may run straight through pins of its own net.
+- Horizontal tracks keep at least 1.9 mm from the pin rows of ICs, so that the pins can still be reached.
+- Do not lock in the neighbours: before drawing, look which pins next to it still need a way out.
+- Exceptions to the direction are possible near the board edge, in self-contained areas and for short pieces.
+- Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
+  on `inner2`; A18 to U40-9 below B19.
+
+### Order
+
+Agreed on 2026-12-25. Of the 562 connections 210 run almost only vertically, 170 almost only horizontally and 182 need both directions.
+
+1. `inner1`: all connections that run almost only vertically, short ones (up to 12 u) first, then the long ones. Review by Oliver.
+2. `inner2`: the same with the horizontal ones. Review by Oliver.
+3. Both layers together: the connections that need both directions. A track of step 1 or 2 may move a little if it is in the way,
+   every such change is named.
+4. At the end look at the connections that are still open one by one and decide on exceptions together.
+
+**Reserve for step 3:** in steps 1 and 2 leave gaps between the pins free where the connections of step 3 have to pass later. The need is
+estimated per pin row from the connections that are still open. Prefer a lane that leaves free gaps next to each other.
+
+## Way of working
+
+- Decisions of Oliver are fixed. Change only the place that is being discussed and direct neighbours if unavoidable. No global new
+  calculation that also moves tracks that are already right.
+- Say openly what is a conclusion of your own and what comes from Oliver. Report only what has changed.
+- Judge by the look and not by the number of open connections: would a person have drawn it like this?
+- The nets come from measurements and are correct (`connections.csv`, checked with `check_schematic.py`). If something does not fit, ask, do not
+  change the net. Measurements are possible only on the removed board without power, never on the running system.
+- Write into the project only while KiCad is closed, otherwise KiCad overwrites it. For a review write the board into a new folder
+  outside the project. Do not overwrite a folder that may still be open.
+- Commit only when Oliver asks for it. Everything in git is written in English.
+
+## Tools
+
+In `inner_layers/`, plain Python 3 without further packages. The board file is the only input besides the list of tracks.
+
+| File | Purpose |
+|---|---|
+| `inner_tracks.json` | **the source of all inner tracks**, edited by hand or by a program |
+| `open_connections.py [length] [filter]` | open connections, shortest first; agrees with KiCad |
+| `check_tracks.py` | checks the list against the rules: `ERROR` must go, `LOOK` needs a decision |
+| `picture.py OUT.svg X0 X1 Y0 Y1 [both/1/2/all]` | picture of a part with pins, nets, tracks and open connections |
+| `write_board.py TARGET.kicad_pcb` | board with these tracks; replaces only the two inner signal layers |
+| `kicad_open_count.py` | number of open connections counted by KiCad, whose DRC stops listing at 499 |
+| `wdc_board.py` | common part: reads the board, coordinates, fingerprint of the outside |
+
+Tracks drawn directly in KiCad on the inner layers are lost with the next `write_board.py`. Enter them in the list instead.
+
+### Coordinates
+
+Unit u = 2.54 mm, x to the right, y **up**. U31-15 is at (74.5, 46). Pins of a DIP are 1 u apart, so the middle of a gap is at half a unit.
+KiCad: x = (x + 2.75) * 2.54 + 50.165 mm, y = (63 - y) * 2.54 + 38.1 mm. Points of tracks are best on a grid of 1/8 u.
+
+### Format of a track
+
+```json
+{"name": "WORD2", "legs": [[1, "U22-7", [79.5, 47.625], [80, 47.125], [80, 43.75], [79.5, 43.25], "U31-7"]],
+ "ok": "rows only 1 u apart", "note": "optional: why it runs like this"}
+```
+
+One leg is `[layer, start, point, ..., end]`, layer 1 or 2. Start and end are pins (`"U22-7"`) or original vias by their coordinates
+(`"@51,37.25"`). A track that changes the layer has several legs which meet at a pin or via of the net. `ok` names the reason of an accepted
+exception and silences the `LOOK` messages of this track, never the errors.
+
+### One round
+
+1. `open_connections.py 6` and choose an area, look at it with `picture.py ... all`.
+2. Enter tracks in `inner_tracks.json`, then `check_tracks.py` until there are no errors, and look at the picture again.
+3. `write_board.py` into a new folder outside the project, there run the DRC of KiCad: no errors allowed.
+   `kicad_open_count.py` must give the same number as `open_connections.py`.
+4. Review by Oliver, corrections, then the next round. Add the round to the table below.
+
+## Already tried
+
+- An automatic router with search and displacement connected everything, but with zigzag, long detours and tracks in the wrong direction. Oliver
+  rejected it: nobody would have drawn it like this. Its programs are not kept.
+- With all rules as fixed conditions between a third and a half of the connections stayed open. So the rules fit only with planning by hand.
+- The programs that found the hidden tracks outside are not kept either. The outside is finished, its only source is the board file.
+
+## Rounds
+
+| Date | Content | Open connections |
+|---|---|---:|
+| 2026-12-25 | start, inner signal layers empty | 562 |

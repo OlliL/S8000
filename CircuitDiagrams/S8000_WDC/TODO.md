@@ -232,7 +232,8 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) Remove the 240 small vias that the original does not have
 - [x] (O) (C) Hidden tracks on the front clarified place by place; `F.Cu` and `B.Cu` approved on 2026-12-25, no more changes there
 - [ ] (C) Draw `Signal.inner1` (vertical) and `Signal.inner2` (horizontal) again, tracks only between pins and original vias,
-      at most one track between two pins; step by step with review by Oliver. The first automatic version was dropped
+      at most one track between two pins; step by step with review by Oliver. The first automatic version was dropped.
+      Rules, tools and state: `INNER_LAYERS.md`
 - [ ] (C) Repeat DRC and comparison with the schematic with all layers
 - [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
@@ -253,6 +254,7 @@ Every document is next to what it describes, and every fact is in one place only
 |---|---|
 | `CircuitDiagrams/S8000_WDC/THEORY_OF_OPERATION.md` | how the board works; appendices: P2, sequencer PROMs, backplane |
 | `CircuitDiagrams/S8000_WDC/LAYOUT.md` | the printed circuit board: what was seen and what is assumed, size, check |
+| `CircuitDiagrams/S8000_WDC/INNER_LAYERS.md` | how the two inner signal layers are drawn: rules, tools, state of the work |
 | `firmware/WDC/FIRMWARE_MANUAL.md` | registers, commands, ports, disk format, firmware versions |
 | `CircuitDiagrams/FINCH_Adapter_Board/ADAPTER_BOARD.md` | the adapter board |
 | `CircuitDiagrams/FINCH_Harddisk/FINCH_DRIVE.md` | the drive |
