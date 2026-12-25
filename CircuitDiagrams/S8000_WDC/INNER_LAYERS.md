@@ -51,7 +51,12 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - The RAM column U73, U83, U92, U102, U112, U122, U132 is expensive on `inner2`: cross it only if there is no other way.
 - A bus runs through a column of ICs as a whole: all tracks move by 0.5 u at the same height, between the pins of one row and back at the
   next. So 15 signals fit through the RAMs of the right column. Single tracks that move at different heights block each other.
-- The surroundings of the large ICs U139-U142 are planned later as a whole. No tracks from the SRAMs to U140 before that.
+- The surroundings of the large ICs U139-U142 are planned later as a whole. No tracks from the SRAMs to U140 before that,
+  except A13 and A14.
+- The strip between U72 and U62 counts as used up, tracks may swing sideways there. The order of the pins A1, A2, A3 is reversed between SRAM
+  and EPROM: the outer track passes under the EPROM and reaches its pin from behind.
+- A via of the original that has an outer track on one side only shows where an inner track must begin. Such vias go before assumed
+  tracks. Example: the vias of A13 and A14 under U62 lie almost exactly above U140-3 and U140-4.
 - Finish a block (the SRAMs) before working on other parts of the board.
 - Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
   on `inner2`; A18 to U40-9 below B19.
@@ -138,3 +143,4 @@ exception and silences the `LOOK` messages of this track, never the errors.
 | 2026-12-25 | round 1: 125 short vertical connections on `inner1` (`suggest_tracks.py 1 12.5`), review by Oliver pending | 437 |
 | 2026-12-25 | round 2: 134 horizontal connections on `inner2` (`suggest_tracks.py 2 12.5`, then `2 100`), review by Oliver pending | 303 |
 | 2026-12-25 | round 3: SRAM block U70-U132 finished, all inner tracks between its RAMs drawn again: vertical bus through the right column on `inner1`, columns connected on `inner2`; approved by Oliver | 282 |
+| 2026-12-26 | round 4: all ten addresses A1 to A10 from U72 up to the EPROM U27 and A13, A14 from their vias under U62 straight down to U140, all on `inner1`; the long A1 track U139-6 to U142-5 removed; approved by Oliver | 271 |
