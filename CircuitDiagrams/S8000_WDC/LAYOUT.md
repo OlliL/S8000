@@ -2,7 +2,7 @@
 
 File: `S8000_WDC.kicad_pcb` (KiCad 10). Replica of the board 10-0211-00 REV A, made from the 800 dpi scans of the front and
 the back (`netlist/image/scans/`). **The outer layers are finished and approved (2026-12-25) and are not
-changed any more. The two inner signal layers are still empty**, so 562 connections are open and the board cannot be ordered yet.
+changed any more. The two inner signal layers are in work**, 282 connections are still open and the board cannot be ordered yet.
 
 ## What was seen and what is assumed
 
@@ -11,7 +11,7 @@ changed any more. The two inner signal layers are still empty**, so 562 connecti
 | Back (`B.Cu`) | all tracks from the scan; connected straight under adhesive tape and blue wires |
 | Front between the ICs (`F.Cu`) | from the scan |
 | Front under the ICs | concluded: every visible track is continued to a matching partner, checked place by place with Oliver at the real board. Group "added (not visible in the scan)" |
-| `Signal.inner1`, `Signal.inner2` | still empty, will be assumed. Rules, tools and state: `INNER_LAYERS.md` |
+| `Signal.inner1`, `Signal.inner2` | assumed, in work. Rules, tools and state: `INNER_LAYERS.md` |
 | Inner layers `GND`, `+5V` | assumed as full planes; which one is on top is unknown |
 
 Every visible track and every via has a net and leads somewhere: there are no loose ends and no copper without a net.
@@ -52,10 +52,10 @@ the same name). All 75 vias of the 62 rows have the measured net in the layout.
 
 ## Check
 
-- DRC: no errors, no tracks cross each other. 562 connections are open, they belong on the inner signal layers
-  (KiCad stops listing at 499).
+- DRC: no errors, no tracks cross each other. 282 connections are open, they belong on the inner signal layers
+  (state of round 3 in `INNER_LAYERS.md`).
 - No loose track ends and no copper without a net. Rule: clearance at least 0.1 mm.
-- 106 warnings: 84 vias are connected on only one layer as long as the inner layers are empty, 12 parts overlap closely as on the
+- 85 warnings: 63 vias are connected on only one layer as long as the inner layers are not finished, 12 parts overlap closely as on the
   original, 10 texts are smaller than 0.8 mm (jumpers and clock drivers).
 - No difference to the schematic apart from the open connections.
 - A via in the original has a purpose: where only one layer is visible, the connection continues on a hidden layer.

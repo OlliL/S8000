@@ -13,7 +13,7 @@ visible on the outside.
 |---|---|
 | `F.Cu`, `B.Cu`, the 376 vias | finished, approved by Oliver on 2026-12-25, **must not be changed any more** |
 | `GND`, `+5V` (`In1.Cu`, `In4.Cu`) | full planes, finished |
-| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | in work, see the table of rounds. The tracks are in `inner_layers/inner_tracks.json`, not yet in `S8000_WDC.kicad_pcb` |
+| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | in work, see the table of rounds. The source is `inner_layers/inner_tracks.json`, `S8000_WDC.kicad_pcb` contains the last committed state |
 
 Current state at any time: `python3 inner_layers/open_connections.py`. The finished rounds are listed at the end.
 
