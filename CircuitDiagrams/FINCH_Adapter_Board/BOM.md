@@ -40,7 +40,7 @@ the KiCad board and the photos of the original. U9 and C9 do not exist on the bo
 
 | Qty | Part | Position | Type on the original | Goes to |
 |---|---|---|---|---|
-| 1 | Pin header 2x20, right angle, pitch 2.54 mm | J1 | not known | WDC (P2) |
+| 1 | Box header 2x20, right angle, with key notch, pitch 2.54 mm | J1 | not known, any marking is hidden on the side facing the board | WDC (P2) |
 | 1 | Card edge socket 2x25 | J2 | AMP 2-530843-9 | drive, command cable |
 | 1 | Receptacle 2x10 | J3 | AMP 1-87456-6 | drive, data cable |
 | 1 | Connector 7 pins, pitch 3.96 mm | J4 | AMP 1-87270-5 | drive, power; position 5 is the key and has no pin |
