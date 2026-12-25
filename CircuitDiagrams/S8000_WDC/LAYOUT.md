@@ -37,7 +37,7 @@ visible path outside. The scans do not show how many inner layers there are and 
 can be seen at the edge of the board either. The replica has six layers.
 
 Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 8.1 m estimated. Inner layers
-28.8 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+29.0 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
 
 ### Measured vias
 
@@ -53,8 +53,8 @@ the same name). All 75 vias of the 62 rows have the measured net in the layout.
 
 - All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
 - No loose track ends, no signal vias with fewer than two connections, no copper without a net.
-- Rules: clearance at least 0.1 mm. On the back and on `Signal.inner1` it is at least 0.127 mm, on `Signal.inner2` 0.12 mm.
-  On the front 41 places are below 0.12 mm.
+- Rules: clearance at least 0.1 mm. On the back and on `Signal.inner2` it is at least 0.127 mm, on
+  `Signal.inner1` 0.117 mm. On the front about 40 places are between 0.1 and 0.12 mm.
 - Every signal via connects tracks on at least two layers. A via in the original has a purpose: where only one layer is
   visible, the connection continues on a hidden layer.
 - DRC: no errors. 24 warnings: 12 parts overlap closely as on the original, 10 texts are smaller than 0.8 mm (jumpers and
@@ -83,8 +83,8 @@ the same name). All 75 vias of the 62 rows have the measured net in the layout.
   layer.
 - The old connection to U44-18 is left out. On the original it runs from U97-12 under U87, U78, U68, U58 and U48 to a via
   under U39 (between pins 1 and 2) and is cut on the back. U97-12 is free since then.
-- Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that two tracks fit between two pins, in
-  four places three. This is an interim state: the goal is one track, as outside.
+- Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that the clearances are larger.
+- Between two neighbouring pins runs at most one track, on the inner layers as well as outside.
 - Track width 0.25 mm (original about 0.3 mm), so that the clearances are sufficient for manufacturing.
 - The numbers C1–C61 are not on the original. They follow the order of the ICs here: row by row from the top
   left to the bottom right. The large ones C1, C24, C58 and C60 are printed, the others are only on the layer `F.Fab`.

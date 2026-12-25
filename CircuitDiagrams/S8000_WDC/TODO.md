@@ -230,7 +230,7 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
 - [x] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
 - [x] (C) Remove the 240 small vias that the original does not have; inner tracks only between pins and original vias
-- [ ] (C) Inner layers: at most one track between two pins, as outside (now up to two, in four places three)
+- [x] (C) Inner layers: at most one track between two pins, as outside
 - [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 
