@@ -229,8 +229,11 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) DRC, comparison with the schematic
 - [x] (C) No stubs and no copper without a net: every visible track gets its connection, guessed under the ICs
 - [x] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
-- [x] (C) Remove the 240 small vias that the original does not have; inner tracks only between pins and original vias
-- [x] (C) Inner layers: at most one track between two pins, as outside
+- [x] (C) Remove the 240 small vias that the original does not have
+- [x] (O) (C) Hidden tracks on the front clarified place by place; `F.Cu` and `B.Cu` approved on 2026-12-25, no more changes there
+- [ ] (C) Draw `Signal.inner1` (vertical) and `Signal.inner2` (horizontal) again, tracks only between pins and original vias,
+      at most one track between two pins; step by step with review by Oliver. The first automatic version was dropped
+- [ ] (C) Repeat DRC and comparison with the schematic with all layers
 - [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 

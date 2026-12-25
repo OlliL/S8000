@@ -1,7 +1,8 @@
 # S8000 WDC: printed circuit board
 
 File: `S8000_WDC.kicad_pcb` (KiCad 10). Replica of the board 10-0211-00 REV A, made from the 800 dpi scans of the front and
-the back (`netlist/image/scans/`). **Draft, not ready for ordering yet:** first the items under "To be clarified" in `TODO.md`.
+the back (`netlist/image/scans/`). **The outer layers are finished and approved (2026-12-25) and are not
+changed any more. The two inner signal layers are still empty**, so 499 connections are open and the board cannot be ordered yet.
 
 ## What was seen and what is assumed
 
@@ -9,18 +10,16 @@ the back (`netlist/image/scans/`). **Draft, not ready for ordering yet:** first 
 |---|---|
 | Back (`B.Cu`) | all tracks from the scan; connected straight under adhesive tape and blue wires |
 | Front between the ICs (`F.Cu`) | from the scan |
-| Front under the ICs | estimated: every visible track is continued to a matching partner. Group "added (not visible in the scan)" |
-| `Signal.inner1`, `Signal.inner2` | assumed. Group "inner (assumed)", without vias of their own |
+| Front under the ICs | concluded: every visible track is continued to a matching partner, checked place by place with Oliver at the real board. Group "added (not visible in the scan)" |
+| `Signal.inner1`, `Signal.inner2` | still empty, will be assumed |
 | Inner layers `GND`, `+5V` | assumed as full planes; which one is on top is unknown |
 
 Every visible track and every via has a net and leads somewhere: there are no loose ends and no copper without a net.
-At every signal via the tracks change the layer.
 
 **From the outside the board has only the holes of the original.** All 376 vias are visible in the scan, none was added. The
-assumed inner tracks can therefore change the layer only at pins and at these vias. All connections can be routed this way with two
-signal layers inside, so more than six layers are not needed. This does not prove that the original has six.
+inner tracks will therefore be able to change the layer only at pins and at these vias.
 
-The groups can be clicked in KiCad and are then selected as a whole.
+The group can be clicked in KiCad and is then selected as a whole.
 
 ### Why there must be signals on inner layers
 
@@ -36,8 +35,8 @@ These nets can only run inside. In the second RAM column (U71, U81 … U130) the
 visible path outside. The scans do not show how many inner layers there are and where the tracks run on them. No copper
 can be seen at the edge of the board either. The replica has six layers.
 
-Track lengths in the draft: back 21.3 m seen and 0.3 m estimated. Front 15.0 m seen and 8.1 m estimated. Inner layers
-29.0 m assumed. The tracks on the front were moved to the pin grid and therefore deviate from the scan by up to about 0.2 mm.
+Track lengths: back 21.2 m, all seen. Front 15.0 m seen and 6.8 m concluded. The tracks on the front were moved to the pin grid and
+therefore deviate from the scan by up to about 0.2 mm.
 
 ### Measured vias
 
@@ -45,32 +44,29 @@ Some tracks between two vias are visible, but both ends disappear under ICs or i
 track at all. Their nets cannot be read from the scan, so they were measured: `netlist/measuring_list_53_vias.csv` (picture with
 the same name). All 75 vias of the 62 rows have the measured net in the layout.
 
+- Four vias under U44 were measured again on 2026-12-25: at 0.1 inch grid (51, 38) is IAD8, (50, 37.25) IAD10, (50, 36.25) IAD14
+  and (49, 36.25) IAD15. The list has the older values.
 - Three visible tracks belonged to other nets than concluded before: A8 goes to U125-2, A12 is `SEL_PIO` and A13 is `SEL_CTC`.
-- The vias B1–B48 have no visible track. Their net is measured, the tracks to them on the hidden layers are assumed.
+- The vias B1–B48 have no visible track. Their net is measured, the tracks to them run on the hidden layers.
 - B21 (+5V) and B28 (GND) are used only by the supply layer. Nothing else is visible at them.
 
 ## Check
 
-- All nets of the schematic are connected, no tracks cross each other, comparison with the schematic without difference.
-- No loose track ends, no signal vias with fewer than two connections, no copper without a net.
-- Rules: clearance at least 0.1 mm. On the back and on `Signal.inner2` it is at least 0.127 mm, on
-  `Signal.inner1` 0.117 mm. On the front about 40 places are between 0.1 and 0.12 mm.
-- Every signal via connects tracks on at least two layers. A via in the original has a purpose: where only one layer is
-  visible, the connection continues on a hidden layer.
-- DRC: no errors. 24 warnings: 12 parts overlap closely as on the original, 10 texts are smaller than 0.8 mm (jumpers and
-  clock drivers), 2 vias only reach the supply layer (B21 and B28, see above).
-- Loops consist only of visible tracks, none contains an assumed one.
-- -5V from P1 (A29, B29, C29) runs inside to C61. The path is assumed, only the vias B13 and B24 on it are
-  measured.
+- DRC: no errors, no tracks cross each other. 499 connections are open, they belong on the inner signal layers.
+- No loose track ends and no copper without a net. Rule: clearance at least 0.1 mm.
+- 106 warnings: 84 vias are connected on only one layer as long as the inner layers are empty, 12 parts overlap closely as on the
+  original, 10 texts are smaller than 0.8 mm (jumpers and clock drivers).
+- No difference to the schematic apart from the open connections.
+- A via in the original has a purpose: where only one layer is visible, the connection continues on a hidden layer.
 
 ## Size
 
 | | Width | Height |
 |---|---:|---:|
 | From the scan, relative to the pin grid of 2.54 mm | 280.2 mm | 232.9 mm |
-| In the draft | 280.0 mm | 233.35 mm |
+| In the replica | 280.0 mm | 233.35 mm |
 
-- The draft uses the nearest Eurocard size (6 U, 280 mm deep). Confirmed by Oliver, thickness about 1.68 mm.
+- The replica uses the nearest Eurocard size (6 U, 280 mm deep). Confirmed by Oliver, thickness about 1.68 mm.
 - The scan is not exactly 800 dpi: 798 dpi in feed direction, 783 dpi across, because the parts kept the board
   from lying flat. This is why the pin grid is the scale and not the image size.
 - Distance P1 to P2 (pin 1 each): 52.25 × 2.54 mm = 132.7 mm, confirmed with the ruler. 133.35 mm is usual.
@@ -79,12 +75,11 @@ the same name). All 75 vias of the 62 rows have the measured net in the layout.
 
 ## Deviations from the original
 
-- The three blue wires are tracks: U54-8 to U44-18, U24-10 to U33-15 and U54-9 to U140-23, each from pin to pin on an inner
-  layer.
+- The three blue wires become tracks on an inner layer, each from pin to pin: U54-8 to U44-18, U24-10 to U33-15 and U54-9 to
+  U140-23. They are not drawn yet.
 - The old connection to U44-18 is left out. On the original it runs from U97-12 under U87, U78, U68, U58 and U48 to a via
   under U39 (between pins 1 and 2) and is cut on the back. U97-12 is free since then.
 - Pads on the inner layers have 1.2 mm instead of 1.6 mm outside, so that the clearances are larger.
-- Between two neighbouring pins runs at most one track, on the inner layers as well as outside.
 - Track width 0.25 mm (original about 0.3 mm), so that the clearances are sufficient for manufacturing.
 - The numbers C1–C61 are not on the original. They follow the order of the ICs here: row by row from the top
   left to the bottom right. The large ones C1, C24, C58 and C60 are printed, the others are only on the layer `F.Fab`.
