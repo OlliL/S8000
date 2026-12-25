@@ -4,6 +4,12 @@ The board sits between the Winchester disk controller (WDC) of the S8000 and a C
 REV A. The KiCad project in this directory was traced by hand from the original board; the layout was compared with photos of the two-layer
 board. Mistakes are possible, so chapter 4 lists the cross-checks.
 
+**Dimensions.** The board is 194.67 x 101.60 mm. Height, hole diameter (3.175 mm), the
+spacing of the two left holes (50.80 mm) and the distances from the holes to the top,
+bottom and right edges were checked with a caliper on a second original board; height,
+diameter and spacing were rounded to inch values. The width comes from the photos and was
+only checked with a ruler (195 mm), because paint covers the left edge of that board.
+
 The chain is: WDC (P2) - cable - adapter board (J1) - command cable (J2, 50 pins) and data cable (J3, 20 pins) - drive.
 
 - The other end of J1, connector P2 of the WDC: [THEORY_OF_OPERATION.md](../S8000_WDC/THEORY_OF_OPERATION.md), appendix C
@@ -49,7 +55,14 @@ through inverting 7416 drivers; they are active high on CB2-CB6. Ready, fault an
 lines go directly from J2 to J1 without any gate.
 
 **Wire.** The original has a hand wire from U14-10 to U15-10 (`DRIVE_SELECT` for the
-write gate). In the redrawn board it is a track.
+write gate). In the redrawn board it is a track on the bottom layer: it branches off the
+`DRIVE_SELECT` track that runs between U14-2 and U14-3 and goes to U15-10. The layout
+differs from the original in three places because of this:
+
+- The track to U15-10 is new.
+- The via of `DRV_DATA_BYTE_CLOCK` below U14-3/U14-4 sits 1.27 mm lower, to make room for it.
+- The via of `DRIVE_SELECT` below U14-9 is gone. It was connected on the top layer only and
+  had no function.
 
 **Power.** J5 is the supply input, J4 goes to the drive.
 
