@@ -57,6 +57,11 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
   and EPROM: the outer track passes under the EPROM and reaches its pin from behind.
 - A via of the original that has an outer track on one side only shows where an inner track must begin. Such vias go before assumed
   tracks. Example: the vias of A13 and A14 under U62 lie almost exactly above U140-3 and U140-4.
+- Horizontal tracks on `inner2` pass above U43, the space inside and below it belongs to the bundle U43 - U50. The gap between the
+  jumpers E4 to E9 and U43 is full (IAD9, IAD11, IAD13).
+- Vertical pieces on `inner2` are allowed at the edge of the board and between U41/U42/U50/U51, nobody else has to get there.
+- `inner2` left of U27 is kept free for the vias there. Z80_D3 of U27-13 has to come from somewhere else.
+- DMA_RDY still has to go from its via (23, 12) under U82 to U76-11 on `inner2`, keep a way free.
 - Finish a block (the SRAMs) before working on other parts of the board.
 - Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
   on `inner2`; A18 to U40-9 below B19.
@@ -144,3 +149,5 @@ exception and silences the `LOOK` messages of this track, never the errors.
 | 2026-12-25 | round 2: 134 horizontal connections on `inner2` (`suggest_tracks.py 2 12.5`, then `2 100`), review by Oliver pending | 303 |
 | 2026-12-25 | round 3: SRAM block U70-U132 finished, all inner tracks between its RAMs drawn again: vertical bus through the right column on `inner1`, columns connected on `inner2`; approved by Oliver | 282 |
 | 2026-12-26 | round 4: all ten addresses A1 to A10 from U72 up to the EPROM U27 and A13, A14 from their vias under U62 straight down to U140, all on `inner1`; the long A1 track U139-6 to U142-5 removed; approved by Oliver | 271 |
+| 2026-12-26 | round 5: `inner2`: IAD8 to IAD15 from U35 to the vias under U44, RD_BIT0 to RD_BIT7 from U43 to U50, Z80_A8 U139-39 to U129-17; `inner1`: MEM_D from U25/U26 to U34/U35, DMA_RDY from U139-25 to its via under U82; approved by Oliver | 249 |
+| 2026-12-26 | round 6: Z80_D0 to Z80_D7 between U16, U17, U25, U26 and the vias left of U27 complete on both layers; Z80_D3 U17-8 to U27-13 removed; approved by Oliver | 239 |
