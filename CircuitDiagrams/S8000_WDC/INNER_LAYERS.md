@@ -68,6 +68,8 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - At the upper edge (U1 to U3, U9, RN1) the direction of the layers does not matter any more, `inner1` runs horizontally there as well.
 - `inner2` between U18/U19 and U2/U3 is full now (five tracks at y 56.5 to 57.5).
 - The vias of IAD0 (45.25, 45.25) and IAD1 (44.25, 44.5) are passed on `inner2` for now, open item in `TODO.md`.
+- A signal without a pin or via on the way cannot change the layer. If it has to go far down and far to the right, the horizontal part runs along the edge of the board on `inner1` (IAD4), not across the middle.
+- Z80_D3, D2 and D0 from U28 and U20 down to U141 shut in the vias of IAD12 and IAD15 under U44 on `inner1`, IAD9 has only a long detour (IAD10, 11, 13, 14 not checked). Look at them again before IAD8 to IAD15 are drawn.
 - Next to think about: the way of IAD0 to IAD3 from U20 to U108 and U138 at the lower right.
 - Keep `inner2` above U18 and U19 free, the space is needed for U2 and U3. Only small bows directly at the pin row.
 - Z80_D3 of U27-13 has to come from somewhere else.
@@ -165,7 +167,8 @@ exception and silences the `LOOK` messages of this track, never the errors.
 | 2026-12-26 | round 8: Z80_D0 to Z80_D7 straight down to the DMA U139 on `inner1`, D4 to D7 from the vias left of U27, D0 to D3 from U25; approved by Oliver | 227 |
 | 2026-12-26 | round 9: Z80_D2 U27-11 to U28-11 on `inner2` (A0, D1 and five IAD tracks moved down by 0.25 u for it), Z80_D0 and D2 from U28 down to U141, Z80_D0 U27 to U18 on `inner1`; approved by Oliver | 222 |
 | 2026-12-26 | round 10: Z80_A0 to Z80_A3 from U18 to U19 below the ICs on `inner2` and from U19 down to U28 on `inner1`; approved by Oliver | 215 |
-| 2026-12-26 | round 11: U139 and U140 connected: Z80_D0 to D3 below the pins on `inner1`, D4 to D7 on `inner2`, A1 to A6, A11, A12; A1 U131-5 to U132-5 now runs over U140-31; review by Oliver pending | 199 |
-| 2026-12-26 | round 12: Z80_D0 to D7 of U18, U19, U27, U28 complete and connected with U139 and U140; D3, D2, D0 from U28 straight down to U141 and on to U140, all on `inner1`; review by Oliver pending | 192 |
-| 2026-12-26 | round 13: HOST_A4 to A7 from U9 to U3 on `inner1`, RN1 to U2 on `inner2`; Z80_D0 from U139 now goes to U141-25, no loop at U140-14 any more; review by Oliver pending | 185 |
-| 2026-12-26 | round 14: OE_A from U18 to U19; U20 connected with U18 and U28 (IAD0 to IAD3, Z80_D0 to D2); Z80_D0 now goes down to U141 from U20; review by Oliver pending | 177 |
+| 2026-12-26 | round 11: U139 and U140 connected: Z80_D0 to D3 below the pins on `inner1`, D4 to D7 on `inner2`, A1 to A6, A11, A12; A1 U131-5 to U132-5 now runs over U140-31 | 199 |
+| 2026-12-26 | round 12: Z80_D0 to D7 of U18, U19, U27, U28 complete and connected with U139 and U140; D3, D2, D0 from U28 straight down to U141 and on to U140, all on `inner1` | 192 |
+| 2026-12-26 | round 13: HOST_A4 to A7 from U9 to U3 on `inner1`, RN1 to U2 on `inner2`; Z80_D0 from U139 now goes to U141-25, no loop at U140-14 any more | 185 |
+| 2026-12-26 | round 14: OE_A from U18 to U19; U20 connected with U18 and U28 (IAD0 to IAD3, Z80_D0 to D2); Z80_D0 now goes down to U141 from U20 | 177 |
+| 2026-12-26 | round 15: IAD4 from U19 along the upper edge and down at the right to U108; IAD5 from its via under U19 over U85 to U108 | 174 |

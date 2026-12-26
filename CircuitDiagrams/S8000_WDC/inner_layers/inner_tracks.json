@@ -384,6 +384,9 @@
   {"name": "IAD1", "legs": [[2, "@44.25,44.5", [44.5, 44.25], [50.75, 44.25], [52, 45.5], [54.25, 45.5], [55.5, 46.75], [60.25, 46.75], [60.5, 47], "U20-6"]], "note": "straight on on inner2; whether the original changed to inner1 at this via is open, see TODO.md", "ok": "between U20 and U29"},
   {"name": "Z80_D1", "legs": [[2, "U18-13", [35.5, 51.25], [35.75, 51.5], [55, 51.5], [55.25, 51.75], [60.25, 51.75], [60.5, 51.5], "U20-11"]], "note": "U18 - U20 below U19", "ok": "between U20 and U11"},
   {"name": "Z80_D0", "legs": [[1, "U28-9", [48, 42.9], [51.1, 46], [53.25, 46], [54.5, 47.25], [54.5, 51.75], [54.75, 52], [59.25, 52], [59.5, 51.75], "U20-12"]], "note": "U28 - U20", "ok": "horizontal on inner1, on inner2 IAD0 and IAD1 are in the way"},
-  {"name": "Z80_D2", "legs": [[1, "U28-11", [50, 44.25], [51.5, 45.75], [53.5, 45.75], [54.75, 47], [54.75, 51.5], [55, 51.75], [57.25, 51.75], [57.5, 51.5], "U20-14"]], "note": "U28 - U20", "ok": "horizontal on inner1, on inner2 IAD0 and IAD1 are in the way"}
+  {"name": "Z80_D2", "legs": [[1, "U28-11", [50, 44.25], [51.5, 45.75], [53.5, 45.75], [54.75, 47], [54.75, 51.5], [55, 51.75], [57.25, 51.75], [57.5, 51.5], "U20-14"]], "note": "U28 - U20", "ok": "horizontal on inner1, on inner2 IAD0 and IAD1 are in the way"},
+  {"name": "IAD4", "legs": [[1, "U19-10", [48, 54], [49.5, 55.5], [49.5, 61.75], [49.75, 62], [98.75, 62], [99, 61.75], [99, 29], [100, 28], [100, 5], [98.5, 3.5], "U108-14"]], "note": "along the upper edge, then straight down at the right; IAD4 has no pin or via on the way to change the layer", "ok": "horizontal at the upper edge of the board only"},
+  {"name": "IAD5", "legs": [[1, "@50,53.5", [50, 54], [51.5, 55.5], [51.5, 56.25], [52.25, 57], [67, 57], [67.5, 56.5], [67.5, 13], [69, 11.5], "U85-5"]], "note": "starts at the via of the original, down to U85", "ok": "horizontal between U4/U5 and U11/U12 only"},
+  {"name": "IAD5", "legs": [[2, "U85-5", [69, 10.25], [70.5, 8.75], [70.5, 2.75], [70.75, 2.5], [98.25, 2.5], [98.5, 2.25], "U108-7"]], "note": "layer change at U85-5", "ok": "only free height between the vias, 1.27 mm beside the pins of U105 to U108"}
  ]
 }
