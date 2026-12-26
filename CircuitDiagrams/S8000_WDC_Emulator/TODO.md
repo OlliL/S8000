@@ -73,9 +73,14 @@
 - [x] (O) Review the feature list
 - [x] (C) Who accesses the controllers, and how: [HOST_ACCESS.md](HOST_ACCESS.md); firmware of the mini-WDC: [manual](../../firmware/MWDC/FIRMWARE_MANUAL.md)
 - [x] (O) Choose the processor: STM32H743, latches, no dual-port RAM
-- [ ] Parts for register path, compare register and interrupt logic; size of the board
+- [x] Parts for register path, address selection and interrupt logic: 16 standard ICs on a Eurocard ([6.2](STAGE2_CONCEPT.md#62-bus-logic))
+- [x] (C) Schematic, version 0.1: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf), logic checked from the net list
+- [ ] (O) Review the schematic, the task list of the firmware ([6.4](STAGE2_CONCEPT.md#64-what-the-processor-does-instead-of-ttl-logic)) and the interrupt priorities (6.5)
+- [ ] (C) Length of the interrupt acknowledge cycle from the Z8001 data sheet and the schematic of the CPU board
+- [ ] (C) Test firmware for the reaction time, (O) run it on the processor board alone. Before anything is soldered
+- [ ] (C) Simulation of the bus logic with time
 - [ ] Test program: read back of the registers only for `8001h`
-- [ ] Interrupt logic, from the start of the design (notes in [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md#not-in-stage-1)), and its test on the real machine
+- [ ] Test of the interrupt logic on the real machine
 - [ ] Plan the rest after step 1
 
 ## Decisions
@@ -104,6 +109,7 @@
 - 2026-12-26: Stage 2: more space for the WDC (4 units, up to 32 MB each); hardware prepared for the mini-WDC (Oliver)
 - 2026-12-26: Stage 2: the firmware selects the address of the board, according to the configuration file; it loads a compare register (Oliver)
 - 2026-12-26: Stage 2: STM32H743 (WeAct board), SD card with SDMMC and 4 bits, latches instead of a dual-port RAM (Oliver)
+- 2026-12-26: Stage 2: 16 standard ICs, no CPLD or GAL (Oliver). Three pins of the processor select the address; this replaces the compare register
 
 ## Findings
 

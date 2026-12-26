@@ -15,7 +15,7 @@ Status: **decided** = agreed with Oliver, **open** = still to be chosen. Proposa
 | [3](#3-interrupts) | Interrupts | none, polling only | as the original; ZEUS needs them | decided |
 | [4](#4-smd-controller-large-disks) | SMD controller, for large disks | none | the board is a WDC **or** an SMD controller (or a mini-WDC, 8) | decided |
 | [5](#5-wdc-with-more-space) | WDC with more space | unit 0 with 24 MB geometry | up to 4 units, up to 32 MB each | decided |
-| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | STM32H743, 16-bit latches, no dual-port RAM; needed for 2 to 5 | decided |
+| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | STM32H743, 16 standard ICs, no dual-port RAM; needed for 2 to 5 | decided |
 | [7](#7-configuration) | Configuration | fixed in the firmware | a file on the SD card, no jumpers | decided |
 | [8](#8-mini-wdc) | Mini-WDC | none | hardware prepared, firmware after WDC and SMD | decided |
 
@@ -52,7 +52,8 @@ Stage 1 has no logic for them ([notes there](STAGE1_CONCEPT.md#not-in-stage-1)).
 - Status and, for SMD, all results in the memory must be complete before the interrupt is requested.
 - WDC and SMD never run together, so one interrupt source is enough. Only the identifier and the way of the acknowledge differ (chapter 4).
 
-Open: how long the CPU waits for the identifier, and whether `WAIT-` works in this cycle.
+Logic: [6.2](#62-bus-logic), tasks of the firmware: [6.4](#64-what-the-processor-does-instead-of-ttl-logic). Open: how long the CPU waits for the identifier, and
+whether `WAIT-` works in this cycle.
 
 ## 4. SMD controller, large disks
 
@@ -200,62 +201,161 @@ Together at most 128 MB, but in pieces of 32 MB.
 - The card is connected with **SDMMC1, 4 data bits**, not SPI. Planned clock 50 MHz at 3.3 V, without the UHS modes: at most 25 MB/s, less in practice.
   The bus of the S8000 moves about 1.4 MB/s, so the interface is not the limit; the pauses of a card while it writes remain.
 - The processor has enough reserve for a FAT file system besides the bus.
-- Level shifters are needed ([BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller)).
+- The LVC parts of the bus logic do the change between 5 V and 3.3 V ([requirement](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller), 6.2).
 
-### 6.2 Register path
+### 6.2 Bus logic
 
-**Decided: latches, no dual-port RAM.** The programs read back only `8001h` ([HOST_ACCESS.md](HOST_ACCESS.md#1-result)), and SMD and mini-WDC keep their
-parameters in the host memory. The same path serves all three controllers:
+**Decided: 16 standard ICs, all through hole, no CPLD, no GAL.** Schematic: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf);
+[placement study](stage2/PLACEMENT.pdf) for the Eurocard of stage 1 (page 1; page 2 is the rejected variant with two CPLDs).
 
-| Direction | Parts of the path |
-|---|---|
-| Host writes | latch for 16 data bits, taken with the falling edge of `DS-`, and for the low address bits. Sets "CPU has written" at an interrupt input |
-| Host reads the status | register of 16 bits, loaded by the processor in advance |
-| Host reads `8001h` | register of 8 bits with the last value written |
-| Identifier | register of 16 bits, loaded before the interrupt is requested |
-
-The hardware answers a read alone; the processor only has to have the registers ready. Hard limits, calculated:
-
-- fetch every write within **2.2 us**, before the next one comes;
-- new status and new `8001h` ready **1.6 us** after the write.
-
-At 480 MHz these are more than 700 clocks. For this the interrupt "CPU has written" has the highest priority, is never disabled for longer than a fraction of
-this time, and its code runs from the internal RAM without waiting.
-
-**Limit of this solution:** our own [test program](testprogram/README.md) reads back all WDC registers, which no other program does. With the latches it
-sees only `8001h` correctly; this test has to be changed for stage 2.
-
-### 6.3 Pins
-
-The board has 76 GPIOs on its headers. Needed: 51.
-
-| Purpose | Pins | Number |
+| Part | Type | Task |
 |---|---|---|
-| Internal bus `MAD0-MAD15` | PE0-PE15 | 16 |
-| Selection of the registers through a 74x138 | free | 4 |
-| Control of the bus drivers | free | 3 |
-| Level shifters | free | 2 |
-| `AS-`, `DS-`, `R/W-` as bus master | free | 3 |
-| Bus arbitration | free | 4 |
-| `WAIT-`, `RESET-` | free | 2 |
-| Interrupt | free | 3 |
-| "CPU has written" | free | 1 |
-| Decoder enable | free | 1 |
-| Trace, LED | free | 3 |
-| SD card, with card detect | PC8-PC12, PD2, PD4 | 7 |
-| USB | PA11, PA12 | 2 |
+| U1, U2 | SN74LVC245AN | `AD0-AD15` to and from the internal bus `MAD0-MAD15` |
+| U3 | SN74LVC244AN | control lines as bus master |
+| U4, U5 | SN74F521N | compare `A5-A15`, bus status 2 and `S4` = 0 with the selected address |
+| U6 | SN74LVC374AN | `AD16-AD23` as bus master |
+| U7, U8 | SN74LVC374AN | data of a host write, taken with the falling edge of `DS-` |
+| U9 | SN74LVC374AN | taken with the rising edge of `AS-`: `A0-A4`, the two compare results, `CHAIN-` |
+| U10 | SN74LVC374AN | `A0-A4` of a host write |
+| U11 | SN74LVC374AN | read back of `8001h` |
+| U12, U13 | SN74F138N | host read and write; interrupt acknowledge |
+| U14, U15, U16 | SN74F08N, SN74F32N, SN74F38N | gates; the F38 drives `BUSREQ-` and `INT2-` with open collector |
+| U17 | WeAct MiniSTM32H743VIT6 | processor, SD card |
+| Q1 | C945 | `RESET-` to the processor |
+| RN1, RN2, RN3 | 8 x 4.7 kohms, 2 times 4 x 470 ohms | keep the board passive while the processor is in reset or empty; pull-ups of the two inner outputs of U16 |
 
-25 are left. Nine of them (PB2, PB6, PD11, PD12, PD13, PB3, PB4, PD6, PD7) are connected to the flash chips of the board, so 16 are really free.
+- **Levels:** the LVC parts run at 3.3 V from the processor board. Their inputs accept 5 V and their outputs sink 24 mA, so no level shifters are needed.
+  The outputs of the F gates go only to pins of the processor that tolerate 5 V (FT).
+- **No register for the status:** the processor holds it on `MAD0-MAD15` all the time, U1 and U2 only pass it on.
+- **No register for the identifier:** the processor puts it on `MAD0-MAD15` when the acknowledge begins.
+- **No compare register:** the three addresses differ only in `A5-A7`, `A8-A14` and `A15`, and each of these groups is all 0 or all 1. Three pins are enough:
 
-The 74x138 selects: compare register (7), address bits 16-23, status, identifier, captured data, captured address, read back of `8001h`. One output is left.
-The compare register is loaded once at the start and needs no pins of its own.
+  | Controller | `CMP_A15` | `CMP_A8` | `CMP_A5` | Answers to |
+  |---|---|---|---|---|
+  | WDC | 1 | 0 | 0 | `8000h-801Fh` |
+  | SMD | 0 | 1 | 0 | `7F00h-7F1Fh` |
+  | Mini-WDC | 1 | 0 | 1 | `80E0h-80FFh` |
 
-### 6.4 As bus master
+  **Price:** other addresses than these combinations are not possible. SMD and mini-WDC answer in a block of 32 addresses instead of the exact port. The firmware
+  drops writes to other ports of the block. Reads cannot be dropped: for the mini-WDC the board drives the bus where the original does not, so the firmware
+  shows `FFFFh` there, the value of an empty bus.
+- `A0` selects the source of a host read: 0 = status, 1 = read back of `8001h`.
+
+**Checked** (from the net list exported by KiCad): electrical rules without message; all 65,536 addresses for all three settings; every bus status with `S4`, read and
+write; the interrupt acknowledge with and without `IEI2`. This is the static logic only. **Not done:** a simulation with time.
+
+Worst case delays from the data sheets, 3.3 V parts at 85 °C:
+
+| Path | Needed | Available |
+|---|---|---|
+| address to U9: F521 11 ns, set-up 2 ns | 13 ns | 32 ns |
+| hold of the address at U9 | 1.5 ns | 8 ns |
+| write: `DS-` low to clock of U7, U8, U10: F138 7.5, F38 13, set-up 2 ns | 23 ns | 64 ns |
+| read: `DS-` low to data: F138 9, two F08 13, LVC245 8.5 ns | 31 ns | 264 ns |
+
+The clock of the write latches comes from an open collector gate with 470 ohms; the data sheet value holds for its test load, the real rise is still to be checked.
+An HCT138 as U12 would leave only 7 ns in the write path, therefore the F138.
+
+**Possible savings, not used:** without U10 and U11 it would be 14 ICs, but then two more answers depend on the speed of the firmware. 74x652 (driver and register in
+one) would save three more ICs, but is discontinued in DIP.
+
+**Limit:** our own [test program](testprogram/README.md) reads back all WDC registers, which no other program does. It sees only `8001h` correctly; this test has to be
+changed for stage 2.
+
+### 6.3 Pins of the processor
+
+| Purpose | Signals | Pins |
+|---|---|---|
+| Internal bus | `MAD0-MAD15` | PE0-PE15 |
+| Address of a host write | `WA0-WA4` | PB10-PB14 |
+| Inputs | `WRCLK`, `ACK-`, `RST`, `WAIT_IN-`, `BAI_IN-`, `BREQ_IN` | PD0, PD1, PD3, PD5, PD8, PD9 |
+| Internal bus control | `MDRV-`, `ADDIR`, `CAPOE-`, `MEN-`, `AD16CK`, `RBCK` | PA0-PA3, PA6, PA15 |
+| Bus master | `MAS-`, `MDS-`, `MRW` | PA8, PA9, PA10 |
+| Decoder | `DECEN-`, `CMP_A8`, `CMP_A15`, `CMP_A5` | PC0-PC3 |
+| Request and interrupt | `REQ`, `OWN`, `INTREQ`, `CHAIN-` | PB5, PB7, PD14, PD15 |
+| Trace, LED | `TXD`, `RXD`, `LED` | PC6, PC7, PB8 |
+
+47 pins, plus SD card and USB on the board itself. Signals that belong together are on one port, so one access reads or changes them at the same moment.
+`WRCLK`, `ACK-` and `RST` have interrupt lines of their own (EXTI0, 1, 3).
+
+What the processor board itself does with these pins (from its schematic):
+
+- PE2 also goes to a flash chip. **Its select PB6 must be high**, otherwise the chip drives `MAD2`.
+- PE3 also drives the blue LED of the board; it will flicker.
+- No display and no camera may be plugged in: they use `MAD` pins.
+- USB may be connected in the machine: a diode keeps the 5 V of the machine away from the PC. The solder bridge SB6 must stay open.
+
+### 6.4 What the processor does instead of TTL logic
+
+**This is the list the firmware has to fulfil.** In stage 1 or in the original most of it is hardware.
+
+| No. | Task | Trigger | Time limit | If it is too late |
+|---|---|---|---|---|
+| 1 | Hold the status on `MAD0-MAD15` whenever nothing else is on it | always | see 2 | the host reads a wrong status |
+| 2 | Fetch a host write from U7, U8, U10: `MAD` to input, `CAPOE-` low, read, `CAPOE-` high, `MAD` to output again | `WRCLK` rises | 2.2 us until the next write | a register is lost: wrong disk or memory address |
+| 3 | New status after a write: "busy" set, or the old end cleared | same | **1.6 us** until the next read, together with 2 | the host takes the old end for the new one |
+| 4 | Load a value written to `8001h` into U11 | same | 1.6 us, together with 2 and 3 | "WDC not present" in the power-up test |
+| 5 | Put the identifier on `MAD0-MAD15`, and the status back when `ACK-` ends | `ACK-` falls, rises | about 1 us, see below | the CPU jumps to a wrong interrupt routine |
+| 6 | "Requested" and "under service": `CHAIN-` low from the request to the acknowledge write, `INTREQ` only until the CPU has taken the interrupt | 5 and 2 | short | chain blocked, or interrupt taken twice |
+| 7 | Hold back the end of the next command until the acknowledge write | 2 | - | ZEUS hangs ([HOST_ACCESS.md](HOST_ACCESS.md#6-the-next-command-comes-before-the-acknowledge)) |
+| 8 | Drop writes to ports of the block that do not exist | 2 | - | a wrong command is started |
+| 9 | Bus request: only while `BUSREQ-` and `BAI-` are high; `OWN` closes the chain before the request | command | none | two masters |
+| 10 | Bus master cycle: address, `AD16-23`, `AS-`, `DS-`, `R/W-`, data, with all set-up and hold times | `BAI-` low | at most 92 us per grant | TCC waits too long |
+| 11 | Sample `WAIT-` before the end of `DS-` | in every cycle | in the cycle | wrong memory data |
+| 12 | Machine reset: release the bus, no request, no interrupt, chain open | `RST` rises | as short as possible | the machine does not start |
+| 13 | Select the address and enable the decoder, after everything else is ready | start | before START is pressed | "not installed" |
+
+**Order rules**, because a mistake here lets two outputs work against each other:
+
+- `MAD` is an input **before** `CAPOE-` goes low or `ADDIR` turns the drivers towards the processor, and an output again only after both are back.
+- `MEN-` and `MDRV-` go low only with a grant, and are high again before `BUSREQ-` is released.
+- The status is back on `MAD` **before** the bus is given back. The CPU can read it with its first cycle.
+- `CHAIN-` and `INTREQ` change together. U9 takes `CHAIN-` over only at the next `AS-`, so the chain never changes during an acknowledge.
+
+**Identifier:** the Z8001 adds wait states of its own to the acknowledge cycle, from which about 1 us follows at 5.56 MHz. This is calculated from general knowledge of the
+processor and **not yet checked** with its data sheet and the CPU board. If the time is too short, two more registers are needed, that is 18 ICs.
+
+### 6.5 Interrupts instead of an operating system
+
+**Yes, interrupt routines are necessary**, for the reason in the table above: while the processor reads the card or the FAT, a host write still has to be fetched
+within 1.6 us. **Proposal: interrupts with fixed priorities, but no real-time operating system.**
+
+The interrupt controller of the STM32 does in hardware what is needed here: a more important interrupt breaks into a less important one at once. The task switch of an
+operating system would be slower and would not help, because the hard limits are below it anyway. There is also only one slow job, the current command.
+
+| Priority | Routine | Tasks | Duration (goal) |
+|---|---|---|---|
+| 0, highest | host access: `WRCLK`, `ACK-` | 1 to 8 | below 0.5 us |
+| 1 | machine reset: `RST` | 12 | below 1 us, then the main program cleans up |
+| 2 | bus master: `BAI-` | 10, 11 | up to 92 us, one block of words per grant |
+| 3 | SD card, DMA finished, clock | hand over data | some us |
+| none, main program | execute commands, FAT, configuration, trace | 7, 9, 13 | any |
+
+- Priority 0 may break into all others. Host access and bus master do not meet: during a grant the CPU cannot access the board.
+- `WRCLK` and `ACK-` have the same priority and cannot break into each other. The CPU does only one of them at a time.
+- **Interrupts are never switched off completely.** Where the main program needs protection it blocks only priorities 1 and lower (`BASEPRI`).
+- **Only priority 0 changes status, `CHAIN-` and `INTREQ`.** The main program writes the new state into a variable and triggers a software interrupt of the same
+  priority. So the end of a command and a host write in the same moment cannot get mixed up.
+- The routines of priority 0 and 2 and the interrupt table lie in the ITCM, their data in the DTCM. These memories need no wait states and no cache, so the time is always
+  the same. The routines do not use the flash, no library functions and no floating point.
+- Libraries for SD card, FAT and USB must not switch interrupts off themselves; this has to be checked for each of them, and changed if necessary.
+- A watchdog counter in priority 0 records the longest time between `WRCLK` and the new status. The trace shows it, so a limit that is nearly reached is
+  noticed before it fails.
+
+**First test, before anything is soldered:** the processor board alone on the bench. One pin produces the pulses of `WRCLK` and `ACK-`, the routine of priority 0
+answers, and a timer measures the longest time while the SD card and FAT run at full load. Goal: below 0.5 us. This decides whether the hardware stays as drawn.
+
+### 6.6 As bus master
 
 - Stage 1 needs about 2.5 us per word, the original 1.44 us. Goal: not slower than the original.
 - The limit of 92 us per bus grant stays, also for SMD; otherwise the TCC waits too long.
+- The original values of 114 ns for `AS-` and 212 ns for `DS-` are made with a timer or the cycle counter, never with counted instructions.
 
-Open: the parts, and whether everything fits on a Eurocard. Estimate: 25 to 30 ICs instead of 14. Alternatives are a larger board or a CPLD.
+### 6.7 Open
+
+- Length of the acknowledge cycle (6.4) and measurement of the reaction time (6.5).
+- Simulation of the bus logic with time, as in stage 1.
+- Height of the plugged processor board in the slot; the SD card and USB face the free side of the board.
 
 ## 7. Configuration
 
@@ -280,10 +380,9 @@ What follows from it:
   | `smd` | `7F00h` | 16 bits, read and write |
   | `mdc` | `80F0h`, `80F2h`, `80F4h` | 16 bits, write only |
 
-  The comparison itself stays hardware, because a register access cannot be slowed down. **Decided: a compare register.** The processor loads it
-  with the address the board shall answer to, so later firmware can also use addresses nobody has thought of yet. The three address ranges have
-  different sizes, therefore the low address bits must be maskable, or the range is compared coarsely and the rest is decoded behind it.
-  A separate enable line keeps the board silent until the register is loaded.
+  The comparison itself stays hardware, because a register access cannot be slowed down. The processor selects one of the three addresses with three pins
+  ([6.2](#62-bus-logic)). This replaces the compare register that was planned first; it saves two ICs, but allows only these addresses.
+  A separate enable line keeps the board silent until the selection is made.
 - Until the file has been read the decoder is disabled, held by a resistor as the bus drivers of stage 1, and the
   board is silent.
 - **The board must be ready before START is pressed.** The CPU firmware looks for the controllers in its power-up test; one that is not ready then is
@@ -312,9 +411,9 @@ in the first 32 MB.
 
 ## 9. Next decisions
 
-1. Parts for the register path, the compare register and the interrupt logic, and the size of the board. They belong together.
+1. Reaction time of the processor board, measured on the bench ([6.5](#65-interrupts-instead-of-an-operating-system)), and the length of the acknowledge cycle.
 2. The remaining open points of the chapters, above all the reset of the machine and a faulty file (chapter 7).
 
 Decided on 2026-12-26 (Oliver): images as files, one controller at a time, configuration in a file on the SD card, more space for the WDC,
-hardware prepared for the mini-WDC, address selected by the firmware through a compare register,
-STM32H743 with SDMMC, latches instead of a dual-port RAM.
+hardware prepared for the mini-WDC, address selected by the firmware, STM32H743 with SDMMC, latches instead of a dual-port RAM,
+16 standard ICs instead of CPLDs or GALs.

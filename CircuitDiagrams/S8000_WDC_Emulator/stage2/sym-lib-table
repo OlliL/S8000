@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "S8000")(type "KiCad")(uri "${KIPRJMOD}/../../S8000.kicad_sym")(options "")(descr ""))
+  (lib (name "S8000_WDC_Emulator_Stage2")(type "KiCad")(uri "${KIPRJMOD}/S8000_WDC_Emulator_Stage2.kicad_sym")(options "")(descr ""))
+)
