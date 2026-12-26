@@ -21,10 +21,11 @@ def check(board, tracks):
             if kind == 'LOOK' and t.get('ok'):
                 return
             out.append('%-5s %s: %s at (%g, %g)' % (kind, name, text, *at))
+        joint = tuple(t['branch']) if t.get('branch') else None     # the one place where this track may join another one
         nets = set()
         for (layer, *raw), (_, xy, net) in zip(t['legs'], W.legs(board, t)):
             for p, q in ((raw[0], xy[0]), (raw[-1], xy[-1])):
-                if not isinstance(p, str):
+                if not isinstance(p, str) and q != joint:
                     report('ERROR', 'leg does not end at a pin or via', q)
             nets |= {board.place(p)[2] for p in raw if isinstance(p, str)}
             main = 1 if layer == 1 else 0
@@ -74,7 +75,7 @@ def check(board, tracks):
                     dist = W.segment_distance(a, b, c, e)
                     if n2 != net and dist < TRACK - 1e-3:
                         report('ERROR', ('crosses' if dist < 0.1 else 'only %.2f mm to' % (dist * MM)) + ' track %d' % (other + 1), a)
-                    elif n2 == net and dist < 1e-3 and not any(pn == net and W.point_segment((x, y), a, b) < 0.02 and W.point_segment((x, y), c, e) < 0.02 for _, x, y, pn in pads):
+                    elif n2 == net and dist < 1e-3 and not (joint and W.point_segment(joint, a, b) < 0.02 and W.point_segment(joint, c, e) < 0.02) and not any(pn == net and W.point_segment((x, y), a, b) < 0.02 and W.point_segment((x, y), c, e) < 0.02 for _, x, y, pn in pads):
                         report('ERROR', 'branch: touches track %d away from a pin or via' % (other + 1), a)
             done += [(layer, a, b, net, k) for a, b in zip(xy, xy[1:])]
         if len(nets) != 1:
