@@ -32,7 +32,7 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 6. At most one track between two neighbouring pins, straight and exactly centred in the gap.
 7. At least 1.1 mm from the centre of the track to the centre of a pin or via of another net.
 8. Spacing between tracks as outside, 0.635 mm centre to centre. The checker reports less than 0.6 mm (tool). Width 0.25 mm.
-9. The three blue wires of the original each get a track of their own: U54-8 to U44-18, U54-9 to U140-23, U24-10 to U33-15.
+9. The three blue wires of the original each get a track of their own: U54-8 to U44-18, U54-9 to U140-23, U24-10 to U33-15. U54-8 to U44-18 is done (round 36).
 10. Keep clear of the seven mechanical holes, the tools know them. Example: the hole next to P2-C1 leaves room for only one track.
 11. `GND` and `+5V` need no tracks, the planes connect them. `-5V` does need tracks.
 
@@ -75,7 +75,7 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - Next to think about: the way of IAD0 to IAD3 from U20 to U108 and U138 at the lower right.
 - Keep `inner2` above U18 and U19 free, the space is needed for U2 and U3. Only small bows directly at the pin row.
 - Z80_D3 of U27-13 has to come from somewhere else.
-- DMA_RDY still has to go from its via (23, 12) under U82 to U76-11 on `inner2`, keep a way free.
+- DMA_RDY from its via (23, 12) under U82 to U76-11 on `inner2`: done in round 36.
 - Finish a block (the SRAMs) before working on other parts of the board.
 - Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
   on `inner2`; A18 to U40-9 below B19.
@@ -194,3 +194,7 @@ exception and silences the `LOOK` messages of this track, never the errors.
 | 2026-12-26 | round 33, as Oliver planned it: Z80_D3 on inner1 from U8-9 between U8-13 and U8-12 to the upper edge, between IAD6 and IAD5 to the left, down between U3/U19 and C4, around the via (50,53.5) of IAD5 and from the left to U20-13. IAD5 0.25 u lower and closer to C4, IAD2, IAD3, IAD9, IAD0, IAD1 one gap further to the right at the upper row of U20, Z80_D4 from U8-12 to U15-13 now at the right of D3. Still open: D5 | 93 |
 | 2026-12-26 | round 34, as Oliver planned it: the tracks around the via (50,53.5) of IAD5 closer together and further to the left; Z80_D3 from U8-9 now ends at U28-13 and goes on inner2 from there to U20-13; IAD5, IAD2, IAD3, IAD9, IAD0, IAD1 lower at the upper edge; in the free lane Z80_D5 on inner1 from U8-15 around the same via to U19-13. Z80_D1 from U18-13 to U20-11 (inner2) taken out for this, Oliver looks for a new way to U20-11 | 93 |
 | 2026-12-26 | round 35, as Oliver planned it, all on inner2: Z80_D1 from U17-4 to U18-13 taken out, instead from U27-10 around U27-8 (gaps 8/9 and 7/8), to the left through U35 and U34, up at the left of U25 and from above to U25-5. Z80_D5 from U19-13 now above the lower pin row of U19 and through U18-11/12 to U27-15. In its old place Z80_D1 from U20-11 (through U20-12/13) to U18-13. The data bus is complete | 92 |
+| 2026-12-26 | round 36, as Oliver planned it: BCLK on inner1 from the via (54.5,29.5) to U93-3. For it the nine tracks beside U93, U103 and U113 moved to the left: D3, D2, IAD12 at the left of C39, IAD15, IAD14, IAD13, IAD11 at the right of it, IAD10 and IAD8 through U93-1/2 and 2/3; from U103 on they go back step by step to the old places at U133. Blue wire U44-18 to U54-8 on inner2, down between U44 and C16. DMA_RDY on inner2 from the via (23,12) between U82-16/15, around U72-3 and through U73, U74, U75 to U76-11 | 89 |
+| 2026-12-26 | round 37, as Oliver planned it: BCLK on inner1 from U113-3 to U124-1, the net is complete. For it IAD11 at the left of U113-1, IAD10 and IAD8 through U113-1/2 and 2/3; IAD13, IAD11, IAD10, IAD8 straight down through U123 and U133 (x 47.5 to 50.5) and to the right only below U133. Z80_A0 on inner1 from the via (34.25,-8.75) down to U140-30 | 87 |
+| 2026-12-26 | round 38, as Oliver planned it: address bus A0 to A15 complete. Z80_A0 on inner1 from the via (34.25,-8.75) straight up at x 34 to U27-8. IAD13, IAD11, IAD10, IAD8 pass U54 at the right of U54-11, IAD13 below the via (46,34.25) of IAD9; in the free place Z80_A12 on inner1 from U54-11 to U74-2 | 85 |
+| 2026-12-26 | round 39, as Oliver planned it: HIGH_2 and MREQ complete. INDEX_SECTOR on inner2 from the via (74.5,3.75) beside the address lines to the left and down, through U123-11/10 to U141-23 (its old track at x 64 is gone). For it A9, A8, A10 one lane further out, A6 beside A4 through U95 and U94, A0 through U113. HIGH_2 on inner1 from U141-13 to U123-10, at the left of U133-8 so that this pin stays free, and on inner2 from U123-10 to U137-13. MREQ on inner1 from U29-1 through U36 to U45-4 | 82 |
