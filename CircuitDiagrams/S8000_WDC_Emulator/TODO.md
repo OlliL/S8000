@@ -69,6 +69,8 @@
 
 ## Step 2: board with SD card
 
+- [x] (C) First considerations and feature list: [STAGE2_CONCEPT.md](STAGE2_CONCEPT.md)
+- [x] (O) Review the feature list
 - [ ] Choose the processor (probably an STM32 with SDIO)
 - [ ] Interrupt logic, from the start of the design (notes in [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md#not-in-stage-1)), and its test on the real machine
 - [ ] Plan the rest after step 1
@@ -93,6 +95,11 @@
 
 - 2026-12-24: The test runs as a tool of its own in this tree; the ATmega firmware is its argument. Z8001 core from the MAME branch of Oliver
 - 2026-12-24: No interrupts in stage 1, the board has no logic for them. They come with stage 2 (Oliver)
+- 2026-12-26: Stage 2: the board is either a WDC or an SMD controller, never both at once (Oliver)
+- 2026-12-26: Stage 2: disk images are files on the SD card, FAT or similar (Oliver)
+- 2026-12-26: Stage 2: configuration in a file on the SD card instead of jumpers (Oliver)
+- 2026-12-26: Stage 2: more space for the WDC (4 units, up to 32 MB each); hardware prepared for the mini-WDC (Oliver)
+- 2026-12-26: Stage 2: the firmware selects the address of the board, according to the configuration file; it loads a compare register (Oliver)
 
 ## Findings
 

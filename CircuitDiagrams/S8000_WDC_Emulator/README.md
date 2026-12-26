@@ -14,6 +14,7 @@ Stage 2 starts only when stage 1 has passed all its tests.
 |---|---|
 | [BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md) | What must the hardware do at P1, and how fast? |
 | [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md) | How is stage 1 built, and how is it tested? |
+| [STAGE2_CONCEPT.md](STAGE2_CONCEPT.md) | What shall stage 2 do more than stage 1? Feature list and first considerations |
 | [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) | Schematic of stage 1 |
 | [BOM.md](BOM.md) | Parts list |
 | [ASSEMBLY.pdf](ASSEMBLY.pdf) | Where does each part sit? Component side and solder side |
