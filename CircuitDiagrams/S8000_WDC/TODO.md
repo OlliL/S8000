@@ -237,7 +237,8 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [ ] (O) (C) Vias of **IAD0** at (45.25, 45.25) and **IAD1** at (44.25, 44.5) under U28: they have no track on the outside, so in
       the original the track must change between the inner layers there. For now both run straight on to U20 on `inner2` and the
       vias have no function. Look at it again when all tracks are drawn: which side is easier to rebuild?
-- [x] (O) (C) Via of **IAD5** at (50, 53.5) under U19: the track over U85 to U108 starts there (round 15)
+- [x] (O) (C) Via of **IAD5** at (50, 53.5) under U19: its track along the upper edge to U108 starts there (round 16)
+- [ ] (O) (C) **IAD9**: way from the via (46, 34.25) under U44 to U118-3 or U128-17, the only one of IAD8 to IAD15 that could not be sorted in (round 18)
 - [ ] (C) Repeat DRC and comparison with the schematic with all layers
 - [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
