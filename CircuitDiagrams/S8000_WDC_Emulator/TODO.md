@@ -71,7 +71,10 @@
 
 - [x] (C) First considerations and feature list: [STAGE2_CONCEPT.md](STAGE2_CONCEPT.md)
 - [x] (O) Review the feature list
-- [ ] Choose the processor (probably an STM32 with SDIO)
+- [x] (C) Who accesses the controllers, and how: [HOST_ACCESS.md](HOST_ACCESS.md); firmware of the mini-WDC: [manual](../../firmware/MWDC/FIRMWARE_MANUAL.md)
+- [x] (O) Choose the processor: STM32H743, latches, no dual-port RAM
+- [ ] Parts for register path, compare register and interrupt logic; size of the board
+- [ ] Test program: read back of the registers only for `8001h`
 - [ ] Interrupt logic, from the start of the design (notes in [STAGE1_CONCEPT.md](STAGE1_CONCEPT.md#not-in-stage-1)), and its test on the real machine
 - [ ] Plan the rest after step 1
 
@@ -100,6 +103,7 @@
 - 2026-12-26: Stage 2: configuration in a file on the SD card instead of jumpers (Oliver)
 - 2026-12-26: Stage 2: more space for the WDC (4 units, up to 32 MB each); hardware prepared for the mini-WDC (Oliver)
 - 2026-12-26: Stage 2: the firmware selects the address of the board, according to the configuration file; it loads a compare register (Oliver)
+- 2026-12-26: Stage 2: STM32H743 (WeAct board), SD card with SDMMC and 4 bits, latches instead of a dual-port RAM (Oliver)
 
 ## Findings
 

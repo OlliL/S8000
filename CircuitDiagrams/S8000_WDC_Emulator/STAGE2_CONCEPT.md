@@ -3,6 +3,8 @@
 A collection, not a design. It answers one question: **what shall stage 2 be able to do that stage 1 cannot?** Stage 2 starts only when stage 1
 has passed all its tests ([TODO.md](TODO.md)), so everything here can still change.
 
+Which program uses which port, command and order is listed in [HOST_ACCESS.md](HOST_ACCESS.md).
+
 ## 1. Feature list
 
 Status: **decided** = agreed with Oliver, **open** = still to be chosen. Proposals in the chapters are marked as such.
@@ -13,7 +15,7 @@ Status: **decided** = agreed with Oliver, **open** = still to be chosen. Proposa
 | [3](#3-interrupts) | Interrupts | none, polling only | as the original; ZEUS needs them | decided |
 | [4](#4-smd-controller-large-disks) | SMD controller, for large disks | none | the board is a WDC **or** an SMD controller (or a mini-WDC, 8) | decided |
 | [5](#5-wdc-with-more-space) | WDC with more space | unit 0 with 24 MB geometry | up to 4 units, up to 32 MB each | decided |
-| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | needed for 2 to 5 | open |
+| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | STM32H743, 16-bit latches, no dual-port RAM; needed for 2 to 5 | decided |
 | [7](#7-configuration) | Configuration | fixed in the firmware | a file on the SD card, no jumpers | decided |
 | [8](#8-mini-wdc) | Mini-WDC | none | hardware prepared, firmware after WDC and SMD | decided |
 
@@ -44,8 +46,9 @@ Open: which FAT library, and whether exFAT is wanted.
 Stage 1 has no logic for them ([notes there](STAGE1_CONCEPT.md#not-in-stage-1)). Requirements:
 
 - 16-bit identifier in the acknowledge cycle, chain `IEI2`/`IEO2`. E13D has to be opened as soon as the board drives `IEO2`.
-- "Requested" and "under service" are two states. **Both** ZEUS drivers start the next command before they acknowledge the last interrupt:
-  `zd` with a write of 0 to `8010h`, `smd` with a write of `40h` to `7F00h`.
+- "Requested" and "under service" are two states. **All** ZEUS drivers start the next command before they acknowledge the last interrupt:
+  `zd` with a write of 0 to `8010h`, `smd` with a write of `40h` to `7F00h`, `md` with a write of 0 to `80F2h` or `80F4h`.
+  The end of the next command must therefore be held back until the acknowledge ([HOST_ACCESS.md](HOST_ACCESS.md#6-the-next-command-comes-before-the-acknowledge)).
 - Status and, for SMD, all results in the memory must be complete before the interrupt is requested.
 - WDC and SMD never run together, so one interrupt source is enough. Only the identifier and the way of the acknowledge differ (chapter 4).
 
@@ -59,12 +62,12 @@ A WDC drive has 24 MB, and the `zd` driver ends at 65,536 blocks (32 MB) per uni
 
 | | WDC (`zd`) | Mini-WDC (`md`) | SMD (`smd`) |
 |---|---|---|---|
-| Block number | 16 bits | 32 bits, but 16 bits with CPU firmware 1.xx | 32 bits, sent as cylinder, head, sector |
-| Limit | 32 MB per unit | 32 MB with firmware 1.2 | about 2 GB per virtual disk, 16 virtual disks per drive, 4 drives |
+| Block number | 16 bits | 32 bits, but 16 bits in the boot code of CPU firmware 1.2 | 32 bits, sent as cylinder, head, sector |
+| Limit | 32 MB per unit | large; the boot program in the first 32 MB with firmware 1.2 | about 2 GB per virtual disk, 16 virtual disks per drive, 4 drives |
 | CPU firmware 1.2 | boots | boots, old short packet | boots |
 | Host interface | 8-bit registers `8000h-8010h` | `80F0h`, `80F2h`, `80F4h`, only written | one 16-bit port `7F00h` |
 
-**Decided: the same board can be a WDC or an SMD controller, one at a time.** With CPU firmware 1.2 only SMD gives large disks. Both drivers are in the ZEUS kernel and need no change.
+**Decided: the same board can be a WDC or an SMD controller, one at a time.** SMD comes first for large disks. Both drivers are in the ZEUS kernel and need no change.
 No SMD controller is available for comparison: what follows comes from CPU firmware 1.2, the ZEUS driver and the MAME model.
 
 ### 4.2 Host interface
@@ -107,9 +110,10 @@ The identifier is made of the vector (low byte), the ending status (bits 8-13) a
 | `0Fh` size | both | returns the number of cylinders, heads and sectors; the ZEUS driver asks all 4 units |
 | `0Eh` read | both | firmware 512 bytes, ZEUS more, over the end of a track and cylinder |
 | `0Ah` write | ZEUS | as read |
+| `03h` select | ZEUS boot program | returns the drive status; bit `0100h` << unit must be set |
 | `07h` seek, cylinder `FFFFh` = back to 0 | power-up test, if SMD is the boot device | drive status must be: selected (`0100h`), ready (1), on cylinder (2); no seek error (4), fault (8), read only (`10h`) |
 
-These four are enough for the start. Other commands end with status 12 (undefined command). A unit without an image must be reported so that the ZEUS
+These five are enough for the start. Other commands end with status 12 (undefined command). A unit without an image must be reported so that the ZEUS
 driver takes it as absent; status 4 (select error) looks right in the driver, not yet tested.
 
 ### 4.4 What this means for the board
@@ -189,13 +193,69 @@ Together at most 128 MB, but in pieces of 32 MB.
 
 ## 6. Processor and bus logic
 
-- Processor: probably an STM32 with SDIO, to be decided. It has 3.3 V, so level shifters are needed ([BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller)).
-- It must handle a FAT file system besides the bus without trouble (decided: images and configuration are files).
-- New against stage 1: second address, selectable, 16-bit register path (4.4), interrupt logic (3).
-- Speed as bus master: stage 1 needs about 2.5 us per word, the original 1.44 us. Goal: not slower than the original.
+### 6.1 Processor
+
+**Decided: STM32H743, on the ready-made board WeAct MiniSTM32H743VIT6.** 480 MHz, 5 V supply, 3.3 V signals, SD card socket on the board.
+
+- The card is connected with **SDMMC1, 4 data bits**, not SPI. Planned clock 50 MHz at 3.3 V, without the UHS modes: at most 25 MB/s, less in practice.
+  The bus of the S8000 moves about 1.4 MB/s, so the interface is not the limit; the pauses of a card while it writes remain.
+- The processor has enough reserve for a FAT file system besides the bus.
+- Level shifters are needed ([BUS_REQUIREMENTS.md](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller)).
+
+### 6.2 Register path
+
+**Decided: latches, no dual-port RAM.** The programs read back only `8001h` ([HOST_ACCESS.md](HOST_ACCESS.md#1-result)), and SMD and mini-WDC keep their
+parameters in the host memory. The same path serves all three controllers:
+
+| Direction | Parts of the path |
+|---|---|
+| Host writes | latch for 16 data bits, taken with the falling edge of `DS-`, and for the low address bits. Sets "CPU has written" at an interrupt input |
+| Host reads the status | register of 16 bits, loaded by the processor in advance |
+| Host reads `8001h` | register of 8 bits with the last value written |
+| Identifier | register of 16 bits, loaded before the interrupt is requested |
+
+The hardware answers a read alone; the processor only has to have the registers ready. Hard limits, calculated:
+
+- fetch every write within **2.2 us**, before the next one comes;
+- new status and new `8001h` ready **1.6 us** after the write.
+
+At 480 MHz these are more than 700 clocks. For this the interrupt "CPU has written" has the highest priority, is never disabled for longer than a fraction of
+this time, and its code runs from the internal RAM without waiting.
+
+**Limit of this solution:** our own [test program](testprogram/README.md) reads back all WDC registers, which no other program does. With the latches it
+sees only `8001h` correctly; this test has to be changed for stage 2.
+
+### 6.3 Pins
+
+The board has 76 GPIOs on its headers. Needed: 51.
+
+| Purpose | Pins | Number |
+|---|---|---|
+| Internal bus `MAD0-MAD15` | PE0-PE15 | 16 |
+| Selection of the registers through a 74x138 | free | 4 |
+| Control of the bus drivers | free | 3 |
+| Level shifters | free | 2 |
+| `AS-`, `DS-`, `R/W-` as bus master | free | 3 |
+| Bus arbitration | free | 4 |
+| `WAIT-`, `RESET-` | free | 2 |
+| Interrupt | free | 3 |
+| "CPU has written" | free | 1 |
+| Decoder enable | free | 1 |
+| Trace, LED | free | 3 |
+| SD card, with card detect | PC8-PC12, PD2, PD4 | 7 |
+| USB | PA11, PA12 | 2 |
+
+25 are left. Nine of them (PB2, PB6, PD11, PD12, PD13, PB3, PB4, PD6, PD7) are connected to the flash chips of the board, so 16 are really free.
+
+The 74x138 selects: compare register (7), address bits 16-23, status, identifier, captured data, captured address, read back of `8001h`. One output is left.
+The compare register is loaded once at the start and needs no pins of its own.
+
+### 6.4 As bus master
+
+- Stage 1 needs about 2.5 us per word, the original 1.44 us. Goal: not slower than the original.
 - The limit of 92 us per bus grant stays, also for SMD; otherwise the TCC waits too long.
 
-Open: how the registers are held. The dual-port RAM of stage 1 has 8 bits; two of them, a CPLD, or latches with a fast processor are possible.
+Open: the parts, and whether everything fits on a Eurocard. Estimate: 25 to 30 ICs instead of 14. Alternatives are a larger board or a CPLD.
 
 ## 7. Configuration
 
@@ -237,21 +297,24 @@ What follows from it:
 
 ## 8. Mini-WDC
 
-**Decided:** the hardware is prepared for it, the firmware follows after WDC and SMD. With CPU firmware 1.2 it has the same 16-bit limit as the WDC, so
-it brings no larger disks at first.
+**Decided:** the hardware is prepared for it, the firmware follows after WDC and SMD. It is not limited to 32 MB: ZEUS
+takes the size from the controller and uses 32-bit block numbers. Only the boot code of CPU firmware 1.2 and 2.2 has 16 bits, so the boot program must be
+in the first 32 MB.
 
 - Its ports `80F0h`, `80F2h` and `80F4h` are 16 bits wide and are only written; the board must not drive the bus when they are read.
 - Hardware: the register path of the SMD controller is enough, plus this address in the decoder. The three ports must be distinguishable, so the low
   address bits are stored together with the data.
 - Interrupt with an identifier of its own (ZEUS: `E2h`), bus master as for the others.
-- CPU firmware 1.2 and 2.2 use an old short packet, 3.0 and 10.1 ask the controller for its version first. The packets still have to be described.
-
-If the CPU firmware is ever replaced by 3.0 or later, the 16-bit limit is gone, and this controller offers large disks, too.
+- CPU firmware 1.2 and 2.2 use an old short packet, 3.0 and 10.1 ask the controller for its version first. The packets
+  are described in [HOST_ACCESS.md](HOST_ACCESS.md#4-mdc), the original controller in its [firmware manual](../../firmware/MWDC/FIRMWARE_MANUAL.md).
+- The available original firmware 2.03 does not work with CPU firmware 1.2. **Proposal:** the emulator starts with short packets and changes to long ones
+  when `1D1Dh` arrives. Not tried yet.
 
 ## 9. Next decisions
 
-1. Processor, register path, parts for the compare register, and interrupt logic. They belong together.
+1. Parts for the register path, the compare register and the interrupt logic, and the size of the board. They belong together.
 2. The remaining open points of the chapters, above all the reset of the machine and a faulty file (chapter 7).
 
 Decided on 2026-12-26 (Oliver): images as files, one controller at a time, configuration in a file on the SD card, more space for the WDC,
-hardware prepared for the mini-WDC, address selected by the firmware through a compare register.
+hardware prepared for the mini-WDC, address selected by the firmware through a compare register,
+STM32H743 with SDMMC, latches instead of a dual-port RAM.
