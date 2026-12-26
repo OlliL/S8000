@@ -9,6 +9,12 @@ MM = 2.54
 PAD, ROW, TRACK, DIAGONAL = 1.1 / MM, 1.9 / MM, 0.6 / MM, 3.0   # u
 
 
+def near(a, b, c, d, r):
+    """quick test: can a-b and c-d be closer than r? (boxes around both)"""
+    return (max(a[0], b[0]) + r >= min(c[0], d[0]) and max(c[0], d[0]) + r >= min(a[0], b[0])
+            and max(a[1], b[1]) + r >= min(c[1], d[1]) and max(c[1], d[1]) + r >= min(a[1], b[1]))
+
+
 def check(board, tracks):
     out = []
     pads = [(n, *p) for n, p in board.pads.items()]
@@ -49,7 +55,7 @@ def check(board, tracks):
                     if W.point_segment((x, y), a, b) < r:
                         report('ERROR', 'too close to the mechanical hole', (x, y))
                 for n, x, y, pn in pads:
-                    if pn == net:
+                    if pn == net or not near(a, b, (x, y), (x, y), 1.0):
                         continue
                     dist = W.point_segment((x, y), a, b)
                     if dist < PAD - 1e-3:
@@ -57,6 +63,8 @@ def check(board, tracks):
                     if abs(d[1]) < 1e-6 and length > 0.6 and dist < ROW - 1e-3 and n[0] == 'U' and not own:
                         report('LOOK', 'only %.2f mm along the pin row at %s' % (dist * MM, n), (x, y))
                 for (x, y), pn in pins.items():          # gaps between two neighbouring pins
+                    if not near(a, b, (x, y), (x + 1, y + 1), 0.1):
+                        continue
                     for g, ax in (((x + 1, y), 0), ((x, y + 1), 1)):
                         if g not in pins or net in (pn, pins[g]):
                             continue
@@ -70,7 +78,7 @@ def check(board, tracks):
                         report('LOOK', 'does not leave %s perpendicular for 0.5 u' % p, q)
             for a, b in zip(xy, xy[1:]):
                 for l2, c, e, n2, other in done:
-                    if l2 != layer or n2 == net and other == k:
+                    if l2 != layer or n2 == net and other == k or not near(a, b, c, e, TRACK):
                         continue
                     dist = W.segment_distance(a, b, c, e)
                     if n2 != net and dist < TRACK - 1e-3:
