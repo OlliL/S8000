@@ -220,6 +220,19 @@ Weil die *Hardware* Bit 7 löscht, kann der Host nach dem Schreiben eines Komman
 lesen. Eine Sperre gibt es nicht: Ein Host, der die Register beschreibt, während Bit 7 = 0 ist, verändert ein
 Kommando, das der Z80 vielleicht gerade liest.
 
+**Warum der Host `FDh` liest, wenn der Z80 `9Dh` geschrieben hat.** Beim Lesen des Status treibt U20 die Bits 0 bis 3 des internen Busses,
+und U12B treibt Bit 7 über den Tristate-Treiber U6. Die Bits 4 bis 6 treibt kein Baustein. Bits 5 und 6 werden im Register gar nicht
+gespeichert, und Bit 4 setzt nur U12A („kein Kommando“), dessen Ausgang nicht zum Host zurückführt. Diese drei Leitungen sind also offen, einen
+Pull-up haben sie nicht, und ein offener TTL-Eingang liest sich als 1 (aus den Netzen gefolgert; die Mitschnitte bestätigen das Ergebnis,
+Anhang A). Der Host sieht immer den geschriebenen Wert mit gesetzten Bits 4 bis 6:
+
+| Z80 schreibt | Host liest | Bedeutung |
+|---|---|---|
+| `91h` | `F1h` | bereit, oder Kommando übernommen und in Arbeit |
+| `99h` | `F9h` | beendet, kein Fehler |
+| `9Dh` | `FDh` | beendet mit Fehler oder nach einer Wiederholung |
+| `9Ah` | `FAh` | abgelehnt |
+
 Ein Schreibzugriff des Hosts auf `8010h` ändert diese Bits nicht. Er taktet Bit 6 in U21B und ist die
 Interrupt-Quittung (nächster Abschnitt).
 

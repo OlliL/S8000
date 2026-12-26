@@ -220,6 +220,19 @@ Because the *hardware* clears bit 7, the host can never read an old "done" statu
 written a command. There is no lock: a host that writes the registers while bit 7 is 0 changes a
 command that the Z80 may just be reading.
 
+**Why the host reads `FDh` when the Z80 has written `9Dh`.** During a status read U20 drives bits 0 to 3 of the internal bus, and
+U12B drives bit 7 through the three-state driver U6. No part drives bits 4 to 6. Bits 5 and 6 are not stored in the register at all, and
+bit 4 only sets U12A ("no command"), whose output does not lead back to the host. These three lines are therefore open, there is no pull-up
+on them, and an open TTL input reads as 1 (concluded from the nets; the captures confirm the result, appendix A). The host always sees
+the written value with bits 4 to 6 set:
+
+| Z80 writes | Host reads | Meaning |
+|---|---|---|
+| `91h` | `F1h` | idle, or command accepted and running |
+| `99h` | `F9h` | ended, no error |
+| `9Dh` | `FDh` | ended with an error or after a retry |
+| `9Ah` | `FAh` | rejected |
+
 A host write to `8010h` does not change these bits. It clocks bit 6 into U21B and is the interrupt
 acknowledge (next section).
 
