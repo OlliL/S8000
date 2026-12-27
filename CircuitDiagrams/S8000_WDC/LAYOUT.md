@@ -2,7 +2,7 @@
 
 File: `S8000_WDC.kicad_pcb` (KiCad 10). Replica of the board 10-0211-00 REV A, made from the 800 dpi scans of the front and
 the back (`netlist/image/scans/`). **The outer layers are finished and approved (2026-12-25) and are not
-changed any more. The two inner signal layers are electrically complete** (2026-12-27, round 59), some distances may still be improved.
+changed any more. The two inner signal layers are electrically complete** (2026-12-27, state of round 61).
 
 ## What was seen and what is assumed
 
@@ -53,7 +53,7 @@ the same name). All 75 vias of the 62 rows have the measured net in the layout.
 ## Check
 
 - DRC: no errors, no tracks cross each other. No connection is open
-  (state of round 51 in `INNER_LAYERS.md`).
+  (state of round 61 in `INNER_LAYERS.md`).
 - No loose track ends and no copper without a net. Rule: clearance at least 0.1 mm.
 - 34 warnings: 12 vias are connected on only one layer, 12 parts overlap closely as on the
   original, 10 texts are smaller than 0.8 mm (jumpers and clock drivers).
