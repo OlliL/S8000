@@ -1,6 +1,6 @@
 # S8000 WDC: drawing the inner signal layers
 
-Everything needed to continue this work, for a person or an AI that did not take part so far. The board itself is described in
+The two layers are finished since 2026-12-27. This file holds everything needed to understand or change them, for a person or an AI that did not take part. The board itself is described in
 `LAYOUT.md`, the circuit in `THEORY_OF_OPERATION.md`.
 
 ## Goal and state
@@ -13,7 +13,7 @@ visible on the outside.
 |---|---|
 | `F.Cu`, `B.Cu`, the 376 vias | finished, approved by Oliver on 2026-12-25, **must not be changed any more** |
 | `GND`, `+5V` (`In1.Cu`, `In4.Cu`) | full planes, finished |
-| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | complete since round 59 (no open connection), see the table of rounds. The source is `inner_layers/inner_tracks.json`, `S8000_WDC.kicad_pcb` may be some rounds behind (its round is named in `LAYOUT.md`, "Check"), write it with `write_board.py` |
+| `Signal.inner1` (`In2.Cu`), `Signal.inner2` (`In3.Cu`) | finished, reviewed by Oliver on 2026-12-27 (round 61, no open connection). The source is `inner_layers/inner_tracks.json`; `S8000_WDC.kicad_pcb` is written from it with `write_board.py` and has the same state |
 
 Current state at any time: `python3 inner_layers/open_connections.py`. The finished rounds are listed at the end.
 
@@ -27,7 +27,7 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 2. Layers can be changed only at pins and original vias of the own net.
 3. Every track begins and ends at a pin or via. No branches in the middle, no loose ends, no copper without a net.
    (If one is ever wanted, the track has to name the place, `"branch": [x, y]`. At the moment there is none.)
-4. `inner1` is mainly vertical, `inner2` mainly horizontal, also for very short tracks. If there is no room, the connection stays open.
+4. `inner1` is mainly vertical, `inner2` mainly horizontal, also for very short tracks. Exceptions only where agreed, see below and the table of rounds.
 5. No corners of 90 degrees or sharper: always two bends of 45 degrees with a short piece between them, also around a pin.
 6. At most one track between two neighbouring pins, straight and exactly centred in the gap.
 7. At least 1.1 mm from the centre of the track to the centre of a pin or via of another net.
@@ -38,6 +38,8 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 
 ### Drawing habits, exceptions have to be looked at together
 
+Some of these notes were written during the work and describe the state of that time. The table of rounds tells what became of them.
+
 - No long diagonals and no zigzag, they block both directions. The checker reports diagonals longer than 3 u (tool).
 - No going back and forth, no detours, no U-turn under an IC around a pin. **Rather leave a connection open than force it.**
 - Leave the pin of an IC perpendicular to the pin row for at least 0.5 u, then diagonal, then in the direction of the layer, the same
@@ -47,15 +49,13 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - Horizontal tracks keep at least 1.9 mm from the pin rows of ICs, so that the pins can still be reached.
 - Do not lock in the neighbours: before drawing, look which pins next to it still need a way out.
 - Exceptions to the direction are possible near the board edge, in self-contained areas and for short pieces.
-- For now strictly by the rule: no vertical tracks on `inner2`, no horizontal ones on `inner1`. Exceptions are discussed later, probably
-  first at U131/U132/U140 and U139/U140.
+- The first rounds followed the direction of the layers strictly. Exceptions were agreed later, one by one.
 - The RAM column U73, U83, U92, U102, U112, U122, U132 is expensive on `inner2`: cross it only if there is no other way.
 - A bus runs through a column of ICs as a whole: all tracks move by 0.5 u at the same height, between the pins of one row and back at the
   next. So 15 signals fit through the RAMs of the right column. Single tracks that move at different heights block each other.
 - Net-(U125A-Q): the track from U107-1 to the via (78,-3.5) stays on inner2 (Oliver decided this on purpose, do not move it to inner1).
   Tracks which have to pass there go through U107, or below the via (78,-3.5) through U116/U117 or further down.
-- The surroundings of the large ICs U139-U142 are planned later as a whole. No tracks from the SRAMs to U140 before that,
-  except A13 and A14.
+- The surroundings of the large ICs U139-U142 were planned as a whole (rounds 11 and 22).
 - The strip between U72 and U62 counts as used up, tracks may swing sideways there. The order of the pins A1, A2, A3 is reversed between SRAM
   and EPROM: the outer track passes under the EPROM and reaches its pin from behind.
 - A via of the original that has an outer track on one side only shows where an inner track must begin. Such vias go before assumed
@@ -69,20 +69,17 @@ They come from Oliver, unless marked as "tool" (threshold chosen for the checker
 - The loops of A1 and A3 under U27 shut in U27-6 and U27-7, so A0 to A3 of U18 go to U19 and U28; U27 and U28 are connected outside.
 - At the upper edge (U1 to U3, U9, RN1) the direction of the layers does not matter any more, `inner1` runs horizontally there as well.
 - `inner2` between U18/U19 and U2/U3 is full now (five tracks at y 56.5 to 57.5).
-- The vias of IAD0 (45.25, 45.25) and IAD1 (44.25, 44.5) are passed on `inner2` for now, open item in `TODO.md`.
+- The vias of IAD0 (45.25, 45.25) and IAD1 (44.25, 44.5) have no function in the replica, both tracks run straight on on `inner2`.
+  Oliver decided on 2026-12-27 that it stays like this, there are more vias of this kind.
 - A signal without a pin or via on the way cannot change the layer. If it has to go far down and far to the right, the horizontal part runs along the edge of the board on `inner1` (IAD4), not across the middle.
-- Z80_D3, D2 and D0 from U28 and U20 down to U141 shut in the vias of IAD12 and IAD15 under U44 on `inner1`, IAD9 has only a long detour (IAD10, 11, 13, 14 not checked). Look at them again before IAD8 to IAD15 are drawn.
-- Next to think about: the way of IAD0 to IAD3 from U20 to U108 and U138 at the lower right.
+- Z80_D3, D2 and D0 from U28 and U20 down to U141 shut in the vias of IAD12 and IAD15 under U44 on `inner1`. IAD8 to IAD15 were sorted between these vias (round 18), IAD9 followed in round 23.
 - Keep `inner2` above U18 and U19 free, the space is needed for U2 and U3. Only small bows directly at the pin row.
-- Z80_D3 of U27-13 has to come from somewhere else.
-- DMA_RDY from its via (23, 12) under U82 to U76-11 on `inner2`: done in round 36.
 - Finish a block (the SRAMs) before working on other parts of the board.
-- Plan the connectors P1 and P2 as a group, not pin by pin. Ideas for P2: A13 goes up centred between A12 and B12; then B12 to U33-11
-  on `inner2`; A18 to U40-9 below B19.
+- Plan the connectors P1 and P2 as a group, not pin by pin.
 
 ### Order
 
-Agreed on 2026-12-25. Of the 562 connections 210 run almost only vertically, 170 almost only horizontally and 182 need both directions.
+Agreed on 2026-12-25, all four steps are done. Of the 562 connections 210 run almost only vertically, 170 almost only horizontally and 182 need both directions.
 
 1. `inner1`: the short vertical connections (round 1), then `inner2`: all horizontal ones that go easily (round 2). Review by Oliver.
 2. `inner1` again: the vertical connections that are left, also the long ones. Review by Oliver.
@@ -141,6 +138,8 @@ One leg is `[layer, start, point, ..., end]`, layer 1 or 2. Start and end are pi
 exception and silences the `LOOK` messages of this track, never the errors.
 
 ### One round
+
+This is how the 61 rounds were done. A later change goes the same way, step 1 then starts with the place to be changed.
 
 1. `open_connections.py 6` and choose an area, look at it with `picture.py ... all`.
 2. Enter tracks in `inner_tracks.json`, then `check_tracks.py` until there are no errors, and look at the picture again.

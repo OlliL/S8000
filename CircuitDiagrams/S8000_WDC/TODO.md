@@ -216,7 +216,7 @@ Current state of the netlist at any time: `python3 netlist/netdb.py`
 - [x] Exported netlist does not contradict `netlist/nets.csv` (`check_schematic.py`: 0 contradictions)
 - [x] (O) Clarify OPEN connections, see "To be clarified"
 - [x] (O) Review of sheets 1–13 and root sheet
-- [ ] Board from the photos, see step 5
+- [x] Board from the photos, see step 5
 
 ## Step 5: printed circuit board in KiCad 10
 
@@ -231,18 +231,18 @@ under the ICs to the best of our knowledge, size from the scan (800 dpi).
 - [x] (C) Take the results of list 53 over into the layout, remove the last loop with an assumed track (A8)
 - [x] (C) Remove the 240 small vias that the original does not have
 - [x] (O) (C) Hidden tracks on the front clarified place by place; `F.Cu` and `B.Cu` approved on 2026-12-25, no more changes there
-- [ ] (C) Draw `Signal.inner1` (vertical) and `Signal.inner2` (horizontal) again, tracks only between pins and original vias,
+- [x] (O) (C) Draw `Signal.inner1` (vertical) and `Signal.inner2` (horizontal) again, tracks only between pins and original vias,
       at most one track between two pins; step by step with review by Oliver. The first automatic version was dropped.
-      Rules, tools and state: `INNER_LAYERS.md`
-- [ ] (O) (C) Vias of **IAD0** at (45.25, 45.25) and **IAD1** at (44.25, 44.5) under U28: they have no track on the outside, so in
-      the original the track must change between the inner layers there. For now both run straight on to U20 on `inner2` and the
-      vias have no function. Look at it again when all tracks are drawn: which side is easier to rebuild?
+      Finished on 2026-12-27 after 61 rounds, no connection open. Rules, tools and state: `INNER_LAYERS.md`
+- [x] (O) (C) Vias of **IAD0** at (45.25, 45.25) and **IAD1** at (44.25, 44.5) under U28: they have no track on the outside, so in
+      the original the track must change between the inner layers there. In the replica both run straight on to U20 on `inner2` and the
+      vias have no function. Decision by Oliver, 2026-12-27: it stays like this, there are more vias of this kind
 - [x] (O) (C) Via of **IAD5** at (50, 53.5) under U19: its track along the upper edge to U108 starts there (round 16)
 - [x] (O) (C) **IAD9**: way from the via (46, 34.25) under U44 to U118-3 or U128-17, the only one of IAD8 to IAD15 that could not be sorted in (round 18); solved in round 23
-- [x] (O) (C) **STEP_DIR**: way from the via (94, 15) between U79 and U88 to the via (87.5, 3.75), on `inner2` since round 31. Still open: on to U142-15
+- [x] (O) (C) **STEP_DIR**: way from the via (94, 15) between U79 and U88 to the via (87.5, 3.75), on `inner2` since round 31. Complete up to U142-15
 - [x] (O) (C) **Z80_D0 to D7**: data bus complete (rounds 32 to 35)
-- [ ] (C) Repeat DRC and comparison with the schematic with all layers
-- [ ] (O) Review of the board when everything else is finished, description in `LAYOUT.md`
+- [x] (C) Repeat DRC and comparison with the schematic with all layers (round 61: no errors, 34 known warnings, no difference to the schematic)
+- [x] (O) Review of the board when everything else is finished (2026-12-27), description in `LAYOUT.md`
 - [x] (C) after clarifying the open items: connect the OPEN pins, repeat the DRC
 
 ## Step 4: comment the firmware
