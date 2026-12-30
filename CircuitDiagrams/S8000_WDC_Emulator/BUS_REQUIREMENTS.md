@@ -73,6 +73,8 @@ The backplane terminates the lines with resistor pairs. For a low level of 0.4 V
 | `BUSREQ-`, `WAIT-`, `INT1-` to `INT3-`, `STOP-` | 220/330 ohms | 20 mA |
 
 - 74HC and 74HCT outputs (about 6 mA) are too weak. 74LS245, 74LS244 or 74LS374 (24 mA) are sufficient; the original uses them.
+- **Also check the sum of all outputs.** Eight lines at low are more than 100 mA through one GND pin. LVC parts have 24 mA per output, but allow only 100 mA
+  in total. At 3.3 V use LVT or LVTH parts (64 mA per output).
 - `BUSREQ-` and `INT2-` are open collector. Suitable is a 74x38 (the original has a 74S38). The SN74LV07A named in the emulator notes
   has only 16 mA.
 - No pin of a microcontroller goes to the bus directly.
@@ -85,7 +87,7 @@ knowledge; check them for the parts that are chosen.
 | Direction | Stage 1, ATmega at 5 V | Stage 2, STM32 at 3.3 V |
 |---|---|---|
 | controller to bus logic | no problem | 3.3 V is a valid high for inputs with TTL threshold (2.0 V: LS, ABT, HCT, AHCT), **not** for 74HC or 74AC at 5 V (3.5 V) |
-| bus logic to controller | the ATmega needs 3.0 V for a high (0.6 x supply). LS outputs guarantee only 2.7 V, so use HCT, AHCT or ACT here | 5 V must not reach the STM32 unprotected: 74LVC245 at 3.3 V (inputs accept 5 V) or 74LVC8T245 |
+| bus logic to controller | the ATmega needs 3.0 V for a high (0.6 x supply). LS outputs guarantee only 2.7 V, so use HCT, AHCT or ACT here | 5 V must not reach the STM32 unprotected: 74LVC245 at 3.3 V (inputs accept 5 V) as receiver, 74LVTH245 where the part also drives the bus (chapter 5) |
 
 Many STM32 pins accept 5 V directly, but not all of them, not in analog mode and not with internal pull resistors, and the limit is
 lower while the 3.3 V supply is missing. The machine always supplies 5 V first. Level shifters are therefore the safe choice.

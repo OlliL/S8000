@@ -15,7 +15,7 @@ Status: **decided** = agreed with Oliver, **open** = still to be chosen. Proposa
 | [3](#3-interrupts) | Interrupts | none, polling only | as the original; ZEUS needs them | decided |
 | [4](#4-smd-controller-large-disks) | SMD controller, for large disks | none | the board is a WDC **or** an SMD controller (or a mini-WDC, 8) | decided |
 | [5](#5-wdc-with-more-space) | WDC with more space | unit 0 with 24 MB geometry | up to 4 units, up to 32 MB each | decided |
-| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | STM32H743, 16 standard ICs, no dual-port RAM; needed for 2 to 5 | decided |
+| [6](#6-processor-and-bus-logic) | Faster processor, 16-bit bus logic | ATmega1284P, 8-bit registers | STM32H743, 17 standard ICs, no dual-port RAM; needed for 2 to 5 | decided |
 | [7](#7-configuration) | Configuration | fixed in the firmware | a file on the SD card, no jumpers | decided |
 | [8](#8-mini-wdc) | Mini-WDC | none | hardware prepared, firmware after WDC and SMD | decided |
 
@@ -201,31 +201,40 @@ Together at most 128 MB, but in pieces of 32 MB.
 - The card is connected with **SDMMC1, 4 data bits**, not SPI. Planned clock 50 MHz at 3.3 V, without the UHS modes: at most 25 MB/s, less in practice.
   The bus of the S8000 moves about 1.4 MB/s, so the interface is not the limit; the pauses of a card while it writes remain.
 - The processor has enough reserve for a FAT file system besides the bus.
-- The LVC parts of the bus logic do the change between 5 V and 3.3 V ([requirement](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller), 6.2).
+- The LVC and LVTH parts of the bus logic do the change between 5 V and 3.3 V ([requirement](BUS_REQUIREMENTS.md#6-logic-levels-between-bus-logic-and-controller), 6.2).
 
 ### 6.2 Bus logic
 
-**Decided: 16 standard ICs, all through hole, no CPLD, no GAL.** Schematic: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf);
-[placement study](stage2/PLACEMENT.pdf) for the Eurocard of stage 1 (page 1; page 2 is the rejected variant with two CPLDs).
+**Decided: 17 standard ICs, no CPLD, no GAL, no FPGA.** All through hole except the five bus drivers, which exist only as SMD: SOIC-20 wide,
+1.27 mm pitch, each on an adapter to DIP. Schematic, version 0.2: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf);
+[placement study](stage2/PLACEMENT.pdf) for the Eurocard of stage 1. A variant with two CPLDs was examined and rejected.
 
 | Part | Type | Task |
 |---|---|---|
-| U1, U2 | SN74LVC245AN | `AD0-AD15` to and from the internal bus `MAD0-MAD15` |
-| U3 | SN74LVC244AN | control lines as bus master |
+| U1, U2 | **SN74LVTH245ADW** | `AD0-AD15` to and from the internal bus `MAD0-MAD15` |
+| U3 | **SN74LVTH244ADW** | control lines as bus master |
 | U4, U5 | SN74F521N | compare `A5-A15`, bus status 2 and `S4` = 0 with the selected address |
-| U6 | SN74LVC374AN | `AD16-AD23` as bus master |
+| U6 | **SN74LVTH374DW** | `AD16-AD23` as bus master |
 | U7, U8 | SN74LVC374AN | data of a host write, taken with the falling edge of `DS-` |
 | U9 | SN74LVC374AN | taken with the rising edge of `AS-`: `A0-A4`, the two compare results, `CHAIN-` |
 | U10 | SN74LVC374AN | `A0-A4` of a host write |
-| U11 | SN74LVC374AN | read back of `8001h` |
+| U11 | **SN74LVTH374DW** | read back of `8001h` |
 | U12, U13 | SN74F138N | host read and write; interrupt acknowledge |
 | U14, U15, U16 | SN74F08N, SN74F32N, SN74F38N | gates; the F38 drives `BUSREQ-` and `INT2-` with open collector |
 | U17 | WeAct MiniSTM32H743VIT6 | processor, SD card |
+| U18 | SN74LVC244AN | `ACK-`, `BAI-` and `WAIT-` to the processor, 5 V to 3.3 V |
 | Q1 | C945 | `RESET-` to the processor |
-| RN1, RN2, RN3 | 8 x 4.7 kohms, 2 times 4 x 470 ohms | keep the board passive while the processor is in reset or empty; pull-ups of the two inner outputs of U16 |
+| RN1, RN2, RN3, R2 | 8 x 4.7 kohms, 2 times 4 x 470 ohms, 10 kohms | keep the board passive while the processor is in reset or empty; pull-ups of the two inner outputs of U16 |
 
-- **Levels:** the LVC parts run at 3.3 V from the processor board. Their inputs accept 5 V and their outputs sink 24 mA, so no level shifters are needed.
-  The outputs of the F gates go only to pins of the processor that tolerate 5 V (FT).
+- **Drivers:** a terminated line needs 13 mA for a low level, about 15 mA with all tolerances, so eight lines need up to 120 mA through one GND pin.
+  An LVC part allows 24 mA per output, but **only 100 mA for all together** (absolute maximum). Version 0.1 had LVC parts there. The LVTH parts are
+  specified for 64 mA per output, and their data sheet gives no lower limit for the sum. Only they and the F38 (`BUSREQ-`, `INT2-`) drive terminated lines.
+- **Levels:** LVC and LVTH parts run at 3.3 V from the processor board and accept 5 V at their inputs, so no level shifters are needed.
+- **No 5 V output drives a pin of the processor.** PE7, PE8 and PE9 (`MAD7-MAD9`) do not tolerate 5 V at all, the others only up to 4.0 V while the 3.3 V
+  are missing. Therefore U18; the lines from the F38 and Q1 have open collectors with pull-ups to 3.3 V.
+- **Power on:** below 1.5 V the outputs of the LVTH parts are off by themselves, above that the pull-ups of the enable lines hold U3 and U6. The enable
+  of U1 and U2 comes from a 5 V gate, which is not certain about its input until 3.3 V are nearly there. R2 therefore holds `ADDIR` low: even if they are
+  enabled for a moment, they drive towards the processor and not the bus.
 - **No register for the status:** the processor holds it on `MAD0-MAD15` all the time, U1 and U2 only pass it on.
 - **No register for the identifier:** the processor puts it on `MAD0-MAD15` when the acknowledge begins.
 - **No compare register:** the three addresses differ only in `A5-A7`, `A8-A14` and `A15`, and each of these groups is all 0 or all 1. Three pins are enough:
@@ -241,8 +250,9 @@ Together at most 128 MB, but in pieces of 32 MB.
   shows `FFFFh` there, the value of an empty bus.
 - `A0` selects the source of a host read: 0 = status, 1 = read back of `8001h`.
 
-**Checked** (from the net list exported by KiCad): electrical rules without message; all 65,536 addresses for all three settings; every bus status with `S4`, read and
-write; the interrupt acknowledge with and without `IEI2`. This is the static logic only. **Not done:** a simulation with time.
+**Checked** (from the net list exported by KiCad): electrical rules without message. For version 0.1, whose logic is unchanged: all 65,536 addresses for all three settings; every bus status with `S4`, read and
+write; the interrupt acknowledge with and without `IEI2`. The net lists of 0.1 and 0.2 differ only in U18, R2, C19 and the two gates that became
+free (U14D, U15D). This is the static logic only. **Not done:** a simulation with time.
 
 Worst case delays from the data sheets, 3.3 V parts at 85 °C:
 
@@ -251,12 +261,15 @@ Worst case delays from the data sheets, 3.3 V parts at 85 °C:
 | address to U9: F521 11 ns, set-up 2 ns | 13 ns | 32 ns |
 | hold of the address at U9 | 1.5 ns | 8 ns |
 | write: `DS-` low to clock of U7, U8, U10: F138 7.5, F38 13, set-up 2 ns | 23 ns | 64 ns |
-| read: `DS-` low to data: F138 9, two F08 13, LVC245 8.5 ns | 31 ns | 264 ns |
+| read: `DS-` low to data: F138 9, two F08 13, LVTH245 5.5 ns | 28 ns | 264 ns |
 
 The clock of the write latches comes from an open collector gate with 470 ohms; the data sheet value holds for its test load, the real rise is still to be checked.
 An HCT138 as U12 would leave only 7 ns in the write path, therefore the F138.
 
-**Possible savings, not used:** without U10 and U11 it would be 14 ICs, but then two more answers depend on the speed of the firmware. 74x652 (driver and register in
+**Rejected: an FPGA** between bus drivers and processor. It would take over the time critical tasks of 6.4 and save most of the ICs, but the bus drivers stay,
+and it adds a second board, a second tool chain and a further language (Oliver: too complicated).
+
+**Possible savings, not used:** without U10 and U11 it would be 15 ICs, but then two more answers depend on the speed of the firmware. 74x652 (driver and register in
 one) would save three more ICs, but is discontinued in DIP.
 
 **Limit:** our own [test program](testprogram/README.md) reads back all WDC registers, which no other program does. It sees only `8001h` correctly; this test has to be
@@ -268,7 +281,7 @@ changed for stage 2.
 |---|---|---|
 | Internal bus | `MAD0-MAD15` | PE0-PE15 |
 | Address of a host write | `WA0-WA4` | PB10-PB14 |
-| Inputs | `WRCLK`, `ACK-`, `RST`, `WAIT_IN-`, `BAI_IN-`, `BREQ_IN` | PD0, PD1, PD3, PD5, PD8, PD9 |
+| Inputs | `WRCLK`, `ACK_IN-`, `RST`, `WAIT_IN-`, `BAI_IN-`, `BREQ_IN` | PD0, PD1, PD3, PD5, PD8, PD9 |
 | Internal bus control | `MDRV-`, `ADDIR`, `CAPOE-`, `MEN-`, `AD16CK`, `RBCK` | PA0-PA3, PA6, PA15 |
 | Bus master | `MAS-`, `MDS-`, `MRW` | PA8, PA9, PA10 |
 | Decoder | `DECEN-`, `CMP_A8`, `CMP_A15`, `CMP_A5` | PC0-PC3 |
@@ -310,10 +323,11 @@ What the processor board itself does with these pins (from its schematic):
 - `MAD` is an input **before** `CAPOE-` goes low or `ADDIR` turns the drivers towards the processor, and an output again only after both are back.
 - `MEN-` and `MDRV-` go low only with a grant, and are high again before `BUSREQ-` is released.
 - The status is back on `MAD` **before** the bus is given back. The CPU can read it with its first cycle.
+- After reset `ADDIR` is low (R2). It goes high **before** `MAD` becomes an output for the first time and before the decoder is enabled.
 - `CHAIN-` and `INTREQ` change together. U9 takes `CHAIN-` over only at the next `AS-`, so the chain never changes during an acknowledge.
 
 **Identifier:** the Z8001 adds wait states of its own to the acknowledge cycle, from which about 1 us follows at 5.56 MHz. This is calculated from general knowledge of the
-processor and **not yet checked** with its data sheet and the CPU board. If the time is too short, two more registers are needed, that is 18 ICs.
+processor and **not yet checked** with its data sheet and the CPU board. If the time is too short, two more registers are needed, that is 19 ICs.
 
 ### 6.5 Interrupts instead of an operating system
 
@@ -355,7 +369,9 @@ answers, and a timer measures the longest time while the SD card and FAT run at 
 
 - Length of the acknowledge cycle (6.4) and measurement of the reaction time (6.5).
 - Simulation of the bus logic with time, as in stage 1.
-- Height of the plugged processor board in the slot; the SD card and USB face the free side of the board.
+- Load of the 3.3 V regulator on the processor board: a line driven high pulls up to 2 mA through the termination, so 32 lines up to about 60 mA in addition
+  to the ICs.
+- Height of the plugged adapters and of the processor board in the slot; the SD card and USB face the free side of the board.
 
 ## 7. Configuration
 
@@ -416,4 +432,4 @@ in the first 32 MB.
 
 Decided on 2026-12-26 (Oliver): images as files, one controller at a time, configuration in a file on the SD card, more space for the WDC,
 hardware prepared for the mini-WDC, address selected by the firmware, STM32H743 with SDMMC, latches instead of a dual-port RAM,
-16 standard ICs instead of CPLDs or GALs.
+standard ICs instead of CPLDs or GALs. On 2026-12-30: 17 ICs with stronger bus drivers on adapters, no FPGA.

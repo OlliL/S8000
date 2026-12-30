@@ -73,11 +73,13 @@
 - [x] (O) Review the feature list
 - [x] (C) Who accesses the controllers, and how: [HOST_ACCESS.md](HOST_ACCESS.md); firmware of the mini-WDC: [manual](../../firmware/MWDC/FIRMWARE_MANUAL.md)
 - [x] (O) Choose the processor: STM32H743, latches, no dual-port RAM
-- [x] Parts for register path, address selection and interrupt logic: 16 standard ICs on a Eurocard ([6.2](STAGE2_CONCEPT.md#62-bus-logic))
-- [x] (C) Schematic, version 0.1: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf), logic checked from the net list
+- [x] Parts for register path, address selection and interrupt logic: 17 standard ICs on a Eurocard ([6.2](STAGE2_CONCEPT.md#62-bus-logic))
+- [x] (C) Schematic, version 0.2: [S8000_WDC_Emulator_Stage2.pdf](stage2/S8000_WDC_Emulator_Stage2.pdf), logic checked from the net list
+- [x] (C) Bus drivers with enough reserve, 5 V kept away from the processor, behaviour at power on
 - [ ] (O) Review the schematic, the task list of the firmware ([6.4](STAGE2_CONCEPT.md#64-what-the-processor-does-instead-of-ttl-logic)) and the interrupt priorities (6.5)
 - [ ] (C) Length of the interrupt acknowledge cycle from the Z8001 data sheet and the schematic of the CPU board
 - [ ] (C) Test firmware for the reaction time, (O) run it on the processor board alone. Before anything is soldered
+- [ ] (C) Load of the 3.3 V regulator on the processor board
 - [ ] (C) Simulation of the bus logic with time
 - [ ] Test program: read back of the registers only for `8001h`
 - [ ] Test of the interrupt logic on the real machine
@@ -110,6 +112,8 @@
 - 2026-12-26: Stage 2: the firmware selects the address of the board, according to the configuration file; it loads a compare register (Oliver)
 - 2026-12-26: Stage 2: STM32H743 (WeAct board), SD card with SDMMC and 4 bits, latches instead of a dual-port RAM (Oliver)
 - 2026-12-26: Stage 2: 16 standard ICs, no CPLD or GAL (Oliver). Three pins of the processor select the address; this replaces the compare register
+- 2026-12-30: Stage 2: robust instead of at the limit, rather one IC more (Oliver). Five bus drivers LVTH in SOIC-20 on adapters, 17 ICs
+- 2026-12-30: Stage 2: no FPGA, too complicated (Oliver)
 
 ## Findings
 
