@@ -38,7 +38,7 @@
 ### Before assembly (O)
 
 - [x] Review the schematic [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) and compare samples with [WIRING.md](WIRING.md)
-- [ ] Enough wiring wire? About 18 m including waste, and thick wire (at least 0.5 mm) for the supply
+- [ ] Enough wiring wire? About 18 m including waste, plus about 3 m of 0.4 mm wire for the supply (pages 3 and 4 of [ASSEMBLY.pdf](ASSEMBLY.pdf))
 - [ ] **C945:** measure the pin order. The plan expects E-C-B; if yours differs, turn or bend the legs
 - [ ] **Resistor networks:** pin 1 is the common pin (often marked with a dot): 4.7 kohms from there to each other pin
 - [ ] **Connector P1:** drill the mounting holes, check the position of a1 and c32 (first section of [WIRING.md](WIRING.md))

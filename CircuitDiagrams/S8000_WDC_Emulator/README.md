@@ -20,7 +20,8 @@ Stage 2 starts only when stage 1 has passed all its tests.
 | [HOST_ACCESS.md](HOST_ACCESS.md) | Which program accesses WDC, SMD and mini-WDC, and how? |
 | [S8000_WDC_Emulator.pdf](S8000_WDC_Emulator.pdf) | Schematic of stage 1 |
 | [BOM.md](BOM.md) | Parts list |
-| [ASSEMBLY.pdf](ASSEMBLY.pdf) | Where does each part sit? Component side and solder side |
+| [ASSEMBLY.pdf](ASSEMBLY.pdf) | Where does each part sit? Component side, solder side, +5V and GND wires |
+| [BUILD_STEPS.pdf](BUILD_STEPS.pdf) | In which order do I build it? Ten steps, each with picture, wires and the expected output of the self test; also the test plug |
 | [WIRING.md](WIRING.md) | Which wire goes where? List to tick off |
 | [firmware](firmware/README.md) | How is the firmware divided, what does the emulator do, what does stage 2 take over? |
 | [firmware/selftest](firmware/selftest/README.md) | Does the finished board work? Test on the bench, without the S8000 |
